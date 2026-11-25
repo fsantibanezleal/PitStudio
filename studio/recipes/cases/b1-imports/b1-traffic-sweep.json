@@ -5,7 +5,7 @@
  "recipe": "cases/b1.yaml",
  "slug": "b1-traffic-sweep",
  "seed": 0,
- "label": "calibrated synthetic — not validated against real data; rule-based agents with illustrative behaviour inputs: minehaulsim discrete-event truck trajectories on the pit design road network replayed with manned light vehicles, constant-velocity time to collision per encounter",
+ "label": "calibrated synthetic — not validated against real data; rule-based agents, behaviour inputs sourced or UNVERIFIED as listed: minehaulsim discrete-event truck trajectories on the pit design road network replayed with manned light vehicles with their real footprints that never overlap, constant-velocity time to collision per encounter, collision events counted apart",
  "producer_paths": [
   "pipeline/src/pitstudio_pipeline/haulage",
   "src/pitstudio/haulage",
@@ -14,8 +14,10 @@
  ],
  "notes": [
   "Produced on the CPU by pitstudio_pipeline.haulage.b1_run (not by the GPU queue); no GPU time is used.",
-  "Reaction times, decelerations, disc radii, the lane offset and the light-vehicle patrol are illustrative and UNVERIFIED for any site.",
+  "The footprints (asset specification), the lane offset (Tannant and Regensburg 2001, Eq. 5), the manned reaction time and the haul-truck deceleration (Tannant and Regensburg 2001, p. 14) and the light-vehicle deceleration (AASHTO value as printed by TxDOT) are cited in the inputs table.",
+  "The autonomous reaction time, the accelerations, the yielding thresholds and the light-vehicle patrol are UNVERIFIED for any site.",
   "No proximity or incident record exists to calibrate or validate them: the comparison is between model scenarios only.",
+  "Vehicles are bodies that never overlap: an overlap is a counted collision event with no TTC. Trucks queued at rest stand one truck length plus an UNVERIFIED standstill gap apart and trucks are evaluated against each other.",
   "The RTX lidar and radar frames and the Cosmos reasoning of case B1 are not part of this run."
  ],
  "stages": [
@@ -33,7 +35,7 @@
      "media_type": "application/json",
      "licence_class": "own",
      "spdx": "CC-BY-4.0",
-     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20.",
+     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20; behaviour inputs: Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), AASHTO Green Book value as printed by TxDOT RDM 4.11.1; footprints: Cat 793F and Land Cruiser 79 sheets through the scene asset specification.",
      "required_fields": [
       "headline",
       "extra"
@@ -49,7 +51,7 @@
      "media_type": "application/json",
      "licence_class": "own",
      "spdx": "CC-BY-4.0",
-     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20."
+     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20; behaviour inputs: Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), AASHTO Green Book value as printed by TxDOT RDM 4.11.1; footprints: Cat 793F and Land Cruiser 79 sheets through the scene asset specification."
     },
     {
      "name": "charts/b1-near-miss-rate-vs-density.json",
@@ -61,7 +63,7 @@
      "media_type": "application/json",
      "licence_class": "own",
      "spdx": "CC-BY-4.0",
-     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20."
+     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20; behaviour inputs: Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), AASHTO Green Book value as printed by TxDOT RDM 4.11.1; footprints: Cat 793F and Land Cruiser 79 sheets through the scene asset specification."
     },
     {
      "name": "charts/b1-min-ttc-percentiles-vs-share.json",
@@ -73,7 +75,7 @@
      "media_type": "application/json",
      "licence_class": "own",
      "spdx": "CC-BY-4.0",
-     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20."
+     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20; behaviour inputs: Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), AASHTO Green Book value as printed by TxDOT RDM 4.11.1; footprints: Cat 793F and Land Cruiser 79 sheets through the scene asset specification."
     },
     {
      "name": "charts/b1-min-ttc-distribution.json",
@@ -85,7 +87,7 @@
      "media_type": "application/json",
      "licence_class": "own",
      "spdx": "CC-BY-4.0",
-     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20."
+     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20; behaviour inputs: Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), AASHTO Green Book value as printed by TxDOT RDM 4.11.1; footprints: Cat 793F and Land Cruiser 79 sheets through the scene asset specification."
     },
     {
      "name": "charts/b1-conflicts-per-shift.json",
@@ -97,7 +99,7 @@
      "media_type": "application/json",
      "licence_class": "own",
      "spdx": "CC-BY-4.0",
-     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20."
+     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20; behaviour inputs: Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), AASHTO Green Book value as printed by TxDOT RDM 4.11.1; footprints: Cat 793F and Land Cruiser 79 sheets through the scene asset specification."
     },
     {
      "name": "charts/b1-throughput-vs-share.json",
@@ -109,7 +111,7 @@
      "media_type": "application/json",
      "licence_class": "own",
      "spdx": "CC-BY-4.0",
-     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20."
+     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20; behaviour inputs: Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), AASHTO Green Book value as printed by TxDOT RDM 4.11.1; footprints: Cat 793F and Land Cruiser 79 sheets through the scene asset specification."
     },
     {
      "name": "charts/b1-scenario-table.json",
@@ -121,7 +123,7 @@
      "media_type": "application/json",
      "licence_class": "own",
      "spdx": "CC-BY-4.0",
-     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20."
+     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20; behaviour inputs: Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), AASHTO Green Book value as printed by TxDOT RDM 4.11.1; footprints: Cat 793F and Land Cruiser 79 sheets through the scene asset specification."
     },
     {
      "name": "charts/b1-inputs-table.json",
@@ -133,7 +135,7 @@
      "media_type": "application/json",
      "licence_class": "own",
      "spdx": "CC-BY-4.0",
-     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20."
+     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20; behaviour inputs: Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), AASHTO Green Book value as printed by TxDOT RDM 4.11.1; footprints: Cat 793F and Land Cruiser 79 sheets through the scene asset specification."
     }
    ]
   }

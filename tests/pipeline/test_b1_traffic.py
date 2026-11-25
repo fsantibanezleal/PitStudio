@@ -231,7 +231,10 @@ def test_without_interaction_the_delivered_tonnes_equal_the_engine_production(wo
     assert r.tonnes_des == pytest.approx(run.result.kpis["fleet"]["production_tph"] * window_h, rel=1e-9)
     assert r.tonnes_delivered == pytest.approx(r.tonnes_des, rel=1e-9)
     assert r.n_vehicles == len(bundle["fleet"])  # vehicles are neither created nor lost
-    assert np.all(np.isfinite(r.final_tau)) and r.held_truck_s == 0.0 and len(r.encounters) == 0
+    assert np.all(np.isfinite(r.final_tau)) and r.held_truck_s == 0.0
+    assert np.all(
+        r.encounters["pair"] == T.PAIR_TT
+    )  # trucks are evaluated against each other too; there is no light vehicle here
 
 
 def test_vehicles_are_conserved_and_tonnes_never_exceed_the_engine_schedule(world):

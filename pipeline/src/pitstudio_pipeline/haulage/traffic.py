@@ -24,9 +24,9 @@ vehicle blocked for `release_s` (staggered by 0.25 s per vehicle index) goes ahe
 negotiated go breaks the cycles of yields that opposing vehicles at a junction can form, and is counted in `releases`. The
 class reaction time is what differs between an autonomous and a manned truck, so the share of autonomous trucks acts only
 through it. Pairs are left out when either vehicle is at rest in its plan (queued, loading, dumping, dwelling: the engine puts queued
-trucks on the node, not in lane slots, and light vehicles are taken to dwell off the road; a truck at rest still is a body, an obstacle for a moving light vehicle) and when both are trucks (the engine
-already separates trucks with segment slots and a no-overtake headway, and declares no junction control in this network, so
-truck-truck crossing conflicts are possible and not evaluated here).
+trucks on the node, not in lane slots, and light vehicles are taken to dwell off the road; a truck at rest still is a body, an obstacle for a moving light vehicle) and when both are at rest. Trucks are evaluated against each other like every other pair: the engine separates trucks with segment slots and
+a no-overtake headway, but queues them on the node, so trucks queued at rest are placed in a column behind the node (the n-th truck of a
+queue, by the start of its rest, stands n headways back along its heading, a headway being the footprint length plus `standstill_gap_m`).
 
 Bodies. Every vehicle is an oriented rectangle of its footprint (`footprint_m`, the asset specification's length and width), centred on
 its position and aligned with its heading. Two footprints never overlap: when the pair would touch within the coming step (the
@@ -91,6 +91,7 @@ DEFAULTS: dict[str, Any] = {
     "emergency_ttc_s": 3.5,
     "brake_hold_s": 1.0,
     "release_s": 30.0,
+    "standstill_gap_m": 13.36,  # UNVERIFIED: one truck length behind a stopped truck, read from a search excerpt of a mining SOP (NACG SOP 016) that could not be opened
     "collision_gap_s": 5.0,  # contacts of one pair closer in time than this are one collision event
     "light_vehicle": {"speed_factor": 0.9, "dwell_mean_s": 60.0},
 }
@@ -410,12 +411,10 @@ def simulate(
     brake_ttc, nm_ttc = float(cfg["brake_ttc_s"]), float(cfg["near_miss_ttc_s"])
     emergency_ttc, brake_hold = float(cfg["emergency_ttc_s"]), float(cfg["brake_hold_s"])
     collision_gap = float(cfg["collision_gap_s"])
+    stand_gap = float(cfg["standstill_gap_m"])
     is_truck = kind == TRUCK
     eye = np.eye(n, dtype=bool)
     upper = np.triu(np.ones((n, n), dtype=bool), 1)
-    tt_pair = (
-        is_truck[:, None] & is_truck[None, :]
-    )  # truck against truck is the engine's business (slots, headway), not evaluated here
     pair_type = np.where(
         is_truck[:, None] & is_truck[None, :],
         PAIR_TT,
@@ -499,6 +498,17 @@ def simulate(
         spd = np.hypot(pv[:, 0], pv[:, 1])
         vel = pv * m[:, None]
         hv = np.stack([np.cos(hd_all[k]), np.sin(hd_all[k])], axis=1)  # unit heading of every footprint
+        # trucks queued at rest stand one footprint length plus the standstill gap apart: the n-th truck of a queue (by the start of its
+        # rest, then by id) is placed n headways behind the node along its own heading
+        rest_idx = np.nonzero((spd <= 1e-9) & is_truck)[0]
+        if len(rest_idx) > 1:
+            order = rest_idx[np.lexsort((vid[rest_idx], ts_all[k][rest_idx]))]
+            rp = pos[order]
+            gap_d = np.hypot(rp[:, None, 0] - rp[None, :, 0], rp[:, None, 1] - rp[None, :, 1])
+            headway = 2.0 * half[order, 0] + stand_gap
+            ahead_in_queue = np.tril(np.ones((len(order), len(order)), dtype=bool), -1)
+            queue_place = ((gap_d < headway[:, None] - 1e-9) & ahead_in_queue).sum(axis=1)
+            pos[order] = rp - (queue_place * headway)[:, None] * hv[order]
         if trace:
             tr_pos[step], tr_m[step] = pos, m  # type: ignore[index]
         d = pos[None, :, :] - pos[:, None, :]  # d[i, j] = position of j minus position of i
@@ -508,11 +518,7 @@ def simulate(
         )  # a vehicle at rest in its plan (queued, loading, dumping, dwelling) has no motion; a truck at rest is still a body
         rest_truck = ~planned & is_truck  # in the way of a moving vehicle; a light vehicle at rest dwells off the road
         both_moving = planned[:, None] & planned[None, :]
-        ev = (
-            ~eye
-            & ~tt_pair
-            & (both_moving | (planned[:, None] & rest_truck[None, :]) | (rest_truck[:, None] & planned[None, :]))
-        )
+        ev = ~eye & (both_moving | (planned[:, None] & rest_truck[None, :]) | (rest_truck[:, None] & planned[None, :]))
         if net is not None:
             sidx = sg_map[k]
             ev &= touch[sidx[:, None], sidx[None, :]] | ~both_moving

@@ -49,6 +49,7 @@ stages:
         near_miss_ttc_s: 3.0     # FR-018-55
         brake_hold_s: 1.0
         release_s: 30.0
+        standstill_gap_m: 13.36  # UNVERIFIED: one truck length behind a stopped truck (search excerpt of NACG SOP 016, page not opened); queued trucks stand length + gap apart
         collision_gap_s: 5.0     # contacts of one pair closer in time than this are one collision event
         light_vehicle: {speed_factor: 0.9, dwell_mean_s: 60.0}   # UNVERIFIED patrol pattern
       sweep:

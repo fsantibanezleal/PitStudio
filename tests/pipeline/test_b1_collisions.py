@@ -158,3 +158,77 @@ def test_vehicles_that_would_overlap_cross_the_same_point_one_after_the_other_in
                 assert boxes[i].intersection(boxes[j]).area < 1e-6, (step, i, j)
     assert np.all(np.isfinite(r.final_tau)) and np.all(r.encounters["min_ttc"] > 0.0)
     assert not any(math.isnan(x) for x in r.encounters["min_ttc"])
+
+
+# ---------------------------------------------------------------- trucks keep their footprints apart too
+
+
+def rest_with_start(p, start):
+    tl = T.Timeline()
+    tl.stay(0.0, p)
+    if start > 0:
+        tl.stay(start, p)
+    return tl
+
+
+def test_the_standstill_gap_is_an_input_of_one_truck_length_marked_unverified():
+    assert T.DEFAULTS["standstill_gap_m"] == TRUCK_L  # read from a search excerpt only (NACG SOP 016): UNVERIFIED
+
+
+def test_trucks_queued_on_one_node_stand_one_footprint_length_plus_the_gap_apart_and_do_not_collide():
+    p = (0.0, 0.0)
+    vs = [
+        veh(1, T.TRUCK, rest_with_start(p, 0.0)),
+        veh(2, T.TRUCK, rest_with_start(p, 1.0)),
+        veh(3, T.TRUCK, rest_with_start(p, 2.0)),
+    ]
+    r = T.simulate(vs, horizon_s=10.0, warmup_s=0.0, trace=True)
+    headway = TRUCK_L + T.DEFAULTS["standstill_gap_m"]
+    last = r.trace_pos[-1]
+    assert (
+        last[0, 0] == pytest.approx(0.0)
+        and last[1, 0] == pytest.approx(-headway)
+        and last[2, 0] == pytest.approx(-2 * headway)
+    )
+    assert np.allclose(last[:, 1], 0.0)
+    for i in range(3):
+        for j in range(i + 1, 3):
+            assert box(last[i], 0.0, TRUCK_L, TRUCK_W).intersection(box(last[j], 0.0, TRUCK_L, TRUCK_W)).area == 0.0
+    assert r.collisions == 0
+
+
+def test_a_truck_that_arrives_at_the_queue_stops_behind_the_last_truck_without_overlap():
+    q1, q2 = at_rest((200.0, 0.0)), at_rest((200.0, 0.0))
+    mover = line((0.0, 0.0), (200.0, 0.0), 0.0, 25.0)  # 8 m/s toward the node
+    r = T.simulate(
+        [veh(1, T.TRUCK, q1), veh(2, T.TRUCK, q2), veh(9, T.TRUCK, mover)], horizon_s=60.0, warmup_s=0.0, trace=True
+    )
+    headway = TRUCK_L + T.DEFAULTS["standstill_gap_m"]
+    last_in_queue = 200.0 - headway
+    for step in range(r.trace_pos.shape[0]):
+        for k in (0, 1):
+            assert (
+                box(r.trace_pos[step, 2], 0.0, TRUCK_L, TRUCK_W)
+                .intersection(box(r.trace_pos[step, k], 0.0, TRUCK_L, TRUCK_W))
+                .area
+                == 0.0
+            )
+    assert r.trace_pos[-1, 2, 0] <= last_in_queue - TRUCK_L + 1e-6
+    assert r.collisions == 0 and r.trace_m[:, 2].min() < 1.0
+
+
+def test_two_moving_trucks_that_would_overlap_are_a_counted_collision_event_without_interaction_and_stopped_with_it():
+    slow = line((100.0, 0.0), (1500.0, 0.0), 0.0, 280.0)
+    fast = line((0.0, 0.0), (2000.0, 0.0), 0.0, 200.0)
+    r0 = T.simulate(
+        [veh(1, T.TRUCK, fast), veh(2, T.TRUCK, slow)], horizon_s=40.0, warmup_s=0.0, interactions=False, trace=True
+    )
+    assert r0.collisions == 1 and set(r0.encounters["pair"].tolist()) == {T.PAIR_TT}
+    assert max_overlap_area(r0, (0.0, 0.0), ((TRUCK_L, TRUCK_W), (TRUCK_L, TRUCK_W))) > 1.0
+    r = T.simulate(
+        [veh(1, T.TRUCK, fast), veh(2, T.TRUCK, slow)], horizon_s=40.0, warmup_s=0.0, trace=True,
+        params={"reaction_s": {"autonomous": 20.0, "manned": 20.0}},
+    )  # fmt: skip
+    assert r.collisions >= 1
+    assert max_overlap_area(r, (0.0, 0.0), ((TRUCK_L, TRUCK_W), (TRUCK_L, TRUCK_W))) == 0.0
+    assert np.all(r.encounters["min_ttc"] > 0.0)

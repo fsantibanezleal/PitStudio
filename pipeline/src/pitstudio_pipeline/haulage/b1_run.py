@@ -22,7 +22,8 @@ import math
 import os
 import shutil
 import statistics
-from concurrent.futures import ProcessPoolExecutor
+import time
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -63,6 +64,8 @@ INPUT_ROWS: list[tuple[str, tuple[str, ...], str, str, str]] = [
     ("Acceleration, light vehicle", ("accel_mps2", "light-vehicle"), "m/s2", "UNVERIFIED", "No source read (re-acceleration after braking)"),
     ("Yield when TTC is below", ("brake_ttc_s",), "s", "UNVERIFIED", "Model rule, no source read"),
     ("Brake for any moving vehicle when TTC is below", ("emergency_ttc_s",), "s", "UNVERIFIED", "Model rule, no source read"),
+    ("Standstill gap between queued trucks", ("standstill_gap_m",), "m", "UNVERIFIED",
+     "One truck length behind a stopped truck, from a search excerpt of a mining SOP (NACG SOP 016) whose page could not be opened; headway = truck length + gap"),
     ("Near-miss threshold", ("near_miss_ttc_s",), "s", "Specification", "FR-018-55 (spec 018) fixes the threshold"),
     ("Light-vehicle speed as a share of the limit", ("light_vehicle", "speed_factor"), "1", "UNVERIFIED", "No source read (patrol pattern)"),
     ("Light-vehicle dwell time at a node (mean)", ("light_vehicle", "dwell_mean_s"), "s", "UNVERIFIED", "No source read (patrol pattern)"),
@@ -84,9 +87,11 @@ def _t_interval(values: list[float]) -> tuple[float | None, float | None, float 
     return m, m - h, m + h
 
 
-def seed_job(args: tuple[str, str, int, dict]) -> dict[str, Any]:
-    """One engine seed: the DES shift and every scenario of the sweep on its trucks. Runs in a worker process."""
-    bundle_path, geo_path, seed, cfg = args
+def seed_job(args: tuple) -> dict[str, Any]:
+    """One engine seed: the DES shift and the scenarios of the sweep on its trucks, for the autonomous shares given as the optional
+    fifth element (all shares by default). Runs in a worker process."""
+    bundle_path, geo_path, seed, cfg = args[:4]
+    job_shares = args[4] if len(args) > 4 else cfg["sweep"]["autonomous_shares"]
     bundle = json.loads(Path(bundle_path).read_text(encoding="utf-8"))
     geo = json.loads(Path(geo_path).read_text(encoding="utf-8"))
     run = run_shift_with_legs(Path(bundle_path), seed=seed)
@@ -96,7 +101,7 @@ def seed_job(args: tuple[str, str, int, dict]) -> dict[str, Any]:
     ids = [t["id"] for t in bundle["fleet"]]
     h, w = bundle["horizon_s"], bundle["kpi_window"]["warmup_s"]
     out: dict[str, Any] = {"seed": seed, "des_tph": run.result.kpis["fleet"]["production_tph"], "scenarios": {}}
-    for share in cfg["sweep"]["autonomous_shares"]:
+    for share in job_shares:
         auton = T.autonomous_trucks(ids, share, seed)
         trucks = T.truck_vehicles(net, run, bundle, tcfg["lane_offset_m"], auton)
         for n_lv in cfg["sweep"]["light_vehicles"]:
@@ -108,14 +113,20 @@ def seed_job(args: tuple[str, str, int, dict]) -> dict[str, Any]:
             out["scenarios"][f"{share}|{n_lv}"] = {
                 "n_trucks": len(trucks),
                 "vehicle_h": r.exposure_vehicle_h,
-                "encounters": {"tl": int((pair == T.PAIR_TL).sum()), "ll": int((pair == T.PAIR_LL).sum())},
+                "encounters": {
+                    "tl": int((pair == T.PAIR_TL).sum()),
+                    "ll": int((pair == T.PAIR_LL).sum()),
+                    "tt": int((pair == T.PAIR_TT).sum()),
+                },
                 "near_misses": {
                     "tl": int(((pair == T.PAIR_TL) & (e["min_ttc"] < tcfg["near_miss_ttc_s"])).sum()),
                     "ll": int(((pair == T.PAIR_LL) & (e["min_ttc"] < tcfg["near_miss_ttc_s"])).sum()),
+                    "tt": int(((pair == T.PAIR_TT) & (e["min_ttc"] < tcfg["near_miss_ttc_s"])).sum()),
                 },
                 "collisions": {
                     "tl": int(e["collisions"][pair == T.PAIR_TL].sum()),
                     "ll": int(e["collisions"][pair == T.PAIR_LL].sum()),
+                    "tt": int(e["collisions"][pair == T.PAIR_TT].sum()),
                 },
                 "contact_hold_s": r.contact_hold_s,
                 "min_ttc_tl": e["min_ttc"][fin & (pair == T.PAIR_TL)].astype(np.float32).tolist(),
@@ -154,9 +165,19 @@ def compute(params: dict[str, Any], data_root: Path, work: Path, workers: int) -
     bpath = work / "b1-bundle.json"
     bpath.write_text(json.dumps(bundle), encoding="utf-8")
     cfg = {"traffic": params.get("traffic", {}), "sweep": sw}
-    jobs = [(str(bpath), str(geo_path), s, cfg) for s in range(sw["seeds"])]
+    # one job per (seed, autonomous share): the engine shift of a seed is run again in each job (cheap against the traffic layer) so that
+    # the work spreads over all workers and the run reports its progress; the scenarios of a seed are merged afterwards
+    jobs = [(str(bpath), str(geo_path), s, cfg, [sh]) for s in range(sw["seeds"]) for sh in sw["autonomous_shares"]]
+    merged: dict[int, dict[str, Any]] = {}
+    t0 = time.monotonic()
     with ProcessPoolExecutor(max_workers=workers) as pool:
-        results = list(pool.map(seed_job, jobs, chunksize=1))
+        futures = [pool.submit(seed_job, j) for j in jobs]
+        for done, fut in enumerate(as_completed(futures), 1):
+            r = fut.result()
+            m = merged.setdefault(r["seed"], {"seed": r["seed"], "des_tph": r["des_tph"], "scenarios": {}})
+            m["scenarios"].update(r["scenarios"])
+            print(f"progress {done}/{len(jobs)} jobs, {time.monotonic() - t0:.0f} s", flush=True)
+    results = [merged[k] for k in sorted(merged)]
     return build_outputs(params, geo, bundle, results)
 
 
@@ -389,6 +410,15 @@ def build_outputs(params: dict, geo: dict, bundle: dict, results: list[dict]) ->
             pct,
             [per_seed(s, ref_lv, per_shift("collisions", "ll")) for s in shares],
         ),
+        line_series(
+            "collision-tt",
+            bi(
+                "Collision events, truck - truck",
+                "Eventos de colision, camion - camion",
+            ),
+            pct,
+            [per_seed(s, ref_lv, per_shift("collisions", "tt")) for s in shares],
+        ),
     ]
     charts.append(
         chartkit.chart(
@@ -615,9 +645,9 @@ def build_outputs(params: dict, geo: dict, bundle: dict, results: list[dict]) ->
             "assumptions": [
                 "haul trucks follow the engine trajectories (recorded per segment: request, exit and kinematic times); a truck that brakes lags its schedule and the delay is applied to the engine tonnes after the fact, so queueing at loaders and dumps is not re-simulated",
                 "light vehicles are manned, drive seeded random trips between design nodes along the shortest road path at a share of the segment speed limit and dwell off the road at nodes",
-                "vehicles drive in a lane offset from the road centre line; opposing vehicles pass at twice the offset; each vehicle is an oriented rectangle of its asset-specification footprint; two footprints never overlap: a pair about to overlap is a collision event (counted) and the body that would run into the other is stopped, an overlap has no TTC",
+                "vehicles drive in a lane offset from the road centre line; opposing vehicles pass at twice the offset; trucks queued at rest stand one truck length plus the standstill gap apart (a queue position, not an engine position) and trucks are evaluated against each other like the other vehicles; each vehicle is an oriented rectangle of its asset-specification footprint; two footprints never overlap: a pair about to overlap is a collision event (counted) and the body that would run into the other is stopped, an overlap has no TTC",
                 "the share of autonomous trucks acts only through the reaction time before braking (the autonomous value is UNVERIFIED); the yielding rules and the other inputs are the same for every vehicle",
-                "light vehicles at rest, truck against truck, and vehicles on roads that run side by side without a shared node are not evaluated",
+                "light vehicles at rest and vehicles on roads that run side by side without a shared node are not evaluated",
                 "constant-velocity TTC ignores braking and steering during the encounter; it is a screening metric",
                 "the behaviour inputs marked UNVERIFIED in the inputs table have no source read; no incident or proximity record exists to calibrate or validate any of them",
                 "the sensors and the Cosmos reasoning of case B1 are not part of this run",
