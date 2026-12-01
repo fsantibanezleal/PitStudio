@@ -2,18 +2,26 @@
 
 The workbench opens on a Mohr-Coulomb section whose strength is the illustrative, UNVERIFIED one of the published run
 (26 kN/m3, c' 150 kPa, phi' 38 degrees, r_u 0.2). FR-010-04 asks for the baked PoF (N 20,000, K 1,024, 200 slices, the
-settings of the baked mode of FR-010-01 and FR-010-03) next to the live one (N 2,000, K 64, 50 slices) for the same section,
-with its Wilson interval, where one exists. This module computes it with the Python reference (``pitstudio.slope.pof``) on
+settings of the baked mode of FR-010-01 and FR-010-03) next to the live one (N 2,000, K 64, 50 slices) for the same
+section,
+with its Wilson interval, where one exists. This module computes it with the Python reference
+(``pitstudio.slope.pof``) on
 the CPU, for the published wall sections, and turns the rows into the table chart ``c1-workbench-baked-pof``::
 
-    python -m pitstudio_pipeline.slope.c1_workbench_baked run --walls DIR --out baked-pof.json [--sections 2] [--n N] [--k K]
-    python -m pitstudio_pipeline.slope.c1_workbench_baked assemble --baked baked-pof.json --dem-json J --out DIR --specs DIR --schema F
+    python -m pitstudio_pipeline.slope.c1_workbench_baked run --walls DIR --out baked-pof.json [--sections 2] [--n
+    N] [--k K]
+    python -m pitstudio_pipeline.slope.c1_workbench_baked assemble --baked baked-pof.json --dem-json J --out DIR
+    --specs DIR --schema F
 
-Nothing is typed in: the section documents come from ``c1_workbench_parity`` (the same builder as the parity fixture), the
-distributions are the ones the workbench uses for the same inputs (c' lognormal CV 0.3, phi' normal sd 3 degrees truncated
+Nothing is typed in: the section documents come from ``c1_workbench_parity`` (the same builder as the parity
+fixture), the
+distributions are the ones the workbench uses for the same inputs (c' lognormal CV 0.3, phi' normal sd 3 degrees
+truncated
 to [0, 60], illustrative and UNVERIFIED). A section that was not run has no row: the workbench then shows "not run for
 these inputs", never a number.
 """
+
+# ruff: noqa: E501  (bilingual chart text lines)
 
 from __future__ import annotations
 
@@ -36,7 +44,8 @@ BAKED_SLICES = 200
 SLUG = "c1-workbench-baked"
 CHART_ID = "c1-workbench-baked-pof"
 LABEL = "illustrative strength inputs, UNVERIFIED; 3DEP 2018 DEM section; educational, not design software"
-# (id, English, Spanish, type, unit): the ids are the ones the web reads (``readBaked`` in web/src/cases/c1/Workbench.tsx)
+# (id, English, Spanish, type, unit): the ids are the ones the web reads (``readBaked`` in
+# web/src/cases/c1/Workbench.tsx)
 COLUMNS = (
     ("section", "Section", "Sección", "text", None),
     ("model", "Strength model", "Modelo de resistencia", "text", None),
@@ -115,7 +124,9 @@ def baked_chart(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
 def _write(path: Path, obj: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    path.write_text(
+        json.dumps(obj, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
+    )
 
 
 def assemble(baked_json: Path, dem_json: Path, out_dir: Path, specs_dir: Path, schema: Path) -> list[str]:
@@ -188,7 +199,11 @@ def assemble(baked_json: Path, dem_json: Path, out_dir: Path, specs_dir: Path, s
         "slug": SLUG,
         "seed": parity.PRNG_SEED,
         "label": LABEL[:300],
-        "producer_paths": ["pipeline/src/pitstudio_pipeline/slope", "src/pitstudio/slope", "studio/recipes/cases/c1.yaml"],
+        "producer_paths": [
+            "pipeline/src/pitstudio_pipeline/slope",
+            "src/pitstudio/slope",
+            "studio/recipes/cases/c1.yaml",
+        ],
         "notes": [
             "Produced on the CPU by pitstudio_pipeline.slope.c1_workbench_baked (not by the GPU queue); no GPU time is used.",
             "The section documents are the ones of the parity fixture of the workbench engine; the strength spread is illustrative.",

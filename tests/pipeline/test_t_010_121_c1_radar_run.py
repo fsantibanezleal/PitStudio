@@ -1,4 +1,5 @@
-"""T-010-121: the C1 slope-radar run over the wall sector (C1-U6 of the 2026-11-23 plan): the sector from a DEM, the radar
+"""T-010-121: the C1 slope-radar run over the wall sector (C1-U6 of the 2026-11-23 plan): the sector from a DEM, the
+radar
 positions at psi 0, 45 and 70 degrees, the LOS series and map with the phase-wrapping mask, and the S4b errors.
 
 Requirements: FR-010-34, FR-010-35, FR-010-36, FR-010-37, FR-010-41, FR-020-55.
@@ -10,7 +11,8 @@ Expected API (module `pitstudio_pipeline.slope.c1_radar`):
   facet slope is at least `slope_min_deg`; per pixel the position (x, y, z), the unit down-dip vector (steepest descent
   along the surface) and the slope; the peak pixel is the pixel nearest to `peak_xy`. A sector with no wall facet raises
   `SectorError`.
-- `radar_position(peak_position, dip_peak, psi_deg, range_m) -> ndarray`: the radar at `range_m` from the peak pixel such
+- `radar_position(peak_position, dip_peak, psi_deg, range_m) -> ndarray`: the radar at `range_m` from the peak pixel
+such
   that the angle between the unit down-dip vector and the unit vector from the radar to the pixel is `psi_deg`.
 - `scan_times(doc, scan_min) -> ndarray`: the scan grid k * scan_min / 60 hours of an event, up to the time of its last
   sample (t_f (1 - 1 / n)).
@@ -128,8 +130,9 @@ def test_the_noise_free_full_vector_displacement_is_the_one_the_event_was_drawn_
     t = np.asarray(doc["t_h"])
     omega = c1_radar.event_omega(doc, t)
     cos_psi = math.cos(math.radians(doc["parameters"]["psi_deg"]))
-    clean = events.synthesize_event(doc["seed"], stratum=doc["stratum"], snr_obs=None, n_samples=2000, split="test",
-                                    noise=False, config=_cfg())
+    clean = events.synthesize_event(
+        doc["seed"], stratum=doc["stratum"], snr_obs=None, n_samples=2000, split="test", noise=False, config=_cfg()
+    )
     assert np.allclose(cos_psi * omega, clean["los_displacement_mm"], rtol=1e-12, atol=1e-12)
 
 
@@ -141,7 +144,9 @@ def _cfg() -> dict:
 
 @pytest.mark.req("FR-010-41")
 @pytest.mark.parametrize("psi", [0, 45, 70])
-def test_the_noise_free_peak_series_is_cos_psi_times_the_displacement_and_the_unwrapped_phase_follows_it(psi: int) -> None:
+def test_the_noise_free_peak_series_is_cos_psi_times_the_displacement_and_the_unwrapped_phase_follows_it(
+    psi: int,
+) -> None:
     doc = _event()
     s = sector_of(plane_dem(30.0))
     t = c1_radar.scan_times(doc, 6.0)
@@ -175,8 +180,16 @@ def test_on_noise_free_series_every_psi_reproduces_the_full_vector_forecast_of_i
     docs = [_event(2000810), _event(2000613)]
     s = sector_of(plane_dem(30.0))
     out = c1_radar.s4b_errors(
-        docs, s, {}, psis=(0, 45, 70), cutoffs=(0.5, 0.8), seed=7, noise=False,
-        wavelength_mm=17.4, scan_min=6.0, range_m=1000.0,
+        docs,
+        s,
+        {},
+        psis=(0, 45, 70),
+        cutoffs=(0.5, 0.8),
+        seed=7,
+        noise=False,
+        wavelength_mm=17.4,
+        scan_min=6.0,
+        range_m=1000.0,
     )
     for psi in (0, 45, 70):
         for c in (0.5, 0.8):
@@ -184,7 +197,9 @@ def test_on_noise_free_series_every_psi_reproduces_the_full_vector_forecast_of_i
             full = out.full_vector_errors[("inverse_velocity", c)]
             assert set(los) <= set(full)
             for event_id, e in los.items():
-                assert math.isclose(e, full[event_id], rel_tol=2e-3, abs_tol=2e-3)  # 6 min grid against the 2000-sample record
+                assert math.isclose(
+                    e, full[event_id], rel_tol=2e-3, abs_tol=2e-3
+                )  # 6 min grid against the 2000-sample record
 
 
 @pytest.mark.req("FR-010-35")
@@ -192,11 +207,20 @@ def test_the_s4b_rows_carry_no_threshold_verdict_interval_or_rank() -> None:
     docs = [_event(2000810), _event(2000613), _event(2000601)]
     s = sector_of(plane_dem(30.0))
     out = c1_radar.s4b_errors(
-        docs, s, {}, psis=(0, 45, 70), cutoffs=(0.5, 0.8), seed=7, noise=True,
-        wavelength_mm=17.4, scan_min=6.0, range_m=1000.0,
+        docs,
+        s,
+        {},
+        psis=(0, 45, 70),
+        cutoffs=(0.5, 0.8),
+        seed=7,
+        noise=True,
+        wavelength_mm=17.4,
+        scan_min=6.0,
+        range_m=1000.0,
     )
     rows = c1_radar.s4b_table(out)
-    assert rows and {r["psi_deg"] for r in rows} == {0, 45, 70}
+    assert rows
+    assert {r["psi_deg"] for r in rows} == {0, 45, 70}
     forbidden = {"threshold", "verdict", "interval", "rank", "pass"}
     assert all(not (forbidden & set(r)) for r in rows)
     assert all(r["series"] in ("los", "full-vector-noise-free") for r in rows)

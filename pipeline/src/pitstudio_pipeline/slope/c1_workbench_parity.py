@@ -2,17 +2,20 @@
 
 The TypeScript section engine (``web/src/engines/analytical/geotech/section*.ts``) must equal ``pitstudio.slope`` (the
 Python reference of spec 010) on the three published wall sections of the run ``c1-wall-sections``, for the published
-Hoek-Brown inputs and for the Mohr-Coulomb inputs the workbench opens with (FR-018-63, FR-018-51). This module writes the
+Hoek-Brown inputs and for the Mohr-Coulomb inputs the workbench opens with (FR-018-63, FR-018-51). This module
+writes the
 fixture that the web parity runner reads::
 
     python -m pitstudio_pipeline.slope.c1_workbench_parity --walls DIR --out web/src/cases/c1/c1-section-parity.json
 
-``DIR`` holds the ``usgs-3dep-bingham-s{1,2,3}.json`` files of ``c1_results walls``. Every value is computed by the Python
+``DIR`` holds the ``usgs-3dep-bingham-s{1,2,3}.json`` files of ``c1_results walls``. Every value is computed by the
+Python
 reference at the live settings (50 slices, Spencer on the 64 lowest-Bishop circles) except where a field says otherwise;
 nothing is typed in. The fixture is deterministic for its seeds (CPU only).
 
 Mohr-Coulomb inputs: unit weight 26 kN/m3, c' 150 kPa, phi' 38 degrees, the strength of the pySlope planar comparison of
-the published run (illustrative, UNVERIFIED). PoF spread of that material: c' lognormal with coefficient of variation 0.3
+the published run (illustrative, UNVERIFIED). PoF spread of that material: c' lognormal with coefficient of
+variation 0.3
 and phi' normal with sd 3 degrees truncated to the physical range [0, 60], also illustrative and UNVERIFIED.
 """
 
@@ -150,9 +153,9 @@ def hb_vectors() -> list[dict[str, float]]:
         "d": (0.0, 1.0),
         "sn": (0.0, 1e5),
     }
-    rows: list[tuple[float, ...]] = []
-    for mask in range(32):  # every corner of the box
-        rows.append(tuple(ends[k][(mask >> j) & 1] for j, k in enumerate(("gsi", "m_i", "sigma_ci", "d", "sn"))))
+    names = ("gsi", "m_i", "sigma_ci", "d", "sn")
+    # every corner of the box
+    rows: list[tuple[float, ...]] = [tuple(ends[k][(mask >> j) & 1] for j, k in enumerate(names)) for mask in range(32)]
     while len(rows) < 240:
         rows.append(
             (
@@ -166,9 +169,7 @@ def hb_vectors() -> list[dict[str, float]]:
     out = []
     for gsi, m_i, sci, d, sn in rows:
         c, phi = hoekbrown.hoek_brown_to_mohr_coulomb(gsi, m_i, sci, d, sn)
-        out.append(
-            {"gsi": gsi, "m_i": m_i, "sigma_ci_mpa": sci, "d": d, "sigma_n_kpa": sn, "c_kpa": c, "phi_deg": phi}
-        )
+        out.append({"gsi": gsi, "m_i": m_i, "sigma_ci_mpa": sci, "d": d, "sigma_n_kpa": sn, "c_kpa": c, "phi_deg": phi})
     return out
 
 
@@ -226,7 +227,9 @@ def main(argv: list[str] | None = None) -> int:
     fixture = build(Path(args.walls))
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(fixture, indent=1, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8", newline="\n")
+    out.write_text(
+        json.dumps(fixture, indent=1, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8", newline="\n"
+    )
     print("wrote", out)
     return 0
 

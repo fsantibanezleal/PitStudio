@@ -1,18 +1,25 @@
-"""The slope-radar (GB-InSAR, S4b) run of case C1 over the wall sector of the 3DEP 2018 DEM (C1-U6, FR-010-34 to FR-010-36,
+"""The slope-radar (GB-InSAR, S4b) run of case C1 over the wall sector of the 3DEP 2018 DEM (C1-U6, FR-010-34 to
+FR-010-36,
 FR-010-41).
 
 A seeded synthetic Voight event moves a Gaussian patch of the wall (peak weight 1, sigma_w 30 m) along each facet's
-down-dip unit vector. For a radar at angle psi (0, 45 and 70 degrees) from that vector at the peak pixel, 1,000 m away, the
-displacement is projected on the unit vector from the radar to each pixel (``pitstudio.slope.radar``: positive = away from
-the radar), noise is added at the nominal SNR of the event stratum, the phase is wrapped at lambda = 17.4 mm (illustrative,
-UNVERIFIED) on a scan grid of 6 minutes and unwrapped in time. A pixel whose increment between two scans reaches lambda / 4
+down-dip unit vector. For a radar at angle psi (0, 45 and 70 degrees) from that vector at the peak pixel, 1,000 m
+away, the
+displacement is projected on the unit vector from the radar to each pixel (``pitstudio.slope.radar``: positive =
+away from
+the radar), noise is added at the nominal SNR of the event stratum, the phase is wrapped at lambda = 17.4 mm
+(illustrative,
+UNVERIFIED) on a scan grid of 6 minutes and unwrapped in time. A pixel whose increment between two scans reaches
+lambda / 4
 is "ambiguous (phase wrapping)" from that scan on.
 
-Outputs: the LOS map of the sector at the last scan with its ambiguity mask, the LOS series of the peak pixel, and the S4b
+Outputs: the LOS map of the sector at the last scan with its ambiguity mask, the LOS series of the peak pixel, and
+the S4b
 table: the median relative TTF error of every method on the LOS series of the test events at the cut-offs 0.5 and 0.8,
 next to the same methods on the noise-free full-vector series (no threshold, interval, rank or verdict).
 
-Reading of FR-010-36: the series is flagged "from that scan on" and a forecast at a cut-off reads only the samples before
+Reading of FR-010-36: the series is flagged "from that scan on" and a forecast at a cut-off reads only the samples
+before
 the window end (the sample after the cut-off, as ``data.window_at``); a forecast is excluded when an ambiguous scan lies
 inside its window, and not when the ambiguity starts after it. The number of events the stricter reading (any ambiguous
 scan in the whole series) would exclude is reported next to it.
@@ -22,6 +29,8 @@ CLI (pipeline environment)::
     python -m pitstudio_pipeline.slope.c1_radar run --dem TIF --onnx DIR --out DIR [--stratum nominal_30] [--events 500]
     python -m pitstudio_pipeline.slope.c1_radar assemble --data DIR --out DIR --specs DIR --schema FILE
 """
+
+# ruff: noqa: E501  (bilingual chart text lines)
 
 from __future__ import annotations
 
@@ -39,9 +48,8 @@ from typing import Any
 import numpy as np
 from jsonschema import Draft202012Validator
 
-from pitstudio.slope import events
 from pitstudio.slope import evaluate as ev
-from pitstudio.slope import radar
+from pitstudio.slope import events, radar
 from pitstudio_pipeline.slope import c1_charts, data, s50, sections
 
 WAVELENGTH_MM = 17.4  # illustrative Ku-band value, UNVERIFIED (spec 010 section 7, no test depends on it)
@@ -52,13 +60,19 @@ CUTOFFS = (0.5, 0.8)
 SLOPE_MIN_DEG = 10.0  # a facet flatter than this is not a wall facet (its down-dip direction is not defined)
 STEP_M = 4.0
 HALF_M = 120.0
-PEAK_XY = (401729.0, 4486966.67)  # the middle of the face of wall section 3, the lowest-FoS section of the published run
+PEAK_XY = (
+    401729.0,
+    4486966.67,
+)  # the middle of the face of wall section 3, the lowest-FoS section of the published run
 GRADIENT_OFFSET_M = 2.0
 SEED = 20261007
 JOB_SEED = 20261012  # the seed of the GPU job that scored the rows (its Bayesian draws), as c1_results
 SLUG = "c1-radar-los"
 SYNTH = "synthetic radar series from a seeded event over the 3DEP 2018 DEM wall sector, not validated against real data"
-MAP_FRACTION = (0.02, 0.5)  # the map event: a share of the sector's pixels ambiguous, so the mask is neither empty nor full
+MAP_FRACTION = (
+    0.02,
+    0.5,
+)  # the map event: a share of the sector's pixels ambiguous, so the mask is neither empty nor full
 
 
 class SectorError(ValueError):
@@ -126,7 +140,7 @@ def make_sector(
     dem: sections.Dem, *, peak_xy: Sequence[float], half_m: float, step_m: float, slope_min_deg: float
 ) -> Sector:
     """The wall pixels of a square sector of the DEM (see the module docstring)."""
-    n = int(round(half_m / step_m))
+    n = round(half_m / step_m)
     cx, cy = float(peak_xy[0]), float(peak_xy[1])
     xs = cx + step_m * np.arange(-n, n + 1)
     ys = cy + step_m * np.arange(n, -n - 1, -1)  # the first row is the top (northern) row
@@ -139,7 +153,8 @@ def make_sector(
     slope = np.degrees(np.arctan(g))
     with np.errstate(all="ignore"):
         norm = g * np.sqrt(1.0 + g * g)
-    # steepest descent along the surface: (-zx, -zy, -g^2) / (g sqrt(1 + g^2)); a flat facet (norm 0) has none and stays out
+    # steepest descent along the surface: (-zx, -zy, -g^2) / (g sqrt(1 + g^2)); a flat facet (norm 0) has none and
+    # stays out
     dip = np.stack([-zx, -zy, -(g * g)], axis=-1) / np.where(norm > 0, norm, np.nan)[..., None]
     wall = np.isfinite(z) & np.isfinite(slope) & (slope >= slope_min_deg) & np.all(np.isfinite(dip), axis=-1)
     if not wall.any():
@@ -170,7 +185,8 @@ def make_sector(
 
 
 def radar_position(peak_position: Any, dip_peak: Any, psi_deg: float, range_m: float) -> np.ndarray:
-    """The radar ``range_m`` from the peak pixel, the unit vector from the radar to the pixel at ``psi_deg`` from the dip."""
+    """The radar ``range_m`` from the peak pixel, the unit vector from the radar to the pixel at ``psi_deg`` from
+    the dip."""
     peak, dip = np.asarray(peak_position, dtype=float), np.asarray(dip_peak, dtype=float)
     strike = np.array([-dip[1], dip[0], 0.0])
     norm = float(np.linalg.norm(strike))
@@ -285,7 +301,13 @@ def s4b_errors(
         n = int(doc["sampling"]["n_samples"])
         cfg["n_samples"] = n
         clean = events.synthesize_event(
-            int(doc["seed"]), stratum=doc["stratum"], snr_obs=None, n_samples=n, split=doc["split"], noise=False, config=cfg
+            int(doc["seed"]),
+            stratum=doc["stratum"],
+            snr_obs=None,
+            n_samples=n,
+            split=doc["split"],
+            noise=False,
+            config=cfg,
         )
         for r in _score(clean, forecasters, cutoffs, seed):
             if "rel_error" in r:
@@ -294,8 +316,15 @@ def s4b_errors(
         snr = float(doc["parameters"]["snr_target"]) if noise else None
         for psi in psis:
             s = peak_series(
-                doc, sector, psi, snr=snr, run_seed=int(doc["seed"]), wavelength_mm=wavelength_mm, scan_min=scan_min,
-                range_m=range_m, t=t,
+                doc,
+                sector,
+                psi,
+                snr=snr,
+                run_seed=int(doc["seed"]),
+                wavelength_mm=wavelength_mm,
+                scan_min=scan_min,
+                range_m=range_m,
+                t=t,
             )
             if not s.evaluable:
                 out.whole_series_excluded[psi] += 1
@@ -335,7 +364,9 @@ def s4b_table(out: S4bErrors) -> list[dict[str, Any]]:
 # the map
 
 
-def _ambiguity(doc: Mapping[str, Any], sector: Sector, psi: float, wavelength_mm: float, scan_min: float, range_m: float):
+def _ambiguity(
+    doc: Mapping[str, Any], sector: Sector, psi: float, wavelength_mm: float, scan_min: float, range_m: float
+):
     t = scan_times(doc, scan_min)
     omega = event_omega(doc, t)
     peak = sector.positions[sector.peak_index]
@@ -371,8 +402,13 @@ def sector_map(
 
 
 def choose_map_event(
-    docs: Sequence[Mapping[str, Any]], sector: Sector, *, psi: float = 45.0, wavelength_mm: float = WAVELENGTH_MM,
-    scan_min: float = SCAN_MIN, range_m: float = RANGE_M,
+    docs: Sequence[Mapping[str, Any]],
+    sector: Sector,
+    *,
+    psi: float = 45.0,
+    wavelength_mm: float = WAVELENGTH_MM,
+    scan_min: float = SCAN_MIN,
+    range_m: float = RANGE_M,
 ) -> Mapping[str, Any]:
     """The first event (in seed order) whose map at ``psi`` has a share of ambiguous pixels within ``MAP_FRACTION``."""
     lo, hi = MAP_FRACTION
@@ -420,7 +456,10 @@ def map_charts(m: Mapping[str, Any], sector: Sector, *, psi: int, producer: Mapp
     chart = c1_charts._base(
         f"c1-radar-los-map-psi{psi}",
         "raster",
-        _t(f"Slope-radar line-of-sight displacement, psi {psi} degrees", f"Desplazamiento en la línea de vista del radar, psi {psi} grados"),
+        _t(
+            f"Slope-radar line-of-sight displacement, psi {psi} degrees",
+            f"Desplazamiento en la línea de vista del radar, psi {psi} grados",
+        ),
         producer,
         ["FR-010-34", "FR-010-41"],
     )
@@ -439,7 +478,9 @@ def map_charts(m: Mapping[str, Any], sector: Sector, *, psi: int, producer: Mapp
             "vmin": lo,
             "vmax": hi,
             "unit": "mm",
-            "label": _t("LOS displacement, positive = away from the radar", "Desplazamiento LOS, positivo = alejándose"),
+            "label": _t(
+                "LOS displacement, positive = away from the radar", "Desplazamiento LOS, positivo = alejándose"
+            ),
         },
     }
     chart["markers"] = [
@@ -455,7 +496,10 @@ def map_charts(m: Mapping[str, Any], sector: Sector, *, psi: int, producer: Mapp
     mask = c1_charts._base(
         f"c1-radar-wrap-mask-psi{psi}",
         "raster",
-        _t(f"Ambiguous (phase wrapping) pixels, psi {psi} degrees", f"Píxeles ambiguos (salto de fase), psi {psi} grados"),
+        _t(
+            f"Ambiguous (phase wrapping) pixels, psi {psi} degrees",
+            f"Píxeles ambiguos (salto de fase), psi {psi} grados",
+        ),
         producer,
         ["FR-010-36"],
     )
@@ -499,11 +543,15 @@ def series_chart(
     producer: Mapping[str, str],
     first_ambiguous_h: float | None = None,
 ) -> dict[str, Any]:
-    """The LOS series of the peak pixel: the model displacement and the unwrapped radar measurement, with the first ambiguous scan."""
+    """The LOS series of the peak pixel: the model displacement and the unwrapped radar measurement, with the first
+    ambiguous scan."""
     chart = c1_charts._base(
         f"c1-radar-los-series-psi{psi}",
         "line",
-        _t(f"Peak-pixel line-of-sight series, psi {psi} degrees", f"Serie de línea de vista del píxel pico, psi {psi} grados"),
+        _t(
+            f"Peak-pixel line-of-sight series, psi {psi} degrees",
+            f"Serie de línea de vista del píxel pico, psi {psi} grados",
+        ),
         producer,
         ["FR-010-34", "FR-010-36", "FR-010-41"],
     )
@@ -517,7 +565,14 @@ def series_chart(
     _, mm = _thin(t, series.measured_mm)
     chart["series"] = [
         {"id": "model", "label": _t("Model d", "Modelo d"), "x": x, "y": d, "n": int(t.size)},
-        {"id": "measured", "label": _t("Radar, unwrapped phase", "Radar, fase desenrollada"), "x": x, "y": mm, "n": int(t.size), "draw": "line"},
+        {
+            "id": "measured",
+            "label": _t("Radar, unwrapped phase", "Radar, fase desenrollada"),
+            "x": x,
+            "y": mm,
+            "n": int(t.size),
+            "draw": "line",
+        },
     ]
     chart["markers"] = [
         {
@@ -543,15 +598,21 @@ def series_chart(
     return chart
 
 
-def s4b_charts(rows: Sequence[Mapping[str, Any]], out_counts: Mapping[str, Any], *, producer: Mapping[str, str]) -> list[dict[str, Any]]:
-    """Per cut-off a bar chart of the median error by method for each psi and the noise-free full vector, and the table."""
+def s4b_charts(
+    rows: Sequence[Mapping[str, Any]], out_counts: Mapping[str, Any], *, producer: Mapping[str, str]
+) -> list[dict[str, Any]]:
+    """Per cut-off a bar chart of the median error by method for each psi and the noise-free full vector, and the
+    table."""
     charts: list[dict[str, Any]] = []
     methods = [m for m in c1_charts.METHODS if any(r["method"] == m for r in rows)]
     for c in CUTOFFS:
         chart = c1_charts._base(
             f"c1-radar-s4b-cutoff-{c1_charts._cut(c)}",
             "bar",
-            _t(f"Median TTF error on the radar series, cut-off {c}", f"Error mediano de TTF en la serie del radar, corte {c}"),
+            _t(
+                f"Median TTF error on the radar series, cut-off {c}",
+                f"Error mediano de TTF en la serie del radar, corte {c}",
+            ),
             producer,
             ["FR-010-35"],
         )
@@ -572,7 +633,11 @@ def s4b_charts(rows: Sequence[Mapping[str, Any]], out_counts: Mapping[str, Any],
                     "n": max((int(by[m]["n_events"]) for m in by), default=1),
                 }
             )
-        full = {r["method"]: r for r in rows if r["cutoff"] == c and r["series"] == "full-vector-noise-free" and r["psi_deg"] == PSIS[0]}
+        full = {
+            r["method"]: r
+            for r in rows
+            if r["cutoff"] == c and r["series"] == "full-vector-noise-free" and r["psi_deg"] == PSIS[0]
+        }
         series.append(
             {
                 "id": "full-vector",
@@ -586,7 +651,10 @@ def s4b_charts(rows: Sequence[Mapping[str, Any]], out_counts: Mapping[str, Any],
     table = c1_charts._base(
         "c1-radar-s4b-table",
         "table",
-        _t("Slope-radar S4b: median TTF error and excluded events", "Radar de taludes S4b: error mediano de TTF y eventos excluidos"),
+        _t(
+            "Slope-radar S4b: median TTF error and excluded events",
+            "Radar de taludes S4b: error mediano de TTF y eventos excluidos",
+        ),
         producer,
         ["FR-010-35", "FR-010-36"],
     )
@@ -633,7 +701,9 @@ def _sha(path: Path) -> str:
 
 def _write(path: Path, obj: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(obj, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    path.write_text(
+        json.dumps(obj, indent=1, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
+    )
 
 
 def _test_events(stratum: str, count: int) -> list[dict[str, Any]]:
@@ -642,13 +712,16 @@ def _test_events(stratum: str, count: int) -> list[dict[str, Any]]:
     cfg = c1_results._job_config()
     seeds = events.make_splits(cfg)["test"][stratum][:count]
     return [
-        events.synthesize_event(s, stratum=stratum, snr_obs=None, n_samples=int(cfg["n_samples"]), split="test", config=cfg)
+        events.synthesize_event(
+            s, stratum=stratum, snr_obs=None, n_samples=int(cfg["n_samples"]), split="test", config=cfg
+        )
         for s in seeds
     ]
 
 
 def run(dem_window: Path, onnx_dir: Path, out: Path, *, stratum: str, count: int) -> None:
-    """Build the sector, the map event, the S4b errors of ``count`` test events; write ``radar-results.json`` under ``out``."""
+    """Build the sector, the map event, the S4b errors of ``count`` test events; write ``radar-results.json`` under
+    ``out``."""
     from pitstudio_pipeline.slope import c1_curves
 
     t0 = time.monotonic()
@@ -657,22 +730,49 @@ def run(dem_window: Path, onnx_dir: Path, out: Path, *, stratum: str, count: int
     docs = _test_events(stratum, count)
     forecasters = c1_curves.load_onnx_forecasters(onnx_dir)
     map_doc = choose_map_event(docs, sector)
-    maps = {psi: sector_map(map_doc, sector, psi, wavelength_mm=WAVELENGTH_MM, scan_min=SCAN_MIN, range_m=RANGE_M) for psi in PSIS}
+    maps = {
+        psi: sector_map(map_doc, sector, psi, wavelength_mm=WAVELENGTH_MM, scan_min=SCAN_MIN, range_m=RANGE_M)
+        for psi in PSIS
+    }
     t = scan_times(map_doc, SCAN_MIN)
     series = {}
     for psi in PSIS:
         s = peak_series(
-            map_doc, sector, psi, snr=float(map_doc["parameters"]["snr_target"]), run_seed=int(map_doc["seed"]),
-            wavelength_mm=WAVELENGTH_MM, scan_min=SCAN_MIN, range_m=RANGE_M, t=t,
+            map_doc,
+            sector,
+            psi,
+            snr=float(map_doc["parameters"]["snr_target"]),
+            run_seed=int(map_doc["seed"]),
+            wavelength_mm=WAVELENGTH_MM,
+            scan_min=SCAN_MIN,
+            range_m=RANGE_M,
+            t=t,
         )
         x, d = _thin(t, s.d_mm - s.d_mm[0])
         _, mm = _thin(t, s.measured_mm)
-        series[psi] = {"t_h": x, "d_mm": d, "measured_mm": mm, "first_ambiguous_scan": s.record.get("ambiguous_from_scan"),
-                       "first_ambiguous_h": None if s.record.get("ambiguous_from_scan") is None else float(t[int(s.record["ambiguous_from_scan"])])}
+        series[psi] = {
+            "t_h": x,
+            "d_mm": d,
+            "measured_mm": mm,
+            "first_ambiguous_scan": s.record.get("ambiguous_from_scan"),
+            "first_ambiguous_h": None
+            if s.record.get("ambiguous_from_scan") is None
+            else float(t[int(s.record["ambiguous_from_scan"])]),
+        }
     errors = s4b_errors(
-        docs, sector, forecasters, psis=PSIS, cutoffs=CUTOFFS, seed=JOB_SEED, noise=True,
-        wavelength_mm=WAVELENGTH_MM, scan_min=SCAN_MIN, range_m=RANGE_M,
-        progress=lambda k, n: print(f"event {k}/{n} ({time.monotonic() - t0:.0f} s)", flush=True) if k % 25 == 0 else None,
+        docs,
+        sector,
+        forecasters,
+        psis=PSIS,
+        cutoffs=CUTOFFS,
+        seed=JOB_SEED,
+        noise=True,
+        wavelength_mm=WAVELENGTH_MM,
+        scan_min=SCAN_MIN,
+        range_m=RANGE_M,
+        progress=lambda k, n: (
+            print(f"event {k}/{n} ({time.monotonic() - t0:.0f} s)", flush=True) if k % 25 == 0 else None
+        ),
     )
     rows = s4b_table(errors)
     result = {
@@ -680,13 +780,25 @@ def run(dem_window: Path, onnx_dir: Path, out: Path, *, stratum: str, count: int
         "events": [d["event_id"] for d in docs],
         "map_event": {k: map_doc[k] for k in ("event_id", "seed", "stratum", "t_f_h", "parameters")},
         "sector": {
-            "peak_xy": list(PEAK_XY), "half_m": HALF_M, "step_m": STEP_M, "slope_min_deg": SLOPE_MIN_DEG,
-            "pixels": int(sector.positions.shape[0]), "nx": sector.nx, "ny": sector.ny, "extent": sector.extent,
+            "peak_xy": list(PEAK_XY),
+            "half_m": HALF_M,
+            "step_m": STEP_M,
+            "slope_min_deg": SLOPE_MIN_DEG,
+            "pixels": int(sector.positions.shape[0]),
+            "nx": sector.nx,
+            "ny": sector.ny,
+            "extent": sector.extent,
             "peak_pixel_id": int(sector.pixel_id[sector.peak_index]),
         },
         "pixel_ids": [int(v) for v in sector.pixel_id],
-        "radar": {"range_m": RANGE_M, "wavelength_mm": WAVELENGTH_MM, "scan_interval_min": SCAN_MIN, "psi_deg": list(PSIS),
-                  "sigma_w_m": radar.SIGMA_W_M, "sign_convention": radar.SIGN_CONVENTION},
+        "radar": {
+            "range_m": RANGE_M,
+            "wavelength_mm": WAVELENGTH_MM,
+            "scan_interval_min": SCAN_MIN,
+            "psi_deg": list(PSIS),
+            "sigma_w_m": radar.SIGMA_W_M,
+            "sign_convention": radar.SIGN_CONVENTION,
+        },
         "maps": maps,
         "series": series,
         "s4b_rows": rows,
@@ -740,18 +852,26 @@ def assemble(data_dir: Path, out_dir: Path, specs_dir: Path, schema: Path) -> li
         "verdict": "ok",
         "headline": [
             _bi_headline(
-                "Wall pixels of the radar sector", result["sector"]["pixels"], "1",
+                "Wall pixels of the radar sector",
+                result["sector"]["pixels"],
+                "1",
                 f"{result['sector']['step_m']:g} m pixels, facets of at least {result['sector']['slope_min_deg']:g} degrees",
             ),
             _bi_headline(
-                "Ambiguous (phase wrapping) pixels of the map, psi 45", sum(peak["ambiguous"]), "1",
+                "Ambiguous (phase wrapping) pixels of the map, psi 45",
+                sum(peak["ambiguous"]),
+                "1",
                 f"event {peak['event_id']}, an increment of lambda/4 = {peak['wavelength_mm'] / 4:.2f} mm between two scans",
             ),
         ],
         "rows": [
             {
-                "psi_deg": r["psi_deg"], "cutoff": r["cutoff"], "method": r["method"], "series": r["series"],
-                "n_events": r["n_events"], "median_rel_error": round(r["median_rel_error"], 4),
+                "psi_deg": r["psi_deg"],
+                "cutoff": r["cutoff"],
+                "method": r["method"],
+                "series": r["series"],
+                "n_events": r["n_events"],
+                "median_rel_error": round(r["median_rel_error"], 4),
             }
             for r in rows
             if r["series"] == "los"
@@ -762,19 +882,36 @@ def assemble(data_dir: Path, out_dir: Path, specs_dir: Path, schema: Path) -> li
     inputs = [
         {"id": "usgs-3dep-bingham", "sha256": dem["source_sha256"], "kind": "source"},
         {"id": "usgs-3dep-bingham-window", "sha256": dem["window_sha256"], "kind": "source"},
-    ] + [{"id": f"c1-onnx-{c1_charts.slug(a)}", "sha256": h, "kind": "source"} for a, h in result["onnx_sha256"].items()]
+    ] + [
+        {"id": f"c1-onnx-{c1_charts.slug(a)}", "sha256": h, "kind": "source"} for a, h in result["onnx_sha256"].items()
+    ]
     common = {"budget_class": "studio-showcase", "licence_class": "own", "spdx": "CC-BY-4.0"}
     outputs: list[dict[str, Any]] = [
         {
-            "name": f"charts/{c['id']}.json", "from": f"charts/{c['id']}.json", "kind": "chart-series", "publish": True,
-            "id": c["id"], "media_type": "application/json", "inputs": [dict(i) for i in inputs], **common,
+            "name": f"charts/{c['id']}.json",
+            "from": f"charts/{c['id']}.json",
+            "kind": "chart-series",
+            "publish": True,
+            "id": c["id"],
+            "media_type": "application/json",
+            "inputs": [dict(i) for i in inputs],
+            **common,
         }
         for c in charts
     ]
-    outputs.append({"name": "radar-results.json", "from": "radar-results.json", "kind": "table", "publish": False, **common})
     outputs.append(
-        {"name": "results-summary.json", "from": "results-summary.json", "kind": "table", "publish": True,
-         "id": f"{SLUG}-results", "media_type": "application/json", **common}
+        {"name": "radar-results.json", "from": "radar-results.json", "kind": "table", "publish": False, **common}
+    )
+    outputs.append(
+        {
+            "name": "results-summary.json",
+            "from": "results-summary.json",
+            "kind": "table",
+            "publish": True,
+            "id": f"{SLUG}-results",
+            "media_type": "application/json",
+            **common,
+        }
     )
     spec = {
         "job": SLUG,
@@ -784,7 +921,11 @@ def assemble(data_dir: Path, out_dir: Path, specs_dir: Path, schema: Path) -> li
         "slug": SLUG,
         "seed": SEED,
         "label": SYNTH[:300],
-        "producer_paths": ["pipeline/src/pitstudio_pipeline/slope", "src/pitstudio/slope/radar.py", "studio/recipes/cases/c1.yaml"],
+        "producer_paths": [
+            "pipeline/src/pitstudio_pipeline/slope",
+            "src/pitstudio/slope/radar.py",
+            "studio/recipes/cases/c1.yaml",
+        ],
         "notes": [
             "Produced on the CPU by pitstudio_pipeline.slope.c1_radar (not by the GPU queue); no GPU time is used.",
             "The forecasts use the ONNX files of GPU job 33-slope-forecasters; the events are rebuilt from their seeds.",
@@ -807,9 +948,18 @@ def _sector_from_result(result: Mapping[str, Any]) -> Sector:
         raise ValueError("pixel ids and map values disagree")
     rows, cols = ids // s["nx"], ids % s["nx"]
     return Sector(
-        positions=np.zeros((n, 3)), dip=np.zeros((n, 3)), slope_deg=np.zeros(n), pixel_id=ids,
-        grid_index=np.stack([rows, cols], axis=-1), nx=s["nx"], ny=s["ny"], extent=s["extent"], step_m=s["step_m"],
-        peak_index=int(np.flatnonzero(ids == s["peak_pixel_id"])[0]), peak_xy=tuple(s["peak_xy"]), half_m=s["half_m"],
+        positions=np.zeros((n, 3)),
+        dip=np.zeros((n, 3)),
+        slope_deg=np.zeros(n),
+        pixel_id=ids,
+        grid_index=np.stack([rows, cols], axis=-1),
+        nx=s["nx"],
+        ny=s["ny"],
+        extent=s["extent"],
+        step_m=s["step_m"],
+        peak_index=int(np.flatnonzero(ids == s["peak_pixel_id"])[0]),
+        peak_xy=tuple(s["peak_xy"]),
+        half_m=s["half_m"],
         slope_min_deg=s["slope_min_deg"],
     )
 
@@ -819,11 +969,20 @@ def _series_chart_from_result(result: Mapping[str, Any], psi: int, prod: Mapping
     doc = {"event_id": result["map_event"]["event_id"], "t_f_h": result["map_event"]["t_f_h"]}
     t = np.asarray(s["t_h"])
     ps = radar.PixelSeries(
-        {"ambiguous_from_scan": s["first_ambiguous_scan"]}, np.asarray(s["d_mm"]), np.asarray(s["measured_mm"]),
-        np.zeros_like(t), np.zeros_like(t), s["first_ambiguous_scan"] is None,
+        {"ambiguous_from_scan": s["first_ambiguous_scan"]},
+        np.asarray(s["d_mm"]),
+        np.asarray(s["measured_mm"]),
+        np.zeros_like(t),
+        np.zeros_like(t),
+        s["first_ambiguous_scan"] is None,
     )
     return series_chart(
-        doc, ps, t, psi=psi, scan_min=result["radar"]["scan_interval_min"], producer=prod,
+        doc,
+        ps,
+        t,
+        psi=psi,
+        scan_min=result["radar"]["scan_interval_min"],
+        producer=prod,
         first_ambiguous_h=s["first_ambiguous_h"],
     )
 

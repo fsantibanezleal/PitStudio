@@ -1,18 +1,23 @@
 """T-010-122: the baked probability of failure of the C1 workbench section and the chart the page reads it from.
 
 Requirements: FR-010-03, FR-010-04, FR-020-55.
-Spec: specs/010-slope/spec.md section 3.1 (FR-010-04: the baked K = 1,024 PoF next to the live one, with its interval, where
+Spec: specs/010-slope/spec.md section 3.1 (FR-010-04: the baked K = 1,024 PoF next to the live one, with its
+interval, where
 one exists for the same section). Runs in the `pipeline/` environment.
 
 Expected API (module `pitstudio_pipeline.slope.c1_workbench_baked`):
-- `baked_row(wall, *, n, k, slices) -> dict`: the candidate-set PoF of the Mohr-Coulomb workbench inputs on the section of a
-  published wall (`wall["section"]` is its slope-section document), with N samples, K candidates and `slices` slices, the
+- `baked_row(wall, *, n, k, slices) -> dict`: the candidate-set PoF of the Mohr-Coulomb workbench inputs on the
+section of a
+  published wall (`wall["section"]` is its slope-section document), with N samples, K candidates and `slices`
+  slices, the
   seed of the published run, and the Wilson 95 % interval in percent.
 - `baked_chart(rows) -> dict`: the table chart `c1-workbench-baked-pof`, one row per section, valid against the
   chart-series contract, whose column ids are the ones the page reads.
 
-Oracles (independent of the code under test): the failing count equals the one of `pitstudio.slope.pof` called with the same
-document and settings; the Wilson interval of k failures in N samples written out by hand for one case (k = 0: lower 0, upper
+Oracles (independent of the code under test): the failing count equals the one of `pitstudio.slope.pof` called with
+the same
+document and settings; the Wilson interval of k failures in N samples written out by hand for one case (k = 0: lower
+0, upper
 z^2 / (N + z^2)); every interval contains the point estimate.
 """
 
@@ -68,9 +73,15 @@ def test_the_baked_row_equals_the_reference_pof_on_the_same_document_and_setting
     doc["analysis"]["slices"] = 20
     ref = pof.probability_of_failure(doc, n=60, candidates=4, seed=20261007)
     assert row["failures"] == ref["failures"]
-    assert row["samples"] == 60 and row["candidates"] == 4 and row["slices"] == 20 and row["seed"] == 20261007
-    assert row["section"] == "usgs-3dep-bingham-s2" and row["model"] == "mohr-coulomb"
-    assert row["cohesion_kpa"] == 150.0 and row["friction_deg"] == 38.0 and row["unit_weight"] == 26.0
+    assert row["samples"] == 60
+    assert row["candidates"] == 4
+    assert row["slices"] == 20
+    assert row["seed"] == 20261007
+    assert row["section"] == "usgs-3dep-bingham-s2"
+    assert row["model"] == "mohr-coulomb"
+    assert row["cohesion_kpa"] == 150.0
+    assert row["friction_deg"] == 38.0
+    assert row["unit_weight"] == 26.0
     assert row["pof_percent"] == pytest.approx(100.0 * ref["pof"])
 
 
@@ -90,8 +101,10 @@ def test_the_chart_is_valid_and_its_columns_are_the_ones_the_page_reads(row: dic
     assert not problems, problems[:2]
     assert chart["id"] == "c1-workbench-baked-pof" == baked.CHART_ID
     assert tuple(c["id"] for c in chart["table"]["columns"]) == WEB_COLUMNS
-    assert len(chart["table"]["rows"]) == 1 and len(chart["table"]["rows"][0]) == len(WEB_COLUMNS)
-    assert "UNVERIFIED" in chart["producer"]["label"] and "not design software" in chart["producer"]["label"]
+    assert len(chart["table"]["rows"]) == 1
+    assert len(chart["table"]["rows"][0]) == len(WEB_COLUMNS)
+    assert "UNVERIFIED" in chart["producer"]["label"]
+    assert "not design software" in chart["producer"]["label"]
 
 
 @pytest.mark.req("FR-010-04")
