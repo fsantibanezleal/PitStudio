@@ -38,7 +38,7 @@ from pitstudio.reason import captions, config, queries, stats, vqa
 from pitstudio.reason.arms import constant_answer
 from pitstudio.reason.frames import load_frame_state
 from pitstudio_pipeline.download.hashing import sha256_file
-from pitstudio_pipeline.reason import bf16, convert, hub, runtime
+from pitstudio_pipeline.reason import bf16, convert, enrich, hub, runtime
 from pitstudio_pipeline.reason.jobobject import JobObject
 from pitstudio_pipeline.reason.server import ServerDriver, error_rate, stage_failed
 
@@ -73,15 +73,17 @@ class Paths:
 
     @property
     def frame_states(self) -> Path:
-        return self.data / "processed" / "perception" / "frame_state"
+        return self.image_root / "frame_state"
 
     @property
     def exclusions(self) -> Path:
-        return self.data / "processed" / "perception" / "exclusions.json"
+        return self.data / "processed" / "perception" / "exclusions.json"  # always the verified dataset's
 
     @property
     def image_root(self) -> Path:
-        return self.data / "processed" / "perception"
+        """The folder frame states and their files resolve against: the enrichment folder if it exists (FR-015-60)."""
+        enriched = self.data / "processed" / "perception_enriched"
+        return enriched if (enriched / "frame_state").is_dir() else self.data / "processed" / "perception"
 
     @property
     def detections(self) -> Path:
@@ -160,7 +162,7 @@ def dry_run_path(stage: str, p: Paths) -> list[str]:
         frames = load_frames(p)
         lines.append(f"{len(frames)} frame states validated")
         if stage != "st59c_captions":
-            build = queries.build_queries(frames, root=p.image_root, seed=SEED)
+            build = queries.build_queries(frames, root=p.image_root, seed=SEED, truth_fn=truth_fn(p))
             lines.append(f"query set: {len(build.queries)} queries, shortfall per type {build.shortfall}")
             lines.append(f"rejected frames: {len(build.rejected)}")
     if stage == "st59b_plausibility":
@@ -344,6 +346,15 @@ def serving(p: Paths, pins: Mapping[str, Any], rt: runtime.VerifiedRuntime, whic
 
 
 # ------------------------------------------------------------------------------------------------- stage bodies
+def truth_fn(p: Paths) -> queries.SceneTruth:
+    """The ground truth of the stage: the enriched truth on enriched frame states, else the default one (FR-015-60)."""
+    return (
+        enrich.EnrichedTruth(p.image_root)
+        if p.image_root.name == "perception_enriched"
+        else queries.SceneTruth(p.image_root)
+    )
+
+
 def excluded_frame_ids(p: Paths) -> set[str]:
     """The `record_id` of every frame the dataset left out (FR-015-51); ValueError naming "exclusions" if malformed."""
     try:
@@ -435,7 +446,7 @@ def body_vqa(p: Paths, pins: Mapping[str, Any], rt: runtime.VerifiedRuntime, gua
     """Task A: build the query set from the frame states, run the control and the baselines, Cosmos if available."""
     prompts = config.load_prompts(pins, REPO)
     frames = load_frames(p)
-    build = queries.build_queries(frames, root=p.image_root, seed=SEED)
+    build = queries.build_queries(frames, root=p.image_root, seed=SEED, truth_fn=truth_fn(p))
     p.out.mkdir(parents=True, exist_ok=True)
     doc = build.to_document()
     qpath = p.out / "queries.json"
