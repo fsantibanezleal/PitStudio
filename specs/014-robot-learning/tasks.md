@@ -59,6 +59,10 @@ and are locked after `[red]` (`python tools/lock_tests.py specs/014-robot-learni
 - [ ] T-014-062 [US-014-1] (FR-014-05, FR-014-25, NFR-014-01, NFR-014-02) MJCF compile, short training run with resume, VRAM and time budget checks — test: tests/gpu/test_t_014_062_training_smoke.py
 - [ ] T-014-063 [US-014-2] (FR-014-22) coupled rigid–MPM smoke — test: tests/gpu/test_t_014_063_mpm_smoke.py
 
+## Phase 9 — Isaac Lab runs for the A2 and A3 cases (implementation, 2026-12-01)
+
+- [ ] T-014-064 [US-014-1] (FR-014-12, FR-014-08) IL-1 ramp window cut from the road network of the pit design: task frame, uniform spacing, run-in and run-out pads, provenance — test: tests/unit/test_t_014_064_ramp_route.py
+
 ## Phase — availability states (ADR-0040)
 
 - [ ] T-014-092 (FR-014-48) fixture propagation through the IL stages — test: tests/unit/test_t_014_092_fixture_propagation.py
