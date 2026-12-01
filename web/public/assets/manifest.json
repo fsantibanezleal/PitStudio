@@ -45,11 +45,6 @@
    "sha256": "d659525bfc6d1b460daff0456b70d3393db81bc2439c246d8d5f5fc8a1dc59d7"
   },
   {
-   "run_id": "20261124T031351Z-e1-shells",
-   "manifest": "20261124T031351Z-e1-shells/manifest.json",
-   "sha256": "fd7eab18202fd15e7d8b207012f4fab56c05f2ce68a4993202da7a0240ec2eb6"
-  },
-  {
    "run_id": "20261124T031939Z-c1-error-results",
    "manifest": "20261124T031939Z-c1-error-results/manifest.json",
    "sha256": "5f4a44072913030547045d1548d1f15a44c84e3a5582709a61eb0b494b57b77d"
@@ -105,9 +100,14 @@
    "sha256": "3fc8563ef312514a1784e9b84aed3845db93d6df7ad388b2f71d7c47275c8ce5"
   },
   {
-   "run_id": "20261125T141312Z-a2-route-energy",
-   "manifest": "20261125T141312Z-a2-route-energy/manifest.json",
-   "sha256": "0490091e5313e6e6dc61c6857ccba04432e12727223b599ff4f67c65fdddaf5c"
+   "run_id": "20261201T020651Z-a2-route-energy",
+   "manifest": "20261201T020651Z-a2-route-energy/manifest.json",
+   "sha256": "b8f62105d9e36d910ab838187eca7be6c8f5da2b3118ebd34500a7a975ff2b57"
+  },
+  {
+   "run_id": "20261201T021548Z-e1-shells",
+   "manifest": "20261201T021548Z-e1-shells/manifest.json",
+   "sha256": "ab057200e8f60c61d4f1a69745a1fe1026b1d6b22a0451ac07747e9a4c692112"
   }
  ],
  "artefacts": [
@@ -2090,188 +2090,6 @@
    "asset_host": "git",
    "cases": [
     "A3"
-   ],
-   "media_type": "application/json"
-  },
-  {
-   "id": "e1-shells-document",
-   "run_id": "20261124T031351Z-e1-shells",
-   "git_sha": "4fe95401b75532d557c7462198660782f0a3df5b",
-   "path": "assets/20261124T031351Z-e1-shells/e1-shells.json",
-   "bytes": 509917,
-   "sha256": "be2a056c609ec173dca469fad2dd78c9cf1804a84998aa1ef68e2bf430b94423",
-   "kind": "table",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "s50_evaluate",
-     "variant": "shells"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "E1"
-   ],
-   "media_type": "application/json"
-  },
-  {
-   "id": "e1-shells-run-summary",
-   "run_id": "20261124T031351Z-e1-shells",
-   "git_sha": "4fe95401b75532d557c7462198660782f0a3df5b",
-   "path": "assets/20261124T031351Z-e1-shells/e1-run.json",
-   "bytes": 3848,
-   "sha256": "5dd9b49618bd8249f388c40ceb2f4ef57dca169988887eda4f3d2eec5f364d94",
-   "kind": "table",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "s50_evaluate",
-     "variant": "shells"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "E1"
-   ],
-   "media_type": "application/json"
-  },
-  {
-   "id": "e1-e1-value-vs-lambda",
-   "run_id": "20261124T031351Z-e1-shells",
-   "git_sha": "4fe95401b75532d557c7462198660782f0a3df5b",
-   "path": "assets/20261124T031351Z-e1-shells/e1-value-vs-lambda.json",
-   "bytes": 2559,
-   "sha256": "179619fea18f78ff2a9ef42c9e5a07e46c3c7b94eff22d47abac0ba0df30bd71",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "s50_evaluate",
-     "variant": "shells"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "E1"
-   ],
-   "media_type": "application/json"
-  },
-  {
-   "id": "e1-e1-strip-ratio-vs-lambda",
-   "run_id": "20261124T031351Z-e1-shells",
-   "git_sha": "4fe95401b75532d557c7462198660782f0a3df5b",
-   "path": "assets/20261124T031351Z-e1-shells/e1-strip-ratio-vs-lambda.json",
-   "bytes": 2355,
-   "sha256": "607e408fcd8c7f94a90b4c6716409d306723c05762d760dbaccaabcb0c31565a",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "s50_evaluate",
-     "variant": "shells"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "E1"
-   ],
-   "media_type": "application/json"
-  },
-  {
-   "id": "e1-e1-shell-table",
-   "run_id": "20261124T031351Z-e1-shells",
-   "git_sha": "4fe95401b75532d557c7462198660782f0a3df5b",
-   "path": "assets/20261124T031351Z-e1-shells/e1-shell-table.json",
-   "bytes": 5253,
-   "sha256": "72c8d177fa1d28354cb4bdf3af41458018d148bd18bad548e1c7e022446bb183",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "s50_evaluate",
-     "variant": "shells"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "E1"
-   ],
-   "media_type": "application/json"
-  },
-  {
-   "id": "e1-e1-pushbacks",
-   "run_id": "20261124T031351Z-e1-shells",
-   "git_sha": "4fe95401b75532d557c7462198660782f0a3df5b",
-   "path": "assets/20261124T031351Z-e1-shells/e1-pushbacks.json",
-   "bytes": 2017,
-   "sha256": "370c037bc3b45f8ccfc5e377a7993cca327f14a4ebfde2656fca24450fffab96",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "s50_evaluate",
-     "variant": "shells"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "E1"
-   ],
-   "media_type": "application/json"
-  },
-  {
-   "id": "e1-e1-sections",
-   "run_id": "20261124T031351Z-e1-shells",
-   "git_sha": "4fe95401b75532d557c7462198660782f0a3df5b",
-   "path": "assets/20261124T031351Z-e1-shells/e1-sections.json",
-   "bytes": 21140,
-   "sha256": "705bd77dc6f0861522be93a53b3cec1f0c167510a494189d9b7b304cef6a2d05",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "s50_evaluate",
-     "variant": "shells"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "E1"
    ],
    "media_type": "application/json"
   },
@@ -6172,9 +5990,9 @@
   },
   {
    "id": "a2-route-energy-results",
-   "run_id": "20261125T141312Z-a2-route-energy",
-   "git_sha": "cd80e15b4b54cdec7458ca8bd5fef254b5dfccba",
-   "path": "assets/20261125T141312Z-a2-route-energy/results-summary.json",
+   "run_id": "20261201T020651Z-a2-route-energy",
+   "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
+   "path": "assets/20261201T020651Z-a2-route-energy/results-summary.json",
    "bytes": 5654,
    "sha256": "e8a73a20d7779fca9cd0a3203bfaae2813bbfa6e2f471315b430f560652149d5",
    "kind": "table",
@@ -6198,11 +6016,11 @@
   },
   {
    "id": "a2-fuel-vs-grade",
-   "run_id": "20261125T141312Z-a2-route-energy",
-   "git_sha": "cd80e15b4b54cdec7458ca8bd5fef254b5dfccba",
-   "path": "assets/20261125T141312Z-a2-route-energy/charts/a2-fuel-vs-grade.json",
-   "bytes": 3857,
-   "sha256": "23a07f8bd074c1c69a087f644a5f412dda37f889ea238e11cc52fca92cd71cd1",
+   "run_id": "20261201T020651Z-a2-route-energy",
+   "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
+   "path": "assets/20261201T020651Z-a2-route-energy/charts/a2-fuel-vs-grade.json",
+   "bytes": 3922,
+   "sha256": "5325f19edb10b0f6ba998ee92ec8dd5499b2ac2c2f93fbaf2d10265298e57140",
    "kind": "chart-series",
    "producer": {
     "tool": "minephys",
@@ -6224,11 +6042,11 @@
   },
   {
    "id": "a2-energy-vs-grade",
-   "run_id": "20261125T141312Z-a2-route-energy",
-   "git_sha": "cd80e15b4b54cdec7458ca8bd5fef254b5dfccba",
-   "path": "assets/20261125T141312Z-a2-route-energy/charts/a2-energy-vs-grade.json",
-   "bytes": 3758,
-   "sha256": "920a335491a946c61d58ea8cf3b78a20ca1b8054d6b2c64a46b1b176a72ae41d",
+   "run_id": "20261201T020651Z-a2-route-energy",
+   "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
+   "path": "assets/20261201T020651Z-a2-route-energy/charts/a2-energy-vs-grade.json",
+   "bytes": 3823,
+   "sha256": "c53a9974bd6532122ccb2e28427421908478aeec3bb90eebf475670bfd8bf59e",
    "kind": "chart-series",
    "producer": {
     "tool": "minephys",
@@ -6250,11 +6068,11 @@
   },
   {
    "id": "a2-co2-vs-grade",
-   "run_id": "20261125T141312Z-a2-route-energy",
-   "git_sha": "cd80e15b4b54cdec7458ca8bd5fef254b5dfccba",
-   "path": "assets/20261125T141312Z-a2-route-energy/charts/a2-co2-vs-grade.json",
-   "bytes": 2114,
-   "sha256": "556c83bd283590b3d75086ffd596d3be1dbdb469887da3dacb1922b6db6d7c1f",
+   "run_id": "20261201T020651Z-a2-route-energy",
+   "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
+   "path": "assets/20261201T020651Z-a2-route-energy/charts/a2-co2-vs-grade.json",
+   "bytes": 2179,
+   "sha256": "dba26100d7b14bfb077cc399477004b447fc880b2b8d8523aeae3b0db2bdd9f7",
    "kind": "chart-series",
    "producer": {
     "tool": "minephys",
@@ -6276,11 +6094,11 @@
   },
   {
    "id": "a2-drivetrain-energy",
-   "run_id": "20261125T141312Z-a2-route-energy",
-   "git_sha": "cd80e15b4b54cdec7458ca8bd5fef254b5dfccba",
-   "path": "assets/20261125T141312Z-a2-route-energy/charts/a2-drivetrain-energy.json",
-   "bytes": 1948,
-   "sha256": "5ba1680665eb99a94c2eaf89e14db0713c2f722fb9ed8dffea212b604ec7dfd6",
+   "run_id": "20261201T020651Z-a2-route-energy",
+   "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
+   "path": "assets/20261201T020651Z-a2-route-energy/charts/a2-drivetrain-energy.json",
+   "bytes": 2013,
+   "sha256": "771a6a89e3c138c5fa76b8caa15d710aa4521137d327ef0dc7a53fe0050a61c8",
    "kind": "chart-series",
    "producer": {
     "tool": "minephys",
@@ -6302,11 +6120,11 @@
   },
   {
    "id": "a2-trolley-length",
-   "run_id": "20261125T141312Z-a2-route-energy",
-   "git_sha": "cd80e15b4b54cdec7458ca8bd5fef254b5dfccba",
-   "path": "assets/20261125T141312Z-a2-route-energy/charts/a2-trolley-length.json",
-   "bytes": 2460,
-   "sha256": "17ba71d2333a49c1a4426153eefb9cd7f322a319b67b00f63f94b419aa8ded82",
+   "run_id": "20261201T020651Z-a2-route-energy",
+   "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
+   "path": "assets/20261201T020651Z-a2-route-energy/charts/a2-trolley-length.json",
+   "bytes": 2525,
+   "sha256": "b02496811015be59017798ce1c876612da7f400af4bf7d85aee318df2b49822a",
    "kind": "chart-series",
    "producer": {
     "tool": "minephys",
@@ -6328,11 +6146,11 @@
   },
   {
    "id": "a2-route-length-vs-gmax",
-   "run_id": "20261125T141312Z-a2-route-energy",
-   "git_sha": "cd80e15b4b54cdec7458ca8bd5fef254b5dfccba",
-   "path": "assets/20261125T141312Z-a2-route-energy/charts/a2-route-length-vs-gmax.json",
-   "bytes": 1498,
-   "sha256": "67456fba978d2ab0c8c94b4092c656076f81949bbd53a42c435d1a72cf23742b",
+   "run_id": "20261201T020651Z-a2-route-energy",
+   "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
+   "path": "assets/20261201T020651Z-a2-route-energy/charts/a2-route-length-vs-gmax.json",
+   "bytes": 1563,
+   "sha256": "f148f3dba82ca17513a5e5a361b4033b2d767d1ddf396fee9c67166b1525b920",
    "kind": "chart-series",
    "producer": {
     "tool": "minephys",
@@ -6354,11 +6172,11 @@
   },
   {
    "id": "a2-route-table",
-   "run_id": "20261125T141312Z-a2-route-energy",
-   "git_sha": "cd80e15b4b54cdec7458ca8bd5fef254b5dfccba",
-   "path": "assets/20261125T141312Z-a2-route-energy/charts/a2-route-table.json",
-   "bytes": 2680,
-   "sha256": "8fb0aa23b92922aba93196167094f47303bcfd8bbe4f646706b727b84d4dfc0e",
+   "run_id": "20261201T020651Z-a2-route-energy",
+   "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
+   "path": "assets/20261201T020651Z-a2-route-energy/charts/a2-route-table.json",
+   "bytes": 2745,
+   "sha256": "4f6cf521d64b5f9581ef1fe9c5c06d670324156526dd1cdbd071a53abe899d14",
    "kind": "chart-series",
    "producer": {
     "tool": "minephys",
@@ -6380,11 +6198,11 @@
   },
   {
    "id": "a2-assumptions",
-   "run_id": "20261125T141312Z-a2-route-energy",
-   "git_sha": "cd80e15b4b54cdec7458ca8bd5fef254b5dfccba",
-   "path": "assets/20261125T141312Z-a2-route-energy/charts/a2-assumptions.json",
-   "bytes": 3247,
-   "sha256": "ef90c4d41c9555b4c9effb66450f38aba4ee81fa64482e187bbf4a8f874ddb8f",
+   "run_id": "20261201T020651Z-a2-route-energy",
+   "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
+   "path": "assets/20261201T020651Z-a2-route-energy/charts/a2-assumptions.json",
+   "bytes": 3312,
+   "sha256": "37b9d769c54c1849b40ac8d885a70fe636d5c7d7a41cde34672a7d433cbc5fb8",
    "kind": "chart-series",
    "producer": {
     "tool": "minephys",
@@ -6403,6 +6221,188 @@
    ],
    "media_type": "application/json",
    "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
+  },
+  {
+   "id": "e1-shells-document",
+   "run_id": "20261201T021548Z-e1-shells",
+   "git_sha": "2f050ea29673ab7384f6f661f2d706c7115c8f64",
+   "path": "assets/20261201T021548Z-e1-shells/e1-shells.json",
+   "bytes": 509917,
+   "sha256": "be2a056c609ec173dca469fad2dd78c9cf1804a84998aa1ef68e2bf430b94423",
+   "kind": "table",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-shells-run-summary",
+   "run_id": "20261201T021548Z-e1-shells",
+   "git_sha": "2f050ea29673ab7384f6f661f2d706c7115c8f64",
+   "path": "assets/20261201T021548Z-e1-shells/e1-run.json",
+   "bytes": 3818,
+   "sha256": "b28454d12b1189e71f05119420ec814e87d87fdc9d2a0b70f553ce7752bcf084",
+   "kind": "table",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-value-vs-lambda",
+   "run_id": "20261201T021548Z-e1-shells",
+   "git_sha": "2f050ea29673ab7384f6f661f2d706c7115c8f64",
+   "path": "assets/20261201T021548Z-e1-shells/e1-value-vs-lambda.json",
+   "bytes": 2559,
+   "sha256": "5d22fa6772242b014d8c5e13035a899038c5a1d55e8d1d36f30ffc5805544b14",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-strip-ratio-vs-lambda",
+   "run_id": "20261201T021548Z-e1-shells",
+   "git_sha": "2f050ea29673ab7384f6f661f2d706c7115c8f64",
+   "path": "assets/20261201T021548Z-e1-shells/e1-strip-ratio-vs-lambda.json",
+   "bytes": 2355,
+   "sha256": "db04c95a3f3f1eeb20fc749e8350ffa6fb21f38cc8dede87f1078edf9dff59a0",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-shell-table",
+   "run_id": "20261201T021548Z-e1-shells",
+   "git_sha": "2f050ea29673ab7384f6f661f2d706c7115c8f64",
+   "path": "assets/20261201T021548Z-e1-shells/e1-shell-table.json",
+   "bytes": 5253,
+   "sha256": "bd02cd036b85f258eb5c0698f13415651403a987a148b7528f99d76130c78a58",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-pushbacks",
+   "run_id": "20261201T021548Z-e1-shells",
+   "git_sha": "2f050ea29673ab7384f6f661f2d706c7115c8f64",
+   "path": "assets/20261201T021548Z-e1-shells/e1-pushbacks.json",
+   "bytes": 2017,
+   "sha256": "967d25573be0e2eff34d94cdce77fc07c685caf5996e2fc0433694cdac236e7f",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-sections",
+   "run_id": "20261201T021548Z-e1-shells",
+   "git_sha": "2f050ea29673ab7384f6f661f2d706c7115c8f64",
+   "path": "assets/20261201T021548Z-e1-shells/e1-sections.json",
+   "bytes": 21140,
+   "sha256": "d5ecab715bb010b6cf6b6f97bffb9dd2f2d640a64783550567d03d2b5f68fcd5",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
   }
  ]
 }

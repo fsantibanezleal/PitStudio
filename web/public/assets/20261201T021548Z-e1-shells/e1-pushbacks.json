@@ -12,7 +12,7 @@
  "producer": {
   "tool": "pitstudio",
   "method": "pushback rule on the nested shells (minimum incremental ore tonnage)",
-  "version": "minephys-98d5b25-oreblocks-0.5.2",
+  "version": "minephys-cabb880-oreblocks-0.5.2",
   "label": "calibrated synthetic: seeded oreblocks deposit, not validated against a real deposit"
  },
  "serves": [

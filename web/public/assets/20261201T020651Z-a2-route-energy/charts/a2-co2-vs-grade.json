@@ -9,7 +9,7 @@
  "kind": "chart-series",
  "kpi": "co2e_per_tonne",
  "producer": {
-  "label": "calibrated synthetic \u2014 not validated against real data; known DES cycle-time bias, see the run summary",
+  "label": "calibrated synthetic \u2014 not validated against real data; analytical energy model, not a simulation: constants are cited minephys knowledge rows, see the constants table",
   "method": "wheel energy m g (RR + grade) L per segment, drivetrain efficiencies and regeneration, grade-constrained least-energy A*",
   "tool": "minephys",
   "version": "0.0.0+gcabb880"
