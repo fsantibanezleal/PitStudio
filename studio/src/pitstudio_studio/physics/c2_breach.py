@@ -178,7 +178,8 @@ def run_scenario(
             }
         )
         print(
-            f"[c2] {sc['id']}: simulated {sim.time:.0f} of {t_end:.0f} s, {sim.steps} steps, wall {time.perf_counter() - wall0:.0f} s",
+            f"[c2] {sc['id']}: simulated {sim.time:.0f} of {t_end:.0f} s, {sim.steps} steps, "
+            f"wall {time.perf_counter() - wall0:.0f} s",
             flush=True,
         )
     wall_s = time.perf_counter() - wall0

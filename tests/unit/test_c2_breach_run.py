@@ -176,7 +176,7 @@ def test_a_lower_yield_stress_runs_further_and_the_pit_receives_flow(outputs):
     _, _, summary = outputs
     a, b = summary["scenarios"]
     assert b["kpi"]["run_out_m"] >= a["kpi"]["run_out_m"] - 20.0  # within one 20 m cell (P-005-17: run-out to one cell)
-    # the area over the 0.05 m threshold is not ordered by the yield stress: a fluid film spreads thinner than the threshold
+    # the area over the 0.05 m threshold is not ordered by the yield stress: a fluid film spreads thinner
     assert b["kpi"]["pit_volume_end_m3"] > 0.0
     assert b["kpi"]["arrival_time_pit_min"] is not None
 
