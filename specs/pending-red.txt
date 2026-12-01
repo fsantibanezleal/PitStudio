@@ -34,7 +34,6 @@ tests/pipeline/test_t_007_022_adapter_limits.py
 tests/pipeline/test_t_007_053_train_stage.py
 tests/pipeline/test_t_008_018_mendeley_memory.py
 tests/pipeline/test_t_009_034_acceptance.py
-tests/pipeline/test_t_015_104_enrichment.py
 tests/pipeline/test_t_016_021_layer2_acceptance.py
 tests/pipeline/test_t_017_012_meta_model_selection.py
 tests/pipeline/test_t_017_013_meta_model_evaluate.py
