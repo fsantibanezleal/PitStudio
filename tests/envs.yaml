@@ -42,6 +42,7 @@ studio:     # Warp, Newton, cma, OpenUSD (studio/pyproject.toml)
   - tests/unit/test_t_013_01[345]_*.py      # pyarrow and pitstudio_rtx (studio/rtx): the sensor lane
   - tests/unit/test_t_013_024_*.py
   - tests/unit/test_t_013_060_*.py
+  - tests/unit/test_b1_ovrtx_adapter.py   # the ovrtx sensor adapter against a fake renderer (pitstudio_rtx, pyarrow: studio/rtx source)
   - tests/unit/test_t_013_092_*.py
   - tests/contract/test_t_013_017_*.py
   - tests/pipeline/test_t_017_023_*.py   # OR-Tools SimpleMaxFlow oracle of the min-cut (studio environment, plan 017)
