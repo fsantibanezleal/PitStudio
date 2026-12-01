@@ -14,6 +14,7 @@ __all__ = [
     "InvalidScenario",
     "InvalidSeed",
     "InvalidTrace",
+    "NoServiceableLoader",
     "UnsupportedFeature",
 ]
 
@@ -84,3 +85,8 @@ class InvalidTrace(HaulError):
         self.row = row
         where = section if row is None else f"{section}[{row}]"
         super().__init__(f"invalid trace at {where}: {message}")
+
+
+class NoServiceableLoader(HaulError, RuntimeError):
+    """Every target of a dispatch decision is masked (FR-007-33). A RuntimeError, so the engine parks the truck exactly as it does
+    when a classical dispatcher finds no diggable loader."""

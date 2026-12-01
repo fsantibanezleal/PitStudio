@@ -26,6 +26,7 @@ from .dispatchers import make_dispatcher
 from .errors import EventBudgetExceeded, InvalidScenario, InvalidSeed
 from .honesty import stamp
 from .kpi import compute_kpis
+from .lp import ManagedLpDispatcher
 from .pin import load_pin, pin_sha256, verify_engine
 from .scenario import check_connectivity, load_bundle
 from .variates import VariateSource, decode_table
@@ -233,6 +234,41 @@ def free_flow_cycle_s(bundle: dict, net=None, junctions=None) -> dict[str, float
     return out
 
 
+def _lp_plan(bundle: dict, net, junctions, destinations: Mapping[int, int | None]) -> dict:
+    """The upper-stage LP data of a bundle: one path per loader to its declared dump, loader and dump capacities in loads/h,
+    queue-free round trips in hours (free-flow legs of the reference router), the blend floors and margin 1 per load.
+    Times are the fleet mean when the fleet mixes truck classes."""
+    from minehaulsim.equipment.catalog import LOADERS, TRUCKS
+    from minehaulsim.network.routing import Router
+
+    router = Router(net, junctions=junctions)
+    consts = bundle["engine_constants"]
+    classes = [t["truck_class"] for t in bundle["fleet"]]
+    paths, loader_caps, dump_caps = [], {}, {}
+    for k, ld in enumerate(bundle["loaders"], start=1):
+        dump = destinations.get(ld["node"]) or bundle["dumps"][0]
+        lc = LOADERS[ld["loader_class"]]
+        load_s, trip_s = 0.0, 0.0
+        for cls in classes:
+            unit = TRUCKS[cls]
+            this_load = math.ceil(unit.payload_mean_t / lc.pass_t) * lc.pass_time_s + lc.spot_time_s
+            haul = router.route(ld["node"], dump, unit, loaded=True)
+            back = router.route(dump, ld["node"], unit, loaded=False)
+            load_s += this_load / len(classes)
+            trip_s += (this_load + haul.time_s + consts["dump_mean_s"] + back.time_s) / len(classes)
+        paths.append({"id": k, "loader": ld["node"], "dump": dump, "margin": 1.0, "trip_time_h": trip_s / 3600.0})
+        loader_caps[ld["node"]] = ld["n_spots"] * 3600.0 / load_s
+        dump_caps[dump] = 3600.0 / consts["dump_mean_s"]
+    return {
+        "paths": paths,
+        "loader_caps": loader_caps,
+        "dump_caps": dump_caps,
+        "n_trucks": len(classes),
+        "blend_floors": (bundle["dispatcher"].get("lp") or {}).get("blend_floors", []),
+        "destinations": dict(destinations),
+    }
+
+
 def run_shift(
     bundle_path: Path,
     *,
@@ -260,16 +296,8 @@ def run_shift(
             [("/variate_profile", profile, f"differs from the bundle's {bundle['variate_profile']!r}")]
         )
     did = bundle["dispatcher"]["id"]
-    if did not in CLASSICAL:
-        raise InvalidScenario(
-            [
-                (
-                    "/dispatcher/id",
-                    did,
-                    "only the classical dispatchers run in this build; lp, ppo and attention arrive with T-007-042 and T-007-053",
-                )
-            ]
-        )
+    if did not in CLASSICAL and did not in ("lp", "ppo", "attention"):
+        raise InvalidScenario([("/dispatcher/id", did, f"unknown dispatcher {did!r}")])
     if variate_source not in ("counter", "engine"):
         raise ValueError(f"variate_source must be 'counter' or 'engine': {variate_source!r}")
     check_connectivity(bundle)
@@ -286,7 +314,16 @@ def run_shift(
     loaders = [sim.LoaderSpec(ld["node"], ld["loader_class"], ld["n_spots"]) for ld in bundle["loaders"]]
     trucks = [sim.TruckSpec(t["id"], t["truck_class"], t["start_loader"]) for t in bundle["fleet"]]
     destinations = {ld["node"]: ld.get("destination_dump") for ld in bundle["loaders"]}
-    disp = make_dispatcher(did, destinations=destinations, rng=_Stream(source, "policy") if did == "random" else None)
+    if did == "lp":
+        disp: Any = ManagedLpDispatcher(_lp_plan(bundle, net, junctions, destinations))
+    elif did in CLASSICAL:
+        disp = make_dispatcher(
+            did, destinations=destinations, rng=_Stream(source, "policy") if did == "random" else None
+        )
+    else:
+        raise InvalidScenario(
+            [("/dispatcher/id", did, "policy dispatchers run through run_policy_shift (dispatch.export)")]
+        )
     f = bundle["failures"]
     failures = None
     if f is not None:
@@ -315,6 +352,24 @@ def run_shift(
         sim.RngManager = lambda s: CounterRngManager(source)
     sim.Engine = lambda: engine
     sim._Sim._go_load, sim._Sim._arrive_dump = go_load, arrive_dump
+    from minehaulsim.des.failures import FailureState
+
+    original_truck_repair, original_loader_repair = FailureState.truck_repair_s, FailureState.loader_repair_s
+    if did == "lp":  # the LP dispatcher re-solves when a truck or a loader breaks or is repaired
+
+        @functools.wraps(original_truck_repair)
+        def truck_repair(self, tid, now):
+            rep = original_truck_repair(self, tid, now)
+            disp.note_down("truck", tid, now + rep)
+            return rep
+
+        @functools.wraps(original_loader_repair)
+        def loader_repair(self, nid, now):
+            rep = original_loader_repair(self, nid, now)
+            disp.note_down("loader", nid, now + rep)
+            return rep
+
+        FailureState.truck_repair_s, FailureState.loader_repair_s = truck_repair, loader_repair
     try:
         result = sim.run_shift(
             net, loaders, list(bundle["dumps"]), trucks, _EnginePolicy(disp, engine), seed, until_s=bundle["horizon_s"],
@@ -323,6 +378,7 @@ def run_shift(
     finally:
         sim.RngManager, sim.Engine = original_rng, original_engine
         sim._Sim._go_load, sim._Sim._arrive_dump = original_go_load, original_arrive_dump
+        FailureState.truck_repair_s, FailureState.loader_repair_s = original_truck_repair, original_loader_repair
 
     cyclelog = [
         {
@@ -370,6 +426,8 @@ def run_shift(
             "downtime": downtime,
         },
     }
+    if did == "lp":
+        trace["header"]["lp"] = disp.lp_status
     if bundle.get("fixture") is True:
         trace["header"]["fixture"] = True
     cost = bundle.get("cost_rates")
