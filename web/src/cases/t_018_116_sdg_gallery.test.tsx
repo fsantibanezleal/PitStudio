@@ -5,6 +5,7 @@
 // Oracles: the counts of the published index (296 thumbnails, 8 sheets, 37 per sheet, 8 columns, tiles 320 x 180 px: read from the
 // run's own gallery-index.json by hand), the owner's label requirement of 2026-12-01.
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { act, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { renderApp } from "~/test-support/render";
@@ -14,7 +15,7 @@ import type { ArtefactRecord } from "./types";
 
 const RUN = "20261201T051646Z-b2-sdg-gallery";
 const real = JSON.parse(
-  readFileSync(new URL(`../../public/assets/${RUN}/gallery-index.json`, import.meta.url), "utf8"),
+  readFileSync(join(process.cwd(), "public", "assets", RUN, "gallery-index.json"), "utf8"),
 ) as Record<string, unknown>;
 
 function sheetArtefacts(): ArtefactRecord[] {

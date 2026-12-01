@@ -94,6 +94,7 @@ start with the requirement ID followed by " · " (for example `it("FR-018-39 · 
 - [ ] T-018-114 [US-018-7] (FR-018-85) the note of a chart that plots another quantity than its KPI says what the chart is and what the KPI needs — test: web/src/cases/t_018_114_kpi_note.test.tsx
 - [ ] T-018-115 (FR-018-02, FR-018-09, FR-018-88 to FR-018-91) one App at `/app/<id>/` with the case rail and its status, the overview table at `/app`, the three-entry navigation with the Knowledge sub-navigation, and the redirects of the old URLs — test: web/src/shell/t_018_115_paths.test.ts, web/src/cases/t_018_115_app_structure.test.tsx
 - [ ] T-018-116 [US-018-7] (FR-018-92) the image gallery of the published B2 run in the Published results: sheets lazy-loaded, producer and honesty labels, EN and ES — test: web/src/cases/t_018_116_sdg_gallery.test.tsx
+- [ ] T-018-117 [US-018-7] (FR-018-93) tables scroll inside their card — test: web/src/cases/t_018_117_table_scroll.test.ts
 
 ## Phase 9 — Gates, polish and independent review
 - [ ] T-018-088 [US-018-3] (SC-018-01, FR-018-67) parity-report completeness: every engine of §7.1 passes or is shown in T0; invalid report or measurement files fail the build — test: web/src/engines/t_018_088_parity_report.test.ts

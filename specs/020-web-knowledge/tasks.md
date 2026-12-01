@@ -60,3 +60,4 @@ start with the requirement ID followed by " · "; Python tests use `@pytest.mark
 - [ ] T-020-088 [US-020-2] (SC-020-02) all 13 model rows of plan §7 present with criterion and status on the release build — test: web/e2e/t_020_088_criteria_rows.spec.ts
 - [ ] T-020-090 (NFR-020-09) coverage and mutation run on `web/src/charts/**`, `web/src/theory/fn/**`, `web/src/results/verdict*`, `web/src/knowledge/search*`; scores checked against `thresholds.yaml` — test: tests/contract/test_t_020_090_web_quality_scores.py
 - [ ] T-020-091 independent review of the diff against this spec; append tasks for gaps
+- [ ] T-020-114 (FR-020-58) axis tick labels keep the digits that tell ticks apart (UTM northings of the C1 radar maps) — test: web/src/charts/t_020_114_tick_labels.test.ts
