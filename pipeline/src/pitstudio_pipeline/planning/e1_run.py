@@ -13,18 +13,23 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import platform
 import time
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
 import numpy as np
 
 from pitstudio.cases.d1.design_grid import minephys_identity
+from pitstudio.planning.bev import block_values, to_cents
+from pitstudio.planning.outputs import assemble_pit_shells, e1_kpis
 from pitstudio.planning.pushbacks import build_pushbacks
 from pitstudio.planning.shells import LAMBDA_GRID, ShellTable, compute_shells, encode_bitset
 from pitstudio.planning.timing import record_mincut_time, timing_manifest_entries
+from pitstudio_pipeline.paths import resolve_data_root
+from pitstudio_pipeline.planning import e1_schedule
 from pitstudio_pipeline.planning.oreblocks_io import TwinInstance, twin_instance
 
 LABEL = "calibrated synthetic: seeded oreblocks deposit, not validated against a real deposit"
@@ -113,9 +118,16 @@ def run_e1(
     seed: int,
     t_min_t: float,
     section_lambdas: Sequence[float],
+    schedule: Mapping | None = None,
+    road_network: Path | None = None,
     clock: Any = time,
 ) -> dict:
-    """Solve the shells of one deposit and write every output; returns the content of `e1-run.json`."""
+    """Solve the shells of one deposit and write every output; returns the content of `e1-run.json`.
+
+    With `schedule` (periods, capacities, discount rate, solver limits) the HiGHS life-of-mine schedule over the
+    pushbacks is solved, checked and written into the same DC-017-03 document; `road_network` (the A1 pit design
+    network) adds the haul distance per period.
+    """
     out_dir = Path(out_dir)
     (out_dir / "charts").mkdir(parents=True, exist_ok=True)
     inst = twin_instance(archetype, dims, seed)
@@ -160,26 +172,48 @@ def run_e1(
     pushbacks = build_pushbacks(shells, t_min_t=t_min_t)
     final = table.ultimate_pit
 
-    doc = {
-        "schema_version": "1.0",
-        "block_model": {"id": inst.name, "sha256": inst.sha256(), "n_blocks": inst.n_blocks},
-        "licence": {"spdx": "CC-BY-4.0", "licence_class": "own"},
-        "block_set_encoding": "bitset-lsb0-base64",
-        "config": {"lambdas": list(LAMBDA_GRID), "t_min_t": float(t_min_t)},
-        "shells": table.rows,
-        "ultimate_pit": final,
-        "pushbacks": [
-            {
-                "shell": pb["shell"],
-                "blocks": encode_bitset(pb["mask"]),
-                "ore_t": pb["ore_t"],
-                "waste_t": pb["waste_t"],
-                "strip_ratio_incremental": pb["strip_ratio_incremental"],
-                "strip_ratio_cumulative": pb["strip_ratio_cumulative"],
-            }
-            for pb in pushbacks
-        ],
-    }
+    shell_config = {"lambdas": list(LAMBDA_GRID), "t_min_t": float(t_min_t)}
+    doc_pushbacks = [
+        {
+            "shell": pb["shell"],
+            "blocks": encode_bitset(pb["mask"]),
+            "ore_t": pb["ore_t"],
+            "waste_t": pb["waste_t"],
+            "strip_ratio_incremental": pb["strip_ratio_incremental"],
+            "strip_ratio_cumulative": pb["strip_ratio_cumulative"],
+        }
+        for pb in pushbacks
+    ]
+    plan = None
+    haul = road = None
+    config = shell_config
+    if schedule is not None:
+        if road_network is not None:
+            haul, road = e1_schedule.load_road(road_network)
+        config = e1_schedule.schedule_config(shell_config, schedule)
+        plan = e1_schedule.plan_schedule(
+            tonnage=inst.tonnage,
+            grade=inst.grade,
+            block_arcs=inst.arcs,
+            dims=inst.dims,
+            block_size_m=inst.block_size_m,
+            pushback_masks=[pb["mask"] for pb in pushbacks],
+            ore_final=ore_final,
+            value_cents=to_cents(block_values(inst.tonnage, inst.grade, lam=last_lam, **econ_args)),
+            config=config,
+            haul=haul,
+            clock=clock,
+        )
+    doc = assemble_pit_shells(
+        block_model={"id": inst.name, "sha256": inst.sha256(), "n_blocks": inst.n_blocks},
+        licence={"spdx": "CC-BY-4.0", "licence_class": "own"},
+        config=config,
+        shells=table.rows,
+        ultimate_pit=final,
+        pushbacks=doc_pushbacks,
+        units=plan["units"].units if plan else None,
+        schedule=plan["schedule"].as_document() if plan else None,
+    )
     (out_dir / "e1-shells.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8", newline="\n")
 
     rows = table.rows
@@ -318,6 +352,13 @@ def run_e1(
             section=_section(inst, {lam: table.masks[LAMBDA_GRID.index(lam)] for lam in section_lambdas}),
         ),
     ]
+    if plan is not None:
+        charts += e1_schedule.schedule_charts(
+            lambda cid, ctype, title, method, serves, **body: _chart(inst, cid, ctype, title, method, serves, **body),
+            plan["detail"],
+            plan["schedule"],
+            config,
+        )
     for chart in charts:
         (out_dir / "charts" / f"{chart['id']}.json").write_text(
             json.dumps(chart, indent=1) + "\n", encoding="utf-8", newline="\n"
@@ -353,12 +394,48 @@ def run_e1(
             "agrees": abs(ours - stamped) <= tol,
             "mask_differences": int(np.count_nonzero(table.masks[-1] != inst.stamped_pit_mask)),
         },
-        "scheduler": {"status": "not-run", "reason": "the scheduler is outside this run (units and schedule absent)"},
+        "scheduler": _scheduler_summary(plan, config, road, doc),
         "pushbacks": len(pushbacks),
         "charts": [c["id"] for c in charts],
     }
     (out_dir / "e1-run.json").write_text(json.dumps(summary, indent=1) + "\n", encoding="utf-8", newline="\n")
     return summary
+
+
+def _scheduler_summary(plan: dict | None, config: Mapping, road: dict | None, doc: Mapping) -> dict:
+    if plan is None:
+        return {"status": "not-run", "reason": "no schedule configuration in the recipe (units and schedule absent)"}
+    sched = plan["schedule"]
+    return {
+        "status": sched.status,
+        "label": e1_schedule.SCHEDULE_LABEL,
+        "solver": sched.solver,
+        "gap": sched.gap,
+        "binaries": sched.binaries,
+        "units": len(plan["units"].units),
+        "unit_arcs": len(plan["units"].arcs),
+        "time_limit_s": sched.time_limit_s,
+        "wall_s": round(plan["wall_s"], 3),
+        "npv_usd": sched.npv_usd,
+        "config": {k: v for k, v in config.items() if k not in ("lambdas", "t_min_t")},
+        "checker": e1_schedule.check_summary(plan["check"]),
+        "unit_arcs_added_for_block_precedence": plan["unit_arcs_added_for_block_precedence"],
+        "block_precedence_pairs_not_implied_by_the_spec_rule": plan[
+            "block_precedence_pairs_not_implied_by_the_spec_rule"
+        ],
+        "kpis": e1_kpis(doc),
+        "periods": plan["detail"],
+        "road_network": road if road is not None else {"status": "not-run", "reason": "no road network in the recipe"},
+        "haul_label": e1_schedule.HAUL_LABEL if road is not None else None,
+    }
+
+
+def _road_path(params: Mapping, data_root: Path | None) -> Path | None:
+    rel = params.get("road_network")
+    if rel is None:
+        return None
+    root = resolve_data_root(data_root, dict(os.environ))
+    return root / rel
 
 
 def main(argv: Sequence[str] | None = None) -> int:
@@ -367,6 +444,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument("recipe", type=Path, help="a recipe YAML: the params of its first stage are the run parameters")
     p.add_argument("out_dir", type=Path)
+    p.add_argument(
+        "--data-root", type=Path, default=None, help="the data root that holds the road network named in the recipe"
+    )
     a = p.parse_args(argv)
     params = yaml.safe_load(a.recipe.read_text(encoding="utf-8"))["stages"][0]["params"]
     summary = run_e1(
@@ -376,8 +456,13 @@ def main(argv: Sequence[str] | None = None) -> int:
         seed=int(params["seed"]),
         t_min_t=float(params["t_min_t"]),
         section_lambdas=params["section_lambdas"],
+        schedule=params.get("schedule"),
+        road_network=_road_path(params, a.data_root),
     )
     print(json.dumps({k: summary[k] for k in ("oracle", "pushbacks")}, indent=1))
+    if params.get("schedule"):
+        sch = summary["scheduler"]
+        print(json.dumps({k: sch[k] for k in ("status", "gap", "binaries", "wall_s", "npv_usd", "checker")}, indent=1))
     return 0
 
 

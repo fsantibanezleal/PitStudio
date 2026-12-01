@@ -1,7 +1,9 @@
-# Case E1: pit shells and pushbacks (spec 017, US-017-2). This recipe holds the CPU stage that is written: the exact minimum-cut
-# ultimate pit at the 40 revenue factors of FR-017-16 on a seeded `oreblocks` deposit (synthetic), the pushback rule of
-# FR-017-17 and the chart-series files of the page. The HiGHS scheduler (FR-017-18..22), the MineLib check (FR-017-23) and the
-# Composer captures (FR-017-29) are later stages and are not part of this recipe yet.
+# Case E1: pit shells, pushbacks and the life-of-mine schedule (spec 017, US-017-2 and US-017-3). This recipe holds the CPU
+# stage that is written: the exact minimum-cut ultimate pit at the 40 revenue factors of FR-017-16 on a seeded `oreblocks`
+# deposit (synthetic), the pushback rule of FR-017-17, the HiGHS time-indexed schedule over the bench-phase units of the
+# pushbacks (FR-017-18..22) with its independent check, the in-pit haul distance per period on the road of the A1 pit design,
+# and the chart-series files of the page. The capacities and the discount rate are declared scenario assumptions (below), not
+# the figures of a study. The MineLib check (FR-017-23) and the Composer captures (FR-017-29) are later stages.
 id: e1-shells
 case: E1
 seed: 3
@@ -19,6 +21,14 @@ stages:
       seed: 3
       t_min_t: 5000000.0   # T_min of FR-017-17: one declared period of processing capacity, in tonnes
       section_lambdas: [0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+      road_network: processed/scene/a1-bingham-v3/st20_pit_design/design/road-network.geojson   # under the data root; its digest is in e1-run.json
+      schedule:   # scenario assumptions: one number applies to every period
+        periods: 20
+        mining_capacity_t: 8.0e6        # total material per period
+        processing_capacity_t: 5.0e6    # ore per period, the same figure as T_min above
+        discount_rate: 0.10             # per period
+        time_limit_s: 600.0
+        mip_rel_gap: 1.0e-4
     resources: {gpu: none, disk_gib_est: 0.1, cpu: 1}
     determinism: bitwise
     timeout_s: 1800
@@ -29,3 +39,11 @@ stages:
       - {path: charts/e1-shell-table.json, schema: contract-chart-series, publish: true}
       - {path: charts/e1-pushbacks.json, schema: contract-chart-series, publish: true}
       - {path: charts/e1-sections.json, schema: contract-chart-series, publish: true}
+      - {path: charts/e1-schedule-npv.json, schema: contract-chart-series, publish: true}
+      - {path: charts/e1-schedule-cash-flow.json, schema: contract-chart-series, publish: true}
+      - {path: charts/e1-schedule-tonnage.json, schema: contract-chart-series, publish: true}
+      - {path: charts/e1-schedule-grade.json, schema: contract-chart-series, publish: true}
+      - {path: charts/e1-schedule-pushbacks.json, schema: contract-chart-series, publish: true}
+      - {path: charts/e1-schedule-haul-distance.json, schema: contract-chart-series, publish: true}
+      - {path: charts/e1-schedule-lift.json, schema: contract-chart-series, publish: true}
+      - {path: charts/e1-schedule-table.json, schema: contract-chart-series, publish: true}
