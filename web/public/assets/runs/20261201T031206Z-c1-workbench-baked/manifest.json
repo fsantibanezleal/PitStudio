@@ -1,0 +1,146 @@
+{
+ "kind": "run",
+ "schema_version": "1.0",
+ "run_id": "20261201T031206Z-c1-workbench-baked",
+ "recipe": {
+  "id": "c1-slope",
+  "path": "cases/c1.yaml",
+  "sha256": "09a1cc712808f5fadf56402eefb70a9572434b0796a5b514dba4cf3d620df599"
+ },
+ "git_sha": "98242c59a93d73450a88f45f2009e26f206956e6",
+ "git_dirty": false,
+ "runner_version": "0.1.0",
+ "created": "2026-12-01T03:12:06Z",
+ "profile": "imported",
+ "seed": 20261007,
+ "published": true,
+ "launcher": "uv",
+ "gpu": null,
+ "stages": [
+  {
+   "key": {
+    "id": "s20_feature_extraction"
+   },
+   "tool": "pitstudio",
+   "env": {
+    "name": "external",
+    "python": null,
+    "lock_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "versions": {}
+   },
+   "cache_key": "7ec273ec7501154fa36c0d3c71763ac3b39c9f152620ec278ebb63049b6cd0a5",
+   "cache": "miss",
+   "status": "succeeded",
+   "exit_code": 0,
+   "error_class": null,
+   "attempts": [
+    {
+     "n": 1,
+     "error_class": null,
+     "duration_s": 0.0
+    }
+   ],
+   "params": {},
+   "seed": 20261007,
+   "determinism": {
+    "class": "none",
+    "rerun_check": "not-applicable"
+   },
+   "performance": "public",
+   "wall_s": 0.0,
+   "telemetry": null,
+   "thermal_flag": false,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "charts/c1-workbench-baked-pof.json",
+     "sha256": "0edb32a1c75c356398aa5f55d5fcb756ab567b256c7989c35a48f49190684041",
+     "bytes": 3332
+    },
+    {
+     "name": "baked-pof.json",
+     "sha256": "8ae86a4f4f53dd2d2634d7eec7ffb8d0f5936d3ab6ded3ad1a12b558dff2b659",
+     "bytes": 425
+    },
+    {
+     "name": "results-summary.json",
+     "sha256": "4a927f374053f0d5b2b31c14c9da063a1e6ac87764da4611cb916ddd1882b1a1",
+     "bytes": 575
+    }
+   ]
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "c1-workbench-baked-pof",
+   "run_id": "20261201T031206Z-c1-workbench-baked",
+   "git_sha": "98242c59a93d73450a88f45f2009e26f206956e6",
+   "path": "assets/20261201T031206Z-c1-workbench-baked/charts/c1-workbench-baked-pof.json",
+   "bytes": 3332,
+   "sha256": "0edb32a1c75c356398aa5f55d5fcb756ab567b256c7989c35a48f49190684041",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s20_feature_extraction"
+    }
+   },
+   "inputs": [
+    {
+     "id": "usgs-3dep-bingham",
+     "kind": "source",
+     "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+    },
+    {
+     "id": "usgs-3dep-bingham-window",
+     "kind": "source",
+     "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "C1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "c1-workbench-baked-results",
+   "run_id": "20261201T031206Z-c1-workbench-baked",
+   "git_sha": "98242c59a93d73450a88f45f2009e26f206956e6",
+   "path": "assets/20261201T031206Z-c1-workbench-baked/results-summary.json",
+   "bytes": 575,
+   "sha256": "4a927f374053f0d5b2b31c14c9da063a1e6ac87764da4611cb916ddd1882b1a1",
+   "kind": "table",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s20_feature_extraction"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "C1"
+   ],
+   "media_type": "application/json"
+  }
+ ],
+ "notes": [
+  "produced on the CPU, on this machine, with pitstudio, outside the runner",
+  "job c1-workbench-baked",
+  "no GPU time and no timing are recorded",
+  "illustrative strength inputs, UNVERIFIED; 3DEP 2018 DEM section; educational, not design software",
+  "producer paths: pipeline/src/pitstudio_pipeline/slope, src/pitstudio/slope, studio/recipes/cases/c1.yaml; git sha 98242c59a93d73450a88f45f2009e26f206956e6; unmodified",
+  "git_sha is the checkout that imported the run, not the code that produced it; launcher uv is recorded for the contract, the stages were not launched by the runner",
+  "Produced on the CPU by pitstudio_pipeline.slope.c1_workbench_baked (not by the GPU queue); no GPU time is used.",
+  "The section documents are the ones of the parity fixture of the workbench engine; the strength spread is illustrative."
+ ]
+}

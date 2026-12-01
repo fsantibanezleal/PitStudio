@@ -113,6 +113,11 @@
    "run_id": "20261201T025350Z-c1-radar-los",
    "manifest": "20261201T025350Z-c1-radar-los/manifest.json",
    "sha256": "3b11b57ba6e9d20d9b59ad94400b862446dc7996a59fed95f73220cd8467ca34"
+  },
+  {
+   "run_id": "20261201T031206Z-c1-workbench-baked",
+   "manifest": "20261201T031206Z-c1-workbench-baked/manifest.json",
+   "sha256": "2e96adddc2825b53fa509b86650c3b999c08d54fc4bed0e25b8f3716120995d7"
   }
  ],
  "artefacts": [
@@ -7033,6 +7038,67 @@
     "tool": "pitstudio",
     "stage": {
      "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "C1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "c1-workbench-baked-pof",
+   "run_id": "20261201T031206Z-c1-workbench-baked",
+   "git_sha": "98242c59a93d73450a88f45f2009e26f206956e6",
+   "path": "assets/20261201T031206Z-c1-workbench-baked/charts/c1-workbench-baked-pof.json",
+   "bytes": 3332,
+   "sha256": "0edb32a1c75c356398aa5f55d5fcb756ab567b256c7989c35a48f49190684041",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s20_feature_extraction"
+    }
+   },
+   "inputs": [
+    {
+     "id": "usgs-3dep-bingham",
+     "kind": "source",
+     "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+    },
+    {
+     "id": "usgs-3dep-bingham-window",
+     "kind": "source",
+     "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "C1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "c1-workbench-baked-results",
+   "run_id": "20261201T031206Z-c1-workbench-baked",
+   "git_sha": "98242c59a93d73450a88f45f2009e26f206956e6",
+   "path": "assets/20261201T031206Z-c1-workbench-baked/results-summary.json",
+   "bytes": 575,
+   "sha256": "4a927f374053f0d5b2b31c14c9da063a1e6ac87764da4611cb916ddd1882b1a1",
+   "kind": "table",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s20_feature_extraction"
     }
    },
    "inputs": [],
