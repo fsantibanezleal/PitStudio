@@ -5,6 +5,7 @@ import { FnoScene } from "~/surrogates/FnoScene";
 import { GnsScene } from "~/surrogates/GnsScene";
 import { useChain } from "~/tier/probe";
 import { Attribution } from "./BuiltWithView";
+import { C1GeotechPanel } from "./c1/Workbench";
 import styles from "./cases.module.css";
 import { EnginePanel, type EngineState, type PanelTier } from "./EnginePanel";
 import { PublishedKpiTable } from "./PublishedKpiTable";
@@ -48,6 +49,8 @@ export function SimulateTab({ caseId, registry }: { caseId: string; registry: Ca
     <>
       {entry.engines.map((engine) => {
         const tier: PanelTier = chain ? chain.tierOf(engine) : "t0";
+        // C1: the first live engine of the Simulate tab, the section workbench (spec 010), only after its own parity report passes
+        if (caseId === "C1" && engine === "geotech") return <C1GeotechPanel key={engine} tier={tier} />;
         const decision = engineMode(engine, tier, report);
         // No engine of this build computes in the browser yet: every panel shows its precomputed lane.
         const state: EngineState = "replay";

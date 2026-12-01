@@ -239,5 +239,83 @@
     "failed": "Evaluación fallida: no es un modelo que funcione.",
     "partial": "Procedencia parcial: las notas de la corrida dicen qué falta.",
     "run": "Abrir el registro de la corrida"
+  },
+  "c1wb": {
+    "title": "Sección del talud",
+    "intro": "Edite la sección del muro y lea el factor de seguridad y la probabilidad de falla mientras la cambia. Los insumos de resistencia son ilustrativos y SIN VERIFICAR: no hay datos de macizo rocoso de la mina.",
+    "section": "Sección del muro",
+    "sectionOption": "Sección {{k}}",
+    "model": "Modelo de resistencia",
+    "modelMc": "Mohr-Coulomb (c′ y φ′ editables)",
+    "modelHb": "Hoek-Brown (insumos de la corrida publicada)",
+    "label": {
+      "cohesion": "Cohesión c′ (kPa)",
+      "friction": "Ángulo de fricción φ′ (°)",
+      "unit-weight": "Peso unitario γ (kN/m³)",
+      "ru": "Razón de presión de poros r_u",
+      "slices": "Dovelas n_s",
+      "samples": "Muestras N",
+      "gsi": "GSI",
+      "mi": "Constante de roca intacta m_i",
+      "sci": "Resistencia intacta σci (MPa)",
+      "d": "Perturbación D"
+    },
+    "range": "Rango válido {{range}} {{unit}}. Se mantuvo la última sección válida.",
+    "disclaimer": "Educativo, no es software de diseño",
+    "fosBishop": "Factor de seguridad (Bishop)",
+    "fosSpencer": "Factor de seguridad (Spencer)",
+    "noSurface": "sin superficie de falla válida",
+    "circle": "Círculo crítico: centro ({{x}} m, {{z}} m), radio {{r}} m; {{rejected}} de {{total}} círculos rechazados.",
+    "theta": "Ángulo entre dovelas de Spencer {{theta}}°.",
+    "pofLabel": "PoF sobre las 64 superficies más críticas del caso medio",
+    "pofLive": "Probabilidad de falla (en vivo)",
+    "pofBaked": "Probabilidad de falla (precalculada, K = 1,024)",
+    "pofBakedNone": "no calculada para estos insumos",
+    "pofBakedNote": "Precalculada: N = {{n}}, K = {{k}}, {{slices}} dovelas, sin Spencer; existe solo para los insumos de la corrida publicada.",
+    "pofDiff": "En vivo menos precalculada",
+    "pofDiffUnit": "puntos porcentuales",
+    "pofInterval": "Intervalo de Wilson al 95 %",
+    "pofSettings": "N = {{n}} muestras, K = 64 superficies candidatas, semilla {{seed}}. La dispersión de los insumos de resistencia es ilustrativa, SIN VERIFICAR.",
+    "run": "Calcular PoF",
+    "running": "calculando: {{done}} de {{total}} muestras",
+    "stale": "Los insumos cambiaron después de esta PoF: pulse Calcular PoF.",
+    "pofHint": "Se calcula en el navegador; el modelo Hoek-Brown es más lento (minutos con N = 2,000), por eso se calcula a pedido.",
+    "acceptance": "Niveles de aceptación",
+    "acceptanceNote": "Insumos configurables, vacíos hasta que los ingrese. El nivel de aceptación de una mina lo decide su dueño; aquí ninguno se afirma como un hecho.",
+    "unverified": "SIN VERIFICAR",
+    "configurable": "configurable",
+    "acc": {
+      "bench": "banco",
+      "inter-ramp": "inter-rampa",
+      "overall": "global"
+    },
+    "accName": {
+      "fos": "Aceptación FS ({{scale}})",
+      "pof": "Aceptación PoF ({{scale}})"
+    },
+    "accRange": {
+      "fos": "Rango válido (0, 10].",
+      "pof": "Rango válido [0, 100] %."
+    },
+    "lane": "Carril en vivo",
+    "laneLive": "EN VIVO",
+    "lanePre": "PRECALCULADO",
+    "laneMeasured": "medido aquí: mediana de la solución de sección {{solve}} ms (umbral 50 ms), mediana de PoF {{pof}} s (umbral 1 s)",
+    "laneWaiting": "midiendo",
+    "parity": "Paridad confirmada contra la referencia de equilibrio límite en Python en las tres secciones publicadas (motor {{version}}, error máximo {{ratio}} de la tolerancia).",
+    "unavailable": "Los gráficos de sección de la corrida publicada no están disponibles, así que aquí no se calcula nada.",
+    "figure": "Sección {{k}}: terreno, cara analizada y superficie de falla crítica",
+    "axisX": "Distancia a lo largo de la sección (m)",
+    "axisZ": "Elevación (m)",
+    "error": "El solucionador rechazó esta sección: {{message}}",
+    "loading": "cargando las secciones publicadas",
+    "resultAbove": {
+      "fos": "el FS está en este nivel o sobre él",
+      "pof": "la PoF está en este nivel o sobre él"
+    },
+    "resultBelow": {
+      "fos": "el FS está bajo este nivel",
+      "pof": "la PoF está bajo este nivel"
+    }
   }
 }

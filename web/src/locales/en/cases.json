@@ -239,5 +239,83 @@
     "failed": "Failed evaluation: not a working model.",
     "partial": "Partial provenance: the run notes name what is missing.",
     "run": "Open the run record"
+  },
+  "c1wb": {
+    "title": "Slope section",
+    "intro": "Edit the wall section and read the factor of safety and the probability of failure as you change it. The strength inputs are illustrative and UNVERIFIED: no rock-mass data of the pit is sourced.",
+    "section": "Wall section",
+    "sectionOption": "Section {{k}}",
+    "model": "Strength model",
+    "modelMc": "Mohr-Coulomb (editable c′ and φ′)",
+    "modelHb": "Hoek-Brown (inputs of the published run)",
+    "label": {
+      "cohesion": "Cohesion c′ (kPa)",
+      "friction": "Friction angle φ′ (°)",
+      "unit-weight": "Unit weight γ (kN/m³)",
+      "ru": "Pore-pressure ratio r_u",
+      "slices": "Slices n_s",
+      "samples": "Samples N",
+      "gsi": "GSI",
+      "mi": "Intact rock constant m_i",
+      "sci": "Intact strength σci (MPa)",
+      "d": "Disturbance D"
+    },
+    "range": "Valid range {{range}} {{unit}}. The last valid section was kept.",
+    "disclaimer": "Educational, not design software",
+    "fosBishop": "Factor of safety (Bishop)",
+    "fosSpencer": "Factor of safety (Spencer)",
+    "noSurface": "no valid slip surface",
+    "circle": "Critical circle: centre ({{x}} m, {{z}} m), radius {{r}} m; {{rejected}} of {{total}} circles rejected.",
+    "theta": "Spencer interslice angle {{theta}}°.",
+    "pofLabel": "PoF over the 64 most critical surfaces of the mean case",
+    "pofLive": "Probability of failure (live)",
+    "pofBaked": "Probability of failure (baked, K = 1,024)",
+    "pofBakedNone": "not run for these inputs",
+    "pofBakedNote": "Baked: N = {{n}}, K = {{k}}, {{slices}} slices, Spencer not used; it exists only for the inputs of the published run.",
+    "pofDiff": "Live minus baked",
+    "pofDiffUnit": "percentage points",
+    "pofInterval": "Wilson 95 % interval",
+    "pofSettings": "N = {{n}} samples, K = 64 candidate surfaces, seed {{seed}}. The spread of the strength inputs is illustrative, UNVERIFIED.",
+    "run": "Run PoF",
+    "running": "running: {{done}} of {{total}} samples",
+    "stale": "The inputs changed after this PoF: press Run PoF.",
+    "pofHint": "Computed in the browser; the Hoek-Brown model is slower (minutes at N = 2,000), so it is run on request.",
+    "acceptance": "Acceptance levels",
+    "acceptanceNote": "Configurable inputs, empty until you enter them. The acceptance level of a pit is the owner's decision; none is stated here as a fact.",
+    "unverified": "UNVERIFIED",
+    "configurable": "configurable",
+    "acc": {
+      "bench": "bench",
+      "inter-ramp": "inter-ramp",
+      "overall": "overall"
+    },
+    "accName": {
+      "fos": "Acceptance FoS ({{scale}})",
+      "pof": "Acceptance PoF ({{scale}})"
+    },
+    "accRange": {
+      "fos": "Valid range (0, 10].",
+      "pof": "Valid range [0, 100] %."
+    },
+    "lane": "Live lane",
+    "laneLive": "LIVE",
+    "lanePre": "PRECOMPUTE",
+    "laneMeasured": "measured here: section solve median {{solve}} ms (gate 50 ms), PoF median {{pof}} s (gate 1 s)",
+    "laneWaiting": "measuring",
+    "parity": "Parity confirmed against the Python limit-equilibrium reference on the three published sections (engine {{version}}, largest error {{ratio}} of the tolerance).",
+    "unavailable": "The section charts of the published run are not available, so nothing is computed here.",
+    "figure": "Section {{k}}: ground, analysed face and critical slip surface",
+    "axisX": "Distance along the section (m)",
+    "axisZ": "Elevation (m)",
+    "error": "The solver refused this section: {{message}}",
+    "loading": "loading the published sections",
+    "resultAbove": {
+      "fos": "FoS is at or above this level",
+      "pof": "PoF is at or above this level"
+    },
+    "resultBelow": {
+      "fos": "FoS is below this level",
+      "pof": "PoF is below this level"
+    }
   }
 }
