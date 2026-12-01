@@ -1,0 +1,231 @@
+{
+ "schema_version": "1.0",
+ "kind": "chart-series",
+ "id": "e1-schedule-cash-flow",
+ "case": "E1",
+ "chart_type": "bar",
+ "status": "ok",
+ "title": {
+  "en": "Cash flow per period",
+  "es": "Flujo de caja por per\u00edodo"
+ },
+ "producer": {
+  "tool": "pitstudio",
+  "method": "HiGHS time-indexed MILP over the bench-phase units of the pushbacks",
+  "version": "minephys-cabb880-oreblocks-0.5.2",
+  "label": "calibrated synthetic: seeded oreblocks deposit, not validated against a real deposit"
+ },
+ "serves": [
+  "FR-018-16",
+  "FR-017-18"
+ ],
+ "y_axis": {
+  "label": {
+   "en": "Cash flow",
+   "es": "Flujo de caja"
+  },
+  "unit": "MUSD"
+ },
+ "categories": [
+  {
+   "id": "period-1",
+   "label": {
+    "en": "Period 1",
+    "es": "Per\u00edodo 1"
+   }
+  },
+  {
+   "id": "period-2",
+   "label": {
+    "en": "Period 2",
+    "es": "Per\u00edodo 2"
+   }
+  },
+  {
+   "id": "period-3",
+   "label": {
+    "en": "Period 3",
+    "es": "Per\u00edodo 3"
+   }
+  },
+  {
+   "id": "period-4",
+   "label": {
+    "en": "Period 4",
+    "es": "Per\u00edodo 4"
+   }
+  },
+  {
+   "id": "period-5",
+   "label": {
+    "en": "Period 5",
+    "es": "Per\u00edodo 5"
+   }
+  },
+  {
+   "id": "period-6",
+   "label": {
+    "en": "Period 6",
+    "es": "Per\u00edodo 6"
+   }
+  },
+  {
+   "id": "period-7",
+   "label": {
+    "en": "Period 7",
+    "es": "Per\u00edodo 7"
+   }
+  },
+  {
+   "id": "period-8",
+   "label": {
+    "en": "Period 8",
+    "es": "Per\u00edodo 8"
+   }
+  },
+  {
+   "id": "period-9",
+   "label": {
+    "en": "Period 9",
+    "es": "Per\u00edodo 9"
+   }
+  },
+  {
+   "id": "period-10",
+   "label": {
+    "en": "Period 10",
+    "es": "Per\u00edodo 10"
+   }
+  },
+  {
+   "id": "period-11",
+   "label": {
+    "en": "Period 11",
+    "es": "Per\u00edodo 11"
+   }
+  },
+  {
+   "id": "period-12",
+   "label": {
+    "en": "Period 12",
+    "es": "Per\u00edodo 12"
+   }
+  },
+  {
+   "id": "period-13",
+   "label": {
+    "en": "Period 13",
+    "es": "Per\u00edodo 13"
+   }
+  },
+  {
+   "id": "period-14",
+   "label": {
+    "en": "Period 14",
+    "es": "Per\u00edodo 14"
+   }
+  },
+  {
+   "id": "period-15",
+   "label": {
+    "en": "Period 15",
+    "es": "Per\u00edodo 15"
+   }
+  },
+  {
+   "id": "period-16",
+   "label": {
+    "en": "Period 16",
+    "es": "Per\u00edodo 16"
+   }
+  },
+  {
+   "id": "period-17",
+   "label": {
+    "en": "Period 17",
+    "es": "Per\u00edodo 17"
+   }
+  },
+  {
+   "id": "period-18",
+   "label": {
+    "en": "Period 18",
+    "es": "Per\u00edodo 18"
+   }
+  },
+  {
+   "id": "period-19",
+   "label": {
+    "en": "Period 19",
+    "es": "Per\u00edodo 19"
+   }
+  },
+  {
+   "id": "period-20",
+   "label": {
+    "en": "Period 20",
+    "es": "Per\u00edodo 20"
+   }
+  }
+ ],
+ "series": [
+  {
+   "id": "cash-flow",
+   "label": {
+    "en": "Undiscounted",
+    "es": "Sin descontar"
+   },
+   "y": [
+    -1.5766415,
+    25.67924095,
+    65.29409399000001,
+    114.02101325,
+    159.39181903,
+    215.58050251,
+    269.47909039,
+    308.58243357,
+    500.78503994,
+    536.42917676,
+    526.24052509,
+    499.31631830000003,
+    344.41292028000004,
+    284.45363626,
+    265.07014046,
+    214.00534615,
+    143.70505465,
+    111.31473218000001,
+    59.41920255,
+    43.783111479999995
+   ]
+  },
+  {
+   "id": "discounted-cash-flow",
+   "label": {
+    "en": "Discounted",
+    "es": "Descontado"
+   },
+   "y": [
+    -1.4333104545454542,
+    21.22251318181818,
+    49.05641922614574,
+    77.87788624410899,
+    98.96977915691299,
+    121.68957349478787,
+    138.28538292705485,
+    143.9559826634847,
+    212.38174275512355,
+    206.81666935402592,
+    184.44409370392952,
+    159.09756679605366,
+    99.76415492620748,
+    74.90553282827115,
+    63.455684151291386,
+    46.57379853709608,
+    28.431278956505054,
+    20.020933028963,
+    9.71551442546678,
+    6.508080536572725
+   ]
+  }
+ ]
+}

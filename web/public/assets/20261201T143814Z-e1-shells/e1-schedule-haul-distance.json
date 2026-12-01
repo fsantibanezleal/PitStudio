@@ -1,0 +1,94 @@
+{
+ "schema_version": "1.0",
+ "kind": "chart-series",
+ "id": "e1-schedule-haul-distance",
+ "case": "E1",
+ "chart_type": "line",
+ "status": "ok",
+ "title": {
+  "en": "In-pit haul distance per period",
+  "es": "Distancia de acarreo en el pit por per\u00edodo"
+ },
+ "producer": {
+  "tool": "pitstudio",
+  "method": "shortest road distance to the exit on the A1 pit-design network, bench depth matched",
+  "version": "minephys-cabb880-oreblocks-0.5.2",
+  "label": "calibrated synthetic: seeded oreblocks deposit, not validated against a real deposit"
+ },
+ "serves": [
+  "FR-018-16",
+  "FR-017-21"
+ ],
+ "x_axis": {
+  "label": {
+   "en": "Period",
+   "es": "Per\u00edodo"
+  },
+  "unit": "1"
+ },
+ "y_axis": {
+  "label": {
+   "en": "One-way distance to the pit exit",
+   "es": "Distancia de ida a la salida"
+  },
+  "unit": "km"
+ },
+ "series": [
+  {
+   "id": "haul-distance",
+   "label": {
+    "en": "Tonnage-weighted mean",
+    "es": "Media ponderada por tonelaje"
+   },
+   "x": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0,
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0,
+    16.0,
+    17.0,
+    18.0,
+    19.0,
+    20.0
+   ],
+   "y": [
+    0.06269968204481323,
+    0.18809904613459494,
+    0.31349841029927883,
+    0.4388977707953905,
+    0.3839474857781106,
+    0.5936129444956103,
+    0.7249921626799541,
+    0.8538761289234286,
+    1.0976282891045657,
+    1.4281270769108019,
+    1.7449759985708453,
+    1.5218922590239934,
+    1.5471332306179375,
+    1.493899010418944,
+    1.6521869444873936,
+    1.5657742273971786,
+    1.6894724602713576,
+    1.8189515493509012,
+    1.8865490165637047,
+    2.259720491187119
+   ],
+   "n": 20
+  }
+ ],
+ "caption": {
+  "en": "Road distance to the pit exit of the A1 pit design at each bench depth: a design distance for a synthetic pit placed on the Bingham road, not a simulation.",
+  "es": "Distancia por camino a la salida del pit del dise\u00f1o A1 a la profundidad de cada banco: distancia de dise\u00f1o de un pit sint\u00e9tico puesto en el camino de Bingham, no una simulaci\u00f3n."
+ }
+}

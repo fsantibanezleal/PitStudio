@@ -1,0 +1,409 @@
+{
+ "schema_version": "1.0",
+ "kind": "chart-series",
+ "id": "e1-schedule-pushbacks",
+ "case": "E1",
+ "chart_type": "bar",
+ "status": "ok",
+ "title": {
+  "en": "Pushback sequence",
+  "es": "Secuencia de pushbacks"
+ },
+ "producer": {
+  "tool": "pitstudio",
+  "method": "HiGHS time-indexed MILP over the bench-phase units of the pushbacks",
+  "version": "minephys-cabb880-oreblocks-0.5.2",
+  "label": "calibrated synthetic: seeded oreblocks deposit, not validated against a real deposit"
+ },
+ "serves": [
+  "FR-018-16",
+  "FR-017-18"
+ ],
+ "y_axis": {
+  "label": {
+   "en": "Mined tonnage",
+   "es": "Tonelaje extra\u00eddo"
+  },
+  "unit": "Mt"
+ },
+ "categories": [
+  {
+   "id": "period-1",
+   "label": {
+    "en": "Period 1",
+    "es": "Per\u00edodo 1"
+   }
+  },
+  {
+   "id": "period-2",
+   "label": {
+    "en": "Period 2",
+    "es": "Per\u00edodo 2"
+   }
+  },
+  {
+   "id": "period-3",
+   "label": {
+    "en": "Period 3",
+    "es": "Per\u00edodo 3"
+   }
+  },
+  {
+   "id": "period-4",
+   "label": {
+    "en": "Period 4",
+    "es": "Per\u00edodo 4"
+   }
+  },
+  {
+   "id": "period-5",
+   "label": {
+    "en": "Period 5",
+    "es": "Per\u00edodo 5"
+   }
+  },
+  {
+   "id": "period-6",
+   "label": {
+    "en": "Period 6",
+    "es": "Per\u00edodo 6"
+   }
+  },
+  {
+   "id": "period-7",
+   "label": {
+    "en": "Period 7",
+    "es": "Per\u00edodo 7"
+   }
+  },
+  {
+   "id": "period-8",
+   "label": {
+    "en": "Period 8",
+    "es": "Per\u00edodo 8"
+   }
+  },
+  {
+   "id": "period-9",
+   "label": {
+    "en": "Period 9",
+    "es": "Per\u00edodo 9"
+   }
+  },
+  {
+   "id": "period-10",
+   "label": {
+    "en": "Period 10",
+    "es": "Per\u00edodo 10"
+   }
+  },
+  {
+   "id": "period-11",
+   "label": {
+    "en": "Period 11",
+    "es": "Per\u00edodo 11"
+   }
+  },
+  {
+   "id": "period-12",
+   "label": {
+    "en": "Period 12",
+    "es": "Per\u00edodo 12"
+   }
+  },
+  {
+   "id": "period-13",
+   "label": {
+    "en": "Period 13",
+    "es": "Per\u00edodo 13"
+   }
+  },
+  {
+   "id": "period-14",
+   "label": {
+    "en": "Period 14",
+    "es": "Per\u00edodo 14"
+   }
+  },
+  {
+   "id": "period-15",
+   "label": {
+    "en": "Period 15",
+    "es": "Per\u00edodo 15"
+   }
+  },
+  {
+   "id": "period-16",
+   "label": {
+    "en": "Period 16",
+    "es": "Per\u00edodo 16"
+   }
+  },
+  {
+   "id": "period-17",
+   "label": {
+    "en": "Period 17",
+    "es": "Per\u00edodo 17"
+   }
+  },
+  {
+   "id": "period-18",
+   "label": {
+    "en": "Period 18",
+    "es": "Per\u00edodo 18"
+   }
+  },
+  {
+   "id": "period-19",
+   "label": {
+    "en": "Period 19",
+    "es": "Per\u00edodo 19"
+   }
+  },
+  {
+   "id": "period-20",
+   "label": {
+    "en": "Period 20",
+    "es": "Per\u00edodo 20"
+   }
+  }
+ ],
+ "series": [
+  {
+   "id": "pushback-1",
+   "label": {
+    "en": "Pushback 1",
+    "es": "Pushback 1"
+   },
+   "y": [
+    5.7024,
+    5.2164,
+    4.752,
+    4.3092,
+    3.888,
+    3.4884,
+    3.1104,
+    2.754,
+    4.5252,
+    4.6548,
+    3.8124,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pushback-2",
+   "label": {
+    "en": "Pushback 2",
+    "es": "Pushback 2"
+   },
+   "y": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3.8016,
+    3.6936,
+    1.1016,
+    1.0368,
+    0.0,
+    0.0,
+    0.972,
+    4.9896,
+    1.1664,
+    0.3726,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pushback-3",
+   "label": {
+    "en": "Pushback 3",
+    "es": "Pushback 3"
+   },
+   "y": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.6831,
+    3.5964,
+    0.7911,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3.8394,
+    2.0115,
+    0.432,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pushback-4",
+   "label": {
+    "en": "Pushback 4",
+    "es": "Pushback 4"
+   },
+   "y": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.3328,
+    0.7668,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    2.6352,
+    3.4371,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pushback-5",
+   "label": {
+    "en": "Pushback 5",
+    "es": "Pushback 5"
+   },
+   "y": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.026,
+    2.5191,
+    4.8168,
+    0.7668,
+    0.4725,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pushback-6",
+   "label": {
+    "en": "Pushback 6",
+    "es": "Pushback 6"
+   },
+   "y": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    1.0962,
+    5.076,
+    1.8171,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "id": "pushback-7",
+   "label": {
+    "en": "Pushback 7",
+    "es": "Pushback 7"
+   },
+   "y": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4.3713,
+    2.7162,
+    0.0
+   ]
+  },
+  {
+   "id": "pushback-8",
+   "label": {
+    "en": "Pushback 8",
+    "es": "Pushback 8"
+   },
+   "y": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    3.1617,
+    5.0814
+   ]
+  }
+ ],
+ "caption": {
+  "en": "A pushback is mined only after the unit above it and the same bench of the previous pushback.",
+  "es": "Un pushback se explota solo despu\u00e9s de la unidad superior y del mismo banco del pushback previo."
+ }
+}

@@ -1,0 +1,235 @@
+{
+ "schema_version": "1.0",
+ "kind": "chart-series",
+ "id": "e1-schedule-tonnage",
+ "case": "E1",
+ "chart_type": "bar",
+ "status": "ok",
+ "title": {
+  "en": "Ore and waste mined per period",
+  "es": "Mineral y est\u00e9ril extra\u00eddos por per\u00edodo"
+ },
+ "producer": {
+  "tool": "pitstudio",
+  "method": "HiGHS time-indexed MILP over the bench-phase units of the pushbacks",
+  "version": "minephys-cabb880-oreblocks-0.5.2",
+  "label": "calibrated synthetic: seeded oreblocks deposit, not validated against a real deposit"
+ },
+ "serves": [
+  "FR-018-16",
+  "FR-017-18"
+ ],
+ "y_axis": {
+  "label": {
+   "en": "Mined tonnage",
+   "es": "Tonelaje extra\u00eddo"
+  },
+  "unit": "Mt"
+ },
+ "categories": [
+  {
+   "id": "period-1",
+   "label": {
+    "en": "Period 1",
+    "es": "Per\u00edodo 1"
+   }
+  },
+  {
+   "id": "period-2",
+   "label": {
+    "en": "Period 2",
+    "es": "Per\u00edodo 2"
+   }
+  },
+  {
+   "id": "period-3",
+   "label": {
+    "en": "Period 3",
+    "es": "Per\u00edodo 3"
+   }
+  },
+  {
+   "id": "period-4",
+   "label": {
+    "en": "Period 4",
+    "es": "Per\u00edodo 4"
+   }
+  },
+  {
+   "id": "period-5",
+   "label": {
+    "en": "Period 5",
+    "es": "Per\u00edodo 5"
+   }
+  },
+  {
+   "id": "period-6",
+   "label": {
+    "en": "Period 6",
+    "es": "Per\u00edodo 6"
+   }
+  },
+  {
+   "id": "period-7",
+   "label": {
+    "en": "Period 7",
+    "es": "Per\u00edodo 7"
+   }
+  },
+  {
+   "id": "period-8",
+   "label": {
+    "en": "Period 8",
+    "es": "Per\u00edodo 8"
+   }
+  },
+  {
+   "id": "period-9",
+   "label": {
+    "en": "Period 9",
+    "es": "Per\u00edodo 9"
+   }
+  },
+  {
+   "id": "period-10",
+   "label": {
+    "en": "Period 10",
+    "es": "Per\u00edodo 10"
+   }
+  },
+  {
+   "id": "period-11",
+   "label": {
+    "en": "Period 11",
+    "es": "Per\u00edodo 11"
+   }
+  },
+  {
+   "id": "period-12",
+   "label": {
+    "en": "Period 12",
+    "es": "Per\u00edodo 12"
+   }
+  },
+  {
+   "id": "period-13",
+   "label": {
+    "en": "Period 13",
+    "es": "Per\u00edodo 13"
+   }
+  },
+  {
+   "id": "period-14",
+   "label": {
+    "en": "Period 14",
+    "es": "Per\u00edodo 14"
+   }
+  },
+  {
+   "id": "period-15",
+   "label": {
+    "en": "Period 15",
+    "es": "Per\u00edodo 15"
+   }
+  },
+  {
+   "id": "period-16",
+   "label": {
+    "en": "Period 16",
+    "es": "Per\u00edodo 16"
+   }
+  },
+  {
+   "id": "period-17",
+   "label": {
+    "en": "Period 17",
+    "es": "Per\u00edodo 17"
+   }
+  },
+  {
+   "id": "period-18",
+   "label": {
+    "en": "Period 18",
+    "es": "Per\u00edodo 18"
+   }
+  },
+  {
+   "id": "period-19",
+   "label": {
+    "en": "Period 19",
+    "es": "Per\u00edodo 19"
+   }
+  },
+  {
+   "id": "period-20",
+   "label": {
+    "en": "Period 20",
+    "es": "Per\u00edodo 20"
+   }
+  }
+ ],
+ "series": [
+  {
+   "id": "ore",
+   "label": {
+    "en": "Ore",
+    "es": "Mineral"
+   },
+   "y": [
+    1.8792,
+    2.3247,
+    2.7108,
+    3.1158,
+    4.3011,
+    4.6521,
+    4.8438,
+    4.7655,
+    4.9086,
+    4.6548,
+    4.7844,
+    4.9896,
+    4.9734,
+    4.9842,
+    4.9653,
+    4.9896,
+    4.9626,
+    4.9545,
+    3.9609,
+    4.9329
+   ]
+  },
+  {
+   "id": "waste",
+   "label": {
+    "en": "Waste",
+    "es": "Est\u00e9ril"
+   },
+   "y": [
+    3.8232,
+    2.8917,
+    2.0412,
+    1.1934,
+    3.3885,
+    3.213,
+    2.9646,
+    2.1492,
+    0.3834,
+    0.0,
+    0.0,
+    0.0,
+    0.0324,
+    1.0611,
+    1.4229,
+    0.9234,
+    0.8802,
+    1.7064,
+    1.917,
+    0.1485
+   ]
+  }
+ ],
+ "caption": {
+  "en": "Mining capacity 8 Mt and processing capacity 5 Mt per period.",
+  "es": "Capacidad de mina 8 Mt y de planta 5 Mt por per\u00edodo."
+ }
+}

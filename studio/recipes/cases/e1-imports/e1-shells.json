@@ -5,15 +5,16 @@
  "recipe": "cases/e1.yaml",
  "slug": "e1-shells",
  "seed": 3,
- "label": "calibrated synthetic, not validated against a real deposit: a seeded oreblocks porphyry deposit of 62,500 blocks",
+ "label": "calibrated synthetic, not validated against a real deposit: a seeded oreblocks porphyry deposit of 62,500 blocks; the schedule is a scenario with declared capacities and discount rate, not a forecast",
  "producer_paths": [
   "src/pitstudio/planning",
   "pipeline/src/pitstudio_pipeline/planning",
   "studio/recipes/cases/e1.yaml"
  ],
  "notes": [
-  "Exact minimum-cut shells at 40 revenue factors, the pushback rule, and the oracle comparison with the oreblocks stamped optimum; the scheduler is not part of this run.",
-  "Supersedes the run of 2026-11-24 03:13Z: the producer versions and the run record name the minephys revision the install was built from (cabb880, the pin), not the older 98d5b25; the numbers are identical."
+  "Exact minimum-cut shells at 40 revenue factors, the pushback rule, the oracle comparison with the oreblocks stamped optimum, and the HiGHS life-of-mine schedule over the pushbacks (units, schedule and NPV in e1-shells.json, one DC-017-03 document).",
+  "Supersedes the shells-only run of 2026-12-01 02:15Z: the shells, pushbacks and charts of that run are reproduced unchanged and the schedule charts (NPV, cash flow, tonnage, grade, pushback sequence, in-pit haul distance and lift per period, table) are added.",
+  "The haul distance is a design distance on the road of the A1 pit design (Bingham) with the benches of the synthetic pit placed at the same depth below the rim; it is not a simulation."
  ],
  "stages": [
   {
@@ -32,7 +33,9 @@
      "required_fields": [
       "shells",
       "ultimate_pit",
-      "pushbacks"
+      "pushbacks",
+      "units",
+      "schedule"
      ],
      "licence_class": "own",
      "spdx": "CC-BY-4.0"
@@ -48,7 +51,8 @@
      "required_fields": [
       "oracle",
       "timing",
-      "inputs"
+      "inputs",
+      "scheduler"
      ],
      "licence_class": "own",
      "spdx": "CC-BY-4.0"
@@ -107,9 +111,97 @@
      "media_type": "application/json",
      "licence_class": "own",
      "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-schedule-npv.json",
+     "from": "charts/e1-schedule-npv.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-schedule-npv",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-schedule-cash-flow.json",
+     "from": "charts/e1-schedule-cash-flow.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-schedule-cash-flow",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-schedule-tonnage.json",
+     "from": "charts/e1-schedule-tonnage.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-schedule-tonnage",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-schedule-grade.json",
+     "from": "charts/e1-schedule-grade.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-schedule-grade",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-schedule-pushbacks.json",
+     "from": "charts/e1-schedule-pushbacks.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-schedule-pushbacks",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-schedule-haul-distance.json",
+     "from": "charts/e1-schedule-haul-distance.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-schedule-haul-distance",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-schedule-lift.json",
+     "from": "charts/e1-schedule-lift.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-schedule-lift",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-schedule-table.json",
+     "from": "charts/e1-schedule-table.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-schedule-table",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
     }
    ]
   }
  ],
- "supersedes": "20261124T031351Z-e1-shells"
+ "supersedes": "20261201T021548Z-e1-shells"
 }
