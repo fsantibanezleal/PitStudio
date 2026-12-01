@@ -21,15 +21,23 @@ from typing import Any
 
 import numpy as np
 
+from pitstudio.cases.d1.design_grid import minephys_identity
 from pitstudio.planning.pushbacks import build_pushbacks
 from pitstudio.planning.shells import LAMBDA_GRID, ShellTable, compute_shells, encode_bitset
 from pitstudio.planning.timing import record_mincut_time, timing_manifest_entries
 from pitstudio_pipeline.planning.oreblocks_io import TwinInstance, twin_instance
 
-MINEPHYS_PIN = "98d5b25"  # the `minephys` revision of pyproject.toml; its package version string is 0.0.0
 LABEL = "calibrated synthetic: seeded oreblocks deposit, not validated against a real deposit"
 SERVES = ["FR-018-16", "FR-017-16"]
 MILLION = 1e6
+
+
+def minephys_pin() -> str:
+    """The first 7 characters of the commit the installed `minephys` was built from (the pin of pyproject.toml)."""
+    identity = minephys_identity()
+    if "+g" not in identity:
+        raise RuntimeError(f"the installed minephys {identity!r} records no source commit, no revision to name")
+    return identity.rsplit("+g", 1)[1]
 
 
 def _en_es(en: str, es: str) -> dict:
@@ -40,7 +48,7 @@ def _producer(inst: TwinInstance, method: str) -> dict:
     return {
         "tool": "pitstudio",
         "method": method,
-        "version": f"minephys-{MINEPHYS_PIN}-oreblocks-{inst.version}",
+        "version": f"minephys-{minephys_pin()}-oreblocks-{inst.version}",
         "label": LABEL,
     }
 
@@ -335,7 +343,7 @@ def run_e1(
             "block_model_sha256": inst.sha256(),
             "t_min_t": float(t_min_t),
         },
-        "versions": {"oreblocks": inst.version, "minephys_pin": MINEPHYS_PIN, "python": platform.python_version()},
+        "versions": {"oreblocks": inst.version, "minephys_pin": minephys_pin(), "python": platform.python_version()},
         "timing": timing_manifest_entries(records),
         "oracle": {
             "name": "oreblocks exact solver (stamped optimum)",
