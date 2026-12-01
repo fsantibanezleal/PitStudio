@@ -21,7 +21,7 @@ stages:
       seed: 0
       inputs:
         road_network: processed/scene/a1-bingham-v3/st20_pit_design/design/road-network.geojson
-      scenario: &a1_scenario
+      scenario:
         horizon_s: 28800.0       # one 8 h shift
         warmup_s: 3600.0         # the first hour is discarded
         truck_class: CAT_793F    # the engine catalog class (public specification magnitudes, class-representative)
@@ -69,7 +69,16 @@ stages:
       seed: 20261201
       inputs:
         road_network: processed/scene/a1-bingham-v3/st20_pit_design/design/road-network.geojson
-      scenario: *a1_scenario
+      scenario:
+        horizon_s: 28800.0       # one 8 h shift
+        warmup_s: 3600.0         # the first hour is discarded
+        truck_class: CAT_793F    # the engine catalog class (public specification magnitudes, class-representative)
+        loader_class: SHOVEL_45
+        rolling_resistance_pct: 2.5   # illustrative in-pit value, UNVERIFIED for the site
+        speed_limit_kmh: {ramp: 30.0, bench_road: 40.0}   # illustrative, UNVERIFIED
+        simplify_epsilon_m: 5.0  # Douglas-Peucker tolerance of the road polylines
+        loaders: {n46: 0, n56: 0, n66: 1}   # bench-road ends at -150, -300 and -450 m: declared destination = index into dumps
+        dumps: [n0, n1]          # the crusher at the pit exit, a waste dump on the first junction below the rim
       training_fleets: [8, 12, 16, 20, 24]   # iteration k trains on fleet size k mod 5; the policy accepts 1 to 40 trucks
       first_train_seed: 1000000
       train_seeds: 4096
@@ -103,7 +112,16 @@ stages:
       seed: 20261202
       inputs:
         road_network: processed/scene/a1-bingham-v3/st20_pit_design/design/road-network.geojson
-      scenario: *a1_scenario
+      scenario:
+        horizon_s: 28800.0       # one 8 h shift
+        warmup_s: 3600.0         # the first hour is discarded
+        truck_class: CAT_793F    # the engine catalog class (public specification magnitudes, class-representative)
+        loader_class: SHOVEL_45
+        rolling_resistance_pct: 2.5   # illustrative in-pit value, UNVERIFIED for the site
+        speed_limit_kmh: {ramp: 30.0, bench_road: 40.0}   # illustrative, UNVERIFIED
+        simplify_epsilon_m: 5.0  # Douglas-Peucker tolerance of the road polylines
+        loaders: {n46: 0, n56: 0, n66: 1}   # bench-road ends at -150, -300 and -450 m: declared destination = index into dumps
+        dumps: [n0, n1]          # the crusher at the pit exit, a waste dump on the first junction below the rim
       training_fleets: [8, 12, 16, 20, 24]
       first_train_seed: 1000000
       train_seeds: 4096

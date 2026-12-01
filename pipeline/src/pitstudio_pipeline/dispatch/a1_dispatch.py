@@ -29,6 +29,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import torch
 from scipy import stats
 
@@ -48,7 +49,7 @@ from .seeds import test_seeds as preregistered_seeds
 from .train import TrainConfig, train
 
 bi = chartkit.bi
-TOOL = "minehaulsim+pytorch"
+TOOL = "minehaulsim-pytorch"
 METHOD = "paired comparison of seven dispatchers on the same pre-registered seeds in the reference discrete-event haulage simulation (traffic mode, engine profile)"
 SERVES = ["FR-018-16", "FR-007-29", "SC-007-01", "SC-007-02"]
 NAMES = {
@@ -322,6 +323,7 @@ def evaluate_stage(
     fidelity: Path,
     work: Path,
     workers: int,
+    reuse: bool = False,
 ) -> list[Path]:
     fleets, seeds = params["fleets"], list(params["test_seeds"])
     if seeds != preregistered_seeds(len(seeds)) or len(seeds) < 30:
@@ -353,8 +355,12 @@ def evaluate_stage(
             path = work / f"{d}-{n}.json"
             path.write_text(json.dumps(bd), encoding="utf-8")
             jobs += [(str(path), s, d, n, files) for s in seeds]
-    with ProcessPoolExecutor(max_workers=workers) as pool:
-        rows = list(pool.map(_eval_one, jobs, chunksize=2))
+    cached = out / "dispatch-eval.json"
+    if reuse and cached.exists():  # the rows of an earlier run of this folder: only the tables and charts are rebuilt
+        rows = json.loads(cached.read_text(encoding="utf-8"))["rows"]
+    else:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            rows = list(pool.map(_eval_one, jobs, chunksize=2))
     shutil.rmtree(work, ignore_errors=True)
     pin = load_pin()
     table = assemble_table(
@@ -362,6 +368,21 @@ def evaluate_stage(
         scenarios=[{"fleet_size": n, "bundle_sha256": h} for n, h in sorted(sha.items())], test_seeds=seeds, honesty=honesty_stamp(),
     )  # fmt: skip
     return _outputs(params, table, trains, fidelity, out)
+
+
+def _pair_row(rows: list[dict], n: int, a_id: str, b_id: str) -> list:
+    """A row of the paired table for two dispatchers that are not learned policies: mean difference in t/h and its paired-t 95 % interval."""
+    a = {r["seed"]: r["production_t_per_h"] for r in rows if r["dispatcher"] == a_id and r["fleet_size"] == n}
+    b = {r["seed"]: r["production_t_per_h"] for r in rows if r["dispatcher"] == b_id and r["fleet_size"] == n}
+    common = sorted(set(a) & set(b))
+    d = np.array([a[s] - b[s] for s in common], dtype=np.float64)
+    if len(common) < 30:
+        return [n, NAMES[a_id][0], NAMES[b_id][0], None, None, None, len(common), VERDICT_TEXT["insufficient-evidence"]]
+    half = float(stats.t.ppf(0.975, len(d) - 1)) * float(d.std(ddof=1)) / math.sqrt(len(d))
+    lo, hi = float(d.mean()) - half, float(d.mean()) + half
+    verdict = "learned-better" if lo > 0 else "baseline-better" if hi < 0 else "no-significant-difference"
+    text = VERDICT_TEXT[verdict] if a_id != b_id else ""
+    return [n, NAMES[a_id][0], NAMES[b_id][0], sig(float(d.mean()), 5), sig(lo, 5), sig(hi, 5), len(d), text]
 
 
 def _agg(rows: list[dict], key: str, d: str, n: int) -> dict:
@@ -432,7 +453,7 @@ def _outputs(params: dict, table: dict, trains: dict[str, Path], fidelity: Path,
     )
     cols = [
         {"id": "fleet", "label": bi("Trucks", "Camiones"), "type": "number", "unit": "1"},
-        {"id": "learned", "label": bi("Learned policy", "Politica aprendida"), "type": "text"},
+        {"id": "learned", "label": bi("Dispatcher", "Despacho"), "type": "text"},
         {"id": "baseline", "label": bi("Against", "Contra"), "type": "text"},
         {"id": "diff", "label": bi("Mean difference", "Diferencia media"), "type": "number", "unit": "t/h"},
         {
@@ -451,6 +472,10 @@ def _outputs(params: dict, table: dict, trains: dict[str, Path], fidelity: Path,
         {"id": "verdict", "label": bi("Verdict", "Veredicto"), "type": "text"},
     ]
     trows = []
+    for n in fleets:  # the LP and the other classical rules against SPTF, by the same paired-t rule
+        for a_id in ("lp", "nearest", "sq", "fixed"):
+            if a_id in present:
+                trows.append(_pair_row(rows, n, a_id, "sptf"))
     for c in table["comparisons"]:
         ci = c["ci95"]
         trows.append(
@@ -467,10 +492,10 @@ def _outputs(params: dict, table: dict, trains: dict[str, Path], fidelity: Path,
         )
     charts.append(
         chartkit.chart(
-            "a1-compare-paired-table", "A1", "table", bi("Learned dispatch against the classical rules and the LP, paired by seed", "Despacho aprendido contra las reglas clasicas y el LP, pareado por semilla"), prod, SERVES,
+            "a1-compare-paired-table", "A1", "table", bi("Dispatchers against SPTF and learned dispatch against the baselines, paired by seed", "Despachos contra SPTF y despacho aprendido contra las bases, pareado por semilla"), prod, SERVES,
             caption=bi(
-                f"Difference of throughput, learned minus baseline, on the same {n_seeds} test seeds with the paired-t 95 % interval; 'better' only where the interval excludes 0, otherwise no significant difference (FR-000-05).",
-                f"Diferencia de rendimiento, aprendido menos base, en las mismas {n_seeds} semillas de prueba con intervalo t pareado de 95 %; 'mejor' solo si el intervalo excluye 0, si no no hay diferencia significativa (FR-000-05).",
+                f"Throughput difference, dispatcher minus baseline, on the same {n_seeds} test seeds with the paired-t 95 % interval; better only where it excludes 0 (FR-000-05).",
+                f"Diferencia de rendimiento, despacho menos base, en las mismas {n_seeds} semillas de prueba, intervalo t pareado de 95 %; mejor solo si excluye 0 (FR-000-05).",
             ),
             table={"columns": cols, "rows": trows},
         )
@@ -511,8 +536,8 @@ def _outputs(params: dict, table: dict, trains: dict[str, Path], fidelity: Path,
             chartkit.chart(
                 "a1-env-fidelity", "A1", "table", bi("Training environment against the reference DES", "Entorno de entrenamiento contra el DES de referencia"), prod, ["SC-007-04"],
                 caption=bi(
-                    f"Mean throughput of the four classical rules over {len(fid_doc['seeds'])} seeds: the vectorised environment against the reference DES in fast mode (gated at 3 %) and in traffic mode (reported; the environment has no traffic layer).",
-                    f"Rendimiento medio de las cuatro reglas clasicas en {len(fid_doc['seeds'])} semillas: el entorno vectorizado contra el DES de referencia en modo rapido (puerta de 3 %) y en modo trafico (informado; el entorno no tiene capa de trafico).",
+                    f"Mean throughput of the four classical rules over {len(fid_doc['seeds'])} seeds: environment against the reference DES, fast mode gated at 3 %, traffic mode reported only.",
+                    f"Rendimiento medio de las cuatro reglas clasicas en {len(fid_doc['seeds'])} semillas: entorno contra el DES de referencia, modo rapido con puerta de 3 %, modo trafico solo informado.",
                 ),
                 table={"columns": fcols, "rows": frows},
             )
@@ -559,8 +584,22 @@ def _outputs(params: dict, table: dict, trains: dict[str, Path], fidelity: Path,
         )
         for (_, _), c in sorted(sptf.items())
     )
+    lp_rows = [_pair_row(rows, n, "lp", "sptf") for n in fleets if "lp" in present]
+    verdicts = "; ".join(
+        filter(
+            None,
+            [
+                verdicts,
+                *(
+                    f"Two-stage LP against SPTF at {r[0]} trucks: {r[7]} ({r[3]:+.0f} t/h, 95 % [{r[4]:+.0f}, {r[5]:+.0f}])"
+                    for r in lp_rows
+                    if r[3] is not None
+                ),
+            ],
+        )
+    )
     headline = [
-        {"kpi": "throughput", "name": f"Highest mean throughput of the seven dispatchers at {big} trucks", "unit": "t/h", "value": sig(a["mean"], 5), "note": f"{where}; 95 % half-width {(a['hi'] - a['lo']) / 2:.0f} t/h; {verdicts or 'no learned policy was evaluated'}; calibrated synthetic, not validated against real data"},
+        {"kpi": "throughput", "name": f"Highest mean throughput of the {len(present)} dispatchers at {big} trucks", "unit": "t/h", "value": sig(a["mean"], 5), "note": f"{where}; 95 % half-width {(a['hi'] - a['lo']) / 2:.0f} t/h; {verdicts or 'no learned policy was evaluated'}; calibrated synthetic, not validated against real data"},
         {"kpi": "queue_time", "name": f"Mean queue time at the loaders of that dispatcher at {big} trucks", "unit": "min", "value": sig(q["mean"], 4), "note": where},
         {"kpi": "match_factor", "name": f"Match factor of that dispatcher at {big} trucks", "unit": "1", "value": sig(mf["mean"], 4), "note": f"{where}; 1 means balanced"},
     ]  # fmt: skip
@@ -652,6 +691,11 @@ def main(argv: list[str] | None = None) -> int:
                 "--train-dir", action="append", default=[], help="arch=DIR of a finished train stage (ppo, attention)"
             )
             p.add_argument("--fidelity", type=Path, required=True)
+            p.add_argument(
+                "--reuse-rows",
+                action="store_true",
+                help="rebuild tables and charts from the dispatch-eval.json already in --out",
+            )
     a = ap.parse_args(argv)
     if a.cmd == "fidelity":
         path = fidelity_stage(_stage(a.recipe, "s30_train", "ppo-mlp")["params"], a.data_root, a.out, a.work, a.workers)
@@ -674,7 +718,7 @@ def main(argv: list[str] | None = None) -> int:
         "scenario": s30["scenario"],
         "training_fleets": s30["training_fleets"],
     }
-    paths = evaluate_stage(params, a.data_root, a.out, pol, trains, a.fidelity, a.work, a.workers)
+    paths = evaluate_stage(params, a.data_root, a.out, pol, trains, a.fidelity, a.work, a.workers, a.reuse_rows)
     for p in paths:
         print(_rel(p, a.out))
     return 0

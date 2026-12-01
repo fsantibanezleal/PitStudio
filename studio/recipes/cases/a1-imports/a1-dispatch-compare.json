@@ -12,9 +12,9 @@
  ],
  "job": "a1-dispatch-compare",
  "slug": "a1-dispatch-compare",
- "label": "calibrated synthetic — not validated against real data; known DES cycle-time bias; class-representative equipment: paired comparison of the classical dispatch rules, a two-stage LP and (where trained) learned policies on the same pre-registered seeds in the minehaulsim discrete-event simulation over the pit design road network",
+ "label": "calibrated synthetic — not validated against real data; known DES cycle-time bias; class-representative equipment: the classical dispatch rules and a two-stage LP compared on the same pre-registered seeds in the minehaulsim simulation of the pit road network",
  "notes": [
-  "Produced on the CPU by pitstudio_pipeline.dispatch.a1_dispatch evaluate (the s50_evaluate stage); the learned policies of s30_train are trained on the GPU through the queue (jobs a0-a1-1-train-ppo-mlp and a0-a1-2-train-ppo-attention) and appear in this comparison only once those jobs have finished and the evaluation is run again.",
+  "Produced on the CPU by pitstudio_pipeline.dispatch.a1_dispatch evaluate (stage s50_evaluate). The learned policies are trained by the queued GPU jobs a0-a1-1-train-ppo-mlp and a0-a1-2-train-ppo-attention and join this comparison when those finish and the evaluation is run again.",
   "The environment fidelity gate (SC-007-04) was accepted before any training: fast-mode gaps of the four classical rules are within 3 % at 8, 16 and 24 trucks; the traffic-mode gap is reported, not gated.",
   "Speed limits, rolling resistance and the loader and dump layout are illustrative and UNVERIFIED; no hourly rate exists, so cost per tonne is not computed."
  ],
@@ -94,18 +94,6 @@
      "budget_class": "studio-showcase",
      "publish": true,
      "id": "a1-env-fidelity",
-     "media_type": "application/json",
-     "licence_class": "own",
-     "spdx": "CC-BY-4.0",
-     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
-    },
-    {
-     "name": "charts/a1-train-curves.json",
-     "from": "charts/a1-train-curves.json",
-     "kind": "chart-series",
-     "budget_class": "studio-showcase",
-     "publish": true,
-     "id": "a1-train-curves",
      "media_type": "application/json",
      "licence_class": "own",
      "spdx": "CC-BY-4.0",
