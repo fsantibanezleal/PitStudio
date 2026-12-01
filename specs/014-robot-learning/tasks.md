@@ -66,6 +66,8 @@ and are locked after `[red]` (`python tools/lock_tests.py specs/014-robot-learni
 - [ ] T-014-065 [US-014-1] (FR-014-13, FR-014-14, FR-014-32) per-seed IL-1 scenario table: randomisation sample, light-vehicle paths and their entry times, evaluation mix 25 each — test: tests/unit/test_t_014_065_il1_scenarios.py
 - [ ] T-014-066 [US-014-1] (FR-014-08, FR-014-11, FR-014-29, FR-014-34, P-014-08, P-014-09) torch IL-1 cores of the Isaac Lab task against the NumPy references on the CPU: observation, TTC, speed limit, pure pursuit + PID — test: tests/unit/test_t_014_066_il1_torch_parity.py
 
+- [ ] T-014-067 [US-014-1] (FR-014-12, FR-014-08) drivable IL-1 route: the grid path of the pit design smoothed over its arc length, run-in and run-out pads extended straight where the path ends — test: tests/unit/test_t_014_067_ramp_route_smooth.py
+
 ## Phase — availability states (ADR-0040)
 
 - [ ] T-014-092 (FR-014-48) fixture propagation through the IL stages — test: tests/unit/test_t_014_092_fixture_propagation.py
