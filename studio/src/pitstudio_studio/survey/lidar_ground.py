@@ -126,13 +126,15 @@ def build_pipeline(
 ) -> list[dict[str, Any]]:
     """The PDAL pipeline: readers (CRS set, optional clip), merge, outlier, SMRF, class counts, ground only, LAS out."""
     pipe: list[dict[str, Any]] = []
-    for path, clip in tiles:
-        reader: dict[str, Any] = {"type": "readers.las", "filename": str(path), "override_srs": crs}
-        if clip is not None:
-            reader["bounds"] = _bounds_text(clip)
-        pipe.append(reader)
+    tags: list[str] = []
+    for i, (path, clip) in enumerate(tiles):
+        pipe.append({"type": "readers.las", "filename": str(path), "override_srs": crs, "tag": f"read{i}"})
+        tags.append(f"read{i}")
+        if clip is not None:  # a clip window belongs to one tile: the crop takes only that reader as input
+            pipe.append({"type": "filters.crop", "bounds": _bounds_text(clip), "inputs": [tags[-1]], "tag": f"crop{i}"})
+            tags[-1] = f"crop{i}"
     if len(tiles) > 1:
-        pipe.append({"type": "filters.merge"})
+        pipe.append({"type": "filters.merge", "inputs": tags, "tag": "merged"})
     pipe.append({"type": "filters.outlier", "method": "statistical", **{k: params["outlier"][k] for k in OUTLIER_KEYS}})
     pipe.append({"type": "filters.smrf", "ignore": "Classification[7:7]", **{k: params["smrf"][k] for k in SMRF_KEYS}})
     pipe.append({"type": "filters.stats", "dimensions": "Classification", "count": "Classification"})
