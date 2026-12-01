@@ -123,6 +123,11 @@
    "run_id": "20261201T143814Z-e1-shells",
    "manifest": "20261201T143814Z-e1-shells/manifest.json",
    "sha256": "0241d98b27e6ad0d809169c56ed1644356a1e4cc736f46a90c27c23394b746ef"
+  },
+  {
+   "run_id": "20261201T155919Z-a1-fleet-replay",
+   "manifest": "20261201T155919Z-a1-fleet-replay/manifest.json",
+   "sha256": "085dffcea539048d223ab0e2afa6bf5c43769a754948239a5173dfc64ff4dec2"
   }
  ],
  "artefacts": [
@@ -7714,6 +7719,87 @@
     "E1"
    ],
    "media_type": "application/json"
+  },
+  {
+   "id": "a1-replay-manifest",
+   "run_id": "20261201T155919Z-a1-fleet-replay",
+   "git_sha": "10e6ecebaecd8d9503bdcaafcd8c9b625d8752ff",
+   "path": "assets/20261201T155919Z-a1-fleet-replay/replay-manifest.json",
+   "bytes": 664,
+   "sha256": "3962c551ae0346b9d145619d872c65f91c14e6a47bea144139c5f5b772cb7683",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "des-fleet-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys. Replay: the positions are the recorded cycle log of the shift interpolated at uniform speed along the road segments."
+  },
+  {
+   "id": "a1-replay-shard-000-header",
+   "run_id": "20261201T155919Z-a1-fleet-replay",
+   "git_sha": "10e6ecebaecd8d9503bdcaafcd8c9b625d8752ff",
+   "path": "assets/20261201T155919Z-a1-fleet-replay/shards/shard-000.json",
+   "bytes": 944,
+   "sha256": "1702e078a40e3c673e3a20babbd347d02a0c8e4cfb087bd94ea511ed3ad2205e",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "des-fleet-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys. Replay: the positions are the recorded cycle log of the shift interpolated at uniform speed along the road segments."
+  },
+  {
+   "id": "a1-replay-shard-000",
+   "run_id": "20261201T155919Z-a1-fleet-replay",
+   "git_sha": "10e6ecebaecd8d9503bdcaafcd8c9b625d8752ff",
+   "path": "assets/20261201T155919Z-a1-fleet-replay/shards/shard-000.bin",
+   "bytes": 345696,
+   "sha256": "784b73d96454bf6db8a7251efba31700d48517516f4ad45a997a7aa0a1901b25",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "des-fleet-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys. Replay: the positions are the recorded cycle log of the shift interpolated at uniform speed along the road segments."
   }
  ]
 }
