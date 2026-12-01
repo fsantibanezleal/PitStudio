@@ -58,6 +58,12 @@ only on the reference machine under the GPU lock, never in CI; nothing in CI nee
 
 - [ ] T-015-094 (FR-015-50) fixture propagation through the VLM stages — test: tests/unit/test_t_015_094_fixture_propagation.py
 
+## Phase — VLM jobs on the B2 dataset (2026-12-01)
+
+- [ ] T-015-100 [US-015-5] (FR-015-52) seeded stratified draw of the task-C frames — test: tests/unit/test_t_015_100_caption_sample.py
+- [ ] T-015-101 [US-015-1] (FR-015-51, FR-015-54, FR-015-55) stage inputs from the B2 frame states without the excluded frames, captions file, provenance block — test: tests/pipeline/test_t_015_101_stage_inputs.py
+- [ ] T-015-102 [US-015-1] (FR-015-53) the VLM run builder: metrics, records, charts and summary from the stage outputs — test: tests/pipeline/test_t_015_102_vlm_run.py
+
 ## Phase 9 — Polish and review
 - [ ] T-015-090 mutation run on `src/pitstudio/reason/`; record the score (numerical core ≥ 0.80)
 - [ ] T-015-091 independent review of the diff against this spec; append tasks for gaps

@@ -136,6 +136,11 @@ spec 009.
 | FR-015-48 | Unwanted | If a frame-state record has `visible_px` greater than `width_px` × `height_px` of its frame, then the frame-state loader shall reject it with error class `frame-state-invalid` naming the object. | unit (hostile) |
 | FR-015-49 | Unwanted | If a frame-state rotation quaternion has a norm differing from 1 by more than 10⁻⁶, or a non-finite component, then the frame-state loader shall reject it with error class `frame-state-invalid` naming the object. | unit (hostile) |
 | FR-015-50 | State | While a frame-state set or query set (DC-015-01, DC-015-02) is a contract fixture, the `st59_*` stages and the scorer shall run against it, shall write `fixture: true` on every record and metric, and shall compute and publish no accuracy claim from it. | unit (fake hub) |
+| FR-015-51 | State | While the VLM stages `st59a_vqa`, `st59c_captions` and `st59_reason_bench` take the frame states of the spec 009 dataset, they shall read them from `processed/perception/frame_state`, leave out every frame listed in `processed/perception/exclusions.json`, and report the folder or the exclusions file as a missing input (exit code 3) when it is absent or unreadable. | unit (hostile) |
+| FR-015-52 | Ubiquitous | Task C shall draw the frames it captions (FR-015-38) by a seeded draw stratified over the condition and the location of the frame states, which looks at the frame id, the condition and the location only; the same seed gives the same frames and the draw is never the first frames in file order. | unit (hand counts) |
+| FR-015-53 | Ubiquitous | The VLM run builder shall write, from the stage outputs and nothing else, the `vlm-metrics` document (every row recomputed from the answer records against the ground truth they carry, every arm that did not run as a `not_run` row with its reason), the sampled `vlm-record` document, the chart-series documents and a results summary; every document shall carry its producer, method, version and label; and it shall refuse a fixture input, a record whose `truth` differs from the query set, and an error rate above 2 %. | unit (contract schemas, hand calculation) |
+| FR-015-54 | Ubiquitous | Task C shall write every caption it scored, with its frame id, arm, condition and the mentioned, visible and hallucinated classes, to `captions.jsonl`. | unit |
+| FR-015-55 | Ubiquitous | Every answer of the Qwen control shall carry the `provenance` object of `contracts/vlm-record.schema.json` (model and revision of the pins, Q8_0 GGUF digest, llama.cpp build and archive digest, greedy sampling, date, GPU and driver), written by the stage to its summary. | unit (contract schema) |
 
 ## 4. Correctness properties
 
@@ -264,6 +269,7 @@ binomial tails). Rational quantities (BA from counts, agreement, s̄) are compar
   in the index); no requirement checks visible pixels ≤ image area or the quaternion norm (gap reported).
 
 - Availability states (2026-10-11): FR-015-50 added from the module map (`specs/000-foundation/modules.yaml`). They specify how this spec's consumers behave when an input is a fixture, partial, stale or absent. No earlier requirement is modified.
+- VLM jobs on the B2 dataset (2026-12-01): FR-015-51 to FR-015-55 added. The frame states of the verified dataset are in `frame_state` (not `frame_states`) and 172 frames are excluded; task C took the first 2,000 files (one arm, one condition mix) instead of a draw; the run builder, the captions file and the provenance block did not exist. No earlier requirement is modified.
 
 ## 9. Changes (only for features that modify earlier behaviour)
 

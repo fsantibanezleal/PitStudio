@@ -1,4 +1,4 @@
-# Traceability matrix — generated 2026-11-24 by tools/trace.py (do not edit)
+# Traceability matrix — generated 2026-12-01 by tools/trace.py (do not edit)
 
 | Req ID | Spec | Status | Tasks | Tests |
 |---|---|---|---|---|
@@ -118,7 +118,7 @@
 | DC-020-02 | 020-web-knowledge | draft | T-020-002 | tests/contract/test_t_020_002_results_bundle.py |
 | DC-020-03 | 020-web-knowledge | draft | T-020-004 | tests/contract/test_t_020_004_knowledge_bundle.py |
 | DC-020-04 | 020-web-knowledge | draft | T-020-003 | tests/contract/test_t_020_003_figure_registry.py |
-| DC-020-05 | 020-web-knowledge | draft | T-020-100 | tests/contract/test_t_020_005_chart_series_schema.py, tests/unit/test_t_017_063_d2_run.py |
+| DC-020-05 | 020-web-knowledge | draft | T-020-100 | tests/contract/test_t_020_005_chart_series_schema.py, tests/pipeline/test_t_018_120_c3_dust.py, tests/unit/test_t_017_063_d2_run.py |
 | FR-000-01 | 000-foundation | draft | T-018-034 | web/src/cards/t_018_034_artefact_card.test.tsx |
 | FR-000-02 | 000-foundation | draft | T-018-011 | web/src/engines/tier/t_018_011_fallback.test.ts, web/e2e/t_018_011_tier_fallback.spec.ts |
 | FR-000-03 | 000-foundation | draft | T-018-037, T-019-041, T-020-060 | web/src/shell/prefs.test.ts, web/e2e/shell.spec.ts |
@@ -502,8 +502,8 @@
 | FR-008-17 | 008-data-pipeline | draft | T-008-012 | tests/pipeline/test_t_008_012_download_verify.py |
 | FR-008-18 | 008-data-pipeline | draft | T-008-017 | tests/pipeline/test_t_008_017_archive_safety.py |
 | FR-008-19 | 008-data-pipeline | draft | T-008-017 | tests/pipeline/test_t_008_017_archive_safety.py |
-| FR-008-20 | 008-data-pipeline | draft | T-008-020 | tests/pipeline/test_t_008_020_tabular_schemas.py |
-| FR-008-21 | 008-data-pipeline | draft | T-008-020 | tests/pipeline/test_t_008_020_tabular_schemas.py |
+| FR-008-20 | 008-data-pipeline | draft | T-008-020 | tests/pipeline/test_ghcnh_calm_variable_sentinel.py, tests/pipeline/test_t_008_020_tabular_schemas.py, tests/pipeline/test_t_008_101_ghcnh_direction_codes.py |
+| FR-008-21 | 008-data-pipeline | draft | T-008-020 | tests/pipeline/test_t_008_020_tabular_schemas.py, tests/pipeline/test_t_008_101_ghcnh_direction_codes.py |
 | FR-008-22 | 008-data-pipeline | draft | T-008-021 | tests/pipeline/test_t_008_021_outlier_policy.py |
 | FR-008-23 | 008-data-pipeline | draft | T-008-022 | tests/pipeline/test_t_008_022_file_validators.py |
 | FR-008-24 | 008-data-pipeline | draft | T-008-022 | tests/pipeline/test_t_008_022_file_validators.py |
@@ -631,14 +631,14 @@
 | FR-010-31 | 010-slope | draft | T-010-032 | tests/pipeline/test_t_010_032_forecaster_export.py |
 | FR-010-32 | 010-slope | draft | T-010-034 | web/e2e/c1-cutoff-slider.spec.ts |
 | FR-010-33 | 010-slope | draft | T-010-029 | tests/gpu/test_t_010_029_training_smoke.py, tests/unit/test_t_010_029_training_fake_gpu.py |
-| FR-010-34 | 010-slope | draft | T-010-050 | tests/unit/test_t_010_050_radar_series.py |
-| FR-010-35 | 010-slope | draft | T-010-052 | tests/pipeline/test_t_010_052_s4b_report.py |
-| FR-010-36 | 010-slope | draft | T-010-050 | tests/unit/test_t_010_050_radar_series.py |
-| FR-010-37 | 010-slope | draft | T-010-051 | tests/unit/test_t_010_051_radar_guards.py |
+| FR-010-34 | 010-slope | draft | T-010-050 | tests/pipeline/test_t_010_121_c1_radar_run.py, tests/unit/test_t_010_050_radar_series.py |
+| FR-010-35 | 010-slope | draft | T-010-052 | tests/pipeline/test_t_010_052_s4b_report.py, tests/pipeline/test_t_010_121_c1_radar_run.py |
+| FR-010-36 | 010-slope | draft | T-010-050 | tests/pipeline/test_t_010_121_c1_radar_run.py, tests/unit/test_t_010_050_radar_series.py |
+| FR-010-37 | 010-slope | draft | T-010-051 | tests/pipeline/test_t_010_121_c1_radar_run.py, tests/unit/test_t_010_051_radar_guards.py |
 | FR-010-38 | 010-slope | draft | T-010-053 | web/e2e/c1-scene-egms.spec.ts |
 | FR-010-39 | 010-slope | draft | T-010-060 | tests/pipeline/test_t_010_060_c1_recipe_e2e.py |
 | FR-010-40 | 010-slope | draft | T-010-003 | tests/unit/test_t_010_003_c1_recipe.py |
-| FR-010-41 | 010-slope | draft | T-010-054 | tests/metamorphic/test_t_010_054_radar_phase.py |
+| FR-010-41 | 010-slope | draft | T-010-054 | tests/metamorphic/test_t_010_054_radar_phase.py, tests/pipeline/test_t_010_121_c1_radar_run.py |
 | FR-010-42 | 010-slope | draft | T-010-055 | tests/unit/test_t_010_055_radar_phase_guards.py |
 | FR-010-43 | 010-slope | draft | T-010-092 | tests/unit/test_t_010_092_section_cross_field.py |
 | FR-010-44 | 010-slope | draft | T-010-093 | tests/unit/test_t_010_093_series_self_consistency.py |
@@ -647,21 +647,21 @@
 | FR-010-47 | 010-slope | draft | T-010-096 | tests/pipeline/test_t_010_096_partial_strata.py |
 | FR-010-48 | 010-slope | draft | T-010-097 | tests/unit/test_t_010_097_input_stale.py |
 | FR-011-01 | 011-surrogates | draft | T-011-010 | tests/pipeline/test_t_011_010_gns_model.py |
-| FR-011-02 | 011-surrogates | draft | T-011-011 | tests/property/test_t_011_011_radius_graph.py, web/src/engines/gns/radiusGraph.test.ts |
-| FR-011-03 | 011-surrogates | draft | T-011-014 | tests/pipeline/test_011_gns_v3_boundary_particles.py, tests/pipeline/test_011_gns_v3_dataset_contract.py, tests/pipeline/test_t_011_014_gns_training.py, tests/unit/test_t_011_014_planar_boundary.py, tests/unit/test_t_011_014_planar_collapse_scaling.py, tests/unit/test_t_011_014_planar_engine.py, tests/unit/test_t_011_014_planar_generate.py, tests/unit/test_t_011_014_planar_rest_bounds.py, tests/unit/test_t_011_014_planar_space.py |
-| FR-011-04 | 011-surrogates | draft | T-011-014 | tests/pipeline/test_011_gns_v2_rollout_noise.py, tests/pipeline/test_011_gns_v2_validation_rollouts.py, tests/pipeline/test_011_gns_v3_boundary_particles.py, tests/pipeline/test_t_011_014_gns_training.py |
-| FR-011-05 | 011-surrogates | draft | T-011-013 | tests/pipeline/test_011_gns_v2_repose.py, tests/pipeline/test_011_gns_v3_boundary_particles.py, tests/property/test_t_011_013_observables.py, tests/unit/test_t_011_014_planar_space.py |
+| FR-011-02 | 011-surrogates | draft | T-011-011 | tests/pipeline/test_011_gns_v4_stability.py, tests/property/test_t_011_011_radius_graph.py, web/src/engines/gns/radiusGraph.test.ts |
+| FR-011-03 | 011-surrogates | draft | T-011-014 | tests/pipeline/test_011_gns_v3_boundary_particles.py, tests/pipeline/test_011_gns_v3_dataset_contract.py, tests/pipeline/test_t_011_014_gns_training.py, tests/unit/test_t_011_014_planar_boundary.py, tests/unit/test_t_011_014_planar_collapse_scaling.py, tests/unit/test_t_011_014_planar_engine.py, tests/unit/test_t_011_014_planar_frame_interval.py, tests/unit/test_t_011_014_planar_generate.py, tests/unit/test_t_011_014_planar_rest_bounds.py, tests/unit/test_t_011_014_planar_space.py |
+| FR-011-04 | 011-surrogates | draft | T-011-014 | tests/pipeline/test_011_gns_v2_rollout_noise.py, tests/pipeline/test_011_gns_v2_validation_rollouts.py, tests/pipeline/test_011_gns_v3_boundary_particles.py, tests/pipeline/test_011_gns_v4_stability.py, tests/pipeline/test_t_011_014_gns_training.py |
+| FR-011-05 | 011-surrogates | draft | T-011-013 | tests/pipeline/test_011_gns_v2_repose.py, tests/pipeline/test_011_gns_v3_boundary_particles.py, tests/pipeline/test_011_gns_v4_rest_parity.py, tests/property/test_t_011_013_observables.py, tests/unit/test_t_011_014_planar_space.py |
 | FR-011-06 | 011-surrogates | draft | T-011-015 | tests/pipeline/test_t_011_015_gns_evaluate.py |
 | FR-011-07 | 011-surrogates | draft | T-011-012 | tests/pipeline/test_t_011_012_gns_export.py |
 | FR-011-08 | 011-surrogates | draft | T-011-016 | tests/pipeline/test_t_011_016_gns_parity.py |
 | FR-011-09 | 011-surrogates | draft | T-011-020 | web/e2e/a3-gns-live.spec.ts |
-| FR-011-10 | 011-surrogates | draft | T-011-015 | tests/pipeline/test_t_011_015_gns_evaluate.py, tests/unit/test_t_011_014_planar_engine.py, tests/unit/test_t_011_014_planar_rest_bounds.py, tests/unit/test_t_011_014_planar_space.py |
+| FR-011-10 | 011-surrogates | draft | T-011-015 | tests/pipeline/test_011_gns_v4_rest_parity.py, tests/pipeline/test_t_011_015_gns_evaluate.py, tests/unit/test_t_011_014_planar_engine.py, tests/unit/test_t_011_014_planar_frame_interval.py, tests/unit/test_t_011_014_planar_rest_bounds.py, tests/unit/test_t_011_014_planar_space.py |
 | FR-011-11 | 011-surrogates | draft | T-011-020 | web/e2e/a3-gns-live.spec.ts |
 | FR-011-12 | 011-surrogates | draft | T-011-017 | tests/pipeline/test_011_gns_v3_boundary_particles.py, tests/pipeline/test_t_011_015_gns_evaluate.py, tests/unit/test_t_011_017_rollout_guards.py |
 | FR-011-13 | 011-surrogates | draft | T-011-011 | tests/pipeline/test_t_011_015_gns_evaluate.py, tests/property/test_t_011_011_radius_graph.py, tests/unit/test_t_011_017_rollout_guards.py, web/src/engines/gns/radiusGraph.test.ts |
 | FR-011-14 | 011-surrogates | draft | T-011-018 | tests/pipeline/test_011_gns_v3_dataset_contract.py, tests/pipeline/test_t_011_018_rollout_ingest.py |
 | FR-011-15 | 011-surrogates | draft | T-011-019 | tests/pipeline/test_t_011_019_gns_input_guards.py, tests/property/test_t_011_011_radius_graph.py, tests/unit/test_t_011_017_rollout_guards.py, web/src/engines/gns/inputGuards.test.ts, web/src/engines/gns/radiusGraph.test.ts |
-| FR-011-16 | 011-surrogates | draft | T-011-021 | tests/pipeline/test_t_011_021_gns_speed_report.py |
+| FR-011-16 | 011-surrogates | draft | T-011-021 | tests/pipeline/test_011_gns_v4_stability.py, tests/pipeline/test_t_011_021_gns_speed_report.py |
 | FR-011-17 | 011-surrogates | draft | T-011-034 | tests/unit/test_t_011_034_tape_arm.py, tests/unit/test_t_011_039_calibration_guards.py |
 | FR-011-18 | 011-surrogates | draft | T-011-030 | tests/property/test_t_011_030_heap_observables.py |
 | FR-011-19 | 011-surrogates | draft | T-011-034 | tests/unit/test_t_011_034_tape_arm.py |
@@ -795,11 +795,11 @@
 | FR-014-05 | 014-robot-learning | draft | T-014-037, T-014-062 | tests/gpu/test_t_014_062_training_smoke.py, tests/unit/test_t_014_037_truck_mjcf.py |
 | FR-014-06 | 014-robot-learning | draft | T-014-026 | tests/unit/test_t_014_026_excavator_mjcf.py |
 | FR-014-07 | 014-robot-learning | draft | T-014-026, T-014-037 | tests/unit/test_t_014_026_excavator_mjcf.py, tests/unit/test_t_014_037_truck_mjcf.py |
-| FR-014-08 | 014-robot-learning | draft | T-014-030 | tests/metamorphic/test_t_014_030_il1_observation.py |
+| FR-014-08 | 014-robot-learning | draft | T-014-030, T-014-064 | tests/metamorphic/test_t_014_030_il1_observation.py |
 | FR-014-09 | 014-robot-learning | draft | T-014-031 | tests/unit/test_t_014_031_il1_actions.py |
 | FR-014-10 | 014-robot-learning | draft | T-014-031 | tests/unit/test_t_014_031_il1_actions.py, tests/unit/test_t_014_033_il1_episodes.py |
 | FR-014-11 | 014-robot-learning | draft | T-014-032 | tests/metamorphic/test_t_014_032_il1_reward.py |
-| FR-014-12 | 014-robot-learning | draft | T-014-033 | tests/unit/test_t_014_033_il1_episodes.py |
+| FR-014-12 | 014-robot-learning | draft | T-014-033, T-014-064 | tests/unit/test_t_014_033_il1_episodes.py |
 | FR-014-13 | 014-robot-learning | draft | T-014-034 | tests/property/test_t_014_034_il1_randomisation.py |
 | FR-014-14 | 014-robot-learning | draft | T-014-033 | tests/unit/test_t_014_033_il1_episodes.py |
 | FR-014-15 | 014-robot-learning | draft | T-014-024 | tests/unit/test_t_014_024_il2_obs_stall.py |
@@ -887,6 +887,11 @@
 | FR-015-48 | 015-vlm | draft | T-015-092 | tests/unit/test_t_015_092_frame_state_visible_px.py |
 | FR-015-49 | 015-vlm | draft | T-015-093 | tests/unit/test_t_015_093_frame_state_quaternion.py |
 | FR-015-50 | 015-vlm | draft | T-015-094 | tests/unit/test_t_015_094_fixture_propagation.py |
+| FR-015-51 | 015-vlm | draft | T-015-101 | tests/pipeline/test_t_015_101_stage_inputs.py |
+| FR-015-52 | 015-vlm | draft | T-015-100 | tests/unit/test_t_015_100_caption_sample.py |
+| FR-015-53 | 015-vlm | draft | T-015-102 | tests/pipeline/test_t_015_102_vlm_run.py |
+| FR-015-54 | 015-vlm | draft | T-015-101 | tests/pipeline/test_t_015_101_stage_inputs.py |
+| FR-015-55 | 015-vlm | draft | T-015-101 | tests/pipeline/test_t_015_101_stage_inputs.py |
 | FR-016-01 | 016-export-acceleration | draft | T-016-010 | tests/unit/test_t_016_010_onnx_export.py |
 | FR-016-02 | 016-export-acceleration | draft | T-016-010 | tests/unit/test_t_016_010_onnx_export.py |
 | FR-016-03 | 016-export-acceleration | draft | T-016-011 | tests/unit/test_t_016_011_onnx_file_guards.py, tests/unit/test_t_016_040_engine_builds.py |
@@ -944,17 +949,17 @@
 | FR-017-15 | 017-planning-survey | draft | T-017-022, T-017-023 | tests/pipeline/test_t_017_022_mincut_oracles.py, tests/pipeline/test_t_017_023_mincut_ortools.py, tests/pipeline/test_t_017_101_e1_run.py |
 | FR-017-16 | 017-planning-survey | draft | T-017-024 | tests/pipeline/test_t_017_101_e1_run.py, tests/property/test_t_017_024_shells_pushbacks.py |
 | FR-017-17 | 017-planning-survey | draft | T-017-024 | tests/pipeline/test_t_017_101_e1_run.py, tests/property/test_t_017_024_shells_pushbacks.py |
-| FR-017-18 | 017-planning-survey | draft | T-017-030 | tests/pipeline/test_t_017_030_schedule.py |
-| FR-017-19 | 017-planning-survey | draft | T-017-031 | tests/property/test_t_017_031_schedule_checker.py |
-| FR-017-20 | 017-planning-survey | draft | T-017-032 | tests/pipeline/test_t_017_032_schedule_enumeration.py |
-| FR-017-21 | 017-planning-survey | draft | T-017-033 | tests/contract/test_t_017_033_e1_outputs.py |
-| FR-017-22 | 017-planning-survey | draft | T-017-033 | tests/contract/test_t_017_033_e1_outputs.py, tests/pipeline/test_t_017_101_e1_run.py |
+| FR-017-18 | 017-planning-survey | draft | T-017-030 | tests/pipeline/test_t_017_030_schedule.py, tests/pipeline/test_t_017_104_e1_schedule_run.py |
+| FR-017-19 | 017-planning-survey | draft | T-017-031 | tests/pipeline/test_t_017_104_e1_schedule_run.py, tests/property/test_t_017_031_schedule_checker.py |
+| FR-017-20 | 017-planning-survey | draft | T-017-032 | tests/pipeline/test_t_017_032_schedule_enumeration.py, tests/pipeline/test_t_017_104_e1_schedule_run.py |
+| FR-017-21 | 017-planning-survey | draft | T-017-033 | tests/contract/test_t_017_033_e1_outputs.py, tests/pipeline/test_t_017_104_e1_schedule_run.py |
+| FR-017-22 | 017-planning-survey | draft | T-017-033 | tests/contract/test_t_017_033_e1_outputs.py, tests/pipeline/test_t_017_101_e1_run.py, tests/pipeline/test_t_017_104_e1_schedule_run.py |
 | FR-017-23 | 017-planning-survey | draft | T-017-025 | tests/pipeline/test_t_017_025_minelib_marvin.py |
 | FR-017-24 | 017-planning-survey | draft | T-017-025 | tests/pipeline/test_t_017_025_minelib_marvin.py |
 | FR-017-25 | 017-planning-survey | draft | T-017-027 | web/e2e/e1-revenue-factor.spec.ts |
 | FR-017-26 | 017-planning-survey | draft | T-017-027 | web/e2e/e1-revenue-factor.spec.ts |
 | FR-017-27 | 017-planning-survey | draft | T-017-026 | tests/unit/test_t_017_026_block_model_guards.py |
-| FR-017-28 | 017-planning-survey | draft | T-017-030 | tests/pipeline/test_t_017_030_schedule.py |
+| FR-017-28 | 017-planning-survey | draft | T-017-030 | tests/pipeline/test_t_017_030_schedule.py, tests/pipeline/test_t_017_104_e1_schedule_run.py |
 | FR-017-29 | 017-planning-survey | draft | T-017-034 | web/e2e/e1-composer-captures.spec.ts |
 | FR-017-30 | 017-planning-survey | draft | T-017-040 | tests/pipeline/test_t_017_102_e2_run.py, tests/pipeline/test_t_017_103_coarse_pair.py, tests/property/test_t_017_040_dem_difference.py, web/src/engines/volume/t_018_072_volume.test.ts |
 | FR-017-31 | 017-planning-survey | draft | T-017-042 | tests/pipeline/test_t_017_042_dem_prepare.py, tests/pipeline/test_t_017_102_e2_run.py |
@@ -981,21 +986,21 @@
 | FR-017-52 | 017-planning-survey | draft | T-017-092 | tests/pipeline/test_t_017_092_fixture_propagation.py |
 | FR-017-53 | 017-planning-survey | draft | T-017-093 | tests/pipeline/test_t_017_093_partial_cells.py |
 | FR-018-01 | 018-web-cases | draft | T-018-020 | web/e2e/t_018_020_explore_pit.spec.ts |
-| FR-018-02 | 018-web-cases | draft | T-018-021 | web/src/routes/t_018_021_case_rail.test.tsx, web/e2e/t_018_021_case_rail.spec.ts |
+| FR-018-02 | 018-web-cases | draft | T-018-021, T-018-115 | web/src/cases/t_018_115_app_structure.test.tsx, web/src/routes/t_018_021_case_rail.test.tsx, web/e2e/t_018_021_case_rail.spec.ts |
 | FR-018-03 | 018-web-cases | draft | T-018-021 | web/e2e/t_018_021_case_rail.spec.ts |
 | FR-018-04 | 018-web-cases | draft | T-018-022 | web/e2e/t_018_022_layers_kpis.spec.ts |
 | FR-018-05 | 018-web-cases | draft | T-018-022 | web/src/routes/t_018_022_kpis.test.tsx, web/e2e/t_018_022_layers_kpis.spec.ts |
 | FR-018-06 | 018-web-cases | draft | T-018-011 | web/e2e/t_018_011_tier_fallback.spec.ts |
 | FR-018-07 | 018-web-cases | draft | T-018-020 | web/e2e/t_018_020_explore_pit.spec.ts |
 | FR-018-08 | 018-web-cases | draft | T-018-023 | web/e2e/t_018_023_no_3d_fallback.spec.ts |
-| FR-018-09 | 018-web-cases | draft | T-018-025 | web/src/routes/t_018_025_catalogue.test.tsx, web/e2e/t_018_025_catalogue.spec.ts |
+| FR-018-09 | 018-web-cases | draft | T-018-025, T-018-115 | web/src/cases/t_018_115_app_structure.test.tsx, web/src/routes/t_018_025_catalogue.test.tsx, web/e2e/t_018_025_catalogue.spec.ts |
 | FR-018-10 | 018-web-cases | draft | T-018-001 | tests/contract/test_t_018_001_cases_registry.py |
 | FR-018-11 | 018-web-cases | draft | T-018-030 | web/e2e/t_018_030_case_pages.spec.ts |
 | FR-018-12 | 018-web-cases | draft | T-018-030 | web/e2e/t_018_030_case_pages.spec.ts |
 | FR-018-13 | 018-web-cases | draft | T-018-030 | web/e2e/t_018_030_case_pages.spec.ts |
 | FR-018-14 | 018-web-cases | draft | T-018-031 | web/src/engines/t_018_050_registry.test.ts, web/src/routes/t_018_031_case_tabs.test.tsx, web/e2e/t_018_031_case_tabs.spec.ts |
 | FR-018-15 | 018-web-cases | draft | T-018-031 | web/src/routes/t_018_031_case_tabs.test.tsx, web/e2e/t_018_031_case_tabs.spec.ts |
-| FR-018-16 | 018-web-cases | draft | T-018-032 | web/src/routes/t_018_032_charts_tab.test.tsx |
+| FR-018-16 | 018-web-cases | draft | T-018-032 | tests/pipeline/test_t_018_120_c3_dust.py, web/src/routes/t_018_032_charts_tab.test.tsx |
 | FR-018-17 | 018-web-cases | draft | T-018-033 | web/src/routes/t_018_033_context_tab.test.tsx |
 | FR-018-18 | 018-web-cases | draft | T-018-034 | web/src/cards/t_018_034_artefact_card.test.tsx |
 | FR-018-19 | 018-web-cases | draft | T-018-035 | web/src/routes/t_018_035_reproduce.test.tsx, web/e2e/t_018_035_reproduce.spec.ts |
@@ -1017,7 +1022,7 @@
 | FR-018-35 | 018-web-cases | draft | T-018-014 | web/e2e/t_018_014_runtime_loading.spec.ts |
 | FR-018-36 | 018-web-cases | draft | T-018-015 | web/e2e/t_018_015_long_tasks.spec.ts |
 | FR-018-37 | 018-web-cases | draft | T-018-014 | web/e2e/t_018_014_runtime_loading.spec.ts |
-| FR-018-38 | 018-web-cases | draft | T-018-012 | web/src/engines/host/t_018_012_protocol.test.ts |
+| FR-018-38 | 018-web-cases | draft | T-018-012 | web/src/engines/host/t_018_012_protocol.test.ts, web/src/engines/traffic/t_018_061_simulate.test.ts |
 | FR-018-39 | 018-web-cases | draft | T-018-012 | web/src/engines/host/t_018_012_protocol.test.ts |
 | FR-018-40 | 018-web-cases | draft | T-018-012 | web/src/engines/host/t_018_012_protocol.test.ts, web/e2e/t_018_036_hostile_inputs.spec.ts |
 | FR-018-41 | 018-web-cases | draft | T-018-036 | web/e2e/t_018_036_hostile_inputs.spec.ts |
@@ -1030,11 +1035,11 @@
 | FR-018-48 | 018-web-cases | draft | T-018-052 | web/src/engines/t_018_088_parity_report.test.ts, web/src/engines/host/t_018_052_hosted_engines.test.ts, web/e2e/parity/t_018_052_hosted_report.spec.ts |
 | FR-018-49 | 018-web-cases | draft | T-018-051 | web/src/engines/random/t_018_051_pcg64.test.ts |
 | FR-018-50 | 018-web-cases | retired | - | - |
-| FR-018-51 | 018-web-cases | draft | T-018-064, T-018-066, T-018-068, T-018-070, T-018-072 | web/src/engines/volume/t_018_072_volume.test.ts, web/src/engines/analytical/blasting/t_018_068_blasting.test.ts, web/src/engines/analytical/comminution/t_018_070_comminution.test.ts, web/src/engines/analytical/environment/t_018_066_plume.test.ts, web/src/engines/analytical/geotech/t_018_064_geotech.test.ts |
-| FR-018-52 | 018-web-cases | draft | T-018-064 | web/src/engines/analytical/geotech/t_018_064_geotech.test.ts |
+| FR-018-51 | 018-web-cases | draft | T-018-064, T-018-066, T-018-068, T-018-070, T-018-072 | tests/pipeline/test_t_018_120_c3_dust.py, web/src/engines/volume/t_018_072_volume.test.ts, web/src/engines/analytical/blasting/t_018_068_blasting.test.ts, web/src/engines/analytical/comminution/t_018_070_comminution.test.ts, web/src/engines/analytical/environment/t_018_066_plume.test.ts, web/src/engines/analytical/geotech/c1SectionParity.test.ts, web/src/engines/analytical/geotech/t_018_064_geotech.test.ts |
+| FR-018-52 | 018-web-cases | draft | T-018-064 | web/src/engines/analytical/geotech/c1SectionParity.test.ts, web/src/engines/analytical/geotech/t_018_064_geotech.test.ts |
 | FR-018-53 | 018-web-cases | draft | T-018-071 | web/src/engines/mincut/t_018_071_mincut.test.ts |
-| FR-018-54 | 018-web-cases | draft | T-018-061 | web/e2e/parity/t_018_061_rapier_hash.spec.ts |
-| FR-018-55 | 018-web-cases | draft | T-018-061 | web/src/engines/traffic/t_018_061_ttc.test.ts |
+| FR-018-54 | 018-web-cases | draft | T-018-061 | web/src/engines/parity/t_018_061_runner.test.ts, web/src/engines/traffic/t_018_061_simulate.test.ts, web/e2e/parity/t_018_061_rapier_hash.spec.ts |
+| FR-018-55 | 018-web-cases | draft | T-018-061 | web/src/engines/traffic/t_018_061_simulate.test.ts, web/src/engines/traffic/t_018_061_ttc.test.ts |
 | FR-018-56 | 018-web-cases | draft | T-005-025, T-018-059, T-018-065, T-018-067 | web/e2e/gpu/t_018_059_granular.spec.ts, web/e2e/gpu/t_018_065_shallow_water.spec.ts, web/e2e/gpu/t_018_067_dust_particles.spec.ts |
 | FR-018-57 | 018-web-cases | draft | T-018-060 | web/e2e/gpu/t_018_060_onnx_webgpu.spec.ts, web/e2e/parity/t_018_060_onnx_wasm.spec.ts |
 | FR-018-58 | 018-web-cases | draft | T-018-063 | web/src/engines/ml/t_018_063_detector.test.ts, web/e2e/parity/t_018_063_detector.spec.ts |
@@ -1042,11 +1047,11 @@
 | FR-018-60 | 018-web-cases | retired | - | - |
 | FR-018-61 | 018-web-cases | draft | T-018-073 | web/e2e/t_018_073_pyodide.spec.ts |
 | FR-018-62 | 018-web-cases | draft | T-018-073 | web/e2e/t_018_073_pyodide.spec.ts |
-| FR-018-63 | 018-web-cases | draft | T-018-050 | web/src/engines/t_018_050_registry.test.ts, web/src/engines/t_018_088_parity_report.test.ts, web/src/engines/host/t_018_052_hosted_engines.test.ts, web/e2e/t_018_050_parity_gate.spec.ts, web/e2e/parity/t_018_052_hosted_report.spec.ts |
+| FR-018-63 | 018-web-cases | draft | T-018-050 | web/src/engines/t_018_050_registry.test.ts, web/src/engines/t_018_088_parity_report.test.ts, web/src/engines/host/t_018_052_hosted_engines.test.ts, web/src/engines/analytical/geotech/c1SectionParity.test.ts, web/src/cases/c1/Workbench.test.tsx, web/src/cases/c1/workbenchModel.test.ts, web/e2e/t_018_050_parity_gate.spec.ts, web/e2e/parity/t_018_052_hosted_report.spec.ts |
 | FR-018-64 | 018-web-cases | draft | T-018-081 | web/src/engines/t_018_088_parity_report.test.ts, web/src/lane/t_018_082_check_lanes.test.ts, web/e2e/lane-gate/t_018_081_measure.spec.ts |
 | FR-018-65 | 018-web-cases | draft | T-018-080 | web/src/lane/t_018_080_derive_lane.test.ts |
 | FR-018-66 | 018-web-cases | draft | T-018-082 | web/src/lane/t_018_082_check_lanes.test.ts |
-| FR-018-67 | 018-web-cases | draft | T-018-005, T-018-088 | tests/contract/test_t_018_005_parity_fixtures.py, web/src/engines/t_018_088_parity_report.test.ts, web/src/lane/t_018_082_check_lanes.test.ts, web/src/engines/host/t_018_052_hosted_engines.test.ts |
+| FR-018-67 | 018-web-cases | draft | T-018-005, T-018-088 | tests/contract/test_t_018_005_parity_fixtures.py, web/src/engines/t_018_088_parity_report.test.ts, web/src/lane/t_018_082_check_lanes.test.ts, web/src/engines/host/t_018_052_hosted_engines.test.ts, web/src/engines/parity/t_018_061_runner.test.ts |
 | FR-018-68 | 018-web-cases | draft | T-018-040 | web/src/sim/t_018_040_clock.test.ts |
 | FR-018-69 | 018-web-cases | draft | T-018-092 | tests/unit/test_t_018_092_case_duplicate_kpi.py |
 | FR-018-70 | 018-web-cases | draft | T-018-093 | - |
@@ -1060,9 +1065,15 @@
 | FR-018-78 | 018-web-cases | draft | T-018-101 | web/e2e/t_018_101_consistent_pages.spec.ts |
 | FR-018-79 | 018-web-cases | draft | T-018-102 | web/src/cases/t_018_102_attribution.test.tsx, web/e2e/t_018_102_attribution.spec.ts |
 | FR-018-80 | 018-web-cases | draft | T-018-103 | web/src/cases/t_018_103_built_with_collapsed.test.tsx, web/e2e/t_018_103_built_with_collapsed.spec.ts |
-| FR-018-85 | 018-web-cases | draft | T-018-110 | web/src/cases/t_018_110_chart_fixes.test.tsx |
+| FR-018-85 | 018-web-cases | draft | T-018-110, T-018-114 | web/src/cases/t_018_110_chart_fixes.test.tsx, web/src/cases/t_018_114_kpi_note.test.tsx |
 | FR-018-86 | 018-web-cases | draft | T-018-111 | tests/unit/test_t_018_111_a3_chart_series.py |
 | FR-018-87 | 018-web-cases | draft | T-018-112 | web/src/cases/t_018_112_placeholders.test.tsx |
+| FR-018-88 | 018-web-cases | draft | T-018-115 | web/src/shell/t_018_115_paths.test.ts |
+| FR-018-89 | 018-web-cases | draft | - | web/src/cases/t_018_115_app_structure.test.tsx |
+| FR-018-90 | 018-web-cases | draft | - | web/src/cases/t_018_115_app_structure.test.tsx, web/src/shell/t_018_115_paths.test.ts |
+| FR-018-91 | 018-web-cases | draft | T-018-115 | web/src/cases/t_018_115_app_structure.test.tsx, web/src/shell/t_018_115_paths.test.ts |
+| FR-018-92 | 018-web-cases | draft | T-018-116 | web/src/cases/t_018_116_sdg_gallery.test.tsx |
+| FR-018-93 | 018-web-cases | draft | T-018-117 | web/src/cases/t_018_117_table_scroll.test.ts |
 | FR-019-01 | 019-web-studio | draft | T-019-010 | web/src/studio/t_019_010_tool_map.test.tsx, web/e2e/t_019_010_tool_map.spec.ts |
 | FR-019-02 | 019-web-studio | draft | T-019-003 | web/src/studio/t_019_003_build_index.test.ts, web/src/studio/t_019_010_tool_map.test.tsx |
 | FR-019-03 | 019-web-studio | draft | T-019-011 | web/e2e/t_019_011_map_fallback.spec.ts |
@@ -1119,7 +1130,7 @@
 | FR-020-05 | 020-web-knowledge | draft | T-020-014 | tests/contract/test_t_020_014_theory_content.py, web/e2e/t_020_014_theory_pages.spec.ts |
 | FR-020-06 | 020-web-knowledge | draft | T-020-015 | web/src/theory/t_020_015_figures.test.tsx, web/e2e/t_020_015_figures.spec.ts |
 | FR-020-07 | 020-web-knowledge | draft | T-020-010 | web/src/charts/t_020_010_chart.test.ts, web/e2e/t_020_010_chart.spec.ts |
-| FR-020-08 | 020-web-knowledge | draft | T-020-015 | web/src/theory/t_020_015_figures.test.tsx, web/e2e/t_020_015_figures.spec.ts |
+| FR-020-08 | 020-web-knowledge | draft | T-020-015 | tests/pipeline/test_t_018_120_c3_dust.py, web/src/theory/t_020_015_figures.test.tsx, web/e2e/t_020_015_figures.spec.ts |
 | FR-020-09 | 020-web-knowledge | draft | T-020-003 | tests/contract/test_t_020_003_figure_registry.py |
 | FR-020-10 | 020-web-knowledge | draft | T-020-003 | tests/contract/test_t_020_003_figure_registry.py, tests/contract/test_t_020_005_chart_series_schema.py |
 | FR-020-11 | 020-web-knowledge | draft | T-020-010 | web/e2e/t_020_010_chart.spec.ts |
@@ -1166,9 +1177,10 @@
 | FR-020-52 | 020-web-knowledge | draft | T-020-092 | - |
 | FR-020-53 | 020-web-knowledge | draft | T-020-093 | - |
 | FR-020-54 | 020-web-knowledge | draft | T-020-094 | - |
-| FR-020-55 | 020-web-knowledge | draft | T-020-100, T-020-101 | tests/contract/test_t_020_005_chart_series_schema.py, tests/pipeline/test_t_010_105_c1_charts.py, tests/pipeline/test_t_010_106_c1_assemble.py, tests/pipeline/test_t_010_112_c1_real_charts.py, web/src/charts/t_020_101_chart_reader.test.tsx, web/src/charts/t_020_101_run_charts.test.tsx |
-| FR-020-56 | 020-web-knowledge | draft | T-020-101 | tests/contract/test_t_020_005_chart_series_schema.py, web/src/charts/t_020_101_chart_reader.test.tsx |
+| FR-020-55 | 020-web-knowledge | draft | T-018-113, T-020-100, T-020-101, T-020-113 | tests/contract/test_t_020_005_chart_series_schema.py, tests/pipeline/test_t_010_105_c1_charts.py, tests/pipeline/test_t_010_106_c1_assemble.py, tests/pipeline/test_t_010_112_c1_real_charts.py, tests/pipeline/test_t_010_121_c1_radar_run.py, tests/pipeline/test_t_010_122_c1_workbench_baked.py, web/src/cases/t_018_113_first_view_weight.test.tsx, web/src/charts/t_020_101_chart_reader.test.tsx, web/src/charts/t_020_101_run_charts.test.tsx, web/src/charts/t_020_113_chart_display.test.tsx |
+| FR-020-56 | 020-web-knowledge | draft | T-020-101 | tests/contract/test_t_020_005_chart_series_schema.py, web/src/charts/t_020_101_chart_reader.test.tsx, web/src/charts/t_020_101_raster_image.test.ts, web/e2e/c3-raster-lattice.spec.ts |
 | FR-020-57 | 020-web-knowledge | draft | T-020-101 | tests/contract/test_t_020_005_chart_series_schema.py, web/src/charts/t_020_101_chart_reader.test.tsx |
+| FR-020-58 | 020-web-knowledge | draft | T-020-114 | web/src/charts/t_020_114_tick_labels.test.ts |
 | NFR-000-01 | 000-foundation | draft | T-020-062 | - |
 | NFR-000-02 | 000-foundation | draft | T-018-037, T-019-041, T-020-064 | web/e2e/shell.spec.ts |
 | NFR-000-03 | 000-foundation | draft | T-020-063 | - |
@@ -1258,8 +1270,8 @@
 | NFR-017-05 | 017-planning-survey | draft | T-017-049 | tests/pipeline/test_t_017_049_splat_package.py, web/e2e/e2-splat-view.spec.ts |
 | NFR-017-06 | 017-planning-survey | draft | T-017-028 | tests/pipeline/test_t_017_101_e1_run.py, tests/unit/test_t_017_028_mincut_timing_record.py |
 | NFR-017-07 | 017-planning-survey | draft | T-017-050 | tests/unit/test_t_017_050_survey_fake_gpu.py |
-| NFR-018-01 | 018-web-cases | draft | T-018-020 | web/e2e/t_018_020_explore_pit.spec.ts |
-| NFR-018-02 | 018-web-cases | draft | T-018-020 | web/e2e/t_018_020_explore_pit.spec.ts |
+| NFR-018-01 | 018-web-cases | draft | T-018-020, T-018-113 | web/src/cases/t_018_113_first_view_weight.test.tsx, web/e2e/t_018_020_explore_pit.spec.ts, web/e2e/t_018_113_case_first_view.spec.ts |
+| NFR-018-02 | 018-web-cases | draft | T-018-020, T-018-113 | web/e2e/t_018_020_explore_pit.spec.ts |
 | NFR-018-03 | 018-web-cases | draft | T-018-081 | web/e2e/lane-gate/t_018_081_measure.spec.ts |
 | NFR-018-04 | 018-web-cases | draft | T-018-037 | web/e2e/t_018_037_a11y_cases.spec.ts |
 | NFR-018-05 | 018-web-cases | draft | T-018-090 | tests/contract/test_t_018_090_web_quality_scores.py |
@@ -1672,7 +1684,7 @@
 | SC-011-01 | 011-surrogates | draft | T-011-015 | tests/pipeline/test_t_011_015_gns_evaluate.py |
 | SC-011-02 | 011-surrogates | draft | T-011-035 | tests/pipeline/test_t_011_035_coverage_study.py |
 | SC-011-03 | 011-surrogates | draft | T-011-053 | tests/pipeline/test_t_011_053_fno_evaluate.py |
-| SC-011-04 | 011-surrogates | draft | T-011-016, T-011-054 | tests/pipeline/test_t_011_016_gns_parity.py, tests/pipeline/test_t_011_054_fno_export.py |
+| SC-011-04 | 011-surrogates | draft | T-011-016, T-011-054 | tests/pipeline/test_011_gns_v4_rest_parity.py, tests/pipeline/test_t_011_016_gns_parity.py, tests/pipeline/test_t_011_054_fno_export.py |
 | SC-011-05 | 011-surrogates | draft | T-011-035 | tests/pipeline/test_t_011_035_coverage_study.py |
 | SC-011-06 | 011-surrogates | draft | T-011-036 | tests/contract/test_t_011_036_calibration_result.py |
 | SC-012-01 | 012-fragmentation | draft | T-012-033 | - |
@@ -1706,7 +1718,7 @@
 | SC-017-01 | 017-planning-survey | draft | T-017-013 | tests/pipeline/test_t_017_013_meta_model_evaluate.py |
 | SC-017-02 | 017-planning-survey | draft | T-017-014 | tests/pipeline/test_t_017_014_meta_model_export.py |
 | SC-017-03 | 017-planning-survey | draft | T-017-022, T-017-023 | tests/pipeline/test_t_017_022_mincut_oracles.py, tests/pipeline/test_t_017_023_mincut_ortools.py |
-| SC-017-04 | 017-planning-survey | draft | T-017-031 | tests/property/test_t_017_031_schedule_checker.py |
+| SC-017-04 | 017-planning-survey | draft | T-017-031 | tests/pipeline/test_t_017_104_e1_schedule_run.py, tests/property/test_t_017_031_schedule_checker.py |
 | SC-017-05 | 017-planning-survey | draft | T-017-025 | tests/pipeline/test_t_017_025_minelib_marvin.py |
 | SC-017-06 | 017-planning-survey | draft | T-017-047 | tests/pipeline/test_t_017_047_survey_report.py |
 | SC-018-01 | 018-web-cases | draft | T-018-088 | web/src/engines/t_018_088_parity_report.test.ts, web/e2e/parity/t_018_051_pcg64_browsers.spec.ts |
@@ -1789,16 +1801,16 @@
 | US-013-4 | 013-sensors | draft | T-013-040, T-013-041, T-013-042, T-013-043, T-013-044 | - |
 | US-013-5 | 013-sensors | retired | - | - |
 | US-013-6 | 013-sensors | draft | T-013-060, T-013-072 | - |
-| US-014-1 | 014-robot-learning | draft | T-014-030, T-014-031, T-014-032, T-014-033, T-014-034, T-014-035, T-014-038, T-014-036, T-014-037, T-014-041, T-014-042, T-014-044, T-014-045, T-014-047, T-014-062 | - |
+| US-014-1 | 014-robot-learning | draft | T-014-030, T-014-031, T-014-032, T-014-033, T-014-034, T-014-035, T-014-038, T-014-036, T-014-037, T-014-041, T-014-042, T-014-044, T-014-045, T-014-047, T-014-062, T-014-064 | - |
 | US-014-2 | 014-robot-learning | draft | T-014-020, T-014-021, T-014-022, T-014-023, T-014-024, T-014-025, T-014-026, T-014-027, T-014-043, T-014-046, T-014-061, T-014-063 | - |
 | US-014-3 | 014-robot-learning | draft | T-014-002, T-014-010, T-014-011, T-014-012, T-014-040, T-014-049, T-014-060 | - |
 | US-014-4 | 014-robot-learning | draft | T-014-050, T-014-051, T-014-052, T-014-053, T-014-054 | - |
 | US-014-5 | 014-robot-learning | draft | T-014-048 | - |
-| US-015-1 | 015-vlm | draft | T-015-030, T-015-031, T-015-032, T-015-033, T-015-034, T-015-035, T-015-036, T-015-037, T-015-060, T-015-062, T-015-063 | - |
+| US-015-1 | 015-vlm | draft | T-015-030, T-015-031, T-015-032, T-015-033, T-015-034, T-015-035, T-015-036, T-015-037, T-015-060, T-015-062, T-015-063, T-015-101, T-015-102 | - |
 | US-015-2 | 015-vlm | draft | T-015-020, T-015-021, T-015-070, T-015-071 | - |
 | US-015-3 | 015-vlm | draft | T-015-010, T-015-011, T-015-012, T-015-013, T-015-014, T-015-015, T-015-016, T-015-017, T-015-061 | - |
 | US-015-4 | 015-vlm | draft | T-015-040, T-015-041 | - |
-| US-015-5 | 015-vlm | draft | T-015-050, T-015-051 | - |
+| US-015-5 | 015-vlm | draft | T-015-050, T-015-051, T-015-100 | - |
 | US-016-1 | 016-export-acceleration | draft | T-016-010, T-016-011, T-016-012, T-016-013, T-016-014 | - |
 | US-016-2 | 016-export-acceleration | draft | T-016-020, T-016-021 | - |
 | US-016-3 | 016-export-acceleration | draft | T-016-040, T-016-041, T-016-042, T-016-043, T-016-044, T-016-045 | - |
@@ -1816,7 +1828,7 @@
 | US-018-4 | 018-web-cases | draft | T-018-010, T-018-011, T-018-012, T-018-013, T-018-014, T-018-015, T-018-016, T-018-017, T-018-036 | - |
 | US-018-5 | 018-web-cases | draft | T-018-040, T-018-041, T-018-042 | - |
 | US-018-6 | 018-web-cases | draft | T-018-035 | - |
-| US-018-7 | 018-web-cases | draft | T-018-025, T-018-095, T-018-096, T-018-097, T-018-098, T-018-099, T-018-100, T-018-101, T-018-102, T-018-103, T-018-110, T-018-111, T-018-112 | - |
+| US-018-7 | 018-web-cases | draft | T-018-025, T-018-095, T-018-096, T-018-097, T-018-098, T-018-099, T-018-100, T-018-101, T-018-102, T-018-103, T-018-110, T-018-111, T-018-112, T-018-113, T-018-114, T-018-116, T-018-117 | - |
 | US-019-1 | 019-web-studio | draft | T-019-010, T-019-011, T-019-012, T-019-035, T-019-036, T-019-040, T-019-041 | web/e2e/t_019_010_tool_map.spec.ts |
 | US-019-2 | 019-web-studio | draft | T-019-020, T-019-021, T-019-022, T-019-023, T-019-024 | - |
 | US-019-3 | 019-web-studio | draft | T-019-030, T-019-031, T-019-032 | - |
