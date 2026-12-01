@@ -297,3 +297,65 @@ def test_mirroring_terrain_and_state_mirrors_the_second_order_solution():
 def test_an_unknown_order_or_limiter_is_rejected_before_any_kernel_launch(kw):
     with pytest.raises(PhysicsError, match="swe-input-invalid"):
         SweSimulation(np.zeros((3, 3)), np.ones((3, 3)), dx=1.0, params=SweParams(**kw), device="cpu")
+
+
+# -- desingularised velocity in thin layers (Kurganov and Petrova 2007) ------------------------------------------------
+def desingularised(h, q, eps):
+    """u = sqrt(2) h q / sqrt(h^4 + max(h^4, eps)): the formula as the central-upwind papers quote it (Kurganov and Petrova
+    2007, Commun. Math. Sci. 5(1):133-160; the constant eps is UNVERIFIED against the paper, see the report)."""
+    return math.sqrt(2.0) * h * q / math.sqrt(h**4 + max(h**4, eps))
+
+
+def test_the_time_step_of_a_thin_layer_uses_the_desingularised_velocity():
+    """h = 1 mm carrying q = 1 m2/s would have u = 1000 m/s and a step of 0.0125 s on 50 m cells; with eps = dx^4 the
+    velocity is about 1.4e-5 m/s and the step is set by the wave speed sqrt(g h)."""
+    dx, h, q = 50.0, 1.0e-3, 1.0
+    s = SweSimulation(
+        np.zeros((5, 5)), np.full((5, 5), h), dx=dx, device="cpu", momentum=(np.full((5, 5), q), np.zeros((5, 5))),
+        params=p2(h_dry=1e-8),
+    )  # fmt: skip
+    s.advance(1.0e-3)
+    u = desingularised(h, q, dx**4)
+    expected = 0.25 * dx / (u + math.sqrt(G * h))
+    assert s.last_dt == pytest.approx(min(expected, 1.0e-3), rel=1e-12)
+    assert expected > 1.0  # not the 0.0125 s of the plain velocity
+    first = SweSimulation(
+        np.zeros((5, 5)), np.full((5, 5), h), dx=dx, device="cpu", momentum=(np.full((5, 5), q), np.zeros((5, 5))),
+        params=SweParams(h_dry=1e-8),
+    )  # fmt: skip
+    first.advance(1.0e-3)
+    assert first.last_dt == pytest.approx(
+        1.0e-3, rel=1e-12
+    )  # the first-order step is the plain one: 0.45 dx / 1000 m/s
+
+
+def test_a_deep_cell_keeps_its_plain_velocity_under_the_desingularisation():
+    dx, h, q = 10.0, 3.0, 6.0  # h^4 = 81 is below eps = 1e4, so the guard acts
+    u = desingularised(h, q, dx**4)
+    assert u == pytest.approx(math.sqrt(2.0) * h * q / math.sqrt(h**4 + 1e4), rel=1e-14)
+    deep = desingularised(30.0, 60.0, dx**4)  # h^4 = 810000 > eps: the plain u = q / h
+    assert deep == pytest.approx(60.0 / 30.0, rel=1e-14)
+
+
+def test_a_front_on_a_steep_plane_keeps_the_time_step_above_the_free_fall_floor():
+    """No cell can move faster than free fall over the drop of the whole domain, sqrt(2 g H); with the wave speed that
+    bounds the CFL step from below. The step collapsed to 0.02 s (a speed of 500 m/s) in the first C2 CPU run."""
+    n, dx, slope = 80, 10.0, 0.3
+    z = (slope * dx * np.arange(n)[::-1])[None, :].repeat(9, axis=0)
+    drop = slope * dx * n
+    br = Breach(cells=[(4, 4)], volume=20000.0, peak_discharge=11.0)
+    s = SweSimulation(
+        z, np.zeros_like(z), dx=dx, device="cpu", breach=br, boundaries={"x-max": "open"},
+        params=p2(rho=1800.0, tau_y=10.0, mu_b=0.5, max_dt=1.0),
+    )  # fmt: skip
+    dts, deepest = [], [0.0]
+
+    def watch(sm):
+        if sm.last_dt > 0.0:
+            dts.append(sm.last_dt)
+        deepest[0] = max(deepest[0], float(sm.h.max()))
+
+    s.advance(3600.0, between=watch)
+    floor = 0.25 * dx / (math.sqrt(2 * G * drop) + math.sqrt(G * deepest[0]))
+    assert min(dts) >= floor
+    assert abs(s.balance_residual()) <= 1e-12
