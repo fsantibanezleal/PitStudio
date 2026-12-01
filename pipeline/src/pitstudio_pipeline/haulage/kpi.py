@@ -215,7 +215,7 @@ def compute_kpis(
     else:
         cost = NOT_COMPUTED
     all_waits = [w for ws in loader_waits.values() for w in ws]
-    return {
+    out = {
         "label": LABEL,
         "bias_note": BIAS_NOTE,
         "window": {"start": w0, "end": w1, "hours": window_h},
@@ -234,3 +234,6 @@ def compute_kpis(
         },
         "loaders": per_loader,
     }
+    if h.get("fixture") is True:
+        out["fixture"] = True  # FR-007-46: a table computed from a contract fixture says so
+    return out

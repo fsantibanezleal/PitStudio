@@ -76,6 +76,9 @@ class TrainConfig:
     minibatch: int = 4096
     max_grad_norm: float = 0.5
     policy_kwargs: dict = field(default_factory=dict)
+    extra_bundles: Sequence[
+        dict
+    ] = ()  # further scenarios (e.g. other fleet sizes); iteration k trains on bundle k mod (1 + len(extra_bundles))
 
 
 @dataclass
@@ -172,7 +175,7 @@ def _hash(cfg: TrainConfig) -> str:
     return hashlib.sha256(blob.encode()).hexdigest()
 
 
-def _rollout(policy, env_cfg, cfg: TrainConfig, batch: int, iteration: int, dev: torch.device):
+def _rollout(policy, env_cfg, cfg: TrainConfig, batch: int, iteration: int, dev: torch.device, beat=None):
     pool = list(cfg.seed_pool)
     seeds = [pool[(iteration * batch + b) % len(pool)] for b in range(batch)]
     env = env_module.VectorEnv(env_cfg, batch=batch, seeds=seeds, device=str(dev))
@@ -184,7 +187,9 @@ def _rollout(policy, env_cfg, cfg: TrainConfig, batch: int, iteration: int, dev:
     act, logp, val, rew, valid, done_after, t_dec, t_next = [], [], [], [], [], [], [], []
     H = env_cfg.horizon_s
     with torch.no_grad():
-        for _ in range(cfg.decisions_per_iter):
+        for step_no in range(cfg.decisions_per_iter):
+            if beat is not None and step_no % 16 == 0:
+                beat()
             live = ~res.done
             if not bool(live.any()):
                 break
@@ -286,7 +291,7 @@ def train(
             raise RuntimeError("device cuda requested but no CUDA device is available")
         backend = RealBackend(device)
     out_dir = Path(out_dir)
-    env_cfg = env_module.EnvConfig.from_bundle(cfg.bundle, dt_s=cfg.dt_s)
+    env_cfgs = [env_module.EnvConfig.from_bundle(b, dt_s=cfg.dt_s) for b in (cfg.bundle, *cfg.extra_bundles)]
     ckpt_dir = out_dir / "checkpoints"
     dev = torch.device(device)
     fixture = cfg.bundle.get("fixture") is True
@@ -331,7 +336,15 @@ def train(
                 while True:
                     try:
                         backend.check(it, batch)
-                        roll = _rollout(policy, env_cfg, cfg, batch, it, dev)
+                        roll = _rollout(
+                            policy,
+                            env_cfgs[(it - 1) % len(env_cfgs)],
+                            cfg,
+                            batch,
+                            it,
+                            dev,
+                            getattr(backend, "heartbeat", None),
+                        )
                         stats = (
                             _update(policy, opt, roll, cfg, it, dev)
                             if roll is not None
@@ -371,7 +384,7 @@ def train(
             ckpt_dir.mkdir(parents=True, exist_ok=True)
             torch.save(
                 {"model": _cpu_state(policy) if str(dev) == "cpu" else copy.deepcopy(policy.state_dict()), "optimizer": opt.state_dict(), "iteration": done_iters, "batch": batch,
-                 "fallbacks": fallbacks, "metrics": metrics, "fixture": fixture, "config_hash": cfg_hash, "config": {k: v for k, v in asdict(cfg).items() if k != "bundle"}, "arch": cfg.arch},
+                 "fallbacks": fallbacks, "metrics": metrics, "fixture": fixture, "config_hash": cfg_hash, "config": {k: v for k, v in asdict(cfg).items() if k not in ("bundle", "extra_bundles")}, "arch": cfg.arch},
                 ckpt_dir / name,
             )  # fmt: skip
             checkpoints.append(f"checkpoints/{name}")

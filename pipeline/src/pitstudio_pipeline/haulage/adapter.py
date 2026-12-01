@@ -279,6 +279,7 @@ def run_shift(
     pin_path: Path | None = None,
     variate_source: str = "counter",
     event_budget: int = DEFAULT_EVENT_BUDGET,
+    policy_files: tuple[Path, Path] | None = None,
 ) -> RunResult:
     """Run one shift of the reference engine and return its trace, cyclelog, executed-event count and KPIs."""
     _check_seed(seed)
@@ -321,9 +322,13 @@ def run_shift(
             did, destinations=destinations, rng=_Stream(source, "policy") if did == "random" else None
         )
     else:
-        raise InvalidScenario(
-            [("/dispatcher/id", did, "policy dispatchers run through run_policy_shift (dispatch.export)")]
-        )
+        if policy_files is None:
+            raise InvalidScenario(
+                [("/dispatcher/id", did, "a policy dispatcher needs policy_files=(policy.onnx, policy-io.json)")]
+            )
+        from ..dispatch.des_policy import DesPolicyDispatcher
+
+        disp = DesPolicyDispatcher(did, Path(policy_files[0]), Path(policy_files[1]), bundle, destinations)
     f = bundle["failures"]
     failures = None
     if f is not None:
@@ -338,20 +343,42 @@ def run_shift(
         tuple[str, float, int, int]
     ] = []  # every arrival at a loader or a dump, also those of a traffic traversal
 
+    tracker = disp if did in ("ppo", "attention") else None
+    if tracker is not None:
+        original_depart_loaded, original_dumped = sim._Sim._depart_loaded, sim._Sim._dumped
+
+        @functools.wraps(original_depart_loaded)
+        def depart_loaded(self, tid, loader, payload):
+            tracker.bind(self)
+            tracker.on_depart_loaded(self.engine.now, tid, loader, payload)
+            return original_depart_loaded(self, tid, loader, payload)
+
+        @functools.wraps(original_dumped)
+        def dumped(self, tid, dump, payload):
+            tracker.on_dumped(tid)
+            return original_dumped(self, tid, dump, payload)
+
     @functools.wraps(original_go_load)
     def go_load(self, tid, loader):
         arrivals.append(("arrive-loader", self.engine.now, tid, loader))
+        if tracker is not None:
+            tracker.bind(self)
+            tracker.on_arrive_loader(self.engine.now, tid, loader)
         return original_go_load(self, tid, loader)
 
     @functools.wraps(original_arrive_dump)
     def arrive_dump(self, tid, dump, payload):
         arrivals.append(("arrive-dump", self.engine.now, tid, dump))
+        if tracker is not None:
+            tracker.on_arrive_dump(self.engine.now, tid, dump)
         return original_arrive_dump(self, tid, dump, payload)
 
     if variate_source == "counter":
         sim.RngManager = lambda s: CounterRngManager(source)
     sim.Engine = lambda: engine
     sim._Sim._go_load, sim._Sim._arrive_dump = go_load, arrive_dump
+    if tracker is not None:
+        sim._Sim._depart_loaded, sim._Sim._dumped = depart_loaded, dumped
     from minehaulsim.des.failures import FailureState
 
     original_truck_repair, original_loader_repair = FailureState.truck_repair_s, FailureState.loader_repair_s
@@ -378,6 +405,8 @@ def run_shift(
     finally:
         sim.RngManager, sim.Engine = original_rng, original_engine
         sim._Sim._go_load, sim._Sim._arrive_dump = original_go_load, original_arrive_dump
+        if tracker is not None:
+            sim._Sim._depart_loaded, sim._Sim._dumped = original_depart_loaded, original_dumped
         FailureState.truck_repair_s, FailureState.loader_repair_s = original_truck_repair, original_loader_repair
 
     cyclelog = [
@@ -428,6 +457,8 @@ def run_shift(
     }
     if did == "lp":
         trace["header"]["lp"] = disp.lp_status
+    if tracker is not None:
+        trace["header"]["policy"] = dict(bundle["dispatcher"]["policy"])
     if bundle.get("fixture") is True:
         trace["header"]["fixture"] = True
     cost = bundle.get("cost_rates")
