@@ -108,6 +108,11 @@
    "run_id": "20261201T021548Z-e1-shells",
    "manifest": "20261201T021548Z-e1-shells/manifest.json",
    "sha256": "ab057200e8f60c61d4f1a69745a1fe1026b1d6b22a0451ac07747e9a4c692112"
+  },
+  {
+   "run_id": "20261201T025350Z-c1-radar-los",
+   "manifest": "20261201T025350Z-c1-radar-los/manifest.json",
+   "sha256": "3b11b57ba6e9d20d9b59ad94400b862446dc7996a59fed95f73220cd8467ca34"
   }
  ],
  "artefacts": [
@@ -6401,6 +6406,643 @@
    "asset_host": "git",
    "cases": [
     "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "c1-radar-los-map-psi0",
+   "run_id": "20261201T025350Z-c1-radar-los",
+   "git_sha": "e3500da43258385b3af4b492169d79d81c5b30e2",
+   "path": "assets/20261201T025350Z-c1-radar-los/charts/c1-radar-los-map-psi0.json",
+   "bytes": 41994,
+   "sha256": "b9d0a99d0f0c611e5995fd8b1299ce7551bb0842f2b49ea61d9a4ba331255f03",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [
+    {
+     "id": "usgs-3dep-bingham",
+     "kind": "source",
+     "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+    },
+    {
+     "id": "usgs-3dep-bingham-window",
+     "kind": "source",
+     "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+    },
+    {
+     "id": "c1-onnx-chronos-bolt-fine-tuned",
+     "kind": "source",
+     "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+    },
+    {
+     "id": "c1-onnx-patchtst",
+     "kind": "source",
+     "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+    },
+    {
+     "id": "c1-onnx-tcn",
+     "kind": "source",
+     "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "C1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "c1-radar-wrap-mask-psi0",
+   "run_id": "20261201T025350Z-c1-radar-los",
+   "git_sha": "e3500da43258385b3af4b492169d79d81c5b30e2",
+   "path": "assets/20261201T025350Z-c1-radar-los/charts/c1-radar-wrap-mask-psi0.json",
+   "bytes": 25680,
+   "sha256": "420c464c8c531fabef17264a39a5f0489e37a29b8daa7130670cbd266e068bf5",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [
+    {
+     "id": "usgs-3dep-bingham",
+     "kind": "source",
+     "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+    },
+    {
+     "id": "usgs-3dep-bingham-window",
+     "kind": "source",
+     "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+    },
+    {
+     "id": "c1-onnx-chronos-bolt-fine-tuned",
+     "kind": "source",
+     "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+    },
+    {
+     "id": "c1-onnx-patchtst",
+     "kind": "source",
+     "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+    },
+    {
+     "id": "c1-onnx-tcn",
+     "kind": "source",
+     "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "C1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "c1-radar-los-map-psi45",
+   "run_id": "20261201T025350Z-c1-radar-los",
+   "git_sha": "e3500da43258385b3af4b492169d79d81c5b30e2",
+   "path": "assets/20261201T025350Z-c1-radar-los/charts/c1-radar-los-map-psi45.json",
+   "bytes": 41823,
+   "sha256": "3db7d6002c3bc4e142cc7e255a7b51baba9cfff636cfcf8c2fb2b8263537b26d",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [
+    {
+     "id": "usgs-3dep-bingham",
+     "kind": "source",
+     "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+    },
+    {
+     "id": "usgs-3dep-bingham-window",
+     "kind": "source",
+     "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+    },
+    {
+     "id": "c1-onnx-chronos-bolt-fine-tuned",
+     "kind": "source",
+     "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+    },
+    {
+     "id": "c1-onnx-patchtst",
+     "kind": "source",
+     "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+    },
+    {
+     "id": "c1-onnx-tcn",
+     "kind": "source",
+     "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "C1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "c1-radar-wrap-mask-psi45",
+   "run_id": "20261201T025350Z-c1-radar-los",
+   "git_sha": "e3500da43258385b3af4b492169d79d81c5b30e2",
+   "path": "assets/20261201T025350Z-c1-radar-los/charts/c1-radar-wrap-mask-psi45.json",
+   "bytes": 25683,
+   "sha256": "d196311f09ca9551d86dce108336dc9d1a10ee6c8f0a415e8415c872622ed3a5",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [
+    {
+     "id": "usgs-3dep-bingham",
+     "kind": "source",
+     "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+    },
+    {
+     "id": "usgs-3dep-bingham-window",
+     "kind": "source",
+     "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+    },
+    {
+     "id": "c1-onnx-chronos-bolt-fine-tuned",
+     "kind": "source",
+     "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+    },
+    {
+     "id": "c1-onnx-patchtst",
+     "kind": "source",
+     "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+    },
+    {
+     "id": "c1-onnx-tcn",
+     "kind": "source",
+     "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "C1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "c1-radar-los-map-psi70",
+   "run_id": "20261201T025350Z-c1-radar-los",
+   "git_sha": "e3500da43258385b3af4b492169d79d81c5b30e2",
+   "path": "assets/20261201T025350Z-c1-radar-los/charts/c1-radar-los-map-psi70.json",
+   "bytes": 41571,
+   "sha256": "11f41856d542900903f7e911d7305fa67f7696601e45d5f48925ae8e1d7a521c",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [
+    {
+     "id": "usgs-3dep-bingham",
+     "kind": "source",
+     "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+    },
+    {
+     "id": "usgs-3dep-bingham-window",
+     "kind": "source",
+     "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+    },
+    {
+     "id": "c1-onnx-chronos-bolt-fine-tuned",
+     "kind": "source",
+     "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+    },
+    {
+     "id": "c1-onnx-patchtst",
+     "kind": "source",
+     "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+    },
+    {
+     "id": "c1-onnx-tcn",
+     "kind": "source",
+     "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "C1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "c1-radar-wrap-mask-psi70",
+   "run_id": "20261201T025350Z-c1-radar-los",
+   "git_sha": "e3500da43258385b3af4b492169d79d81c5b30e2",
+   "path": "assets/20261201T025350Z-c1-radar-los/charts/c1-radar-wrap-mask-psi70.json",
+   "bytes": 25683,
+   "sha256": "d81e3b85f979e5dea15e5f671bb4e781c44088f319ee829489f24123952087ab",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [
+    {
+     "id": "usgs-3dep-bingham",
+     "kind": "source",
+     "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+    },
+    {
+     "id": "usgs-3dep-bingham-window",
+     "kind": "source",
+     "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+    },
+    {
+     "id": "c1-onnx-chronos-bolt-fine-tuned",
+     "kind": "source",
+     "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+    },
+    {
+     "id": "c1-onnx-patchtst",
+     "kind": "source",
+     "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+    },
+    {
+     "id": "c1-onnx-tcn",
+     "kind": "source",
+     "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "C1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "c1-radar-los-series-psi0",
+   "run_id": "20261201T025350Z-c1-radar-los",
+   "git_sha": "e3500da43258385b3af4b492169d79d81c5b30e2",
+   "path": "assets/20261201T025350Z-c1-radar-los/charts/c1-radar-los-series-psi0.json",
+   "bytes": 47904,
+   "sha256": "62558a32f2b8f2bd83baba8b2b16d5c2f13b03c728678394822f7584746fa6db",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [
+    {
+     "id": "usgs-3dep-bingham",
+     "kind": "source",
+     "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+    },
+    {
+     "id": "usgs-3dep-bingham-window",
+     "kind": "source",
+     "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+    },
+    {
+     "id": "c1-onnx-chronos-bolt-fine-tuned",
+     "kind": "source",
+     "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+    },
+    {
+     "id": "c1-onnx-patchtst",
+     "kind": "source",
+     "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+    },
+    {
+     "id": "c1-onnx-tcn",
+     "kind": "source",
+     "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "C1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "c1-radar-los-series-psi45",
+   "run_id": "20261201T025350Z-c1-radar-los",
+   "git_sha": "e3500da43258385b3af4b492169d79d81c5b30e2",
+   "path": "assets/20261201T025350Z-c1-radar-los/charts/c1-radar-los-series-psi45.json",
+   "bytes": 48136,
+   "sha256": "22c5ece65714c2c4c8d520301c792128037b4cd425a88fe4c5421a82bfcb4c29",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [
+    {
+     "id": "usgs-3dep-bingham",
+     "kind": "source",
+     "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+    },
+    {
+     "id": "usgs-3dep-bingham-window",
+     "kind": "source",
+     "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+    },
+    {
+     "id": "c1-onnx-chronos-bolt-fine-tuned",
+     "kind": "source",
+     "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+    },
+    {
+     "id": "c1-onnx-patchtst",
+     "kind": "source",
+     "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+    },
+    {
+     "id": "c1-onnx-tcn",
+     "kind": "source",
+     "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "C1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "c1-radar-los-series-psi70",
+   "run_id": "20261201T025350Z-c1-radar-los",
+   "git_sha": "e3500da43258385b3af4b492169d79d81c5b30e2",
+   "path": "assets/20261201T025350Z-c1-radar-los/charts/c1-radar-los-series-psi70.json",
+   "bytes": 47785,
+   "sha256": "09fdca566f2e7a2f6714f60f8e9950e602d72c7e5a78d33f8193cfe9a82cb7ed",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [
+    {
+     "id": "usgs-3dep-bingham",
+     "kind": "source",
+     "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+    },
+    {
+     "id": "usgs-3dep-bingham-window",
+     "kind": "source",
+     "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+    },
+    {
+     "id": "c1-onnx-chronos-bolt-fine-tuned",
+     "kind": "source",
+     "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+    },
+    {
+     "id": "c1-onnx-patchtst",
+     "kind": "source",
+     "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+    },
+    {
+     "id": "c1-onnx-tcn",
+     "kind": "source",
+     "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "C1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "c1-radar-s4b-cutoff-05",
+   "run_id": "20261201T025350Z-c1-radar-los",
+   "git_sha": "e3500da43258385b3af4b492169d79d81c5b30e2",
+   "path": "assets/20261201T025350Z-c1-radar-los/charts/c1-radar-s4b-cutoff-05.json",
+   "bytes": 2748,
+   "sha256": "49fee09f42fbb600eff115b7e196ab381365d9487925e3d1b872d65e3f41bfee",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [
+    {
+     "id": "usgs-3dep-bingham",
+     "kind": "source",
+     "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+    },
+    {
+     "id": "usgs-3dep-bingham-window",
+     "kind": "source",
+     "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+    },
+    {
+     "id": "c1-onnx-chronos-bolt-fine-tuned",
+     "kind": "source",
+     "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+    },
+    {
+     "id": "c1-onnx-patchtst",
+     "kind": "source",
+     "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+    },
+    {
+     "id": "c1-onnx-tcn",
+     "kind": "source",
+     "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "C1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "c1-radar-s4b-cutoff-08",
+   "run_id": "20261201T025350Z-c1-radar-los",
+   "git_sha": "e3500da43258385b3af4b492169d79d81c5b30e2",
+   "path": "assets/20261201T025350Z-c1-radar-los/charts/c1-radar-s4b-cutoff-08.json",
+   "bytes": 2738,
+   "sha256": "6a8fe2341cc6484792cec24550f7db3f2a647b38c5235fa7648b29afa86aaef6",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [
+    {
+     "id": "usgs-3dep-bingham",
+     "kind": "source",
+     "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+    },
+    {
+     "id": "usgs-3dep-bingham-window",
+     "kind": "source",
+     "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+    },
+    {
+     "id": "c1-onnx-chronos-bolt-fine-tuned",
+     "kind": "source",
+     "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+    },
+    {
+     "id": "c1-onnx-patchtst",
+     "kind": "source",
+     "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+    },
+    {
+     "id": "c1-onnx-tcn",
+     "kind": "source",
+     "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "C1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "c1-radar-s4b-table",
+   "run_id": "20261201T025350Z-c1-radar-los",
+   "git_sha": "e3500da43258385b3af4b492169d79d81c5b30e2",
+   "path": "assets/20261201T025350Z-c1-radar-los/charts/c1-radar-s4b-table.json",
+   "bytes": 8025,
+   "sha256": "842fa866ae39d0480fb7cd06bc2347e581ad8c6ba21884d00116f6b483e782a6",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [
+    {
+     "id": "usgs-3dep-bingham",
+     "kind": "source",
+     "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+    },
+    {
+     "id": "usgs-3dep-bingham-window",
+     "kind": "source",
+     "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+    },
+    {
+     "id": "c1-onnx-chronos-bolt-fine-tuned",
+     "kind": "source",
+     "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+    },
+    {
+     "id": "c1-onnx-patchtst",
+     "kind": "source",
+     "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+    },
+    {
+     "id": "c1-onnx-tcn",
+     "kind": "source",
+     "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "C1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "c1-radar-los-results",
+   "run_id": "20261201T025350Z-c1-radar-los",
+   "git_sha": "e3500da43258385b3af4b492169d79d81c5b30e2",
+   "path": "assets/20261201T025350Z-c1-radar-los/results-summary.json",
+   "bytes": 5005,
+   "sha256": "80312322c4d95b4338921c9251b1840899b5e29f0485fb3dbdb1982afa5b04d2",
+   "kind": "table",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "C1"
    ],
    "media_type": "application/json"
   }

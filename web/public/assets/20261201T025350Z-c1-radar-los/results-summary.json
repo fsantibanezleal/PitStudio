@@ -1,0 +1,264 @@
+{
+ "headline": [
+  {
+   "name": "Wall pixels of the radar sector",
+   "note": "4 m pixels, facets of at least 10 degrees",
+   "unit": "1",
+   "value": 3126.0
+  },
+  {
+   "name": "Ambiguous (phase wrapping) pixels of the map, psi 45",
+   "note": "event voight-test-nominal-30-2000503, an increment of lambda/4 = 4.35 mm between two scans",
+   "unit": "1",
+   "value": 642.0
+  }
+ ],
+ "label": "synthetic radar series from a seeded event over the 3DEP 2018 DEM wall sector, not validated against real data",
+ "methods": [
+  "M14"
+ ],
+ "rows": [
+  {
+   "cutoff": 0.5,
+   "median_rel_error": 1.0039,
+   "method": "inverse_velocity",
+   "n_events": 500,
+   "psi_deg": 0,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.5,
+   "median_rel_error": 1.0039,
+   "method": "bayesian_ttf",
+   "n_events": 500,
+   "psi_deg": 0,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.5,
+   "median_rel_error": 0.3208,
+   "method": "tcn",
+   "n_events": 500,
+   "psi_deg": 0,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.5,
+   "median_rel_error": 0.2547,
+   "method": "patchtst",
+   "n_events": 500,
+   "psi_deg": 0,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.5,
+   "median_rel_error": 1.0039,
+   "method": "chronos_bolt_fine_tuned",
+   "n_events": 500,
+   "psi_deg": 0,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.8,
+   "median_rel_error": 7.0157,
+   "method": "inverse_velocity",
+   "n_events": 500,
+   "psi_deg": 0,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.8,
+   "median_rel_error": 1.2394,
+   "method": "bayesian_ttf",
+   "n_events": 500,
+   "psi_deg": 0,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.8,
+   "median_rel_error": 3.0137,
+   "method": "tcn",
+   "n_events": 500,
+   "psi_deg": 0,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.8,
+   "median_rel_error": 4.0116,
+   "method": "patchtst",
+   "n_events": 500,
+   "psi_deg": 0,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.8,
+   "median_rel_error": 7.0157,
+   "method": "chronos_bolt_fine_tuned",
+   "n_events": 500,
+   "psi_deg": 0,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.5,
+   "median_rel_error": 1.0039,
+   "method": "inverse_velocity",
+   "n_events": 500,
+   "psi_deg": 45,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.5,
+   "median_rel_error": 1.0039,
+   "method": "bayesian_ttf",
+   "n_events": 500,
+   "psi_deg": 45,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.5,
+   "median_rel_error": 0.2984,
+   "method": "tcn",
+   "n_events": 500,
+   "psi_deg": 45,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.5,
+   "median_rel_error": 0.2547,
+   "method": "patchtst",
+   "n_events": 500,
+   "psi_deg": 45,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.5,
+   "median_rel_error": 1.0039,
+   "method": "chronos_bolt_fine_tuned",
+   "n_events": 500,
+   "psi_deg": 45,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.8,
+   "median_rel_error": 7.0157,
+   "method": "inverse_velocity",
+   "n_events": 500,
+   "psi_deg": 45,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.8,
+   "median_rel_error": 1.2812,
+   "method": "bayesian_ttf",
+   "n_events": 500,
+   "psi_deg": 45,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.8,
+   "median_rel_error": 2.3783,
+   "method": "tcn",
+   "n_events": 500,
+   "psi_deg": 45,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.8,
+   "median_rel_error": 4.0008,
+   "method": "patchtst",
+   "n_events": 500,
+   "psi_deg": 45,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.8,
+   "median_rel_error": 7.0157,
+   "method": "chronos_bolt_fine_tuned",
+   "n_events": 500,
+   "psi_deg": 45,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.5,
+   "median_rel_error": 1.0039,
+   "method": "inverse_velocity",
+   "n_events": 500,
+   "psi_deg": 70,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.5,
+   "median_rel_error": 1.0039,
+   "method": "bayesian_ttf",
+   "n_events": 500,
+   "psi_deg": 70,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.5,
+   "median_rel_error": 0.3205,
+   "method": "tcn",
+   "n_events": 500,
+   "psi_deg": 70,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.5,
+   "median_rel_error": 0.2548,
+   "method": "patchtst",
+   "n_events": 500,
+   "psi_deg": 70,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.5,
+   "median_rel_error": 1.0039,
+   "method": "chronos_bolt_fine_tuned",
+   "n_events": 500,
+   "psi_deg": 70,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.8,
+   "median_rel_error": 3.5041,
+   "method": "inverse_velocity",
+   "n_events": 500,
+   "psi_deg": 70,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.8,
+   "median_rel_error": 1.1534,
+   "method": "bayesian_ttf",
+   "n_events": 500,
+   "psi_deg": 70,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.8,
+   "median_rel_error": 1.5292,
+   "method": "tcn",
+   "n_events": 500,
+   "psi_deg": 70,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.8,
+   "median_rel_error": 2.9095,
+   "method": "patchtst",
+   "n_events": 500,
+   "psi_deg": 70,
+   "series": "los"
+  },
+  {
+   "cutoff": 0.8,
+   "median_rel_error": 7.0157,
+   "method": "chronos_bolt_fine_tuned",
+   "n_events": 500,
+   "psi_deg": 70,
+   "series": "los"
+  }
+ ],
+ "title": "C1 slope-radar line of sight over the wall sector, and the TTF error at radar angles 0, 45 and 70 degrees",
+ "verdict": "ok"
+}
