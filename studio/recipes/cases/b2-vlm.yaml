@@ -1,0 +1,34 @@
+# Case B2, vision-language tasks on the synthetic frames (spec 015 FR-015-28, FR-015-38, FR-015-51 to FR-015-55, method M22, open-model arms), CPU lane
+# of the VLM run. One stage: the published run of the hazard questions (task A) and the captions (task C) that the GPU queue jobs a2-vlm-1-vqa-qwen
+# and a2-vlm-2-captions-qwen produced with Qwen3-VL-2B-Instruct (Q8_0, llama.cpp b11381) on the verified B2 frame states, scored against the ground truth
+# of those frame states. Every row is recomputed from the answer records; Cosmos Reason 2 (no weights for this account: the licence is not accepted),
+# the detector rule (no detections yet) and task B (the plausibility pairs have no producer yet) are rows that say "not run" with their reason. The
+# question types whose truth inputs the frame states do not carry (berm, dust field, blind zone, ramp terrain) are listed as not asked.
+id: b2-vlm
+case: B2
+seed: 20261015
+description: B2 vision-language tasks, open-model arms on synthetic frames (Cosmos Reason 2 not run, licence; sim-to-real not measured).
+stages:
+  - id: st59a_vqa
+    variant: vlm-run
+    env: pipeline
+    tool: pitstudio
+    entry: pitstudio_pipeline.reason.vlm_run
+    inputs: []  # the stage outputs of the queue jobs are named in params; their provenance blocks are in the summaries
+    params:
+      seed: 20261015
+      inputs:
+        vqa: processed/reason/st59a_vqa
+        captions: processed/reason/st59c_captions
+      records_per_cell: 30
+    resources: {gpu: none, disk_gib_est: 0.01, cpu: 1}
+    determinism: bitwise
+    timeout_s: 600
+    outputs:
+      - {path: results-summary.json, schema: json, publish: true}
+      - {path: vlm-metrics.json, schema: json, publish: true}
+      - {path: vlm-records.json, schema: json, publish: true}
+      - {path: charts/b2-vlm-task-a.json, schema: contract-chart-series, publish: true}
+      - {path: charts/b2-vlm-task-a-conditions.json, schema: contract-chart-series, publish: true}
+      - {path: charts/b2-vlm-captions.json, schema: contract-chart-series, publish: true}
+      - {path: charts/b2-vlm-status.json, schema: contract-chart-series, publish: true}

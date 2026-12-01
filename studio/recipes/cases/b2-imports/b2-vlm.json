@@ -1,0 +1,117 @@
+{
+ "job": "b2-vlm",
+ "kind": "cpu",
+ "case": "B2",
+ "recipe": "cases/b2-vlm.yaml",
+ "slug": "b2-vlm",
+ "seed": 20261015,
+ "label": "zero-shot 2B VLM (Qwen3-VL-2B-Instruct) on calibrated synthetic frames, scored against frame-state truth; Cosmos Reason 2 not run (licence); sim-to-real not measured",
+ "producer_paths": [
+  "pipeline/src/pitstudio_pipeline/reason",
+  "pipeline/src/pitstudio_pipeline/chartkit.py",
+  "studio/recipes/cases/b2-vlm.yaml",
+  "studio/reason"
+ ],
+ "notes": [
+  "Built on the CPU by pitstudio_pipeline.reason.vlm_run from the outputs of the GPU queue jobs a2-vlm-1-vqa-qwen and a2-vlm-2-captions-qwen (answers and captions of the Qwen3-VL control); no GPU time is used here.",
+  "The frames are the 19,828 frame states of the verified B2 dataset without its 172 excluded frames; task C captions a seeded stratified draw of 2,000 of them; the truth of every answer is computed from the frame states.",
+  "Cosmos Reason 2 is not run (the model hub answers 403 for this account), the detector rule has no detections and task B has no pair producer: each is a not-run row with its reason in the metrics and the status table.",
+  "Question types 2, 4, 5 and 6 are not asked: the frame states carry no bench edges, no dust field, no blind-zone polygons and a terrain in tile format; nothing is filled in."
+ ],
+ "stages": [
+  {
+   "id": "st59a_vqa",
+   "tool": "pitstudio",
+   "outputs": [
+    {
+     "name": "results-summary.json",
+     "from": "results-summary.json",
+     "kind": "table",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-vlm-results",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: synthetic renders of a procedural pit (NVIDIA Isaac Sim 6.1.0.0, Replicator) on USGS 3DEP terrain (public domain). Answers: Qwen/Qwen3-VL-2B-Instruct (Apache-2.0), zero-shot, Q8_0 through llama.cpp b11381. Synthetic, sim-to-real not measured.",
+     "required_fields": [
+      "headline",
+      "extra"
+     ]
+    },
+    {
+     "name": "vlm-metrics.json",
+     "from": "vlm-metrics.json",
+     "kind": "text",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-vlm-metrics",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: synthetic renders of a procedural pit (NVIDIA Isaac Sim 6.1.0.0, Replicator) on USGS 3DEP terrain (public domain). Answers: Qwen/Qwen3-VL-2B-Instruct (Apache-2.0), zero-shot, Q8_0 through llama.cpp b11381. Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "vlm-records.json",
+     "from": "vlm-records.json",
+     "kind": "text",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-vlm-records",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: synthetic renders of a procedural pit (NVIDIA Isaac Sim 6.1.0.0, Replicator) on USGS 3DEP terrain (public domain). Answers: Qwen/Qwen3-VL-2B-Instruct (Apache-2.0), zero-shot, Q8_0 through llama.cpp b11381. Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "charts/b2-vlm-task-a.json",
+     "from": "charts/b2-vlm-task-a.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-vlm-task-a",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: synthetic renders of a procedural pit (NVIDIA Isaac Sim 6.1.0.0, Replicator) on USGS 3DEP terrain (public domain). Answers: Qwen/Qwen3-VL-2B-Instruct (Apache-2.0), zero-shot, Q8_0 through llama.cpp b11381. Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "charts/b2-vlm-task-a-conditions.json",
+     "from": "charts/b2-vlm-task-a-conditions.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-vlm-task-a-conditions",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: synthetic renders of a procedural pit (NVIDIA Isaac Sim 6.1.0.0, Replicator) on USGS 3DEP terrain (public domain). Answers: Qwen/Qwen3-VL-2B-Instruct (Apache-2.0), zero-shot, Q8_0 through llama.cpp b11381. Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "charts/b2-vlm-captions.json",
+     "from": "charts/b2-vlm-captions.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-vlm-captions",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: synthetic renders of a procedural pit (NVIDIA Isaac Sim 6.1.0.0, Replicator) on USGS 3DEP terrain (public domain). Answers: Qwen/Qwen3-VL-2B-Instruct (Apache-2.0), zero-shot, Q8_0 through llama.cpp b11381. Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "charts/b2-vlm-status.json",
+     "from": "charts/b2-vlm-status.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-vlm-status",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: synthetic renders of a procedural pit (NVIDIA Isaac Sim 6.1.0.0, Replicator) on USGS 3DEP terrain (public domain). Answers: Qwen/Qwen3-VL-2B-Instruct (Apache-2.0), zero-shot, Q8_0 through llama.cpp b11381. Synthetic, sim-to-real not measured."
+    }
+   ]
+  }
+ ]
+}
