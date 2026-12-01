@@ -70,6 +70,8 @@ and are locked after `[red]` (`python tools/lock_tests.py specs/014-robot-learni
 
 - [ ] T-014-068 [US-014-2] (FR-014-19, FR-014-32) per-seed IL-2 table: soil sample and initial face profile (A3 bench geometry with height noise) — test: tests/unit/test_t_014_068_il2_seed_table.py
 
+- [ ] T-014-069 [US-014-2] (FR-014-30) scripted dig: the drag phase holds its depth with negative feedback on the boom command — test: tests/unit/test_t_014_069_scripted_dig_depth_hold.py
+
 ## Phase — availability states (ADR-0040)
 
 - [ ] T-014-092 (FR-014-48) fixture propagation through the IL stages — test: tests/unit/test_t_014_092_fixture_propagation.py
