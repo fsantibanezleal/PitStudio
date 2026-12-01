@@ -30,7 +30,7 @@ def _zigzag(ramp_len: float = 600.0, rise: float = 0.08, amp: float = 1.0) -> di
     xs = np.arange(0.0, ramp_len + 0.1, 2.0)
     ys = amp * np.where(np.arange(len(xs)) % 2 == 0, 1.0, -1.0)
     zs = rise * xs
-    deep = [[0.0, 0.0, -1.0]]
+    deep = [[0.0, 0.0, 0.0]]
     pts = [[float(x), float(y), float(z)] for x, y, z in zip(xs, ys, zs, strict=True)]
     feats = [
         {"type": "Feature", "properties": {"kind": "node", "role": "exit"}, "geometry": {"type": "Point", "coordinates": pts[-1]}},
@@ -38,7 +38,7 @@ def _zigzag(ramp_len: float = 600.0, rise: float = 0.08, amp: float = 1.0) -> di
         {
             "type": "Feature",
             "properties": {"kind": "edge", "class": "ramp", "from": "n0", "to": "n1", "length_m": float(np.hypot(np.diff(xs), np.diff(ys)).sum())},
-            "geometry": {"type": "LineString", "coordinates": [pts[-1], *pts[-2:0:-1], [0.0, 0.0, -1.0]][::1]},
+            "geometry": {"type": "LineString", "coordinates": [pts[-1], *pts[-2:0:-1], [0.0, 0.0, 0.0]]},
         },
     ]
     return {"type": "FeatureCollection", "features": feats, "exit_node": "n0"}

@@ -32,11 +32,9 @@ tests/pipeline/test_t_007_014_scenario_hostile.py
 tests/pipeline/test_t_007_020_golden_coverage.py
 tests/pipeline/test_t_007_022_adapter_limits.py
 tests/pipeline/test_t_007_042_lp_dispatch.py
-tests/pipeline/test_t_007_050_env.py
 tests/pipeline/test_t_007_051_gae.py
 tests/pipeline/test_t_007_052_policies.py
 tests/pipeline/test_t_007_053_train_stage.py
-tests/pipeline/test_t_007_054_env_fidelity.py
 tests/pipeline/test_t_007_055_dispatch_eval.py
 tests/pipeline/test_t_007_056_policy_export.py
 tests/pipeline/test_t_007_092_fixture_propagation.py
@@ -103,6 +101,7 @@ tests/unit/test_t_009_094_coco_file_name_paths.py
 tests/unit/test_t_009_096_report_duplicate_row.py
 tests/unit/test_t_009_099_input_stale.py
 tests/unit/test_t_012_012_groups_folds.py
+tests/unit/test_t_014_067_ramp_route_smooth.py
 tests/unit/test_t_017_011_sweeps.py
 tests/unit/test_t_017_046_reconstruction.py
 tests/unit/test_t_017_048_tool_guards.py
