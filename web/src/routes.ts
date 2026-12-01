@@ -18,5 +18,7 @@ export default [
   route("knowledge", "routes/knowledge.tsx"),
   // Unlisted sandbox of the interactive chart (driven by the browser tests, not linked from the navigation).
   route("charts", "routes/charts.tsx"),
+  // Unlisted runner of the browser parity tests (engine fixtures run in the page, DC-018-04).
+  route("parity", "routes/parity.tsx"),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;

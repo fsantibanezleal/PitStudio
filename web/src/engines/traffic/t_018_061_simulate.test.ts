@@ -14,12 +14,11 @@
 import { describe, expect, it } from "vitest";
 import { loadParityFixtures } from "~/test-support/parity-fixtures";
 import { governedVelocity } from "./agents";
-import { STEP_S, simulate, type validateSimulateArgs } from "./simulate";
+import { type SimulateArgs, STEP_S, simulate } from "./simulate";
 import { sinCos } from "./trig";
 import { createTrafficWorld, loadRapier, stepTraffic } from "./world";
 
-type Args = Parameters<typeof validateSimulateArgs>[0] & Record<string, unknown>;
-const base = (vehicles: unknown[], extra: Record<string, unknown> = {}): Args =>
+const base = (vehicles: unknown[], extra: Record<string, unknown> = {}): SimulateArgs =>
   ({
     vehicles,
     speed_limit_m_per_s: 11,
@@ -28,7 +27,7 @@ const base = (vehicles: unknown[], extra: Record<string, unknown> = {}): Args =>
     step_s: STEP_S,
     ttc_threshold_s: 3,
     ...extra,
-  }) as Args;
+  }) as unknown as SimulateArgs;
 const truck = (x: number, y: number, heading: number, speed: number) => ({
   vehicle_class: "haul-truck",
   position_m: [x, y],

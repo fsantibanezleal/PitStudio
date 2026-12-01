@@ -1,7 +1,7 @@
 // Constant-velocity time to collision and the near-miss rate of the `traffic` engine (FR-018-55, DC-018-02 function "ttc").
 // p = position of b minus position of a, w = velocity of b minus velocity of a; TTC is the smallest positive root tau of
 // |p + w tau| = R. Pure closed form: no Rapier, no randomness.
-import { rangeError, schemaError } from "../analytical/errors";
+import { rangeError, schemaError } from "../analytical/errors.ts";
 
 const POSITION_LIMIT_M = 1e5;
 const VELOCITY_LIMIT_M_PER_S = 60;
