@@ -13612,7 +13612,8 @@
         "T-014-064",
         "T-014-065",
         "T-014-066",
-        "T-014-067"
+        "T-014-067",
+        "T-014-070"
       ],
       "tests": []
     },
@@ -14029,7 +14030,8 @@
       "draft": true,
       "phase": "clarified",
       "tasks": [
-        "T-014-041"
+        "T-014-041",
+        "T-014-070"
       ],
       "tests": [
         "tests/pipeline/test_t_014_041_policy_export.py"
@@ -14095,7 +14097,8 @@
       "tasks": [
         "T-014-042",
         "T-014-065",
-        "T-014-068"
+        "T-014-068",
+        "T-014-070"
       ],
       "tests": [
         "tests/pipeline/test_t_014_042_il1_evaluation.py"
@@ -14107,7 +14110,8 @@
       "draft": true,
       "phase": "clarified",
       "tasks": [
-        "T-014-042"
+        "T-014-042",
+        "T-014-070"
       ],
       "tests": [
         "tests/pipeline/test_t_014_042_il1_evaluation.py"
@@ -14132,10 +14136,12 @@
       "draft": true,
       "phase": "clarified",
       "tasks": [
-        "T-014-043"
+        "T-014-043",
+        "T-014-070"
       ],
       "tests": [
-        "tests/pipeline/test_t_014_043_il2_evaluation.py"
+        "tests/pipeline/test_t_014_043_il2_evaluation.py",
+        "tests/pipeline/test_t_014_070_il_run.py"
       ]
     },
     "FR-014-36": {
@@ -14144,10 +14150,12 @@
       "draft": true,
       "phase": "clarified",
       "tasks": [
-        "T-014-044"
+        "T-014-044",
+        "T-014-070"
       ],
       "tests": [
-        "tests/pipeline/test_t_014_044_verdicts.py"
+        "tests/pipeline/test_t_014_044_verdicts.py",
+        "tests/pipeline/test_t_014_070_il_run.py"
       ]
     },
     "FR-014-37": {
@@ -14181,12 +14189,14 @@
       "phase": "clarified",
       "tasks": [
         "T-014-042",
-        "T-014-043"
+        "T-014-043",
+        "T-014-070"
       ],
       "tests": [
         "tests/pipeline/test_t_014_042_il1_evaluation.py",
         "tests/pipeline/test_t_014_043_il2_evaluation.py",
-        "tests/pipeline/test_t_014_045_sim_to_sim_gaps.py"
+        "tests/pipeline/test_t_014_045_sim_to_sim_gaps.py",
+        "tests/pipeline/test_t_014_070_il_run.py"
       ]
     },
     "FR-014-40": {
@@ -14671,7 +14681,8 @@
       "draft": true,
       "phase": "clarified",
       "tasks": [
-        "T-014-041"
+        "T-014-041",
+        "T-014-070"
       ],
       "tests": [
         "tests/pipeline/test_t_014_041_policy_export.py"
@@ -14776,7 +14787,8 @@
         "T-015-063",
         "T-015-101",
         "T-015-102",
-        "T-015-104"
+        "T-015-104",
+        "T-015-105"
       ],
       "tests": []
     },
@@ -15559,6 +15571,18 @@
       ],
       "tests": [
         "tests/pipeline/test_t_015_104_enrichment.py"
+      ]
+    },
+    "FR-015-60": {
+      "spec": "015-vlm",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-015-105"
+      ],
+      "tests": [
+        "tests/pipeline/test_t_015_105_enriched_paths.py"
       ]
     },
     "P-015-01": {
@@ -25282,6 +25306,16 @@
       "US-014-2",
       "FR-014-30"
     ],
+    "T-014-070": [
+      "US-014-1",
+      "FR-014-27",
+      "FR-014-32",
+      "FR-014-33",
+      "FR-014-35",
+      "FR-014-36",
+      "FR-014-39",
+      "SC-014-10"
+    ],
     "T-014-092": [
       "FR-014-48"
     ],
@@ -25494,6 +25528,10 @@
       "FR-015-57",
       "FR-015-58",
       "FR-015-59"
+    ],
+    "T-015-105": [
+      "US-015-1",
+      "FR-015-60"
     ],
     "T-015-090": [],
     "T-015-091": [],

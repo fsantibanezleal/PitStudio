@@ -816,19 +816,19 @@
 | FR-014-24 | 014-robot-learning | draft | T-014-048, T-014-054 | tests/unit/test_t_014_048_il3_optional.py, web/e2e/robot-policies.spec.ts |
 | FR-014-25 | 014-robot-learning | draft | T-014-040, T-014-062 | tests/gpu/test_t_014_062_training_smoke.py, tests/unit/test_t_014_040_training_wrapper.py |
 | FR-014-26 | 014-robot-learning | draft | T-014-040 | tests/unit/test_t_014_040_training_wrapper.py |
-| FR-014-27 | 014-robot-learning | draft | T-014-041 | tests/pipeline/test_t_014_041_policy_export.py |
+| FR-014-27 | 014-robot-learning | draft | T-014-041, T-014-070 | tests/pipeline/test_t_014_041_policy_export.py |
 | FR-014-28 | 014-robot-learning | draft | T-014-041 | tests/pipeline/test_t_014_041_policy_export.py |
 | FR-014-29 | 014-robot-learning | draft | T-014-036, T-014-066 | tests/metamorphic/test_t_014_036_pure_pursuit.py, tests/unit/test_t_014_066_il1_torch_parity.py |
 | FR-014-30 | 014-robot-learning | draft | T-014-027, T-014-069 | tests/unit/test_t_014_027_scripted_dig.py, tests/unit/test_t_014_069_scripted_dig_depth_hold.py |
 | FR-014-31 | 014-robot-learning | draft | T-014-036 | tests/metamorphic/test_t_014_036_pure_pursuit.py |
-| FR-014-32 | 014-robot-learning | draft | T-014-042, T-014-065, T-014-068 | tests/pipeline/test_t_014_042_il1_evaluation.py |
-| FR-014-33 | 014-robot-learning | draft | T-014-042 | tests/pipeline/test_t_014_042_il1_evaluation.py |
+| FR-014-32 | 014-robot-learning | draft | T-014-042, T-014-065, T-014-068, T-014-070 | tests/pipeline/test_t_014_042_il1_evaluation.py |
+| FR-014-33 | 014-robot-learning | draft | T-014-042, T-014-070 | tests/pipeline/test_t_014_042_il1_evaluation.py |
 | FR-014-34 | 014-robot-learning | draft | T-014-035, T-014-066 | tests/metamorphic/test_t_014_035_ttc.py |
-| FR-014-35 | 014-robot-learning | draft | T-014-043 | tests/pipeline/test_t_014_043_il2_evaluation.py |
-| FR-014-36 | 014-robot-learning | draft | T-014-044 | tests/pipeline/test_t_014_044_verdicts.py |
+| FR-014-35 | 014-robot-learning | draft | T-014-043, T-014-070 | tests/pipeline/test_t_014_043_il2_evaluation.py, tests/pipeline/test_t_014_070_il_run.py |
+| FR-014-36 | 014-robot-learning | draft | T-014-044, T-014-070 | tests/pipeline/test_t_014_044_verdicts.py, tests/pipeline/test_t_014_070_il_run.py |
 | FR-014-37 | 014-robot-learning | draft | T-014-045 | tests/pipeline/test_t_014_045_sim_to_sim_gaps.py |
 | FR-014-38 | 014-robot-learning | draft | T-014-045 | tests/pipeline/test_t_014_045_sim_to_sim_gaps.py |
-| FR-014-39 | 014-robot-learning | draft | T-014-042, T-014-043 | tests/pipeline/test_t_014_042_il1_evaluation.py, tests/pipeline/test_t_014_043_il2_evaluation.py, tests/pipeline/test_t_014_045_sim_to_sim_gaps.py |
+| FR-014-39 | 014-robot-learning | draft | T-014-042, T-014-043, T-014-070 | tests/pipeline/test_t_014_042_il1_evaluation.py, tests/pipeline/test_t_014_043_il2_evaluation.py, tests/pipeline/test_t_014_045_sim_to_sim_gaps.py, tests/pipeline/test_t_014_070_il_run.py |
 | FR-014-40 | 014-robot-learning | draft | T-014-050 | tests/metamorphic/test_t_014_050_bicycle_twin.py |
 | FR-014-41 | 014-robot-learning | draft | T-014-051 | tests/unit/test_t_014_051_arm_twin.py |
 | FR-014-42 | 014-robot-learning | draft | T-014-052 | web/src/engines/robots/twin-parity.test.ts |
@@ -898,6 +898,7 @@
 | FR-015-57 | 015-vlm | draft | T-015-104 | tests/pipeline/test_t_015_104_enrichment.py |
 | FR-015-58 | 015-vlm | draft | T-015-104 | tests/pipeline/test_t_015_104_enrichment.py |
 | FR-015-59 | 015-vlm | draft | T-015-104 | tests/pipeline/test_t_015_104_enrichment.py |
+| FR-015-60 | 015-vlm | draft | T-015-105 | tests/pipeline/test_t_015_105_enriched_paths.py |
 | FR-016-01 | 016-export-acceleration | draft | T-016-010 | tests/unit/test_t_016_010_onnx_export.py |
 | FR-016-02 | 016-export-acceleration | draft | T-016-010 | tests/unit/test_t_016_010_onnx_export.py |
 | FR-016-03 | 016-export-acceleration | draft | T-016-011 | tests/unit/test_t_016_011_onnx_file_guards.py, tests/unit/test_t_016_040_engine_builds.py |
@@ -1714,7 +1715,7 @@
 | SC-014-07 | 014-robot-learning | draft | T-014-047 | tests/pipeline/test_t_014_047_acceptance_table.py |
 | SC-014-08 | 014-robot-learning | draft | T-014-045 | tests/pipeline/test_t_014_047_acceptance_table.py |
 | SC-014-09 | 014-robot-learning | draft | T-014-044 | tests/pipeline/test_t_014_044_verdicts.py |
-| SC-014-10 | 014-robot-learning | draft | T-014-041 | tests/pipeline/test_t_014_041_policy_export.py |
+| SC-014-10 | 014-robot-learning | draft | T-014-041, T-014-070 | tests/pipeline/test_t_014_041_policy_export.py |
 | SC-015-01 | 015-vlm | draft | T-015-021 | tests/gpu/test_t_015_071_agreement_real.py, tests/unit/test_t_015_021_agreement_gate.py |
 | SC-015-02 | 015-vlm | draft | T-015-036 | tests/metamorphic/test_t_015_036_task_a_metrics.py |
 | SC-015-03 | 015-vlm | draft | T-015-037 | tests/metamorphic/test_t_015_037_mcnemar.py |
@@ -1810,12 +1811,12 @@
 | US-013-4 | 013-sensors | draft | T-013-040, T-013-041, T-013-042, T-013-043, T-013-044 | - |
 | US-013-5 | 013-sensors | retired | - | - |
 | US-013-6 | 013-sensors | draft | T-013-060, T-013-072 | - |
-| US-014-1 | 014-robot-learning | draft | T-014-030, T-014-031, T-014-032, T-014-033, T-014-034, T-014-035, T-014-038, T-014-036, T-014-037, T-014-041, T-014-042, T-014-044, T-014-045, T-014-047, T-014-062, T-014-064, T-014-065, T-014-066, T-014-067 | - |
+| US-014-1 | 014-robot-learning | draft | T-014-030, T-014-031, T-014-032, T-014-033, T-014-034, T-014-035, T-014-038, T-014-036, T-014-037, T-014-041, T-014-042, T-014-044, T-014-045, T-014-047, T-014-062, T-014-064, T-014-065, T-014-066, T-014-067, T-014-070 | - |
 | US-014-2 | 014-robot-learning | draft | T-014-020, T-014-021, T-014-022, T-014-023, T-014-024, T-014-025, T-014-026, T-014-027, T-014-043, T-014-046, T-014-061, T-014-063, T-014-068, T-014-069 | - |
 | US-014-3 | 014-robot-learning | draft | T-014-002, T-014-010, T-014-011, T-014-012, T-014-040, T-014-049, T-014-060 | - |
 | US-014-4 | 014-robot-learning | draft | T-014-050, T-014-051, T-014-052, T-014-053, T-014-054 | - |
 | US-014-5 | 014-robot-learning | draft | T-014-048 | - |
-| US-015-1 | 015-vlm | draft | T-015-030, T-015-031, T-015-032, T-015-033, T-015-034, T-015-035, T-015-036, T-015-037, T-015-060, T-015-062, T-015-063, T-015-101, T-015-102, T-015-104 | - |
+| US-015-1 | 015-vlm | draft | T-015-030, T-015-031, T-015-032, T-015-033, T-015-034, T-015-035, T-015-036, T-015-037, T-015-060, T-015-062, T-015-063, T-015-101, T-015-102, T-015-104, T-015-105 | - |
 | US-015-2 | 015-vlm | draft | T-015-020, T-015-021, T-015-070, T-015-071 | - |
 | US-015-3 | 015-vlm | draft | T-015-010, T-015-011, T-015-012, T-015-013, T-015-014, T-015-015, T-015-016, T-015-017, T-015-061, T-015-103 | - |
 | US-015-4 | 015-vlm | draft | T-015-040, T-015-041 | - |
