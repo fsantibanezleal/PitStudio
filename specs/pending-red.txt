@@ -132,7 +132,6 @@ web/e2e/haulage-engines-budget.spec.ts
 web/e2e/lane-gate/t_018_081_measure.spec.ts
 web/e2e/parity/t_018_052_hosted_report.spec.ts
 web/e2e/parity/t_018_060_onnx_wasm.spec.ts
-web/e2e/parity/t_018_061_rapier_hash.spec.ts
 web/e2e/parity/t_018_063_detector.spec.ts
 web/e2e/robot-policies.spec.ts
 web/e2e/sensors-dust-slider.spec.ts
@@ -171,6 +170,5 @@ web/src/engines/random/variates.test.ts
 web/src/engines/robots/twin-hostile.test.ts
 web/src/engines/robots/twin-parity.test.ts
 web/src/engines/routing/astar.test.ts
-web/src/engines/traffic/t_018_061_ttc.test.ts
 web/src/engines/watershed/t_018_069_watershed.test.ts
 web/src/theory/t_020_015_figures.test.tsx
