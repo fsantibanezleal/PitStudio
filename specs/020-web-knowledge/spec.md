@@ -296,6 +296,8 @@ UNVERIFIED badge next to the control. Tests use hand-chosen inputs, so no oracle
 
 - Availability states (2026-10-11): FR-020-52, FR-020-53, FR-020-54 added from the module map (`specs/000-foundation/modules.yaml`). They specify how this spec's consumers behave when an input is a fixture, partial, stale or absent. No earlier requirement is modified.
 
+- Routes (2026-12-01, owner feedback, FR-018-88 to FR-018-91): the pages `/theory`, `/methods`, `/methods/<m01..m23>/` and `/results` now live at `/knowledge/theory/`, `/knowledge/methods/`, `/knowledge/methods/<m01..m23>/` and `/knowledge/results/`, under the Knowledge sub-navigation; the old URLs redirect. Every such path in this spec names the page at its `/knowledge/...` address; the budgets, prerendering and accessibility rows apply there.
+
 ## 9. Changes (only for features that modify earlier behaviour)
 ### ADDED Requirements
 - (none beyond this spec; the stub pages of `/theory`, `/methods`, `/results` and `/knowledge` are replaced, no

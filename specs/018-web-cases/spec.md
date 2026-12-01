@@ -76,7 +76,7 @@ are defined in those specs and are not restated here.
 | ID | Pattern | Requirement | Verification |
 |---|---|---|---|
 | FR-018-01 | Ubiquitous | The Explore route shall render the Bingham Canyon pit from the LOD-0 terrain tileset (3D Tiles 1.1 with glTF tiles) listed in the web manifest, with a provenance chip naming the source `usgs-3dep-bingham`, its licence "public domain (US Government work)" and the STATIC badge. | E2E |
-| FR-018-02 | Ubiquitous | The Explore route shall show a case rail with exactly 12 entries in 5 labelled groups, in this order: A (A1, A2, A3), B (B1, B2), C (C1, C2, C3), D (D1, D2), E (E1, E2), each with its title from the case registry in the active language and a link to `/cases/<id>/`. | unit + E2E |
+| FR-018-02 | Ubiquitous | The App (`/app` and every `/app/<id>/`) shall show a case rail, always visible beside the case, with exactly 12 entries in 5 labelled groups, in this order: A (A1, A2, A3), B (B1, B2), C (C1, C2, C3), D (D1, D2), E (E1, E2), each with its title from the case registry in the active language and a link to `/app/<id>/` (selecting a case switches it inside the App; the entry of the open case has `aria-current="page"`). | unit + E2E |
 | FR-018-03 | Event | When the visitor selects a case in the rail, or loads `/?case=<id>` with a known id, the Explore route shall highlight that case, show its headline KPIs and a link to its page within 200 ms, without starting the clock. | E2E |
 | FR-018-04 | Event | When the visitor toggles a layer (terrain epoch 2018 / 2023, roads, pit shells, fleet, fields, sensors), the scene shall show or hide that layer within 100 ms, the toggle shall expose its state through `aria-pressed`, and a layer with no published artefact shall be disabled with the text "Not yet run". | E2E |
 | FR-018-05 | Ubiquitous | The Explore route shall show each headline KPI of the selected case with value, unit, lane badge and provenance chip from the web manifest, and "Not yet run" in place of the value for every KPI without a published artefact. | unit + E2E |
@@ -87,7 +87,7 @@ are defined in those specs and are not restated here.
 ### 3.2 Catalogue (`/cases`)
 | ID | Pattern | Requirement | Verification |
 |---|---|---|---|
-| FR-018-09 | Ubiquitous | `/cases` shall render, from the case registry (DC-018-01), the catalogue (12 rows: id, title, category, KPIs with units, real data, synthetic data), the coverage matrix (23 methods M1–M23 × 12 cases) and the tool matrix (17 studio tools × 12 cases), each as an HTML table with `th` header cells carrying `scope`. | unit + E2E |
+| FR-018-09 | Ubiquitous | `/app` (the App overview; `/cases` redirects to it, FR-018-90) shall render a compact overview table of the 12 cases (id, title, category, status, latest run date, a link to `/app/<id>/`) and, below it, the full catalogue; the overview shall render, from the case registry (DC-018-01), the catalogue (12 rows: id, title, category, KPIs with units, real data, synthetic data), the coverage matrix (23 methods M1–M23 × 12 cases) and the tool matrix (17 studio tools × 12 cases), each as an HTML table with `th` header cells carrying `scope`. | unit + E2E |
 | FR-018-10 | Unwanted | If the case registry leaves a method M1–M23 or one of the 17 studio tools out of every case, references an unknown method, tool, data source or engine id, repeats a case id, or has a case outside categories A–E, then the build shall fail and name the offending id. | contract |
 
 ### 3.3 Case pages (`/cases/:id`)
@@ -186,6 +186,10 @@ are defined in those specs and are not restated here.
 | FR-018-85 | Ubiquitous | The Charts tab shall draw the paired 95 % interval of a difference as an interval (its end points joined as a bar around the estimate, with the zero reference), never as a line between its end points, and a ratio chart shall plot the ratio that its title names. | unit + E2E |
 | FR-018-86 | State | While the A3 runs of the DEM repose and of the GNS rollout are published with chart series, the A3 Charts tab shall show the repose angle by seed with its interval and the GNS rollout error against steps, each with its units and producer label. | E2E |
 | FR-018-87 | State | While a case's published runs carry chart series, the Charts tab shall not show an empty placeholder chart for a KPI without a result row; it shall list those KPIs, each with its "Not yet run" reason, in one compact list, and a KPI named by the `kpi` field of a chart series (DC-020-05) shall not be listed. A case with no chart series keeps one placeholder per KPI. | unit |
+| FR-018-88 | Ubiquitous | The product shall have one App: everything about a case (the 3D scene, the live simulation and workbench, the replay, the charts, the published results, and the tools and methods in Built with) shall be inside `/app/<id>/` with the case rail of FR-018-02 visible; `/app` shall show the overview table of FR-009 and no case. | unit + E2E |
+| FR-018-89 | Ubiquitous | Each rail entry and each overview row shall state, from the published runs of the web manifest, how many results the case has (\"N results\", or \"Not yet run\" when it has none) and the UTC date of its latest run, in English and Spanish; a case without a published result shows no date. | unit |
+| FR-018-90 | Event | When a visitor opens `/cases`, `/cases/<id>/`, `/theory`, `/methods`, `/methods/<slug>/`, `/results`, `/studio`, `/studio/tools/<id>/`, `/studio/runs`, `/studio/runs/<id>/` or `/studio/gpu` (with or without a trailing slash), the app shall redirect to `/app/`, `/app/<id>/`, `/knowledge/theory/`, `/knowledge/methods/`, `/knowledge/methods/<slug>/`, `/knowledge/results/`, `/knowledge/studio/` and the matching `/knowledge/studio/...` page, keeping the query and the fragment, and shall show a link to the new page when scripts do not run. | unit + E2E |
+| FR-018-91 | Ubiquitous | The top navigation shall have exactly three entries, Introduction (`/`), App (`/app`) and Knowledge (`/knowledge`); Knowledge shall have its own sub-navigation with Reference (`/knowledge/`), Theory, Methods, Results and Studio, on every Knowledge page. | unit + E2E |
 
 ## 4. Correctness properties
 Property tests use fast-check with the `property_tests` counts of `thresholds.yaml` (200 in CI, 2,000 at release); "exact" means `===` on
@@ -274,7 +278,7 @@ binary64 or on integers. Tolerances are justified in §7.2.
 | ID | Statement | Threshold | Measured by |
 |---|---|---|---|
 | NFR-018-01 | First view of `/`: bytes transferred before the first interaction, including the LOD-0 tileset, the 3D chunk and fonts, until 2 s of network idle (NFR-000-03) | ≤ 2 MB (encoded bytes) | Playwright + CDP `encodedDataLength` |
-| NFR-018-02 | Initial JavaScript of `/`, `/cases` and each `/cases/<id>/` (scripts referenced by the prerendered HTML; the 3D, engine and runtime chunks load by dynamic import) (NFR-000-01) | ≤ 200 KB gzip each (200,000 bytes; the postbuild constant is aligned by T-020-062) | `web/scripts/postbuild.mjs` |
+| NFR-018-02 | Initial JavaScript of `/`, `/app` and each `/app/<id>/` (scripts referenced by the prerendered HTML; the 3D, engine and runtime chunks load by dynamic import) (NFR-000-01) | ≤ 200 KB gzip each (200,000 bytes; the postbuild constant is aligned by T-020-062) | `web/scripts/postbuild.mjs` |
 | NFR-018-03 | Lane-gate targets per engine family (plan estimates): DES shift of ≈ 10⁴ events ≤ 1 s on T2; analytical evaluation ≤ 50 ms; min-cut on 10⁵ blocks ≤ 1 s; Rapier step for ≤ 40 vehicles ≤ 16 ms p95; WGSL granular 2×10⁴ particles ≥ 30 fps on T1; surrogate step ≤ 50 ms; detector ≤ 300 ms per image on T1; policies ≤ 2 MB each. A miss demotes the engine to REPLAY through FR-018-65 and is reported, not hidden | as stated | lane-measurement suite (DC-018-06); T1 figures in the `gpu` project |
 | NFR-018-04 | Accessibility of `/`, `/cases` and the 12 case pages in light and dark, EN and ES (NFR-000-02); the 3D canvas has a visible text summary and the KPI table as its alternative | axe 0 serious/critical; Lighthouse accessibility ≥ 0.95 on `/`, `/cases`, `/cases/A1/` | Playwright + axe; LHCI |
 | NFR-018-05 | Quality of the numerical cores in `web/src/engines/**`, `web/src/sim/**`, `web/src/assets/shard*` and `web/src/lane/**` | branch coverage ≥ 0.85; mutation score ≥ 0.80 (fail < 0.70) | Vitest coverage; Stryker |
@@ -497,6 +501,8 @@ name of its `minephys` reference, and the FR-018-51 parity fixtures call the ref
   DC-018-03, P-018-68 and FR-005-45 no longer fix one type (the open contradiction of the first pass is closed).
 
 - Availability states (2026-10-11): FR-018-70, FR-018-71 added from the module map (`specs/000-foundation/modules.yaml`). They specify how this spec's consumers behave when an input is a fixture, partial, stale or absent. No earlier requirement is modified.
+
+- Routes (2026-12-01, owner feedback): the App is `/app/<id>/`; `/cases/...` redirects to it (FR-018-88, FR-018-90). Wherever this spec, spec 019 or spec 020 names `/cases`, `/cases/<id>/`, `/studio...`, `/theory`, `/methods...` or `/results`, the page now lives at `/app...` or `/knowledge/<studio|theory|methods|results>...`, and the old URL redirects.
 
 ## 9. Changes (only for features that modify earlier behaviour)
 ### ADDED Requirements

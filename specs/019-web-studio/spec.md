@@ -258,6 +258,8 @@ with it.
 
 - Availability states (2026-10-11): FR-019-48, FR-019-49 added from the module map (`specs/000-foundation/modules.yaml`). They specify how this spec's consumers behave when an input is a fixture, partial, stale or absent. No earlier requirement is modified.
 
+- Routes (2026-12-01, owner feedback, FR-018-88 to FR-018-91): the studio pages (`/studio`, `/studio/tools/<id>/`, `/studio/runs...`, `/studio/gpu`) now live at `/knowledge/studio/...`; the old URLs redirect. Every `/studio...` path in this spec names the page at its `/knowledge/studio...` address, and the studio budgets (NFR-019-01) apply there.
+
 ## 9. Changes (only for features that modify earlier behaviour)
 ### ADDED Requirements
 - (none beyond this spec; the stub page of `/studio` is replaced. No earlier requirement is modified; DC-019-01 is this
