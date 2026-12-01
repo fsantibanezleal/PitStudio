@@ -233,12 +233,16 @@ def s30_train(
         "split": dataset.split,
     }
     splits = dataset.splits()
-    manifest["radius_rule"] = check_radius_rule(
-        splits.rollouts("train"), radius=cfg["connectivity_radius"], enforce=bool(cfg.get("enforce_radius_rule", False))
-    )
     started = time.perf_counter()
 
     def work() -> Any:
+        # after run_stage has checked the inputs against their digests (FR-011-51): the rule reads the rollouts
+        manifest["radius_rule"] = check_radius_rule(
+            splits.rollouts("train"),
+            radius=cfg["connectivity_radius"],
+            enforce=bool(cfg.get("enforce_radius_rule", False)),
+        )
+
         def attempt(params: dict[str, Any]) -> Any:
             if device != "cpu":
                 torch.cuda.empty_cache()

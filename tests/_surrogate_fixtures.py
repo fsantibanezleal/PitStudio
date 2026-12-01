@@ -15,7 +15,7 @@ import numpy as np
 D = 0.004
 DT = 0.01
 L0 = 0.2
-FRAMES = 4
+FRAMES = 5
 REF_THETA = (30.0, 33.0, 36.0)
 REF_TAIL = (1.00, 1.10, 1.20)
 
