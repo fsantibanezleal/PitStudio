@@ -65,6 +65,54 @@ def image_psd(areas: Sequence[float] | np.ndarray) -> Psd:
     return Psd(sizes, passing, int(a.size), float(a.sum()))
 
 
+def psd_from_sizes(sizes: Sequence[float] | np.ndarray, weights: Sequence[float] | np.ndarray) -> Psd:
+    """The weighted passing points of instance sizes: distinct ascending sizes (equal sizes merged), cumulative weight
+    fractions. For metric tiles the weights are the metric areas (m2) and `total_area_px` holds their sum in m2."""
+    x = np.asarray(sizes, dtype=np.float64)
+    w = np.asarray(weights, dtype=np.float64)
+    if x.ndim != 1 or x.shape != w.shape or x.size == 0 or not (np.all(np.isfinite(x)) and np.all(np.isfinite(w))):
+        raise ValueError("sizes and weights must be non-empty finite 1-D arrays of one length")
+    if np.any(x <= 0) or np.any(w <= 0):
+        raise ValueError("sizes and weights must be positive")
+    distinct, inverse = np.unique(x, return_inverse=True)
+    weight = np.bincount(inverse, weights=w)
+    passing = np.cumsum(weight) / weight.sum()
+    passing[-1] = 1.0
+    return Psd(distinct, passing, int(x.size), float(w.sum()))
+
+
+def metric_instances(instances: np.ndarray, depth: np.ndarray, focal_px: float) -> tuple[np.ndarray, np.ndarray]:
+    """FR-012-24 on synthetic tiles: per instance id > 0 the size d z / f (m) and the metric area A (z / f)^2 (m2).
+
+    d = 2 sqrt(A / pi) px, z the median depth over the instance's pixels, f the focal length in px (pinhole).
+    """
+    labels = np.asarray(instances)
+    z = np.asarray(depth, dtype=np.float64)
+    if labels.ndim != 2 or not np.issubdtype(labels.dtype, np.integer) or labels.min(initial=0) < 0:
+        raise ValueError("instances must be a 2-D non-negative integer label image")
+    if z.shape != labels.shape:
+        raise ValueError(f"depth must have the shape of instances, got {z.shape} and {labels.shape}")
+    if isinstance(focal_px, bool) or not isinstance(focal_px, int | float | np.floating | np.integer):
+        raise ValueError(f"focal_px must be a number, got {focal_px!r}")
+    if not (math.isfinite(focal_px) and focal_px > 0):
+        raise ValueError(f"focal_px must be finite and positive, got {focal_px!r}")
+    flat_labels, flat_depth = labels.ravel(), z.ravel()
+    order = np.argsort(flat_labels, kind="stable")
+    sorted_labels = flat_labels[order]
+    ids, starts, counts = np.unique(sorted_labels, return_index=True, return_counts=True)
+    sizes, areas = [], []
+    for i, start, count in zip(ids, starts, counts, strict=True):
+        if i == 0:
+            continue
+        values = flat_depth[order[start : start + count]]
+        if not np.all(np.isfinite(values)) or np.any(values <= 0):
+            raise ValueError(f"depth must be finite and positive over instance {int(i)}")
+        scale = float(np.median(values)) / float(focal_px)
+        sizes.append(2.0 * math.sqrt(count / math.pi) * scale)
+        areas.append(float(count) * scale**2)
+    return np.asarray(sizes, dtype=np.float64), np.asarray(areas, dtype=np.float64)
+
+
 def weighted_quantile(psd: Psd, q: float) -> float:
     """Q-1: x_1 if F_1 >= q, else the linear interpolation between (F_{j-1}, x_{j-1}) and (F_j, x_j), first F_j >= q."""
     if not 0.0 < q < 1.0:
@@ -135,3 +183,17 @@ def fit_instances(areas: Sequence[float] | np.ndarray) -> tuple[Psd | None, Sweb
     if psd.sizes.size < MIN_INSTANCES:
         return psd, SwebrecFit("no-fit", None, None, None, None)
     return psd, fit_swebrec(psd.sizes, psd.passing)
+
+
+def fit_weighted(sizes: Sequence[float] | np.ndarray, weights: Sequence[float] | np.ndarray) -> tuple[Psd | None, SwebrecFit]:
+    """The metric-tile analogue of `fit_instances`: `no-fit` (FR-012-25) for fewer than 3 instances, a non-finite or
+    non-positive size or weight, or fewer than 3 distinct sizes."""
+    x = np.asarray(sizes, dtype=np.float64)
+    w = np.asarray(weights, dtype=np.float64)
+    bad = x.ndim != 1 or x.shape != w.shape or x.size < MIN_INSTANCES
+    if bad or not (np.all(np.isfinite(x)) and np.all(np.isfinite(w))) or np.any(x <= 0) or np.any(w <= 0):
+        return None, SwebrecFit("no-fit", None, None, None, None)
+    p = psd_from_sizes(x, w)
+    if p.sizes.size < MIN_INSTANCES:
+        return p, SwebrecFit("no-fit", None, None, None, None)
+    return p, fit_swebrec(p.sizes, p.passing)

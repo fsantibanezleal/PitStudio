@@ -31,7 +31,7 @@ and are locked after `[red]` (`python tools/lock_tests.py specs/012-fragmentatio
 - [x] T-012-024 [US-012-3] (FR-012-39) Isaac Sim not passing → synthetic arm "not run", "TRTR only" label — test: tests/unit/test_t_012_024_synthetic_not_run.py
 
 ## Phase 4 — US-012-2 (P1) Fragment sizes from images, learned versus classical
-- [ ] T-012-030 [US-012-2] (FR-012-24, FR-012-25, FR-012-26, FR-012-27, P-012-01, P-012-02, P-012-03, P-012-04, P-012-05, P-012-13) image PSD, Swebrec fit, `no-fit`, hostile fit inputs — test: tests/unit/test_t_012_030_psd_fit.py, tests/metamorphic/test_t_012_030_psd_metamorphic.py
+- [x] T-012-030 [US-012-2] (FR-012-24, FR-012-25, FR-012-26, FR-012-27, P-012-01, P-012-02, P-012-03, P-012-04, P-012-05, P-012-13) image PSD, Swebrec fit, `no-fit`, hostile fit inputs — test: tests/unit/test_t_012_030_psd_fit.py, tests/metamorphic/test_t_012_030_psd_metamorphic.py
 - [ ] T-012-031 [US-012-2] (FR-012-28, FR-012-23) watershed baseline, its per-fold tuning and its input guard — test: tests/unit/test_t_012_031_watershed.py
 - [ ] T-012-032 [US-012-2] (FR-012-31, FR-012-32, P-012-18) x50 errors and the two paired comparisons — test: tests/unit/test_t_012_032_x50_comparison.py
 - [ ] T-012-033 [US-012-2] (SC-012-01, SC-012-03) synthetic x50 and comparison acceptance on the evaluation report — test: tests/pipeline/test_t_012_033_x50_acceptance.py
