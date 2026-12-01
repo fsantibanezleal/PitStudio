@@ -4,7 +4,8 @@
 # every dispatcher and fleet size over 30 seeds of an 8 h shift, and the single-loader oracle family against exact
 # mean-value analysis. The engine's class parameters are class-representative, the speed limits and rolling resistance are
 # illustrative and UNVERIFIED, no hourly rate exists so no cost per tonne is computed, and nothing is validated against real
-# haul data. No learned dispatcher exists in this build, so no dispatch verdict is made.
+# haul data. The sweep stage uses the classical rules only; the learned dispatchers (s30_train, s50_evaluate below) are compared by the
+# paired stage on pre-registered test seeds.
 id: a1
 case: A1
 seed: 0
@@ -20,13 +21,13 @@ stages:
       seed: 0
       inputs:
         road_network: processed/scene/a1-bingham-v3/st20_pit_design/design/road-network.geojson
-      scenario:
+      scenario: &a1_scenario
         horizon_s: 28800.0       # one 8 h shift
         warmup_s: 3600.0         # the first hour is discarded
         truck_class: CAT_793F    # the engine catalog class (public specification magnitudes, class-representative)
         loader_class: SHOVEL_45
         rolling_resistance_pct: 2.5   # illustrative in-pit value, UNVERIFIED for the site
-        speed_limit_kmh: {ramp: 30.0, bench-road: 40.0}   # illustrative, UNVERIFIED
+        speed_limit_kmh: {ramp: 30.0, bench_road: 40.0}   # illustrative, UNVERIFIED
         simplify_epsilon_m: 5.0  # Douglas-Peucker tolerance of the road polylines
         loaders: {n46: 0, n56: 0, n66: 1}   # bench-road ends at -150, -300 and -450 m: declared destination = index into dumps
         dumps: [n0, n1]          # the crusher at the pit exit, a waste dump on the first junction below the rim
@@ -52,3 +53,129 @@ stages:
       - {path: charts/a1-hours-per-kt.json, schema: contract-chart-series, publish: true}
       - {path: charts/a1-des-vs-mva.json, schema: contract-chart-series, publish: true}
       - {path: charts/a1-dispatcher-table.json, schema: contract-chart-series, publish: true}
+  # ---- learned dispatch (spec 007 FR-007-23 to FR-007-33, plan A1-U7): PPO for M4 (shared MLP) and M5 (dense attention) on the
+  # vectorised haul-cycle environment, GPU exclusive through the queue, then the paired comparison on the reference DES.
+  # Test seeds (FR-007-28): the first 8 bytes of SHA-256("pitstudio/a1/test/" + i), big-endian, shifted right by one bit, i = 0 to 29;
+  # committed here, in s50_evaluate, before any training run; training and validation seeds start at 1,000,000 and never meet them.
+  - id: s30_train
+    variant: ppo-mlp
+    env: pipeline
+    tool: pytorch
+    entry: pitstudio_pipeline.dispatch.a1_dispatch
+    inputs: []
+    params:
+      arch: m4
+      batch: 64               # PPO copies per iteration; halved at most twice on CUDA out-of-memory (retry below)
+      seed: 20261201
+      inputs:
+        road_network: processed/scene/a1-bingham-v3/st20_pit_design/design/road-network.geojson
+      scenario: *a1_scenario
+      training_fleets: [8, 12, 16, 20, 24]   # iteration k trains on fleet size k mod 5; the policy accepts 1 to 40 trucks
+      first_train_seed: 1000000
+      train_seeds: 4096
+      val_seeds: 32
+      fidelity: {fleets: [8, 16, 24], seeds: 30, first_seed: 5000, tolerance: 0.03}
+      ppo: {iterations: 400, block_iters: 20, decisions_per_iter: 400, epochs: 4, lr: 0.0003, gamma: 0.999, lam: 0.995, clip: 0.2, ent_coef: 0.01, minibatch: 4096, dt_s: 10.0}
+    resources: {gpu: exclusive, vram_gib_est: 3}
+    determinism:
+      class: statistical
+      observables:
+        mean_tonnes_per_episode: {rtol: 0.05, atol: 100.0}
+    retry:
+      oom_fallback:
+        - {batch: 32}
+        - {batch: 16}
+    timeout_s: 14400
+    outputs:
+      - {path: policy/policy.onnx, schema: onnx-policy}
+      - {path: policy/policy-io.json, schema: json}
+      - {path: train-manifest.json, schema: json}
+      - {path: parity-report.json, schema: json}
+  - id: s30_train
+    variant: ppo-attention
+    env: pipeline
+    tool: pytorch
+    entry: pitstudio_pipeline.dispatch.a1_dispatch
+    inputs: []
+    params:
+      arch: m5
+      batch: 64
+      seed: 20261202
+      inputs:
+        road_network: processed/scene/a1-bingham-v3/st20_pit_design/design/road-network.geojson
+      scenario: *a1_scenario
+      training_fleets: [8, 12, 16, 20, 24]
+      first_train_seed: 1000000
+      train_seeds: 4096
+      val_seeds: 32
+      fidelity: {fleets: [8, 16, 24], seeds: 30, first_seed: 5000, tolerance: 0.03}
+      ppo: {iterations: 400, block_iters: 20, decisions_per_iter: 400, epochs: 4, lr: 0.0003, gamma: 0.999, lam: 0.995, clip: 0.2, ent_coef: 0.01, minibatch: 4096, dt_s: 10.0}
+    resources: {gpu: exclusive, vram_gib_est: 3}
+    determinism:
+      class: statistical
+      observables:
+        mean_tonnes_per_episode: {rtol: 0.05, atol: 100.0}
+    retry:
+      oom_fallback:
+        - {batch: 32}
+        - {batch: 16}
+    timeout_s: 14400
+    outputs:
+      - {path: policy/policy.onnx, schema: onnx-policy}
+      - {path: policy/policy-io.json, schema: json}
+      - {path: train-manifest.json, schema: json}
+      - {path: parity-report.json, schema: json}
+  - id: s50_evaluate
+    variant: dispatch-compare
+    env: pipeline
+    tool: minehaulsim
+    entry: pitstudio_pipeline.dispatch.a1_dispatch
+    inputs:
+      - {stage: s30_train, variant: ppo-mlp}
+      - {stage: s30_train, variant: ppo-attention}
+    params:
+      fleets: [8, 16, 24]
+      dispatchers: [fixed, nearest, sptf, sq, lp, ppo, attention]
+      test_seeds:
+        5330628811270438694,
+        2840944675832644373,
+        164409102104928391,
+        5145666976155377350,
+        5799157049751754250,
+        1016805546646110624,
+        6619696653579920663,
+        5235369476426088185,
+        1647500329562594382,
+        534531544887981034,
+        1858077642028993818,
+        2851074426681328860,
+        2222654201688244394,
+        5623660972155599221,
+        7827415879309372280,
+        8287005166579338184,
+        341979164469415601,
+        4681128984750013420,
+        2472186278796650411,
+        7304503437051717442,
+        3213825054629863734,
+        2283252830050857262,
+        4043261454646556942,
+        6138454460518943255,
+        9018796943469977241,
+        5954487033297942039,
+        9134568916279703151,
+        3616222728872413432,
+        3747318942939946219,
+        7596581622416309262
+    resources: {gpu: none, disk_gib_est: 0.2, cpu: 8}
+    determinism: bitwise
+    timeout_s: 14400
+    outputs:
+      - {path: dispatch-eval.json, schema: dispatch-eval, publish: true}
+      - {path: results-summary.json, schema: json, publish: true}
+      - {path: charts/a1-compare-throughput.json, schema: contract-chart-series, publish: true}
+      - {path: charts/a1-compare-queue.json, schema: contract-chart-series, publish: true}
+      - {path: charts/a1-compare-hours-per-kt.json, schema: contract-chart-series, publish: true}
+      - {path: charts/a1-compare-paired-table.json, schema: contract-chart-series, publish: true}
+      - {path: charts/a1-env-fidelity.json, schema: contract-chart-series, publish: true}
+      - {path: charts/a1-train-curves.json, schema: contract-chart-series, publish: true}

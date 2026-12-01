@@ -85,7 +85,8 @@ def design_bundle(geojson: dict, p: dict, n_trucks: int, dispatcher: str) -> dic
             ids.append(nid)
             nid += 1
         ids.append(b)
-        speed = p["speed_limit_kmh"][e["properties"]["class"]]
+        speeds = p["speed_limit_kmh"]  # recipe keys are lower-case with underscores (recipe schema): bench-road is bench_road
+        speed = speeds[e["properties"]["class"].replace("-", "_")]
         for (i0, i1), (u, v) in zip(pairwise(kept), pairwise(ids), strict=True):
             pa, pb = pts[i0], pts[i1]
             horiz = math.hypot(pb[0] - pa[0], pb[1] - pa[1])

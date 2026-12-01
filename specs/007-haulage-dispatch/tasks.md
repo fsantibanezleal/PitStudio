@@ -105,8 +105,8 @@ Rules:
   (identical cells, rtol 1e-12); A\* ≤ 1 s on 512 × 512 — test: web/src/engines/routing/astar.test.ts, web/src/engines/haulage/energy.test.ts
 
 ## Phase 8 — Honesty
-- [ ] T-007-070 [US-007-2] (FR-007-41) Every A1/A2 artefact header and manifest entry carries the exact label and the
-  cycle-time bias note, and no C2ST/TSTR field — test: tests/contract/test_t_007_070_haulage_honesty.py
+- [ ] T-007-070 [US-007-2] (FR-007-41) Every A1/A2 artefact header and manifest entry carries the exact label, every
+  DES-derived one the cycle-time bias note (the A2 route-energy table its own caveat: contract revision pending), and no C2ST/TSTR field — test: tests/contract/test_t_007_070_haulage_honesty.py
 
 ## Phase — availability states (ADR-0040)
 
