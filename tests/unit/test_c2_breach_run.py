@@ -253,3 +253,34 @@ def test_a_flow_that_never_exceeds_the_threshold_gives_a_not_run_arrival_chart_a
     for name, doc in found.items():
         jsonschema.validate(doc, SCHEMA)
         assert chart_series.semantic_problems(doc, f"{name}.json") == [], name
+
+
+def test_a_killed_run_resumes_from_its_finished_scenarios(tmp_path, monkeypatch):
+    """A run killed after scenario `a` leaves its checkpoint; the next run computes only scenario `b`, writes the same
+    charts as an uninterrupted run and leaves no work folder behind."""
+    root = tmp_path / "res"
+    write_terrain(root)
+    calls = []
+    killed = []
+    real = c2_breach.run_scenario
+
+    def flaky(terrain, sc, run, pit, device, guard=None):
+        calls.append(sc["id"])
+        if sc["id"] == "b" and not killed:
+            killed.append(True)
+            raise KeyboardInterrupt  # the job is killed while scenario b runs
+        return real(terrain, sc, run, pit, device, guard)
+
+    monkeypatch.setattr(c2_breach, "run_scenario", flaky)
+    with pytest.raises(KeyboardInterrupt):
+        c2_breach.run_c2(root / "out", recipe(), root, "cpu", None)
+    assert (root / "out" / "work" / "scenario-a.pkl").is_file()
+    calls.clear()
+    c2_breach.run_c2(root / "out", recipe(), root, "cpu", None)
+    assert calls == ["b"]
+    assert not (root / "out" / "work").exists()
+    straight = tmp_path / "straight"
+    monkeypatch.setattr(c2_breach, "run_scenario", real)
+    c2_breach.run_c2(straight, recipe(), root, "cpu", None)
+    for f in sorted((straight / "charts").glob("*.json")):
+        assert f.read_bytes() == (root / "out" / "charts" / f.name).read_bytes(), f.name

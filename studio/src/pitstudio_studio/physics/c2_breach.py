@@ -21,6 +21,8 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import pickle
+import shutil
 import time
 from collections.abc import Mapping, Sequence
 from pathlib import Path
@@ -174,6 +176,10 @@ def run_scenario(
                 "pit_volume_m3": float(h[pit].sum()) * cell_area,
                 "domain_volume_m3": float(h.sum()) * cell_area,
             }
+        )
+        print(
+            f"[c2] {sc['id']}: simulated {sim.time:.0f} of {t_end:.0f} s, {sim.steps} steps, wall {time.perf_counter() - wall0:.0f} s",
+            flush=True,
         )
     wall_s = time.perf_counter() - wall0
     maps = sim.maps()
@@ -597,7 +603,26 @@ def run_c2(
     )
     pit = pit_mask(data_root / recipe["pit_outline"], recipe["pit_outline_origin_m"], terrain)
     scenarios = list(recipe["scenarios"])
-    results = [run_scenario(terrain, sc, run, pit, device, guard) for sc in scenarios]
+    work = Path(out_dir) / "work"  # one pickle per finished scenario: a killed job resumes from the finished ones
+    work.mkdir(parents=True, exist_ok=True)
+    results = []
+    for sc in scenarios:
+        key = json.dumps(
+            {"scenario": sc, "run": run, "cell_m": terrain["cell_m"], "solver": producer()}, sort_keys=True
+        )
+        ckpt = work / f"scenario-{sc['id']}.pkl"
+        done = None
+        if ckpt.is_file():
+            with ckpt.open("rb") as fh:
+                saved = pickle.load(fh)  # a file this module wrote into its own work folder
+            if saved["key"] == key:
+                done = saved["result"]
+                print(f"[c2] {sc['id']}: resumed from its checkpoint", flush=True)
+        if done is None:
+            done = run_scenario(terrain, sc, run, pit, device, guard)
+            with ckpt.open("wb") as fh:
+                pickle.dump({"key": key, "result": done}, fh)
+        results.append(done)
     charts = build_charts(run, scenarios, results, terrain, benchmarks)
     total_wall = sum(r["wall_s"] for r in results)
     summary = {
@@ -642,6 +667,7 @@ def run_c2(
         "limits": recipe.get("limits", []),
     }
     write_outputs(out_dir, charts, summary)
+    shutil.rmtree(work, ignore_errors=True)
     return summary
 
 

@@ -1,6 +1,6 @@
 # Case C2: tailings breach run-out over the Bingham Canyon terrain with the Warp shallow-water solver (spec 005 FR-005-23..32,
 # FR-005-30, FR-005-31; spec 018 FR-018-16). Three baked breach scenarios of a HYPOTHETICAL facility: a triangular breach
-# hydrograph released over a 30 m block of cells onto the 3DEP 2018 one-metre DEM block-averaged to 10 m, simulated for six hours
+# hydrograph released over a 40 m block of cells onto the 3DEP 2018 one-metre DEM block-averaged to 20 m, simulated for six hours
 # with a Bingham bed stress. The stage runs on the GPU through the job queue; the benchmark report of the same device is run
 # first by the job (python -m pitstudio_studio.physics.swe_benchmarks) and its rows are published beside the results.
 # Nothing here is a measurement of a real facility: the site, the volumes and the rheology are scenario inputs with their sources.
@@ -24,7 +24,7 @@ stages:
       # the terrain window in UTM zone 12N metres (EPSG:26912): the west half of the 2018 tile, where the DEM has data over the pit
       window: {x_min: 400000.0, x_max: 404800.0, y_min: 4480400.0, y_max: 4488400.0}
       run:
-        cell_m: 10
+        cell_m: 20
         t_end_s: 21600
         snapshot_s: 600
         order: 2  # MUSCL reconstruction and SSP-RK2 (Audusse et al. 2004; Shu and Osher 1988)
@@ -37,8 +37,8 @@ stages:
         distance_bin_m: 100.0
         headline_scenario: s1-reference
         # HYPOTHETICAL release point: a scenario input chosen by the author on the north-west bench above the pit, 700 m from the
-        # north edge of the window and 1000 m from the west edge (the bed elevation is recorded in c2-run.json), 3 x 3 cells (30 m wide); it is not the location of any real facility (docs/cases/c2-tailings-breach.md)
-        breach: {x_m: 401000.0, y_m: 4487700.0, width_cells: 3}
+        # north edge of the window and 1000 m from the west edge (the bed elevation is recorded in c2-run.json), 2 x 2 cells (40 m wide); it is not the location of any real facility (docs/cases/c2-tailings-breach.md)
+        breach: {x_m: 401000.0, y_m: 4487700.0, width_cells: 2}
       dry_run: {cell_m: 80, t_end_s: 7200, snapshot_s: 1200, max_dt_s: 5.0, breach: {x_m: 401000.0, y_m: 4487700.0, width_cells: 1}}
       scenarios:
         - id: s1-reference
