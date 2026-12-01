@@ -14,7 +14,7 @@
  ],
  "notes": [
   "Produced on the CPU by pitstudio_pipeline.haulage.a2_run (not by the GPU queue); no GPU time is used.",
-  "Supersedes the first A2 run, which listed five constants as UNVERIFIED recipe inputs; minephys spec 001 DC-001-02 now holds them as verified rows (Lindgren et al. 2022, Table 2, p. 7; US DOE AFDC fuel properties).",
+  "Supersedes the run of 2026-11-25 14:13Z: the chart producer line now says the energy model is analytical and no longer carries the discrete-event cycle-time bias sentence of A1; the numbers are identical.",
   "The electricity emissions need a grid intensity that has no default, so CO2e is shown for diesel only."
  ],
  "stages": [
@@ -137,5 +137,5 @@
    ]
   }
  ],
- "supersedes": "20261125T010907Z-a2-route-energy"
+ "supersedes": "20261125T141312Z-a2-route-energy"
 }

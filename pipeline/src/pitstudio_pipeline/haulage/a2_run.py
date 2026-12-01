@@ -36,6 +36,13 @@ TOOL = "minephys"
 METHOD = "wheel energy m g (RR + grade) L per segment, drivetrain efficiencies and regeneration, grade-constrained least-energy A*"
 SERVES = ["FR-018-16", "FR-007-34", "FR-007-35"]
 bi = chartkit.bi
+
+
+def producer_label() -> str:
+    """The label of every A2 chart producer line: the haulage honesty label and the nature of the model (the DES cycle-time bias belongs to A1)."""
+    return f"{LABEL}; analytical energy model, not a simulation: constants are cited minephys knowledge rows, see the constants table"
+
+
 DRIVETRAINS = ("diesel", "trolley", "bev")
 DT_NAMES = {
     "diesel": ("Diesel", "Diesel"),
@@ -201,8 +208,7 @@ def compute(params: dict[str, Any], data_root: Path) -> dict[str, Any]:
     from pitstudio.cases.d1.design_grid import minephys_identity
 
     version = minephys_identity()
-    label = f"{LABEL}; known DES cycle-time bias, see the run summary"
-    prod = chartkit.producer(TOOL, METHOD, version, label)
+    prod = chartkit.producer(TOOL, METHOD, version, producer_label())
     charts: list[dict] = []
     ax = chartkit.axis
     grades = [float(g) for g in np.linspace(p["grade_min_pct"], p["grade_max_pct"], p["grade_n"])]
