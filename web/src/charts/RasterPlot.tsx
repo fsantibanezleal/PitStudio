@@ -5,12 +5,14 @@ import { fmt, ticks } from "./Chart";
 import type { ChartDoc } from "./chartSeries";
 import { colormap, rgbText } from "./colormaps";
 import { DataTable } from "./DataTable";
+import { colourTicks, deviceRect, rasterRgba } from "./rasterImage";
 import styles from "./seriesChart.module.css";
 
 type Lang = "en" | "es";
 
 const PLOT_W = 560;
-const MARGIN = { left: 64, right: 10, top: 10, bottom: 30 };
+const MARGIN = { left: 78, right: 10, top: 10, bottom: 48 };
+const COLOUR_TICKS = 5;
 
 function tokens(el: Element) {
   const css = getComputedStyle(el);
@@ -30,19 +32,14 @@ export function RasterPlot({ doc, lang, title }: { doc: ChartDoc; lang: Lang; ti
   const r = doc.raster;
   const xAxis = doc.x_axis;
   const yAxis = doc.y_axis;
-  const {
-    nx,
-    ny,
-    extent: e,
-    values,
-    colour,
-  } = r ?? {
-    nx: 0,
-    ny: 0,
+  const empty: NonNullable<ChartDoc["raster"]> = {
+    nx: 2,
+    ny: 2,
     extent: { x0: 0, x1: 1, y0: 0, y1: 1 },
-    values: [] as Array<number | null>,
-    colour: { colormap: "viridis" as const, vmin: 0, vmax: 1, unit: "1", label: { en: "", es: "" } },
+    values: [null, null, null, null],
+    colour: { colormap: "viridis", vmin: 0, vmax: 1, unit: "1", label: { en: "", es: "" } },
   };
+  const { nx, ny, extent: e, values, colour } = r ?? empty;
   const dx = e.x1 - e.x0;
   const dy = e.y1 - e.y0;
   const plotH = Math.round(Math.min(640, Math.max(140, (PLOT_W * dy) / dx)));
@@ -76,19 +73,24 @@ export function RasterPlot({ doc, lang, title }: { doc: ChartDoc; lang: Lang; ti
     const dpr = typeof devicePixelRatio === "number" && devicePixelRatio > 0 ? devicePixelRatio : 1;
     cv.width = Math.round(W * dpr);
     cv.height = Math.round(H * dpr);
-    g.setTransform(dpr, 0, 0, dpr, 0, 0);
-    g.clearRect(0, 0, W, H);
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.clearRect(0, 0, cv.width, cv.height);
     const c = tokens(el);
     const cw = PLOT_W / nx;
     const ch = plotH / ny;
-    for (let iy = 0; iy < ny; iy++) {
-      for (let ix = 0; ix < nx; ix++) {
-        const v = values[iy * nx + ix];
-        if (v === null || v === undefined) continue;
-        g.fillStyle = rgbText(colormap(colour.colormap, (v - colour.vmin) / (colour.vmax - colour.vmin)));
-        g.fillRect(MARGIN.left + ix * cw, MARGIN.top + iy * ch, Math.ceil(cw), Math.ceil(ch));
-      }
+    // one pixel per cell, scaled without smoothing to a whole device-pixel rectangle: no cell edge is antialiased into a lattice
+    const dest = deviceRect({ x: MARGIN.left, y: MARGIN.top, w: PLOT_W, h: plotH }, dpr);
+    const cells = document.createElement("canvas");
+    cells.width = nx;
+    cells.height = ny;
+    const cg = cells.getContext("2d");
+    if (cg) {
+      cg.putImageData(new ImageData(rasterRgba(values, nx, ny, colour), nx, ny), 0, 0);
+      g.imageSmoothingEnabled = false;
+      g.drawImage(cells, 0, 0, nx, ny, dest.x, dest.y, dest.w, dest.h);
     }
+    cv.dataset.plotRect = `${dest.x},${dest.y},${dest.w},${dest.h}`;
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
     g.strokeStyle = c.axis;
     g.strokeRect(MARGIN.left + 0.5, MARGIN.top + 0.5, PLOT_W - 1, plotH - 1);
     g.font = "11px system-ui, sans-serif";
@@ -107,12 +109,24 @@ export function RasterPlot({ doc, lang, title }: { doc: ChartDoc; lang: Lang; ti
       g.fillRect(MARGIN.left - 4, y, 4, 1);
       g.fillText(fmt(v, lang), MARGIN.left - 6, y);
     }
+    if (xAxis && yAxis) {
+      g.font = "12px system-ui, sans-serif";
+      g.fillStyle = c.text;
+      g.textAlign = "center";
+      g.textBaseline = "alphabetic";
+      g.fillText(`${xAxis.label[lang]} (${xAxis.unit})`, MARGIN.left + PLOT_W / 2, H - 6);
+      g.save();
+      g.translate(13, MARGIN.top + plotH / 2);
+      g.rotate(-Math.PI / 2);
+      g.fillText(`${yAxis.label[lang]} (${yAxis.unit})`, 0, 0);
+      g.restore();
+    }
     if (cell) {
       g.strokeStyle = c.text;
       g.lineWidth = 2;
       g.strokeRect(MARGIN.left + cell.ix * cw, MARGIN.top + cell.iy * ch, cw, ch);
     }
-  }, [r, cell, lang, theme, W, H, plotH, nx, ny, values, colour, e, dx, dy]);
+  }, [r, cell, lang, theme, W, H, plotH, nx, ny, values, colour, e, dx, dy, xAxis, yAxis]);
 
   const gradient = useMemo(() => {
     const stops = Array.from(
@@ -142,7 +156,7 @@ export function RasterPlot({ doc, lang, title }: { doc: ChartDoc; lang: Lang; ti
   const info = (c: { ix: number; iy: number }) => {
     const k = c.iy * nx + c.ix;
     const v = values[k];
-    return `${xAxis.label[lang]} ${fmt(table.xs[k] as number, lang)} ${xAxis.unit} · ${yAxis.label[lang]} ${fmt(table.ys[k] as number, lang)} ${yAxis.unit} · ${colour.label[lang]} ${v === null || v === undefined ? t("raster.noData") : `${fmt(v, lang)} ${colour.unit}`}`;
+    return `${xAxis.label[lang]} ${fmt(table.xs[k] as number, lang)} ${xAxis.unit} Â· ${yAxis.label[lang]} ${fmt(table.ys[k] as number, lang)} ${yAxis.unit} Â· ${colour.label[lang]} ${v === null || v === undefined ? t("raster.noData") : `${fmt(v, lang)} ${colour.unit}`}`;
   };
   const cellAt = (event: React.PointerEvent<HTMLCanvasElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -175,6 +189,8 @@ export function RasterPlot({ doc, lang, title }: { doc: ChartDoc; lang: Lang; ti
       data-testid="series-raster"
       data-chart-id={doc.id}
       data-colormap={colour.colormap}
+      data-nx={nx}
+      data-ny={ny}
       role="application"
       aria-label={title}
       aria-describedby={`${uid}-help`}
@@ -204,7 +220,7 @@ export function RasterPlot({ doc, lang, title }: { doc: ChartDoc; lang: Lang; ti
         onPointerLeave={() => setCell(null)}
       />
       <p className={styles.help}>
-        {xAxis.label[lang]} ({xAxis.unit}){" · "}
+        {xAxis.label[lang]} ({xAxis.unit}){" Â· "}
         {yAxis.label[lang]} ({yAxis.unit})
       </p>
       <div className={styles.scale} data-testid="colour-scale">
@@ -218,6 +234,13 @@ export function RasterPlot({ doc, lang, title }: { doc: ChartDoc; lang: Lang; ti
         <span>
           {colour.label[lang]} ({colour.unit}, {colour.colormap})
         </span>
+      </div>
+      <div className={styles.scaleTicks} data-testid="colour-ticks">
+        {colourTicks(colour.vmin, colour.vmax, COLOUR_TICKS).map((v) => (
+          <span key={v} data-testid="colour-tick">
+            {fmt(v, lang)}
+          </span>
+        ))}
       </div>
       <p id={`${uid}-help`} className={styles.help}>
         {t("raster.help")}
