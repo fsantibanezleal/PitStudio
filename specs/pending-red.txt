@@ -117,7 +117,6 @@ web/e2e/a3-gns-live.spec.ts
 web/e2e/c1-cutoff-slider.spec.ts
 web/e2e/c1-lane-gates.spec.ts
 web/e2e/c1-scene-egms.spec.ts
-web/e2e/c1-simulate.spec.ts
 web/e2e/c2-c3-fno-live.spec.ts
 web/e2e/console-optin.spec.ts
 web/e2e/console/console-hostile.spec.ts
