@@ -8962,10 +8962,12 @@
       "draft": true,
       "phase": "clarified",
       "tasks": [
-        "T-009-110"
+        "T-009-110",
+        "T-009-112"
       ],
       "tests": [
-        "tests/pipeline/test_t_009_110_gallery.py"
+        "tests/pipeline/test_t_009_110_gallery.py",
+        "tests/pipeline/test_t_009_112_gallery_small_boxes.py"
       ]
     },
     "FR-009-65": {
@@ -23832,6 +23834,9 @@
     ],
     "T-009-111": [
       "FR-009-65"
+    ],
+    "T-009-112": [
+      "FR-009-64"
     ],
     "T-009-090": [],
     "T-009-091": [],

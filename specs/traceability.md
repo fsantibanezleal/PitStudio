@@ -596,7 +596,7 @@
 | FR-009-61 | 009-perception | draft | T-009-107 | tests/pipeline/test_t_009_107_split_repair.py, tests/unit/test_t_009_109_stale_splits.py |
 | FR-009-62 | 009-perception | draft | T-009-108 | tests/pipeline/test_t_009_108_phash_exclusion.py, tests/unit/test_t_009_109_stale_splits.py |
 | FR-009-63 | 009-perception | draft | T-009-109 | tests/unit/test_t_009_109_stale_splits.py |
-| FR-009-64 | 009-perception | draft | T-009-110 | tests/pipeline/test_t_009_110_gallery.py |
+| FR-009-64 | 009-perception | draft | T-009-110, T-009-112 | tests/pipeline/test_t_009_110_gallery.py, tests/pipeline/test_t_009_112_gallery_small_boxes.py |
 | FR-009-65 | 009-perception | draft | T-009-111 | tests/pipeline/test_t_009_111_dataset_run.py |
 | FR-010-01 | 010-slope | draft | T-010-010, T-010-018 | tests/parity/test_t_010_018_geotech_goldens.py, tests/pipeline/test_t_010_105_c1_charts.py, tests/unit/test_t_010_010_lem_search.py, web/src/engines/analytical/geotech/c1SectionParity.test.ts, web/src/cases/c1/workbenchModel.test.ts |
 | FR-010-02 | 010-slope | draft | T-010-011 | tests/parity/test_t_010_018_geotech_goldens.py, tests/pipeline/test_t_010_102_c1_walls.py, tests/unit/test_t_010_011_hoek_brown_slices.py |

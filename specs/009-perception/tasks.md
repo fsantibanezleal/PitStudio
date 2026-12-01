@@ -75,6 +75,7 @@ and are locked after `[red]` (`python tools/lock_tests.py specs/009-perception/t
 - [ ] T-009-109 (FR-009-63) the parameter table build refuses splits that do not match its own cameras — test: tests/unit/test_t_009_109_stale_splits.py
 - [ ] T-009-110 (FR-009-64) the B2 gallery: at most 300 annotated thumbnails by arm and class with the producer label — test: tests/pipeline/test_t_009_110_gallery.py
 - [ ] T-009-111 (FR-009-65) the B2 dataset run: summary, gallery, dataset card and charts from the index, labelled and exact — test: tests/pipeline/test_t_009_111_dataset_run.py
+- [ ] T-009-112 (FR-009-64) a box below one thumbnail pixel is drawn as one pixel (found on the real dataset) — test: tests/pipeline/test_t_009_112_gallery_small_boxes.py
 
 ## Phase 8 — Polish and hostile review
 - [ ] T-009-090 mutation run on the corruption, AP-wrapper and bootstrap modules; record the score (≥ 0.80 numerical core)
