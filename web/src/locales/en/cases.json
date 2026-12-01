@@ -174,7 +174,9 @@
     "stepBack": "Step back",
     "stepForward": "Step forward",
     "time": "Time",
-    "seconds": "{{t}} s"
+    "seconds": "{{t}} s",
+    "speed": "Playback speed",
+    "speedOption": "{{n}}x"
   },
   "video": {
     "title": "Replay video",

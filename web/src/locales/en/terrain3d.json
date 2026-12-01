@@ -26,5 +26,11 @@
   "chip": {
     "title": "Terrain provenance"
   },
-  "error": "The terrain tiles could not be read."
+  "error": "The terrain tiles could not be read.",
+  "replay": {
+    "producer": "Replay of {{tool}} {{version}}, seed {{seed}}: {{count}} vehicles, positions interpolated at uniform speed between the recorded cycle events; markers enlarged; the equipment and road inputs are illustrative and UNVERIFIED.",
+    "idle": "Press Play, step or move the time slider to load it.",
+    "loading": "Loading the replay shards.",
+    "failed": "The replay could not be shown: {{detail}}."
+  }
 }

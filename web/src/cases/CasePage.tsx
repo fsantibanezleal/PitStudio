@@ -6,7 +6,8 @@ import { NotFound } from "~/shell/NotFound";
 import { Tabs } from "~/shell/Tabs";
 import { parseTabParam } from "~/shell/tabParam";
 import { useHydrated } from "~/shell/useHydrated";
-import { ClockControls } from "~/sim/ClockControls";
+import { ClockSlot } from "~/sim/ClockSlot";
+import { useReplayManifests } from "~/sim/useReplayManifests";
 import { DEFAULT_DURATION_S, useSimClock } from "~/sim/useSimClock";
 import { TierBadge } from "~/tier/TierBadge";
 import { CaseStory } from "./BuiltWithView";
@@ -50,8 +51,11 @@ function Workbench({ caseId, entry }: { caseId: CaseId; entry: CaseEntry }) {
   const selected = hydrated ? parseTabParam(params.toString(), CASE_TAB_IDS) : CASE_TAB_IDS[0];
   const own = artefactsOfCase(manifest.artefacts, caseId);
   const videos = replayVideosOf(manifest.artefacts, caseId);
+  const replays = useReplayManifests(manifest.artefacts, caseId, manifest.status === "ready");
   const clock = useSimClock({
-    duration: replayDuration(videos) ?? DEFAULT_DURATION_S,
+    duration:
+      Math.max(replayDuration(videos) ?? 0, ...replays.map((r) => r.manifest.durationS)) ||
+      DEFAULT_DURATION_S,
     fps: entry.clock_fps ?? 10,
     seed: hydrated ? params.get("t") : null,
   });
@@ -78,7 +82,7 @@ function Workbench({ caseId, entry }: { caseId: CaseId; entry: CaseEntry }) {
         entry={entry}
         artefacts={manifest.artefacts}
         ready={manifest.status === "ready"}
-        lead={<Stage caseId={caseId} entry={entry} />}
+        lead={<Stage caseId={caseId} entry={entry} clock={clock} replays={replays} />}
         footer={
           hydrated ? (
             <Suspense fallback={null}>
@@ -88,7 +92,9 @@ function Workbench({ caseId, entry }: { caseId: CaseId; entry: CaseEntry }) {
         }
       >
         {/* the clock is shown once the manifest is known: its duration is the longest replay video */}
-        {manifest.status === "ready" && !transportInReplay && <ClockControls clock={clock} />}
+        {manifest.status === "ready" && !transportInReplay && (
+          <ClockSlot artefacts={manifest.artefacts} caseId={caseId} clock={clock} videos={videos} />
+        )}
         <Tabs
           idBase="case"
           label={t("case.tabs")}

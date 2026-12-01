@@ -11,6 +11,7 @@ import { TilesRenderer } from "3d-tiles-renderer/three";
 import { type ComponentRef, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type Camera, type Object3D, Sphere, Vector3, type WebGLRenderer } from "three";
 import { WebGPURenderer } from "three/webgpu";
+import ReplayLayer, { type ReplayLayerProps } from "./ReplayLayer";
 
 export type RendererKind = "webgpu" | "webgl2";
 
@@ -33,6 +34,8 @@ export interface TerrainCanvasProps {
   onRenderer: (kind: RendererKind) => void;
   onProgress: (which: "lod0" | "detail", progress: TileProgress) => void;
   onError: (which: "lod0" | "detail") => void;
+  /** A published replay drawn on the terrain at the clock time (FR-018-96); null for none. */
+  replay?: ReplayLayerProps | null;
 }
 
 interface RendererRecord {
@@ -275,6 +278,7 @@ export default function TerrainCanvas(props: TerrainCanvasProps) {
           onError={props.onError}
         />
       )}
+      {props.replay && <ReplayLayer {...props.replay} />}
       <Controls motion={props.motion} resetKey={props.resetKey} target={target} />
     </Canvas>
   );

@@ -174,7 +174,9 @@
     "stepBack": "Paso atrás",
     "stepForward": "Paso adelante",
     "time": "Tiempo",
-    "seconds": "{{t}} s"
+    "seconds": "{{t}} s",
+    "speed": "Velocidad de reproducción",
+    "speedOption": "{{n}}x"
   },
   "video": {
     "title": "Video de reproducción",

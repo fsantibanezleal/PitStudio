@@ -1,15 +1,19 @@
-import { lazy, Suspense, useCallback, useId, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import casesStyles from "~/cases/cases.module.css";
 import type { ArtefactRecord } from "~/cases/types";
 import { useHydrated } from "~/shell/useHydrated";
 import { useMotion } from "~/shell/useReducedMotion";
+import type { SimClock } from "~/sim/clock";
+import type { ReplayRef } from "~/sim/useReplayManifests";
 import { megabytes, terrainModel } from "./model";
 import styles from "./terrain.module.css";
 
 // The 3D chunk (three.js, R3F, the 3D Tiles renderer) is a dynamic import: it is requested only after hydration, on a page that
 // has a published tileset and a browser with WebGL 2 or WebGPU, and never becomes part of the initial JavaScript (NFR-018-02).
 const TerrainCanvas = lazy(() => import("./TerrainCanvas"));
+
+import type { ReplayStatus } from "./ReplayLayer";
 
 type DetailState = "idle" | "loading" | "shown" | "stopped";
 
@@ -23,12 +27,17 @@ export function TerrainView({
   artefacts,
   ready,
   threeD,
+  replay = null,
+  clock,
 }: {
   caseId: string | null;
   artefacts: readonly ArtefactRecord[];
   ready: boolean;
   /** `null` until the capability probe ran; `false` when neither WebGL 2 nor WebGPU exists. */
   threeD: boolean | null;
+  /** A published replay of the case, drawn on the terrain once the visitor plays, steps or scrubs (FR-018-96). */
+  replay?: ReplayRef | null;
+  clock?: SimClock;
 }) {
   const { t } = useTranslation(["terrain3d", "cases"]);
   const hydrated = useHydrated();
@@ -44,6 +53,24 @@ export function TerrainView({
   const [active, setActive] = useState(0);
   const [resetKey, setResetKey] = useState(0);
   const [failed, setFailed] = useState(false);
+  const [wanted, setWanted] = useState(false);
+  const [replayStatus, setReplayStatus] = useState<{ status: ReplayStatus; detail?: string }>({
+    status: "idle",
+  });
+  // the replay is asked for when the clock first plays or leaves 0 (never before): its shards are not part of the first view
+  useEffect(() => {
+    if (!clock || !replay) return;
+    const check = () => {
+      const s = clock.getState();
+      if (s.playing || s.t > 0) setWanted(true);
+    };
+    check();
+    return clock.subscribe(check);
+  }, [clock, replay]);
+  const onReplayStatus = useCallback(
+    (status: ReplayStatus, detail?: string) => setReplayStatus({ status, detail }),
+    [],
+  );
 
   const onProgress = useCallback((which: "lod0" | "detail", p: { active: number; loaded: number }) => {
     if (which !== "detail") return;
@@ -88,6 +115,17 @@ export function TerrainView({
                 onRenderer={setRenderer}
                 onProgress={onProgress}
                 onError={onError}
+                replay={
+                  replay && clock
+                    ? {
+                        manifestUrl: replay.url,
+                        manifest: replay.manifest,
+                        clock,
+                        active: wanted,
+                        onStatus: onReplayStatus,
+                      }
+                    : null
+                }
               />
             </Suspense>
           </div>
@@ -131,6 +169,20 @@ export function TerrainView({
             {failed && t("terrain3d:error")}
           </p>
         </>
+      )}
+      {replay && (
+        <p className={styles.hint} data-testid="replay-label" data-replay-state={replayStatus.status}>
+          {t("terrain3d:replay.producer", {
+            tool: replay.manifest.solver.name,
+            version: replay.manifest.solver.version,
+            seed: replay.manifest.seed,
+            count: replay.manifest.items,
+          })}{" "}
+          {replayStatus.status === "idle" && t("terrain3d:replay.idle")}
+          {replayStatus.status === "loading" && t("terrain3d:replay.loading")}
+          {replayStatus.status === "failed" &&
+            t("terrain3d:replay.failed", { detail: replayStatus.detail ?? "" })}
+        </p>
       )}
       <p>
         <span className={styles.chip} data-testid="provenance-chip" title={t("terrain3d:chip.title")}>

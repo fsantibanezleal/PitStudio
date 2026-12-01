@@ -3,6 +3,8 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { casePath } from "~/shell/paths";
 import { useMotion } from "~/shell/useReducedMotion";
+import type { SimClock } from "~/sim/clock";
+import type { ReplayRef } from "~/sim/useReplayManifests";
 import { TerrainView } from "~/terrain/TerrainView";
 import { useThreeD } from "~/tier/probe";
 import { Attribution } from "./BuiltWithView";
@@ -13,7 +15,17 @@ import { PublishedKpiTable } from "./PublishedKpiTable";
 import { type CaseEntry, type CaseId, LAYER_IDS, type LayerId } from "./types";
 
 /** Layers, scene state and headline KPIs of one case: the Scene tab of the case view. */
-export function Stage({ caseId, entry }: { caseId: CaseId; entry: CaseEntry }) {
+export function Stage({
+  caseId,
+  entry,
+  clock,
+  replays = [],
+}: {
+  caseId: CaseId;
+  entry: CaseEntry;
+  clock?: SimClock;
+  replays?: readonly ReplayRef[];
+}) {
   const { t } = useTranslation("cases");
   const manifest = useWebManifest();
   const threeD = useThreeD();
@@ -52,6 +64,8 @@ export function Stage({ caseId, entry }: { caseId: CaseId; entry: CaseEntry }) {
             artefacts={manifest.artefacts}
             ready={manifest.status === "ready"}
             threeD={threeD}
+            replay={replays[0] ?? null}
+            clock={clock}
           />
           {threeD === false && <p>{t("scene.noThreeD")}</p>}
           <p className={styles.unit}>

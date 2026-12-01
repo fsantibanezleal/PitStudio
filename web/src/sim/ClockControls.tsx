@@ -4,6 +4,9 @@ import styles from "~/cases/cases.module.css";
 import "~/shell/i18n";
 import type { SimClock } from "./clock";
 
+/** The playback speeds of the transport: simulated seconds per second of the clock (FR-018-95). */
+const SPEEDS = [1, 10, 60];
+
 /** Re-renders with the clock state, and ticks the clock on every animation frame while it plays. */
 export function useClockState(clock: SimClock) {
   const state = useSyncExternalStore(
@@ -59,6 +62,17 @@ export function ClockControls({ clock }: { clock: SimClock }) {
       <button type="button" className={styles.button} onClick={() => clock.step(1)}>
         {t("clock.stepForward")}
       </button>
+      <select
+        aria-label={t("clock.speed")}
+        value={SPEEDS.includes(state.rate) ? state.rate : 1}
+        onChange={(event) => clock.setRate(Number(event.target.value))}
+      >
+        {SPEEDS.map((n) => (
+          <option key={n} value={n}>
+            {t("clock.speedOption", { n })}
+          </option>
+        ))}
+      </select>
       <input
         type="range"
         aria-label={t("clock.time")}
