@@ -46,6 +46,14 @@ CARTPOLE_ASSETS = (
 )
 
 
+def ensure_repo_src() -> Path:
+    """Put the repository's ``src`` (the NumPy reference cores, package ``pitstudio``) on ``sys.path`` and return it."""
+    src = PROJECT.parents[1] / "src"
+    if str(src) not in sys.path:
+        sys.path.insert(0, str(src))
+    return src
+
+
 def lock_versions() -> dict[str, str]:
     """Versions of the pinned packages, read from studio/isaaclab/uv.lock (never from what is installed)."""
     packages: dict[str, str] = {}
