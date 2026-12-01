@@ -60,6 +60,8 @@ class SweParams:
     h_dry: float = 1.0e-4  # m: a cell below it has its velocity set to zero; no water is removed or added
     h_thr: float = 0.05  # m: arrival and inundation threshold of the maps
     max_dt: float = math.inf  # s: upper bound of the step (needed when the first step starts from a dry domain)
+    order: int = 1  # 1: first-order Rusanov with hydrostatic reconstruction; 2: MUSCL with SSP-RK2 (physics.swe_muscl)
+    limiter: str = "mc"  # slope limiter of the second-order scheme: "minmod" or "mc"
 
     def validate(self) -> None:
         for name in ("gravity", "rho", "cfl", "h_dry", "h_thr", "tau_y", "mu_b"):
@@ -81,6 +83,10 @@ class SweParams:
             raise _invalid("h_dry must not be negative", field="h_dry")
         if not self.max_dt > 0:
             raise _invalid("max_dt must be positive", field="max_dt")
+        if self.order not in (1, 2):
+            raise _invalid("order must be 1 or 2", field="order", value=self.order)
+        if self.limiter not in ("minmod", "mc"):
+            raise _invalid("limiter must be 'minmod' or 'mc'", field="limiter", value=self.limiter)
 
 
 @dataclass(frozen=True)
@@ -190,7 +196,8 @@ def ghost_state(
 @wp.func
 def ghost_bed(code: int, z_c: wp.float64, z_in: wp.float64) -> wp.float64:
     """The bed beyond a boundary face: the edge cell's bed continued linearly from its inner neighbour `z_in`. An open
-    boundary continues it downhill only (an uphill ghost bed would hold a higher free surface and push water in); an inflow
+    boundary continues it downhill only (an uphill ghost bed would hold a higher free surface and push water in);
+    an inflow
     boundary continues it both ways (the upstream bed of the prescribed state)."""
     out = z_c
     if code == 2:
@@ -549,6 +556,9 @@ class SweSimulation:
         self._steps = arr(np.zeros(1, dtype=np.int64), wp.int64)
         self._injected = arr(np.zeros(1))
         self._flag = arr(np.zeros(1, dtype=np.int32), wp.int32)
+        if self.params.order == 2:  # slopes (depth, bed, u, v along x and along y) and the two Runge-Kutta stage states
+            self._slopes = [arr(np.zeros_like(z)) for _ in range(8)]
+            self._stage = [[arr(np.zeros_like(z)) for _ in range(3)] for _ in range(2)]
 
     # state ----------------------------------------------------------------------------------------------------
     @property
@@ -627,21 +637,53 @@ class SweSimulation:
             dt_kernel, dim=1, device=dev,
             inputs=[self._smax, self._clock, t_end, p.cfl, min(self.dx, self.dy), p.max_dt, self._dt],
         )  # fmt: skip
-        wp.launch(
-            step_kernel, dim=self.shape, device=dev,
-            inputs=[
-                self._h[k], self._qx[k], self._qy[k], self._z,
-                self._h[1 - k], self._qx[1 - k], self._qy[1 - k],
-                self._out, self._clipped, self._arrival, self._hmax, self._vmax,
-                self._mask, self._bp, self._bc, self._inflow, self._clock, self._dt,
-                self.dx, self.dy, p.gravity, p.h_dry, p.h_thr, p.rho, p.tau_y, p.mu_b, self._flag,
-            ],
-        )  # fmt: skip
+        if p.order == 2:
+            self._launch_rk2(k)
+        else:
+            wp.launch(
+                step_kernel, dim=self.shape, device=dev,
+                inputs=[
+                    self._h[k], self._qx[k], self._qy[k], self._z,
+                    self._h[1 - k], self._qx[1 - k], self._qy[1 - k],
+                    self._out, self._clipped, self._arrival, self._hmax, self._vmax,
+                    self._mask, self._bp, self._bc, self._inflow, self._clock, self._dt,
+                    self.dx, self.dy, p.gravity, p.h_dry, p.h_thr, p.rho, p.tau_y, p.mu_b, self._flag,
+                ],
+            )  # fmt: skip
         wp.launch(
             advance_kernel, dim=1, device=dev,
             inputs=[self._clock, self._dt, self._smax, self._steps, self._injected, self._bp, t_end],
         )  # fmt: skip
         self._flip = 1 - k
+
+    def _launch_rk2(self, k: int) -> None:
+        """Two SSP-RK2 stages with MUSCL slopes, then the combination, source, friction and maps (swe_muscl)."""
+        from pitstudio_studio.physics import swe_muscl as m
+
+        p, dev = self.params, self.device
+        kind = 1 if p.limiter == "mc" else 0
+        a, b = self._stage
+        src = (self._h[k], self._qx[k], self._qy[k])
+        for state, out in ((src, a), (tuple(a), b)):
+            wp.launch(
+                m.slope_kernel, dim=self.shape, device=dev,
+                inputs=[*state, self._z, *self._slopes, p.h_dry, kind],
+            )  # fmt: skip
+            wp.launch(
+                m.stage_kernel, dim=self.shape, device=dev,
+                inputs=[
+                    *state, self._z, *self._slopes, *out, self._out, self._clipped, self._bc, self._inflow, self._dt,
+                    self.dx, self.dy, p.gravity, p.h_dry, 0.5, p.rho, p.tau_y, p.mu_b, self._flag,
+                ],
+            )  # fmt: skip
+        wp.launch(
+            m.finish_kernel, dim=self.shape, device=dev,
+            inputs=[
+                *src, *b, self._h[1 - k], self._qx[1 - k], self._qy[1 - k], self._clipped,
+                self._arrival, self._hmax, self._vmax, self._mask, self._bp, self._clock, self._dt,
+                self.dx, self.dy, p.h_dry, p.h_thr, self._flag,
+            ],
+        )  # fmt: skip
 
     def advance(
         self,
