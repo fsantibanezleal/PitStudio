@@ -400,6 +400,7 @@ def simulate(
         raise ValueError("vehicle ids must be unique")
     cls = ["haul-truck" if k == TRUCK else "light-vehicle" for k in kind]
     half = np.array([cfg["footprint_m"][c] for c in cls], dtype=float) / 2.0  # (n, 2): half length, half width
+    circ = np.hypot(half[:, 0], half[:, 1])  # radius of the circle that contains the footprint
     decel = np.array([cfg["decel_mps2"][c] for c in cls])
     accel = np.array([cfg["accel_mps2"][c] for c in cls])
     react = np.where(auton, cfg["reaction_s"]["autonomous"], cfg["reaction_s"]["manned"]).astype(float)
@@ -594,6 +595,10 @@ def simulate(
         stopped = np.zeros(n, dtype=bool)
         if len(pi):
             step_v = pv * (0.5 * (m + m_new))[:, None]
+            # only pairs that can touch within the step are examined: closer than the two circumscribed radii plus the distance both travel
+            reach = circ[pi] + circ[pj] + (np.hypot(step_v[pi, 0], step_v[pi, 1]) + np.hypot(step_v[pj, 0], step_v[pj, 1])) * dt
+            can_touch = dist[pi, pj] <= reach
+            qi, qj = pi[can_touch], pj[can_touch]
 
             def bad_pairs(ia, ja, sa, sb, step_v=step_v, pos=pos):
                 """Pairs that touch within the step when the vehicles move at the step velocity times the scales `sa`, `sb`."""
@@ -605,28 +610,32 @@ def simulate(
                 _, s_end = pair_geometry(ia, ja, va, vb, rel=pos[ja] - pos[ia] + (vb - va) * dt)
                 return np.where(over, s_end < s_now - 1e-9, t_c < dt)  # an overlap that exists is not made deeper
 
-            t0c, _ = pair_geometry(pi, pj, step_v[pi], step_v[pj])
+            t0c, _ = pair_geometry(qi, qj, step_v[qi], step_v[qj])
             contact = np.isnan(t0c) | (t0c < dt)
             if contact.any():
-                ci, cj = pi[contact], pj[contact]
+                ci, cj = qi[contact], qj[contact]
                 newly = now > col_until[ci, cj]
                 ecol[ci[newly], cj[newly]] += 1
                 col_until[ci, cj] = now + collision_gap
                 if interactions:
                     for _ in range(4):
                         scale = np.where(stopped, 0.0, 1.0)
-                        bad = bad_pairs(pi, pj, scale[pi], scale[pj])
+                        bad = bad_pairs(qi, qj, scale[qi], scale[qj])
                         if not bad.any():
                             break
-                        bi_, bj_ = pi[bad], pj[bad]
+                        bi_, bj_ = qi[bad], qj[bad]
                         low_first = rank[bi_] < rank[bj_]
                         lo, hi = np.where(low_first, bi_, bj_), np.where(low_first, bj_, bi_)
-                        zero_lo = bad_pairs(
-                            bi_, bj_, np.where(bi_ == lo, 0.0, scale[bi_]), np.where(bj_ == lo, 0.0, scale[bj_])
-                        )
-                        zero_hi = bad_pairs(
-                            bi_, bj_, np.where(bi_ == hi, 0.0, scale[bi_]), np.where(bj_ == hi, 0.0, scale[bj_])
-                        )
+                        k_bad = len(bi_)
+                        sa_lo, sb_lo = np.where(bi_ == lo, 0.0, scale[bi_]), np.where(bj_ == lo, 0.0, scale[bj_])
+                        sa_hi, sb_hi = np.where(bi_ == hi, 0.0, scale[bi_]), np.where(bj_ == hi, 0.0, scale[bj_])
+                        both_variants = bad_pairs(
+                            np.concatenate([bi_, bi_]),
+                            np.concatenate([bj_, bj_]),
+                            np.concatenate([sa_lo, sa_hi]),
+                            np.concatenate([sb_lo, sb_hi]),
+                        )  # the lower-ranked stopped, then the higher-ranked stopped, in one call
+                        zero_lo, zero_hi = both_variants[:k_bad], both_variants[k_bad:]
                         stopped[lo[~zero_lo]] = True
                         only_hi = zero_lo & ~zero_hi
                         stopped[hi[only_hi]] = True
