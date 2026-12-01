@@ -1,0 +1,102 @@
+{
+ "caption": {
+  "en": "Instances in the COCO annotations of the indexed frames; the boulder class has no instance in this dataset. Synthetic.",
+  "es": "Instancias en las anotaciones COCO de los cuadros indexados; la clase roca no tiene instancias en este conjunto. Sintetico."
+ },
+ "case": "B2",
+ "categories": [
+  {
+   "id": "haul-truck",
+   "label": {
+    "en": "haul truck",
+    "es": "haul truck"
+   }
+  },
+  {
+   "id": "shovel",
+   "label": {
+    "en": "shovel",
+    "es": "shovel"
+   }
+  },
+  {
+   "id": "light-vehicle",
+   "label": {
+    "en": "light vehicle",
+    "es": "light vehicle"
+   }
+  },
+  {
+   "id": "person",
+   "label": {
+    "en": "person",
+    "es": "person"
+   }
+  },
+  {
+   "id": "boulder",
+   "label": {
+    "en": "boulder",
+    "es": "boulder"
+   }
+  }
+ ],
+ "chart_type": "bar",
+ "id": "b2-class-instances",
+ "kind": "chart-series",
+ "producer": {
+  "label": "calibrated synthetic \u2014 not validated against real data; sim-to-real not measured; counts of the dataset index",
+  "method": "Replicator (omni.replicator.core 1.13.36) domain-randomised rendering, structured and unstructured arms",
+  "tool": "isaac-sim-replicator",
+  "version": "6.1.0.0"
+ },
+ "schema_version": "1.0",
+ "series": [
+  {
+   "id": "structured",
+   "label": {
+    "en": "Structured randomisation",
+    "es": "Aleatorizacion estructurada"
+   },
+   "y": [
+    19346.0,
+    4621.0,
+    9574.0,
+    11906.0,
+    0.0
+   ]
+  },
+  {
+   "id": "unstructured",
+   "label": {
+    "en": "Unstructured randomisation",
+    "es": "Aleatorizacion no estructurada"
+   },
+   "y": [
+    19140.0,
+    4647.0,
+    9317.0,
+    11401.0,
+    0.0
+   ]
+  }
+ ],
+ "serves": [
+  "FR-009-02",
+  "FR-009-16",
+  "FR-009-64",
+  "FR-009-65"
+ ],
+ "status": "ok",
+ "title": {
+  "en": "Annotated instances by class and arm",
+  "es": "Instancias anotadas por clase y brazo"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Instances",
+   "es": "Instancias"
+  },
+  "unit": "instances"
+ }
+}
