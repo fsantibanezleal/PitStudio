@@ -72,6 +72,8 @@ and are locked after `[red]` (`python tools/lock_tests.py specs/014-robot-learni
 
 - [ ] T-014-069 [US-014-2] (FR-014-30) scripted dig: the drag phase holds its depth with negative feedback on the boom command — test: tests/unit/test_t_014_069_scripted_dig_depth_hold.py
 
+- [ ] T-014-070 [US-014-1] (FR-014-27, FR-014-32, FR-014-33, FR-014-35, FR-014-36, FR-014-39, SC-014-10) IL run builder: rollout outputs to episode tables, verdicts, parity-checked ONNX, chart series and summary for A2 and A3 — test: tests/pipeline/test_t_014_070_il_run.py
+
 ## Phase — availability states (ADR-0040)
 
 - [ ] T-014-092 (FR-014-48) fixture propagation through the IL stages — test: tests/unit/test_t_014_092_fixture_propagation.py

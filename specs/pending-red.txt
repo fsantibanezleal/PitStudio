@@ -25,7 +25,6 @@ tests/gpu/test_t_015_070_reason_local.py
 tests/gpu/test_t_015_071_agreement_real.py
 tests/gpu/test_t_017_046_reconstruction_smoke.py
 tests/metamorphic/test_t_012_020_pile_metamorphic.py
-tests/metamorphic/test_t_012_030_psd_metamorphic.py
 tests/metamorphic/test_t_013_043_pinhole.py
 tests/pipeline/test_t_004_054_bingham_scene.py
 tests/pipeline/test_t_006_040_media_acceptance.py
@@ -35,6 +34,7 @@ tests/pipeline/test_t_007_022_adapter_limits.py
 tests/pipeline/test_t_007_053_train_stage.py
 tests/pipeline/test_t_008_018_mendeley_memory.py
 tests/pipeline/test_t_009_034_acceptance.py
+tests/pipeline/test_t_015_104_enrichment.py
 tests/pipeline/test_t_016_021_layer2_acceptance.py
 tests/pipeline/test_t_017_012_meta_model_selection.py
 tests/pipeline/test_t_017_013_meta_model_evaluate.py
@@ -93,8 +93,6 @@ tests/unit/test_t_009_093_coco_polygon_consistency.py
 tests/unit/test_t_009_094_coco_file_name_paths.py
 tests/unit/test_t_009_096_report_duplicate_row.py
 tests/unit/test_t_009_099_input_stale.py
-tests/unit/test_t_012_030_psd_fit.py
-tests/unit/test_t_014_069_scripted_dig_depth_hold.py
 tests/unit/test_t_017_011_sweeps.py
 tests/unit/test_t_017_046_reconstruction.py
 tests/unit/test_t_017_048_tool_guards.py

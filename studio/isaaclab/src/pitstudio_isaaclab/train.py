@@ -251,6 +251,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
                 manifest["oom_fallback"] = {"from": num_envs, "to": half, "at_iteration": done + 1, "resumed_from": resumed_from}
                 num_envs = half
                 manifest["num_envs"] = num_envs
+                env.close()
                 torch.cuda.empty_cache()
                 simulation.__exit__(None, None, None)
                 simulation, env = open_sim(num_envs)
@@ -275,6 +276,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         state = trainer.counters() if trainer is not None else {"iteration": done, "optimiser_steps": 0, "normaliser_count": 0}
         manifest["state"] = state
         manifest["last_loss"] = trainer.last_loss if trainer is not None else {}
+        env.close()
         simulation.__exit__(None, None, None)
     finally:
         if session is not None:
