@@ -50,7 +50,7 @@ valid = {
 @settings(max_examples=EXAMPLES, deadline=None)
 @given(**valid, k=st.floats(1e-2, 1e2))
 def test_scaling_multiplies_every_size_and_keeps_the_volume_fractions(ratio, min_ratio, b, n_target, seed, k) -> None:
-    p = _params(ratio, min_ratio, b, n_target)
+    p = _params(ratio, min_ratio, b, n_target, x_max=0.1)  # k up to 100 keeps x_max within the contract's 10 m
     base = pile.generate_pile(**p, seed=seed)
     scaled = pile.generate_pile(
         x50=p["x50"] * k, x_max=p["x_max"] * k, x_min=p["x_min"] * k, b=b, volume=p["volume"] * k**3, seed=seed
@@ -90,7 +90,7 @@ def test_a_larger_x50_never_raises_the_passing_beyond_the_two_bounds(r1, gap, mi
     )
     x1, x2 = r1 * x_max, (r1 + gap) * x_max
     t1 = pile.generate_pile(x50=x1, x_max=x_max, x_min=x_min, b=b, volume=vol(x1), seed=seed)
-    t2 = pile.generate_pile(x50=x2, x_max=x_max, x_min=x_min, b=b, volume=vol(x2), seed=seed + 1)
+    t2 = pile.generate_pile(x50=x2, x_max=x_max, x_min=x_min, b=b, volume=vol(x2), seed=(seed + 1) % 2**32)
     slack = t1.v_max / t1.v_real + t2.v_max / t2.v_real
     assert np.all(pile.realised_passing(t2) - pile.realised_passing(t1) <= slack + 1e-12)
 
