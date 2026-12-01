@@ -20,7 +20,7 @@ and are locked after `[red]` (`python tools/lock_tests.py specs/012-fragmentatio
 - [ ] T-012-015 [US-012-1] (FR-012-20, FR-012-21, P-012-16) U-Net architecture, pinned encoder, weight map and loss — test: tests/unit/test_t_012_015_unet_loss.py
 - [ ] T-012-016 [US-012-1] (FR-012-22, FR-012-23, NFR-012-03) TSTR and TRTR arms with identical budgets; inference guards — test: tests/unit/test_t_012_016_training_arms.py
 - [ ] T-012-017 [US-012-1] (FR-012-29, FR-012-30, FR-012-45, P-012-06) foreground IoU and per-fold ratios; hostile metric inputs — test: tests/unit/test_t_012_017_iou_ratio.py
-- [ ] T-012-018 [US-012-1] (SC-012-02) TSTR / TRTR acceptance on the evaluation report — test: tests/pipeline/test_t_012_018_tstr_acceptance.py
+- [x] T-012-018 [US-012-1] (SC-012-02) TSTR / TRTR acceptance on the evaluation report — test: tests/pipeline/test_t_012_018_tstr_acceptance.py
 - [ ] T-012-019 [US-012-1] (FR-012-40) real archive unavailable → "not run" and the synthetic-only statement — test: tests/unit/test_t_012_019_mendeley_unavailable.py
 
 ## Phase 3 — US-012-3 (P1) Synthetic muck piles with an exact PSD
@@ -34,13 +34,13 @@ and are locked after `[red]` (`python tools/lock_tests.py specs/012-fragmentatio
 - [x] T-012-030 [US-012-2] (FR-012-24, FR-012-25, FR-012-26, FR-012-27, P-012-01, P-012-02, P-012-03, P-012-04, P-012-05, P-012-13) image PSD, Swebrec fit, `no-fit`, hostile fit inputs — test: tests/unit/test_t_012_030_psd_fit.py, tests/metamorphic/test_t_012_030_psd_metamorphic.py
 - [ ] T-012-031 [US-012-2] (FR-012-28, FR-012-23) watershed baseline, its per-fold tuning and its input guard — test: tests/unit/test_t_012_031_watershed.py
 - [ ] T-012-032 [US-012-2] (FR-012-31, FR-012-32, P-012-18) x50 errors and the two paired comparisons — test: tests/unit/test_t_012_032_x50_comparison.py
-- [ ] T-012-033 [US-012-2] (SC-012-01, SC-012-03) synthetic x50 and comparison acceptance on the evaluation report — test: tests/pipeline/test_t_012_033_x50_acceptance.py
+- [x] T-012-033 [US-012-2] (SC-012-01, SC-012-03) synthetic x50 and comparison acceptance on the evaluation report — test: tests/pipeline/test_t_012_033_x50_acceptance.py
 
 ## Phase 5 — US-012-4 (P1) Realism checks and licence-clean publishing
 - [ ] T-012-040 [US-012-4] (FR-012-33, FR-012-34, FR-012-35, FR-012-37, P-012-14, P-012-15) DINOv2 C2ST, real-versus-real baseline, injected shift, train-versus-test, hostile inputs — test: tests/unit/test_t_012_040_c2st.py, tests/property/test_t_012_040_c2st_gaussian.py
 - [ ] T-012-041 [US-012-4] (FR-012-36) duplicate scans — test: tests/unit/test_t_012_041_duplicates.py
 - [ ] T-012-042 [US-012-4] (FR-012-38) metrics-only guard and verbatim attribution — test: tests/contract/test_t_012_042_metrics_only_guard.py
-- [ ] T-012-043 [US-012-4] (SC-012-04) realism acceptance on the evaluation report — test: tests/pipeline/test_t_012_043_realism_acceptance.py
+- [x] T-012-043 [US-012-4] (SC-012-04) realism acceptance on the evaluation report — test: tests/pipeline/test_t_012_043_realism_acceptance.py
 
 ## Phase 6 — US-012-5 (P2) A live segmenter in the browser
 - [ ] T-012-050 [US-012-5] (FR-012-42, FR-012-43, NFR-012-01, NFR-012-02, SC-012-05) TSTR-only export, int8 QDQ, int8 acceptance, size and lane — test: tests/contract/test_t_012_050_unet_export.py, tests/pipeline/test_t_012_050_int8_acceptance.py
