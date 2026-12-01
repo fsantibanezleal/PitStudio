@@ -24,8 +24,8 @@ and are locked after `[red]` (`python tools/lock_tests.py specs/012-fragmentatio
 - [ ] T-012-019 [US-012-1] (FR-012-40) real archive unavailable → "not run" and the synthetic-only statement — test: tests/unit/test_t_012_019_mendeley_unavailable.py
 
 ## Phase 3 — US-012-3 (P1) Synthetic muck piles with an exact PSD
-- [ ] T-012-020 [US-012-3] (FR-012-09, FR-012-10, FR-012-11, P-012-09, P-012-10, P-012-11, P-012-12) exact-PSD generator, bound, hostile parameters — test: tests/unit/test_t_012_020_pile_generator.py, tests/property/test_t_012_020_pile_bound.py, tests/metamorphic/test_t_012_020_pile_metamorphic.py
-- [ ] T-012-021 [US-012-3] (FR-012-12) volume-exact rock meshes — test: tests/unit/test_t_012_021_mesh_volume.py
+- [x] T-012-020 [US-012-3] (FR-012-09, FR-012-10, FR-012-11, P-012-09, P-012-10, P-012-11, P-012-12) exact-PSD generator, bound, hostile parameters — test: tests/unit/test_t_012_020_pile_generator.py, tests/property/test_t_012_020_pile_bound.py, tests/metamorphic/test_t_012_020_pile_metamorphic.py
+- [x] T-012-021 [US-012-3] (FR-012-12) volume-exact rock meshes — test: tests/unit/test_t_012_021_mesh_volume.py
 - [ ] T-012-022 [US-012-3] (FR-012-13) pile renders with fragment-id masks, depth and intrinsics — test: tests/gpu/test_t_012_022_muck_render.py
 - [ ] T-012-023 [US-012-3] (FR-012-14, FR-012-15, FR-012-16, FR-012-17, P-012-17) synthetic splits, exact truth, consistency and real-data guards — test: tests/unit/test_t_012_023_synthetic_truth.py
 - [ ] T-012-024 [US-012-3] (FR-012-39) Isaac Sim not passing → synthetic arm "not run", "TRTR only" label — test: tests/unit/test_t_012_024_synthetic_not_run.py
