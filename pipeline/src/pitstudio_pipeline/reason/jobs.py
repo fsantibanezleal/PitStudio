@@ -200,7 +200,7 @@ CONVERTER_PACKAGES = ("gguf-py", "conversion")
 
 
 def unpack_converter(archive: Path, dest: Path) -> Path:
-    """Unpack the converter script with its `gguf-py` and `conversion` packages of the pinned source archive (FR-015-56).
+    """Unpack the converter script with its `gguf-py` and `conversion` packages from the pinned source (FR-015-56).
 
     Only those files are written, below `dest` with the layout of the archive; a file holding the same bytes is left
     alone. Returns the path of the script."""
