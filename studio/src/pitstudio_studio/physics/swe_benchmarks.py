@@ -33,7 +33,12 @@ from pitstudio_studio.physics.swe import SweParams, SweSimulation
 G = 9.81
 HL, X0, LEN, T_END = 0.005, 5.0, 10.0, 6.0
 CELLS = (400, 800, 1600)
-VERSION = "swe-benchmarks-1.0"
+VERSION = "swe-benchmarks-2.0"
+ORDER = [2]  # the scheme under test: 2 is MUSCL with SSP-RK2 (the C2 runs), 1 the first-order Rusanov scheme
+
+
+def _p(**kw) -> SweParams:
+    return SweParams(order=ORDER[0], cfl=0.25 if ORDER[0] == 2 else 0.45, **kw)
 
 
 def _row(rid: str, name: str, value: float, unit: str, tol: float | None, note: str = "", known: bool = False) -> dict:
@@ -54,7 +59,7 @@ def _channel(n: int, hr: float, device: str, h_dry: float) -> tuple[np.ndarray, 
     dx = LEN / n
     x = (np.arange(n) + 0.5) * dx
     h0 = np.where(x < X0, HL, hr)[None, :].repeat(4, axis=0)
-    s = SweSimulation(np.zeros((4, n)), h0, dx=dx, params=SweParams(h_dry=h_dry), device=device)
+    s = SweSimulation(np.zeros((4, n)), h0, dx=dx, params=_p(h_dry=h_dry), device=device)
     s.advance(T_END)
     return x, dx, s.h[1]
 
@@ -114,7 +119,8 @@ def _benched(n: int = 128) -> np.ndarray:
     return z
 
 
-def run_benchmarks(device: str) -> dict:
+def run_benchmarks(device: str, order: int = 2) -> dict:
+    ORDER[0] = order
     rows: list[dict] = []
     t0 = time.perf_counter()
     ritter = {n: _channel(n, 0.0, device, 1e-8) for n in CELLS}
@@ -203,7 +209,7 @@ def run_benchmarks(device: str) -> dict:
     n, dx = 100, 0.2
     xc = (np.arange(n) + 0.5) * dx - 0.5 * n * dx
     rr = np.hypot(*np.meshgrid(xc, xc))
-    s = SweSimulation(np.zeros((n, n)), np.where(rr < 2.0, 0.5, 0.2), dx=dx, device=device)
+    s = SweSimulation(np.zeros((n, n)), np.where(rr < 2.0, 0.5, 0.2), dx=dx, params=_p(), device=device)
     s.advance(1.2)
     r_ref, h_ref = _radial_reference()
     ref = np.interp(rr, r_ref, h_ref)
@@ -228,8 +234,8 @@ def run_benchmarks(device: str) -> dict:
     # lake at rest, 128 x 128 benched terrain, more than 1000 steps
     z = _benched()
     h0 = np.maximum(0.0, 2.6 - z)
-    lake = SweSimulation(z, h0, dx=2.0, device=device)
-    lake.advance(1100 * 0.45 * 2.0 / math.sqrt(G * h0.max()))
+    lake = SweSimulation(z, h0, dx=2.0, params=_p(), device=device)
+    lake.advance(1100 * _p().cfl * 2.0 / math.sqrt(G * h0.max()))
     speed = np.where(lake.h > 0, np.hypot(lake.qx, lake.qy) / np.maximum(lake.h, 1e-300), 0.0).max()
     rows.append(
         _row(
@@ -247,7 +253,7 @@ def run_benchmarks(device: str) -> dict:
     rng = np.random.default_rng(3)
     zb = rng.uniform(0.0, 0.4, (12, 12))
     hb = np.where(rng.uniform(size=(12, 12)) < 0.4, rng.uniform(0.0, 1.0, (12, 12)), 0.0)
-    bal = SweSimulation(zb, hb, dx=1.0, device=device)
+    bal = SweSimulation(zb, hb, dx=1.0, params=_p(), device=device)
     t = 0.0
     while bal.steps < 10_000:
         t += 5.0
@@ -295,7 +301,7 @@ def run_benchmarks(device: str) -> dict:
         device=device,
         boundaries={"x-min": "inflow", "x-max": "open"},
         inflow={"x-min": (h_feed, u_ref, 0.0)},
-        params=SweParams(rho=rho, tau_y=ty, mu_b=mu),
+        params=_p(rho=rho, tau_y=ty, mu_b=mu),
     )
     sheet.advance(300.0)
     mid = slice(100, 300)
@@ -334,6 +340,7 @@ def run_benchmarks(device: str) -> dict:
         "version": VERSION,
         "solver": "pitstudio_studio.physics.swe (Warp, Rusanov, hydrostatic reconstruction, implicit Bingham stress)",
         "device": device,
+        "order": order,
         "wall_s": round(time.perf_counter() - t0, 2),
         "rows": rows,
         "failed": failed,
@@ -347,6 +354,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("out", type=Path)
     ap.add_argument("--device", default="cpu")
+    ap.add_argument("--order", type=int, default=2, choices=(1, 2))
     a = ap.parse_args(argv)
     session = None
     if a.device != "cpu":  # a GPU stage takes the machine lock and the thermal guard of the reference-data generator
@@ -354,7 +362,7 @@ def main(argv: list[str] | None = None) -> int:
 
         session = gpujob.start_session()
     try:
-        rep = run_benchmarks(a.device)
+        rep = run_benchmarks(a.device, a.order)
     finally:
         if session is not None:
             session[1].release()

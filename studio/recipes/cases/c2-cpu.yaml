@@ -30,7 +30,9 @@ stages:
         cell_m: 40
         t_end_s: 21600
         snapshot_s: 600
-        cfl: 0.45
+        order: 2  # MUSCL reconstruction and SSP-RK2 (Audusse et al. 2004; Shu and Osher 1988)
+        limiter: mc
+        cfl: 0.25
         max_dt_s: 2.0
         h_dry_m: 1.0e-4
         h_thr_m: 0.05
@@ -71,8 +73,8 @@ stages:
       limits:
         - educational, not regulatory: a depth-averaged 2-D flow with a single-phase Bingham rheology, no erosion, entrainment or breach mechanics
         - the facility, its volume and its breach are hypothetical scenario inputs; there is no real flood record for this terrain, so the fields are calibrated synthetic and not validated against real data
-        - the bed force of the first-order hydrostatic reconstruction on a slope is smaller than the exact one by the factor S dx / (2 h) (slope S, cell dx, depth h); on steep cells with shallow flow the front runs slower than the exact equations would give
-        - the Ritter front at the specified 1e-3 h_l threshold lags the analytical front by 14 to 21 percent (FR-005-24 asks 5 percent); at 0.1 h_l it is within 3 percent
+        - the solver is second order in space and time (MUSCL reconstruction with the MC limiter, SSP-RK2) with the well-balanced hydrostatic reconstruction of Audusse et al. 2004; its Ritter dry-bed front at the specified 1e-3 h_l threshold is within 5 percent only at 1600 cells (minus 9.6, 5.4 and 2.4 percent at 400, 800 and 1600 cells), at 0.1 h_l within 1 percent
+        - the edge cells of the window use one-sided slopes and the open boundary lets water out and never in
         - the pit walls are steeper than the long-wave assumption of the shallow-water equations allows, so the flow on them is indicative
     resources:
       gpu: none

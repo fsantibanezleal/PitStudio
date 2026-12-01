@@ -4,6 +4,7 @@
  "case": "C2",
  "recipe": "cases/c2-cpu.yaml",
  "slug": "c2-cpu-40m",
+ "supersedes": "20261125T035023Z-c2-cpu-40m",
  "seed": 0,
  "label": "synthetic breach scenario of a hypothetical facility on real terrain, not validated against real data; computed on the CPU at 40 m cells (the 10 m GPU run supersedes it)",
  "producer_paths": [
@@ -14,7 +15,7 @@
  ],
  "notes": [
   "Three breach scenarios of a hypothetical facility (volume, hydrograph and rheology are scenario inputs with their sources in the recipe) over the 3DEP 2018 DEM block-averaged to 40 m; the benchmark report is that of the CPU device.",
-  "The first-order hydrostatic reconstruction underestimates the bed force on steep thin flows, so run-out on the steep ground is a lower bound of what the equations give; the recipe lists the limits."
+  "Second-order MUSCL scheme with SSP-RK2 and the hydrostatic reconstruction of Audusse et al. 2004; the recipe lists the limits."
  ],
  "stages": [
   {

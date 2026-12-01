@@ -45,8 +45,8 @@ def _en_es(en: str, es: str) -> dict:
 def producer() -> dict:
     return {
         "tool": "warp",
-        "method": "depth-averaged shallow water, Rusanov flux with hydrostatic reconstruction, Bingham bed stress",
-        "version": f"warp-{wp.__version__}-swe-1.0",
+        "method": "depth-averaged shallow water, MUSCL and SSP-RK2 with hydrostatic reconstruction, Bingham bed stress",
+        "version": f"warp-{wp.__version__}-swe-2.0",
         "label": LABEL,
     }
 
@@ -140,6 +140,8 @@ def run_scenario(
         h_dry=float(run.get("h_dry_m", 1e-4)),
         h_thr=float(run.get("h_thr_m", 0.05)),
         max_dt=float(run.get("max_dt_s", 1.0)),
+        order=int(run.get("order", 1)),
+        limiter=str(run.get("limiter", "mc")),
     )
     sides = {s: "open" for s in ("x-min", "x-max", "y-min", "y-max")}
     sim = SweSimulation(z, None, dx=c, params=params, boundaries=sides, breach=breach, device=device)
