@@ -145,7 +145,6 @@ web/e2e/t_020_016_hostile.spec.ts
 web/e2e/t_020_063_first_view.spec.ts
 web/e2e/t_020_064_a11y_matrix.spec.ts
 web/src/cases/d2/metaModelGuards.test.ts
-web/src/cases/t_018_116_sdg_gallery.test.tsx
 web/src/engines/analytical/comminution/t_018_070_comminution.test.ts
 web/src/engines/des/policy.parity.test.ts
 web/src/engines/des/scenario.hostile.test.ts
@@ -163,7 +162,4 @@ web/src/engines/robots/twin-hostile.test.ts
 web/src/engines/robots/twin-parity.test.ts
 web/src/engines/routing/astar.test.ts
 web/src/engines/watershed/t_018_069_watershed.test.ts
-web/src/theory/t_020_015_figures.test.tsx
-est.ts
-web/src/sim/t_018_119_replay_clock.test.tsx
 web/src/theory/t_020_015_figures.test.tsx
