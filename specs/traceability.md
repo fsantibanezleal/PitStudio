@@ -271,6 +271,7 @@
 | FR-002-72 | 002-runner | draft | T-002-101 | tests/unit/test_t_002_101_import_cpu_kind.py |
 | FR-002-73 | 002-runner | draft | T-002-103 | tests/unit/test_t_002_103_supersedes.py |
 | FR-002-74 | 002-runner | draft | T-002-104 | tests/unit/test_t_002_104_lf_text.py |
+| FR-002-75 | 002-runner | draft | T-002-105 | - |
 | FR-003-01 | 003-console | draft | T-003-010 | tests/unit/test_t_003_010_startup.py |
 | FR-003-02 | 003-console | draft | T-003-010 | tests/unit/test_t_003_010_startup.py |
 | FR-003-03 | 003-console | draft | T-003-010 | tests/unit/test_t_003_010_startup.py |
@@ -458,7 +459,7 @@
 | FR-007-20 | 007-haulage-dispatch | draft | T-007-041 | web/src/engines/lp/simplex.test.ts |
 | FR-007-21 | 007-haulage-dispatch | draft | T-007-040, T-007-041 | tests/pipeline/test_t_007_040_lp_highs.py, tests/pipeline/test_t_007_042_lp_dispatch.py, web/src/engines/lp/simplex.test.ts |
 | FR-007-22 | 007-haulage-dispatch | draft | T-007-042 | tests/pipeline/test_t_007_042_lp_dispatch.py |
-| FR-007-23 | 007-haulage-dispatch | draft | T-007-050 | tests/pipeline/test_t_007_050_env.py |
+| FR-007-23 | 007-haulage-dispatch | draft | T-007-050 | tests/pipeline/test_a1_des_policy.py, tests/pipeline/test_t_007_050_env.py |
 | FR-007-24 | 007-haulage-dispatch | draft | T-007-050, T-007-052 | tests/pipeline/test_t_007_050_env.py, tests/pipeline/test_t_007_052_policies.py |
 | FR-007-25 | 007-haulage-dispatch | draft | T-007-051 | tests/pipeline/test_t_007_051_gae.py |
 | FR-007-26 | 007-haulage-dispatch | draft | T-007-053 | tests/gpu/test_t_007_053_train_gpu.py, tests/pipeline/test_t_007_053_train_stage.py |
@@ -466,9 +467,9 @@
 | FR-007-28 | 007-haulage-dispatch | draft | T-007-053, T-007-055 | tests/pipeline/test_t_007_053_train_stage.py, tests/pipeline/test_t_007_055_dispatch_eval.py |
 | FR-007-29 | 007-haulage-dispatch | draft | T-007-055 | tests/pipeline/test_t_007_055_dispatch_eval.py |
 | FR-007-30 | 007-haulage-dispatch | draft | T-007-055 | tests/pipeline/test_t_007_055_dispatch_eval.py |
-| FR-007-31 | 007-haulage-dispatch | draft | T-007-056 | tests/pipeline/test_t_007_056_policy_export.py, web/src/engines/des/policy.parity.test.ts |
+| FR-007-31 | 007-haulage-dispatch | draft | T-007-056 | tests/pipeline/test_a1_des_policy.py, tests/pipeline/test_t_007_056_policy_export.py, web/src/engines/des/policy.parity.test.ts |
 | FR-007-32 | 007-haulage-dispatch | draft | T-007-057 | web/src/engines/des/policy.parity.test.ts |
-| FR-007-33 | 007-haulage-dispatch | draft | T-007-042, T-007-056 | tests/pipeline/test_t_007_042_lp_dispatch.py, tests/pipeline/test_t_007_056_policy_export.py, web/src/engines/des/policy.parity.test.ts |
+| FR-007-33 | 007-haulage-dispatch | draft | T-007-042, T-007-056 | tests/pipeline/test_a1_des_policy.py, tests/pipeline/test_t_007_042_lp_dispatch.py, tests/pipeline/test_t_007_056_policy_export.py, web/src/engines/des/policy.parity.test.ts |
 | FR-007-34 | 007-haulage-dispatch | draft | T-007-062 | tests/unit/test_t_007_062_route_energy.py, web/src/engines/haulage/energy.test.ts |
 | FR-007-35 | 007-haulage-dispatch | draft | T-007-060 | tests/property/test_t_007_060_astar.py, web/src/engines/routing/astar.test.ts |
 | FR-007-36 | 007-haulage-dispatch | draft | T-007-061 | tests/unit/test_t_007_061_astar_hostile.py, web/src/engines/routing/astar.test.ts |
@@ -479,10 +480,11 @@
 | FR-007-41 | 007-haulage-dispatch | draft | T-007-070 | tests/contract/test_t_007_070_haulage_honesty.py |
 | FR-007-42 | 007-haulage-dispatch | draft | T-007-016 | tests/pipeline/test_t_007_016_kpi.py |
 | FR-007-43 | 007-haulage-dispatch | draft | T-007-050 | tests/pipeline/test_t_007_050_env.py |
-| FR-007-44 | 007-haulage-dispatch | draft | T-007-056 | tests/pipeline/test_t_007_056_policy_export.py, web/src/engines/des/policy.parity.test.ts |
+| FR-007-44 | 007-haulage-dispatch | draft | T-007-056 | tests/pipeline/test_a1_des_policy.py, tests/pipeline/test_t_007_056_policy_export.py, web/src/engines/des/policy.parity.test.ts |
 | FR-007-45 | 007-haulage-dispatch | draft | T-007-062, T-007-063 | tests/property/test_t_007_063_network_builder.py, tests/unit/test_t_007_061_astar_hostile.py, tests/unit/test_t_007_062_route_energy.py, web/src/engines/haulage/energy.test.ts, web/src/engines/routing/astar.test.ts |
 | FR-007-46 | 007-haulage-dispatch | draft | T-007-092 | tests/pipeline/test_t_007_053_train_stage.py, tests/pipeline/test_t_007_092_fixture_propagation.py |
 | FR-007-47 | 007-haulage-dispatch | draft | T-007-093 | tests/pipeline/test_t_007_093_partial_seeds.py |
+| FR-007-48 | 007-haulage-dispatch | draft | T-007-094 | - |
 | FR-008-01 | 008-data-pipeline | draft | T-008-010 | tests/contract/test_t_008_010_registry.py |
 | FR-008-02 | 008-data-pipeline | draft | T-008-010 | tests/contract/test_t_008_010_registry.py |
 | FR-008-03 | 008-data-pipeline | retired | - | - |
@@ -700,30 +702,30 @@
 | FR-012-01 | 012-fragmentation | draft | T-012-010 | - |
 | FR-012-02 | 012-fragmentation | draft | T-012-010 | - |
 | FR-012-03 | 012-fragmentation | draft | T-012-011 | - |
-| FR-012-04 | 012-fragmentation | draft | T-012-012 | tests/property/test_t_012_012_folds_property.py, tests/unit/test_t_012_012_groups_folds.py |
-| FR-012-05 | 012-fragmentation | draft | T-012-012 | tests/property/test_t_012_012_folds_property.py, tests/unit/test_t_012_012_groups_folds.py |
+| FR-012-04 | 012-fragmentation | draft | T-012-012 | tests/unit/test_t_012_012_groups_folds.py |
+| FR-012-05 | 012-fragmentation | draft | T-012-012 | tests/unit/test_t_012_012_groups_folds.py |
 | FR-012-06 | 012-fragmentation | draft | T-012-012 | tests/unit/test_t_012_012_groups_folds.py |
 | FR-012-07 | 012-fragmentation | draft | T-012-013 | - |
 | FR-012-08 | 012-fragmentation | draft | T-012-013 | - |
-| FR-012-09 | 012-fragmentation | draft | T-012-020 | - |
-| FR-012-10 | 012-fragmentation | draft | T-012-020 | - |
-| FR-012-11 | 012-fragmentation | draft | T-012-020 | - |
-| FR-012-12 | 012-fragmentation | draft | T-012-021 | - |
+| FR-012-09 | 012-fragmentation | draft | T-012-020 | tests/unit/test_t_012_020_pile_generator.py |
+| FR-012-10 | 012-fragmentation | draft | T-012-020 | tests/unit/test_t_012_020_pile_generator.py |
+| FR-012-11 | 012-fragmentation | draft | T-012-020 | tests/unit/test_t_012_020_pile_generator.py |
+| FR-012-12 | 012-fragmentation | draft | T-012-021 | tests/unit/test_t_012_021_mesh_volume.py |
 | FR-012-13 | 012-fragmentation | draft | T-012-022 | - |
-| FR-012-14 | 012-fragmentation | draft | T-012-023 | - |
-| FR-012-15 | 012-fragmentation | draft | T-012-023 | - |
-| FR-012-16 | 012-fragmentation | draft | T-012-023 | - |
-| FR-012-17 | 012-fragmentation | draft | T-012-023 | - |
+| FR-012-14 | 012-fragmentation | draft | T-012-023 | tests/unit/test_t_012_023_synthetic_truth.py |
+| FR-012-15 | 012-fragmentation | draft | T-012-023 | tests/unit/test_t_012_020_pile_generator.py, tests/unit/test_t_012_023_synthetic_truth.py |
+| FR-012-16 | 012-fragmentation | draft | T-012-023 | tests/unit/test_t_012_023_synthetic_truth.py |
+| FR-012-17 | 012-fragmentation | draft | T-012-023 | tests/unit/test_t_012_023_synthetic_truth.py |
 | FR-012-18 | 012-fragmentation | draft | T-012-014 | tests/unit/test_t_012_014_label_scheme.py |
 | FR-012-19 | 012-fragmentation | draft | T-012-014 | tests/unit/test_t_012_014_label_scheme.py |
 | FR-012-20 | 012-fragmentation | draft | T-012-015 | tests/unit/test_t_012_015_unet_loss.py |
 | FR-012-21 | 012-fragmentation | draft | T-012-015 | tests/unit/test_t_012_015_unet_loss.py |
 | FR-012-22 | 012-fragmentation | draft | T-012-016 | tests/unit/test_t_012_016_training_arms.py |
 | FR-012-23 | 012-fragmentation | draft | T-012-016, T-012-031 | tests/unit/test_t_012_016_training_arms.py |
-| FR-012-24 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_061_fold_psd.py, tests/unit/test_t_012_062_fold_report.py |
-| FR-012-25 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_061_fold_psd.py, tests/unit/test_t_012_062_fold_report.py |
-| FR-012-26 | 012-fragmentation | draft | T-012-030 | - |
-| FR-012-27 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_061_fold_psd.py |
+| FR-012-24 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_030_psd_fit.py, tests/unit/test_t_012_061_fold_psd.py, tests/unit/test_t_012_062_fold_report.py |
+| FR-012-25 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_030_psd_fit.py, tests/unit/test_t_012_061_fold_psd.py, tests/unit/test_t_012_062_fold_report.py |
+| FR-012-26 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_030_psd_fit.py |
+| FR-012-27 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_030_psd_fit.py, tests/unit/test_t_012_061_fold_psd.py |
 | FR-012-28 | 012-fragmentation | draft | T-012-031 | - |
 | FR-012-29 | 012-fragmentation | draft | T-012-017 | tests/unit/test_t_012_017_iou_ratio.py, tests/unit/test_t_012_062_fold_report.py, tests/unit/test_t_012_063_d1_run.py |
 | FR-012-30 | 012-fragmentation | draft | T-012-017 | tests/unit/test_t_012_017_iou_ratio.py |
@@ -735,16 +737,16 @@
 | FR-012-36 | 012-fragmentation | draft | T-012-041 | - |
 | FR-012-37 | 012-fragmentation | draft | T-012-040 | - |
 | FR-012-38 | 012-fragmentation | draft | T-012-042 | tests/unit/test_t_012_062_fold_report.py, tests/unit/test_t_012_063_d1_run.py |
-| FR-012-39 | 012-fragmentation | draft | T-012-024 | - |
-| FR-012-40 | 012-fragmentation | draft | T-012-019 | - |
+| FR-012-39 | 012-fragmentation | draft | T-012-024 | tests/unit/test_t_012_024_synthetic_not_run.py |
+| FR-012-40 | 012-fragmentation | draft | T-012-019 | tests/unit/test_t_012_024_synthetic_not_run.py |
 | FR-012-41 | 012-fragmentation | draft | T-012-060 | tests/unit/test_t_012_060_d1_design_grid.py, tests/unit/test_t_012_063_d1_run.py |
 | FR-012-42 | 012-fragmentation | draft | T-012-050 | - |
 | FR-012-43 | 012-fragmentation | draft | T-012-050 | - |
 | FR-012-44 | 012-fragmentation | draft | T-012-012 | tests/unit/test_t_012_012_groups_folds.py |
 | FR-012-45 | 012-fragmentation | draft | T-012-017 | tests/unit/test_t_012_017_iou_ratio.py |
 | FR-012-46 | 012-fragmentation | draft | T-012-060 | tests/unit/test_t_012_060_d1_design_grid.py |
-| FR-012-47 | 012-fragmentation | draft | T-012-092 | - |
-| FR-012-48 | 012-fragmentation | draft | T-012-093 | - |
+| FR-012-47 | 012-fragmentation | draft | T-012-092 | tests/unit/test_t_012_092_fixture_propagation.py |
+| FR-012-48 | 012-fragmentation | draft | T-012-093 | tests/unit/test_t_012_093_input_stale.py |
 | FR-013-01 | 013-sensors | draft | T-013-010 | tests/unit/test_t_013_010_sensor_backend.py |
 | FR-013-02 | 013-sensors | draft | T-013-010 | tests/unit/test_t_013_010_sensor_backend.py |
 | FR-013-03 | 013-sensors | draft | T-013-011 | tests/unit/test_t_013_011_runtime_isolation.py |
@@ -795,18 +797,18 @@
 | FR-014-05 | 014-robot-learning | draft | T-014-037, T-014-062 | tests/gpu/test_t_014_062_training_smoke.py, tests/unit/test_t_014_037_truck_mjcf.py |
 | FR-014-06 | 014-robot-learning | draft | T-014-026 | tests/unit/test_t_014_026_excavator_mjcf.py |
 | FR-014-07 | 014-robot-learning | draft | T-014-026, T-014-037 | tests/unit/test_t_014_026_excavator_mjcf.py, tests/unit/test_t_014_037_truck_mjcf.py |
-| FR-014-08 | 014-robot-learning | draft | T-014-030, T-014-064, T-014-066 | tests/metamorphic/test_t_014_030_il1_observation.py |
+| FR-014-08 | 014-robot-learning | draft | T-014-030, T-014-064, T-014-066, T-014-067 | tests/metamorphic/test_t_014_030_il1_observation.py |
 | FR-014-09 | 014-robot-learning | draft | T-014-031 | tests/unit/test_t_014_031_il1_actions.py |
 | FR-014-10 | 014-robot-learning | draft | T-014-031 | tests/unit/test_t_014_031_il1_actions.py, tests/unit/test_t_014_033_il1_episodes.py |
 | FR-014-11 | 014-robot-learning | draft | T-014-032, T-014-066 | tests/metamorphic/test_t_014_032_il1_reward.py, tests/unit/test_t_014_066_il1_torch_parity.py |
-| FR-014-12 | 014-robot-learning | draft | T-014-033, T-014-064 | tests/unit/test_t_014_033_il1_episodes.py |
+| FR-014-12 | 014-robot-learning | draft | T-014-033, T-014-064, T-014-067 | tests/unit/test_t_014_033_il1_episodes.py |
 | FR-014-13 | 014-robot-learning | draft | T-014-034, T-014-065 | tests/property/test_t_014_034_il1_randomisation.py |
 | FR-014-14 | 014-robot-learning | draft | T-014-033, T-014-065 | tests/unit/test_t_014_033_il1_episodes.py |
 | FR-014-15 | 014-robot-learning | draft | T-014-024 | tests/unit/test_t_014_024_il2_obs_stall.py |
 | FR-014-16 | 014-robot-learning | draft | T-014-024 | tests/unit/test_t_014_024_il2_obs_stall.py |
 | FR-014-17 | 014-robot-learning | draft | T-014-020, T-014-021, T-014-061 | tests/gpu/test_t_014_061_task_parity.py, tests/metamorphic/test_t_014_020_fee_relations.py, tests/unit/test_t_014_021_fee_worked_examples.py |
 | FR-014-18 | 014-robot-learning | draft | T-014-023, T-014-061 | tests/gpu/test_t_014_061_task_parity.py, tests/metamorphic/test_t_014_023_fill_model.py |
-| FR-014-19 | 014-robot-learning | draft | T-014-025 | tests/property/test_t_014_025_soil_randomisation.py |
+| FR-014-19 | 014-robot-learning | draft | T-014-025, T-014-068 | tests/property/test_t_014_025_soil_randomisation.py |
 | FR-014-20 | 014-robot-learning | draft | T-014-024 | tests/unit/test_t_014_024_il2_obs_stall.py |
 | FR-014-21 | 014-robot-learning | draft | T-014-022 | tests/unit/test_t_014_022_fee_hostile.py |
 | FR-014-22 | 014-robot-learning | draft | T-014-046, T-014-063 | tests/gpu/test_t_014_063_mpm_smoke.py, tests/unit/test_t_014_046_mpm_tier.py |
@@ -817,9 +819,9 @@
 | FR-014-27 | 014-robot-learning | draft | T-014-041 | tests/pipeline/test_t_014_041_policy_export.py |
 | FR-014-28 | 014-robot-learning | draft | T-014-041 | tests/pipeline/test_t_014_041_policy_export.py |
 | FR-014-29 | 014-robot-learning | draft | T-014-036, T-014-066 | tests/metamorphic/test_t_014_036_pure_pursuit.py, tests/unit/test_t_014_066_il1_torch_parity.py |
-| FR-014-30 | 014-robot-learning | draft | T-014-027 | tests/unit/test_t_014_027_scripted_dig.py |
+| FR-014-30 | 014-robot-learning | draft | T-014-027, T-014-069 | tests/unit/test_t_014_027_scripted_dig.py, tests/unit/test_t_014_069_scripted_dig_depth_hold.py |
 | FR-014-31 | 014-robot-learning | draft | T-014-036 | tests/metamorphic/test_t_014_036_pure_pursuit.py |
-| FR-014-32 | 014-robot-learning | draft | T-014-042, T-014-065 | tests/pipeline/test_t_014_042_il1_evaluation.py |
+| FR-014-32 | 014-robot-learning | draft | T-014-042, T-014-065, T-014-068 | tests/pipeline/test_t_014_042_il1_evaluation.py |
 | FR-014-33 | 014-robot-learning | draft | T-014-042 | tests/pipeline/test_t_014_042_il1_evaluation.py |
 | FR-014-34 | 014-robot-learning | draft | T-014-035, T-014-066 | tests/metamorphic/test_t_014_035_ttc.py |
 | FR-014-35 | 014-robot-learning | draft | T-014-043 | tests/pipeline/test_t_014_043_il2_evaluation.py |
@@ -893,6 +895,9 @@
 | FR-015-54 | 015-vlm | draft | T-015-101 | tests/pipeline/test_t_015_101_stage_inputs.py |
 | FR-015-55 | 015-vlm | draft | T-015-101 | tests/pipeline/test_t_015_101_stage_inputs.py |
 | FR-015-56 | 015-vlm | draft | T-015-103 | tests/pipeline/test_t_015_103_converter_tree.py |
+| FR-015-57 | 015-vlm | draft | T-015-104 | tests/pipeline/test_t_015_104_enrichment.py |
+| FR-015-58 | 015-vlm | draft | T-015-104 | tests/pipeline/test_t_015_104_enrichment.py |
+| FR-015-59 | 015-vlm | draft | T-015-104 | tests/pipeline/test_t_015_104_enrichment.py |
 | FR-016-01 | 016-export-acceleration | draft | T-016-010 | tests/unit/test_t_016_010_onnx_export.py |
 | FR-016-02 | 016-export-acceleration | draft | T-016-010 | tests/unit/test_t_016_010_onnx_export.py |
 | FR-016-03 | 016-export-acceleration | draft | T-016-011 | tests/unit/test_t_016_011_onnx_file_guards.py, tests/unit/test_t_016_040_engine_builds.py |
@@ -911,7 +916,7 @@
 | FR-016-16 | 016-export-acceleration | draft | T-016-031 | tests/unit/test_t_016_031_release_assets.py |
 | FR-016-17 | 016-export-acceleration | draft | T-016-032 | tests/unit/test_t_016_032_budgets.py |
 | FR-016-18 | 016-export-acceleration | draft | T-016-032 | tests/unit/test_t_016_032_budgets.py |
-| FR-016-19 | 016-export-acceleration | draft | T-016-033 | tests/pipeline/test_t_016_033_web_bake_validators.py, tests/pipeline/test_web_bake_hlod.py |
+| FR-016-19 | 016-export-acceleration | draft | T-002-105, T-007-094, T-016-033 | tests/pipeline/test_t_016_033_web_bake_validators.py, tests/pipeline/test_web_bake_hlod.py |
 | FR-016-20 | 016-export-acceleration | draft | T-016-040 | tests/gpu/test_t_016_040_engine_probe_graph.py, tests/unit/test_t_016_040_engine_builds.py |
 | FR-016-21 | 016-export-acceleration | draft | T-016-040 | tests/unit/test_t_016_040_engine_builds.py |
 | FR-016-22 | 016-export-acceleration | draft | T-016-050 | tests/unit/test_t_016_050_licence_guards.py |
@@ -1007,8 +1012,8 @@
 | FR-018-19 | 018-web-cases | draft | T-018-035 | web/src/routes/t_018_035_reproduce.test.tsx, web/e2e/t_018_035_reproduce.spec.ts |
 | FR-018-20 | 018-web-cases | draft | T-018-035 | web/src/routes/t_018_035_reproduce.test.tsx |
 | FR-018-21 | 018-web-cases | draft | T-018-040 | web/src/sim/t_018_040_clock.test.ts, web/e2e/t_018_041_clock_sync.spec.ts |
-| FR-018-22 | 018-web-cases | draft | T-018-040 | web/src/sim/t_018_040_clock.test.ts, web/e2e/t_018_041_clock_sync.spec.ts |
-| FR-018-23 | 018-web-cases | draft | T-018-041 | web/e2e/t_018_041_clock_sync.spec.ts |
+| FR-018-22 | 018-web-cases | draft | T-018-040, T-018-119 | web/src/sim/t_018_040_clock.test.ts, web/src/sim/t_018_119_replay_clock.test.tsx, web/e2e/t_018_041_clock_sync.spec.ts |
+| FR-018-23 | 018-web-cases | draft | T-018-041 | web/e2e/t_018_041_clock_sync.spec.ts, web/e2e/t_018_119_replay_clock.spec.ts |
 | FR-018-24 | 018-web-cases | draft | T-018-041 | web/src/media/t_018_042_video_source.test.ts, web/e2e/t_018_041_clock_sync.spec.ts |
 | FR-018-25 | 018-web-cases | draft | T-018-042 | web/src/media/t_018_042_video_source.test.ts, web/e2e/t_018_042_video_cards.spec.ts |
 | FR-018-26 | 018-web-cases | draft | T-018-042 | web/src/media/t_018_042_video_source.test.ts, web/e2e/t_018_042_video_cards.spec.ts |
@@ -1076,6 +1081,8 @@
 | FR-018-92 | 018-web-cases | draft | T-018-116 | web/src/cases/t_018_116_sdg_gallery.test.tsx |
 | FR-018-93 | 018-web-cases | draft | T-018-117 | web/src/cases/t_018_117_table_scroll.test.ts |
 | FR-018-94 | 018-web-cases | draft | T-018-118 | web/src/cases/t_018_118_case_lead.test.tsx |
+| FR-018-95 | 018-web-cases | draft | T-018-119 | web/src/sim/t_018_119_replay_clock.test.tsx, web/e2e/t_018_119_replay_clock.spec.ts |
+| FR-018-96 | 018-web-cases | draft | T-018-119 | web/src/sim/t_018_119_replay_clock.test.tsx, web/e2e/t_018_119_replay_clock.spec.ts |
 | FR-019-01 | 019-web-studio | draft | T-019-010 | web/src/studio/t_019_010_tool_map.test.tsx, web/e2e/t_019_010_tool_map.spec.ts |
 | FR-019-02 | 019-web-studio | draft | T-019-003 | web/src/studio/t_019_003_build_index.test.ts, web/src/studio/t_019_010_tool_map.test.tsx |
 | FR-019-03 | 019-web-studio | draft | T-019-011 | web/e2e/t_019_011_map_fallback.spec.ts |
@@ -1449,23 +1456,23 @@
 | P-011-14 | 011-surrogates | draft | T-011-050 | tests/property/test_t_011_050_dft_spectral.py |
 | P-011-15 | 011-surrogates | draft | T-011-050 | tests/property/test_t_011_050_dft_spectral.py |
 | P-011-16 | 011-surrogates | draft | T-011-050 | tests/property/test_t_011_050_dft_spectral.py |
-| P-012-01 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_061_fold_psd.py |
-| P-012-02 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_061_fold_psd.py |
-| P-012-03 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_061_fold_psd.py |
-| P-012-04 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_061_fold_psd.py |
-| P-012-05 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_061_fold_psd.py |
+| P-012-01 | 012-fragmentation | draft | T-012-030 | tests/metamorphic/test_t_012_030_psd_metamorphic.py, tests/unit/test_t_012_061_fold_psd.py |
+| P-012-02 | 012-fragmentation | draft | T-012-030 | tests/metamorphic/test_t_012_030_psd_metamorphic.py, tests/unit/test_t_012_061_fold_psd.py |
+| P-012-03 | 012-fragmentation | draft | T-012-030 | tests/metamorphic/test_t_012_030_psd_metamorphic.py, tests/unit/test_t_012_061_fold_psd.py |
+| P-012-04 | 012-fragmentation | draft | T-012-030 | tests/metamorphic/test_t_012_030_psd_metamorphic.py, tests/unit/test_t_012_061_fold_psd.py |
+| P-012-05 | 012-fragmentation | draft | T-012-030 | tests/metamorphic/test_t_012_030_psd_metamorphic.py, tests/unit/test_t_012_061_fold_psd.py |
 | P-012-06 | 012-fragmentation | draft | T-012-017 | tests/unit/test_t_012_017_iou_ratio.py |
 | P-012-07 | 012-fragmentation | draft | T-012-014 | tests/unit/test_t_012_014_label_scheme.py |
 | P-012-08 | 012-fragmentation | draft | T-012-012 | tests/property/test_t_012_012_folds_property.py |
-| P-012-09 | 012-fragmentation | draft | T-012-020 | - |
-| P-012-10 | 012-fragmentation | draft | T-012-020 | - |
-| P-012-11 | 012-fragmentation | draft | T-012-020 | - |
-| P-012-12 | 012-fragmentation | draft | T-012-020 | - |
-| P-012-13 | 012-fragmentation | draft | T-012-030 | - |
+| P-012-09 | 012-fragmentation | draft | T-012-020 | tests/metamorphic/test_t_012_020_pile_metamorphic.py |
+| P-012-10 | 012-fragmentation | draft | T-012-020 | tests/metamorphic/test_t_012_020_pile_metamorphic.py |
+| P-012-11 | 012-fragmentation | draft | T-012-020 | tests/metamorphic/test_t_012_020_pile_metamorphic.py |
+| P-012-12 | 012-fragmentation | draft | T-012-020 | tests/property/test_t_012_020_pile_bound.py |
+| P-012-13 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_030_psd_fit.py |
 | P-012-14 | 012-fragmentation | draft | T-012-040 | - |
 | P-012-15 | 012-fragmentation | draft | T-012-040 | - |
 | P-012-16 | 012-fragmentation | draft | T-012-015 | tests/unit/test_t_012_015_unet_loss.py |
-| P-012-17 | 012-fragmentation | draft | T-012-023 | - |
+| P-012-17 | 012-fragmentation | draft | T-012-023 | tests/metamorphic/test_t_012_020_pile_metamorphic.py, tests/unit/test_t_012_023_synthetic_truth.py |
 | P-012-18 | 012-fragmentation | draft | T-012-032 | - |
 | P-013-01 | 013-sensors | draft | T-013-020 | tests/property/test_t_013_020_dust_optical_depth.py |
 | P-013-02 | 013-sensors | draft | T-013-020 | tests/property/test_t_013_020_dust_optical_depth.py |
@@ -1803,12 +1810,12 @@
 | US-013-4 | 013-sensors | draft | T-013-040, T-013-041, T-013-042, T-013-043, T-013-044 | - |
 | US-013-5 | 013-sensors | retired | - | - |
 | US-013-6 | 013-sensors | draft | T-013-060, T-013-072 | - |
-| US-014-1 | 014-robot-learning | draft | T-014-030, T-014-031, T-014-032, T-014-033, T-014-034, T-014-035, T-014-038, T-014-036, T-014-037, T-014-041, T-014-042, T-014-044, T-014-045, T-014-047, T-014-062, T-014-064, T-014-065, T-014-066 | - |
-| US-014-2 | 014-robot-learning | draft | T-014-020, T-014-021, T-014-022, T-014-023, T-014-024, T-014-025, T-014-026, T-014-027, T-014-043, T-014-046, T-014-061, T-014-063 | - |
+| US-014-1 | 014-robot-learning | draft | T-014-030, T-014-031, T-014-032, T-014-033, T-014-034, T-014-035, T-014-038, T-014-036, T-014-037, T-014-041, T-014-042, T-014-044, T-014-045, T-014-047, T-014-062, T-014-064, T-014-065, T-014-066, T-014-067 | - |
+| US-014-2 | 014-robot-learning | draft | T-014-020, T-014-021, T-014-022, T-014-023, T-014-024, T-014-025, T-014-026, T-014-027, T-014-043, T-014-046, T-014-061, T-014-063, T-014-068, T-014-069 | - |
 | US-014-3 | 014-robot-learning | draft | T-014-002, T-014-010, T-014-011, T-014-012, T-014-040, T-014-049, T-014-060 | - |
 | US-014-4 | 014-robot-learning | draft | T-014-050, T-014-051, T-014-052, T-014-053, T-014-054 | - |
 | US-014-5 | 014-robot-learning | draft | T-014-048 | - |
-| US-015-1 | 015-vlm | draft | T-015-030, T-015-031, T-015-032, T-015-033, T-015-034, T-015-035, T-015-036, T-015-037, T-015-060, T-015-062, T-015-063, T-015-101, T-015-102 | - |
+| US-015-1 | 015-vlm | draft | T-015-030, T-015-031, T-015-032, T-015-033, T-015-034, T-015-035, T-015-036, T-015-037, T-015-060, T-015-062, T-015-063, T-015-101, T-015-102, T-015-104 | - |
 | US-015-2 | 015-vlm | draft | T-015-020, T-015-021, T-015-070, T-015-071 | - |
 | US-015-3 | 015-vlm | draft | T-015-010, T-015-011, T-015-012, T-015-013, T-015-014, T-015-015, T-015-016, T-015-017, T-015-061, T-015-103 | - |
 | US-015-4 | 015-vlm | draft | T-015-040, T-015-041 | - |
@@ -1825,7 +1832,7 @@
 | US-017-4 | 017-planning-survey | draft | T-017-040, T-017-041, T-017-042, T-017-043, T-017-044, T-017-045, T-017-046, T-017-047, T-017-048, T-017-049, T-017-050 | - |
 | US-017-5 | 017-planning-survey | draft | T-017-060 | - |
 | US-018-1 | 018-web-cases | draft | T-018-020, T-018-021, T-018-022, T-018-023, T-018-037 | - |
-| US-018-2 | 018-web-cases | draft | T-018-030, T-018-031, T-018-032, T-018-033, T-018-034, T-018-089 | - |
+| US-018-2 | 018-web-cases | draft | T-018-030, T-018-031, T-018-032, T-018-033, T-018-034, T-018-119, T-018-089 | - |
 | US-018-3 | 018-web-cases | draft | T-018-050, T-018-051, T-018-052, T-018-059, T-018-060, T-018-061, T-018-063, T-018-064, T-018-065, T-018-066, T-018-067, T-018-068, T-018-069, T-018-070, T-018-071, T-018-072, T-018-073, T-018-080, T-018-081, T-018-082, T-018-088 | - |
 | US-018-4 | 018-web-cases | draft | T-018-010, T-018-011, T-018-012, T-018-013, T-018-014, T-018-015, T-018-016, T-018-017, T-018-036 | - |
 | US-018-5 | 018-web-cases | draft | T-018-040, T-018-041, T-018-042 | - |

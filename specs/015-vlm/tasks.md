@@ -64,6 +64,7 @@ only on the reference machine under the GPU lock, never in CI; nothing in CI nee
 - [ ] T-015-101 [US-015-1] (FR-015-51, FR-015-54, FR-015-55) stage inputs from the B2 frame states without the excluded frames, captions file, provenance block — test: tests/pipeline/test_t_015_101_stage_inputs.py
 - [ ] T-015-102 [US-015-1] (FR-015-53) the VLM run builder: metrics, records, charts and summary from the stage outputs — test: tests/pipeline/test_t_015_102_vlm_run.py
 - [ ] T-015-103 [US-015-3] (FR-015-56) the converter tree of the pinned source archive holds gguf-py and conversion; hostile members refused — test: tests/pipeline/test_t_015_103_converter_tree.py
+- [ ] T-015-104 [US-015-1] (FR-015-57, FR-015-58, FR-015-59) frame-state enrichment: uniform dust field, terrain grid, ray distance, agreement with the rendered depth — test: tests/pipeline/test_t_015_104_enrichment.py
 
 ## Phase 9 — Polish and review
 - [ ] T-015-090 mutation run on `src/pitstudio/reason/`; record the score (numerical core ≥ 0.80)
