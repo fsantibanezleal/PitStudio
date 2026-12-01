@@ -11,7 +11,7 @@ import styles from "./seriesChart.module.css";
 type Lang = "en" | "es";
 
 const PLOT_W = 560;
-const MARGIN = { left: 78, right: 10, top: 10, bottom: 48 };
+const MARGIN = { left: 78, right: 26, top: 10, bottom: 48 };
 const COLOUR_TICKS = 5;
 
 function tokens(el: Element) {
@@ -156,7 +156,7 @@ export function RasterPlot({ doc, lang, title }: { doc: ChartDoc; lang: Lang; ti
   const info = (c: { ix: number; iy: number }) => {
     const k = c.iy * nx + c.ix;
     const v = values[k];
-    return `${xAxis.label[lang]} ${fmt(table.xs[k] as number, lang)} ${xAxis.unit} Â· ${yAxis.label[lang]} ${fmt(table.ys[k] as number, lang)} ${yAxis.unit} Â· ${colour.label[lang]} ${v === null || v === undefined ? t("raster.noData") : `${fmt(v, lang)} ${colour.unit}`}`;
+    return `${xAxis.label[lang]} ${fmt(table.xs[k] as number, lang)} ${xAxis.unit} · ${yAxis.label[lang]} ${fmt(table.ys[k] as number, lang)} ${yAxis.unit} · ${colour.label[lang]} ${v === null || v === undefined ? t("raster.noData") : `${fmt(v, lang)} ${colour.unit}`}`;
   };
   const cellAt = (event: React.PointerEvent<HTMLCanvasElement>) => {
     const box = event.currentTarget.getBoundingClientRect();
@@ -220,27 +220,29 @@ export function RasterPlot({ doc, lang, title }: { doc: ChartDoc; lang: Lang; ti
         onPointerLeave={() => setCell(null)}
       />
       <p className={styles.help}>
-        {xAxis.label[lang]} ({xAxis.unit}){" Â· "}
+        {xAxis.label[lang]} ({xAxis.unit}){" · "}
         {yAxis.label[lang]} ({yAxis.unit})
       </p>
       <div className={styles.scale} data-testid="colour-scale">
         <span>
           {fmt(colour.vmin, lang)} {colour.unit}
         </span>
-        <span className={styles.scaleBar} style={{ background: gradient }} />
+        <div className={styles.scaleBody}>
+          <span className={styles.scaleBar} style={{ background: gradient }} />
+          <div className={styles.scaleTicks} data-testid="colour-ticks">
+            {colourTicks(colour.vmin, colour.vmax, COLOUR_TICKS).map((v) => (
+              <span key={v} data-testid="colour-tick">
+                {fmt(v, lang)}
+              </span>
+            ))}
+          </div>
+        </div>
         <span>
           {fmt(colour.vmax, lang)} {colour.unit}
         </span>
         <span>
           {colour.label[lang]} ({colour.unit}, {colour.colormap})
         </span>
-      </div>
-      <div className={styles.scaleTicks} data-testid="colour-ticks">
-        {colourTicks(colour.vmin, colour.vmax, COLOUR_TICKS).map((v) => (
-          <span key={v} data-testid="colour-tick">
-            {fmt(v, lang)}
-          </span>
-        ))}
       </div>
       <p id={`${uid}-help`} className={styles.help}>
         {t("raster.help")}

@@ -17,7 +17,12 @@ test("FR-020-56 · the C3 plume raster has no blended cell edges: at most nx col
   expect(nx).toBeGreaterThan(0);
   const result = await canvas.evaluate((el, cells) => {
     const cv = el as HTMLCanvasElement;
-    const [x, y, w, h] = (cv.dataset.plotRect ?? "").split(",").map(Number) as [number, number, number, number];
+    const [x, y, w, h] = (cv.dataset.plotRect ?? "").split(",").map(Number) as [
+      number,
+      number,
+      number,
+      number,
+    ];
     const g = cv.getContext("2d");
     if (!g) throw new Error("no 2d context");
     const data = g.getImageData(x, y, w, h).data;
@@ -44,5 +49,7 @@ test("FR-020-56 · the C3 plume raster has no blended cell edges: at most nx col
   await expect(scale).toContainText("ug/m3");
   await expect(scale).toContainText("PM10 concentration");
   expect(await raster.getByTestId("colour-tick").count()).toBe(5);
-  await expect(raster.locator("p").filter({ hasText: "East of the site origin (m)" })).toBeVisible();
+  await expect(
+    raster.locator("p").filter({ hasText: "East of the site origin (m) · North of the site origin (m)" }),
+  ).toBeVisible();
 });

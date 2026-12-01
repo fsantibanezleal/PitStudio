@@ -130,18 +130,23 @@
   color: var(--fg-muted);
 }
 
+.scaleBody {
+  flex: 1;
+  max-width: 24rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
 .scaleTicks {
   display: flex;
   justify-content: space-between;
-  max-width: 24rem;
-  font-size: 0.8rem;
+  font-size: 0.7rem;
   color: var(--fg-muted);
 }
 
 .scaleBar {
-  flex: 1;
   height: 0.7rem;
-  max-width: 24rem;
   border: 1px solid var(--border);
 }
 
