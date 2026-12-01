@@ -57,6 +57,16 @@ _PLACEMENT_TRIES = 25
 _WATERING_WINDOW_H = (36.0, 12.0)  # schedule horizon before and after the instant
 
 
+class SplitLeak(Exception):
+    """The splits do not match the table: `code` is `split-leak`, `layouts` lists the layout ids found in two splits."""
+
+    code = "split-leak"
+
+    def __init__(self, message: str, layouts: Sequence[str] = ()) -> None:
+        self.layouts = tuple(layouts)
+        super().__init__(f"split-leak: {message}" + (f": {', '.join(self.layouts[:20])}" if self.layouts else ""))
+
+
 def scenario_seed(recipe_seed: int, index: int) -> int:
     """Scenario seed `index` of a recipe: a 63-bit value that depends only on the recipe seed and the index."""
     state = np.random.SeedSequence([int(recipe_seed), 7, int(index)]).generate_state(1, dtype=np.uint64)
@@ -565,6 +575,31 @@ def plan_scenarios(scene: SceneInputs, recipe: dict[str, Any], count: int) -> li
     ]
 
 
+def check_splits(scene: SceneInputs, recipe: dict[str, Any], splits: dict[str, list[int]], count: int) -> None:
+    """Stop with `SplitLeak` unless `splits` hold each of the `count` planned seeds once and each layout in one split.
+
+    The layout of a seed is the one of the table's own geometry (FR-009-63): splits made from an earlier plan, before
+    the cameras were drawn again, would otherwise put a layout in two splits (FR-009-17).
+    """
+    planned = [scenario_seed(recipe["seed"], i) for i in range(count)]
+    held = [int(s) for members in splits.values() for s in members]
+    if len(held) != len(set(held)):
+        raise SplitLeak("a scenario seed is in two splits")
+    if set(held) != set(planned):
+        missing, extra = set(planned) - set(held), set(held) - set(planned)
+        raise SplitLeak(
+            f"the splits do not hold exactly the planned seeds ({len(missing)} missing, {len(extra)} unplanned)"
+        )
+    split_of = {int(s): name for name, members in splits.items() for s in members}
+    where: dict[str, set[str]] = {}
+    for seed in planned:
+        layout = scenario_geometry(scene, recipe["seed"], seed)["layout_id"]
+        where.setdefault(layout, set()).add(split_of[seed])
+    straddling = sorted(layout for layout, names in where.items() if len(names) > 1)
+    if straddling:
+        raise SplitLeak(f"{len(straddling)} layout(s) hold seeds of two splits", straddling)
+
+
 def build_rows(
     scene: SceneInputs, recipe: dict[str, Any], splits: dict[str, list[int]], counts: dict[str, int]
 ) -> Iterator[dict[str, Any]]:
@@ -662,8 +697,13 @@ def cmd_build(args: argparse.Namespace) -> int:
     plan = json.loads(Path(args.plan).read_text(encoding="utf-8"))
     splits = json.loads(Path(args.splits).read_text(encoding="utf-8"))
     out = Path(args.out_dir)
-    out.mkdir(parents=True, exist_ok=True)
     counts = plan["counts"]
+    try:
+        check_splits(scene, recipe, splits, int(counts["structured"]))
+    except SplitLeak as exc:
+        print(f"[build] {exc}", file=sys.stderr)
+        return 2
+    out.mkdir(parents=True, exist_ok=True)
     files: dict[str, dict[str, Any]] = {}
     handles = {arm: (out / f"pit-{arm}.jsonl.tmp").open("w", encoding="utf-8", newline="\n") for arm in counts}
     try:

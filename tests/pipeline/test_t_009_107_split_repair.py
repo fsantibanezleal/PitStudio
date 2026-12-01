@@ -59,7 +59,9 @@ def _write_table(root: Path, structured: list[dict], unstructured: list[dict]) -
         for r in rows:
             sidecar = root / "frames" / r["record_id"] / "frame.json"
             sidecar.parent.mkdir(parents=True)
-            sidecar.write_text(json.dumps({"record": {"record_id": r["record_id"], "split": r["split"]}, "measured": {}}))
+            sidecar.write_text(
+                json.dumps({"record": {"record_id": r["record_id"], "split": r["split"]}, "measured": {}})
+            )
             (sidecar.parent / "rgb.png").write_bytes(b"pixels of " + r["record_id"].encode())
     (table_dir / "table.manifest.json").write_text(
         json.dumps({"files": files, "splits": {"train": 0, "validation": 0, "test": 0}, "scene_manifest_id": "s"}),
@@ -177,7 +179,9 @@ def test_the_repair_leaves_no_seed_and_no_layout_in_two_splits(tmp_path: Path) -
     report = sdg_job.resplit(tmp_path, table_dir)
     rows = _rows(table_dir)
     out = {e["record_id"] for e in json.loads((tmp_path / "exclusions.json").read_text(encoding="utf-8"))["excluded"]}
-    splits.check_leaks([r for r in rows if r["record_id"] not in out])  # no seed, no layout in two splits (raises otherwise)
+    splits.check_leaks(
+        [r for r in rows if r["record_id"] not in out]
+    )  # no seed, no layout in two splits (raises otherwise)
     by_id = {r["record_id"]: r for r in rows}
     assert by_id["pit-s-00004"]["split"] == "train" and by_id["pit-s-00008"]["split"] == "test"
     assert report["moved"] == 2 and report["layouts"] == 3
@@ -208,7 +212,9 @@ def test_the_manifest_digests_and_counts_and_the_sidecars_follow_the_rewritten_r
     for r in _rows(table_dir):
         doc = json.loads((tmp_path / "frames" / r["record_id"] / "frame.json").read_text(encoding="utf-8"))
         assert doc["record"]["split"] == r["split"] and doc["measured"] == {}
-    assert {p: p.read_bytes() for p in (tmp_path / "frames").rglob("rgb.png")} == frames_before  # no frame is drawn again
+    assert {
+        p: p.read_bytes() for p in (tmp_path / "frames").rglob("rgb.png")
+    } == frames_before  # no frame is drawn again
 
 
 @pytest.mark.req("FR-009-61")

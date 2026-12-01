@@ -183,7 +183,7 @@ def test_a_seed_or_layout_shared_between_splits_fails(tmp_path: Path) -> None:
 
 
 @pytest.mark.req("FR-009-17")
-def test_the_perceptual_hash_leaks_are_counted_and_do_not_fail_the_job(tmp_path: Path) -> None:
+def test_the_perceptual_hash_leaks_are_counted_and_fail_the_job(tmp_path: Path) -> None:
     records = [
         _record(tmp_path, 0, split="train", layout="edge-a"),
         _record(tmp_path, 1, split="test", layout="edge-b"),
@@ -195,4 +195,4 @@ def test_the_perceptual_hash_leaks_are_counted_and_do_not_fail_the_job(tmp_path:
     }  # the same picture
     _write_index(tmp_path, records)
     report = sdg_job.verify(tmp_path, {"structured": 2}, phash=True)
-    assert report["phash_leak_pairs"] == 1 and report["ok"]
+    assert report["phash_leak_pairs"] == 1 and not report["ok"]

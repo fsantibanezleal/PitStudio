@@ -112,6 +112,35 @@ def build_arm_splits(pit: Sequence[tuple[int, str]], crusher: Sequence[tuple[int
     return ArmSplits(pit=pit_split, crusher=crusher_split, unstructured_train=pit_split.train)
 
 
+def repair_splits(pairs: Sequence[tuple[int, str, str]]) -> dict[int, str]:
+    """Split of every seed after a repair: all seeds of a layout go to the split that holds most of the layout's seeds.
+
+    `pairs` are (scenario seed, layout id, current split) of the structured pit arm. Ties go to train, then validation,
+    then test; the result does not depend on the input order, and no layout and no seed is in two splits (FR-009-17).
+    """
+    layouts: dict[str, list[tuple[int, str]]] = {}
+    seen: set[int] = set()
+    for item in pairs:
+        try:
+            seed, layout, split = item
+        except TypeError, ValueError:
+            raise SplitError("scenario-invalid", f"{item!r} is not a (seed, layout_id, split) triple") from None
+        if not _is_int(seed) or not isinstance(layout, str) or layout == "" or split not in _SPLIT_NAMES:
+            raise SplitError("scenario-invalid", f"{item!r} is not an (int seed, layout id, split) triple")
+        if seed in seen:
+            raise SplitError("scenario-invalid", f"scenario seed {seed} is duplicated")
+        seen.add(seed)
+        layouts.setdefault(layout, []).append((seed, split))
+    if not layouts:
+        raise SplitError("scenario-invalid", "no scenario to split")
+    result: dict[int, str] = {}
+    for members in layouts.values():
+        held = [sum(1 for _, s in members if s == name) for name in _SPLIT_NAMES]
+        winner = _SPLIT_NAMES[max(range(3), key=lambda i: (held[i], -i))]
+        result.update({seed: winner for seed, _ in members})
+    return result
+
+
 # ----------------------------------------------------------------------------------------------------------------
 # perceptual hashes and leaks
 # ----------------------------------------------------------------------------------------------------------------
@@ -194,6 +223,33 @@ def check_leaks(
                 pairs.append((others[int(k)]["record_id"], t["record_id"], "phash"))
     if pairs:
         raise SplitError("split-leak", f"{len(pairs)} leaking pair(s) between splits", pairs)
+
+
+def phash_exclusions(
+    records: Sequence[Mapping[str, Any]], hashes: Mapping[str, int]
+) -> tuple[list[tuple[str, str, int]], list[str]]:
+    """Pairs of a training or validation record and a test record within Hamming distance 4, and the records to exclude.
+
+    The pairs are (non-test record id, test record id, distance), sorted; the excluded ids are the non-test records of
+    the pairs, never a test record (FR-009-62). Whole layouts cannot be moved instead: on the B2 dataset the layouts
+    are one connected component of the near-duplicate graph.
+    """
+    recs = _checked_records(records)
+    for r in recs:
+        if r["record_id"] not in hashes:
+            raise SplitError("scenario-invalid", f"no perceptual hash for record {r['record_id']}")
+    others = [r for r in recs if r["split"] != "test"]
+    pairs: list[tuple[str, str, int]] = []
+    if others:
+        other_hashes = np.array([int(hashes[r["record_id"]]) for r in others], dtype=np.uint64)
+        for t in (r for r in recs if r["split"] == "test"):
+            distance = np.bitwise_count(other_hashes ^ np.uint64(int(hashes[t["record_id"]])))
+            pairs.extend(
+                (others[int(k)]["record_id"], t["record_id"], int(distance[k]))
+                for k in np.nonzero(distance <= HAMMING_LEAK)[0]
+            )
+    pairs.sort()
+    return pairs, sorted({a for a, _, _ in pairs})
 
 
 def arm_volume_ok(requested: int, valid: int) -> bool:

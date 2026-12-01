@@ -4,8 +4,9 @@
 table that has a sidecar, the DC-009-01 record the renderer wrote and the measurements it took, writes the frame state
 of the frame (`frame_state.process_frames`: units in metres, digests, DC-015-01 schema), adds the `frame_state` entry
 to the record, validates the record against `perception-dataset.schema.json` and writes `index.jsonl` in table order.
-A frame whose state or record is refused stays out of the index and is counted in `index.report.json`. The card
-`sdg-card.json` states the people source, the assumptions and the skipped crusher arm.
+A frame whose state or record is refused stays out of the index and is counted in `index.report.json`; so does a frame
+listed in `exclusions.json` (the split repair and the near-duplicate step of the pipeline, FR-009-61, FR-009-62).
+The card `sdg-card.json` states the people source, the assumptions and the skipped crusher arm.
 """
 
 from __future__ import annotations
@@ -131,9 +132,14 @@ def finalize(root: Path, table_dir: Path, scene_dir: Path) -> dict[str, Any]:
             for line in (table_dir / entry["path"]).read_text(encoding="utf-8").splitlines()
             if line.strip()
         )
+    exclusions_path = root / "exclusions.json"
+    exclusions = json.loads(exclusions_path.read_text(encoding="utf-8")) if exclusions_path.is_file() else {}
+    listed = {e["record_id"]: e["reason"] for e in exclusions.get("excluded", [])}
     frames, sidecars = [], {}
     missing = 0
     for row in rows:
+        if row["record_id"] in listed:
+            continue
         sidecar = root / "frames" / row["record_id"] / "frame.json"
         if not sidecar.is_file():
             missing += 1
@@ -159,6 +165,7 @@ def finalize(root: Path, table_dir: Path, scene_dir: Path) -> dict[str, Any]:
     counts = {
         "rows": len(rows),
         "without_sidecar": missing,
+        "excluded": sum(1 for row in rows if row["record_id"] in listed),
         "frame_state_excluded": [{"frame_id": e.frame_id, "code": e.code, "reason": e.reason} for e in report.excluded],
         "record_invalid": invalid,
         "indexed": len(lines),
@@ -176,6 +183,12 @@ def finalize(root: Path, table_dir: Path, scene_dir: Path) -> dict[str, Any]:
         "people_licence_text": PEOPLE_LICENCE_TEXT,
         "indexed_frames": len(lines),
         "skipped_arms": manifest["skipped_arms"],
+        "exclusions": {
+            "by_reason": {r: sum(1 for v in listed.values() if v == r) for r in sorted(set(listed.values()))},
+            "hamming_limit": exclusions.get("hamming_limit", 4),
+            "sha256": hashlib.sha256(exclusions_path.read_bytes()).hexdigest() if exclusions_path.is_file() else None,
+            "file": "exclusions.json",
+        },
         "assumptions": manifest["assumptions"],
         "table_sha256": {k: v["sha256"] for k, v in manifest["files"].items()},
         "index_sha256": hashlib.sha256((root / "index.jsonl").read_bytes()).hexdigest(),

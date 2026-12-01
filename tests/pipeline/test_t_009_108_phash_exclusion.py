@@ -77,7 +77,12 @@ def test_the_training_or_validation_frame_is_excluded_never_the_test_frame() -> 
 
 @pytest.mark.req("FR-009-62")
 def test_a_frame_with_two_test_partners_is_excluded_once_and_pairs_among_training_frames_are_left_alone() -> None:
-    records = [_rec("pit-s-00000", "train"), _rec("pit-s-00001", "train"), _rec("pit-s-00002", "test"), _rec("pit-s-00003", "test")]
+    records = [
+        _rec("pit-s-00000", "train"),
+        _rec("pit-s-00001", "train"),
+        _rec("pit-s-00002", "test"),
+        _rec("pit-s-00003", "test"),
+    ]
     hashes = {"pit-s-00000": BASE, "pit-s-00001": BASE, "pit-s-00002": BASE, "pit-s-00003": _flip(BASE, 1)}
     pairs, excluded = splits.phash_exclusions(records, hashes)
     assert excluded == ["pit-s-00000", "pit-s-00001"] and len(pairs) == 4  # train-train twins are not a leak
@@ -146,7 +151,13 @@ def test_dedup_lists_the_pairs_and_writes_the_exclusions_next_to_the_seed_exclus
         ],
     )
     (tmp_path / "exclusions.json").write_text(
-        json.dumps({"schema_version": "1.0", "excluded": [{"record_id": "pit-u-00007", "reason": "seed-not-training"}], "pairs": []})
+        json.dumps(
+            {
+                "schema_version": "1.0",
+                "excluded": [{"record_id": "pit-u-00007", "reason": "seed-not-training"}],
+                "pairs": [],
+            }
+        )
     )
     report = sdg_job.dedup(tmp_path, workers=1)
     doc = json.loads((tmp_path / "exclusions.json").read_text(encoding="utf-8"))
@@ -166,7 +177,9 @@ def test_dedup_lists_the_pairs_and_writes_the_exclusions_next_to_the_seed_exclus
 @pytest.mark.req("FR-009-62")
 def test_a_second_dedup_run_is_identical_and_opens_no_image(tmp_path: Path) -> None:
     twin = _png(2)
-    records = _index(tmp_path, [("pit-s-00000", "structured", "train", twin), ("pit-s-00001", "structured", "test", twin)])
+    records = _index(
+        tmp_path, [("pit-s-00000", "structured", "train", twin), ("pit-s-00001", "structured", "test", twin)]
+    )
     sdg_job.dedup(tmp_path, workers=1)
     first = (tmp_path / "exclusions.json").read_bytes()
     for r in records:
@@ -177,7 +190,9 @@ def test_a_second_dedup_run_is_identical_and_opens_no_image(tmp_path: Path) -> N
 
 @pytest.mark.req("FR-009-62")
 def test_a_changed_image_is_hashed_again(tmp_path: Path) -> None:
-    records = _index(tmp_path, [("pit-s-00000", "structured", "train", _png(3)), ("pit-s-00001", "structured", "test", _png(3))])
+    records = _index(
+        tmp_path, [("pit-s-00000", "structured", "train", _png(3)), ("pit-s-00001", "structured", "test", _png(3))]
+    )
     assert sdg_job.dedup(tmp_path, workers=1)["pairs"] == 1
     other = _png(40)
     (tmp_path / records[1]["image"]["path"]).write_bytes(other)
@@ -202,7 +217,9 @@ def test_verify_fails_while_a_perceptual_hash_pair_remains(tmp_path: Path) -> No
 @pytest.mark.req("FR-009-62")
 def test_verify_counts_zero_pairs_once_the_excluded_frames_are_out_of_the_index(tmp_path: Path) -> None:
     twin = _png(6)
-    records = _index(tmp_path, [("pit-s-00000", "structured", "train", twin), ("pit-s-00001", "structured", "test", twin)])
+    records = _index(
+        tmp_path, [("pit-s-00000", "structured", "train", twin), ("pit-s-00001", "structured", "test", twin)]
+    )
     sdg_job.dedup(tmp_path, workers=1)
     kept = [r for r in records if r["record_id"] != "pit-s-00000"]
     (tmp_path / "index.jsonl").write_text("".join(json.dumps(r) + "\n" for r in kept), encoding="utf-8")

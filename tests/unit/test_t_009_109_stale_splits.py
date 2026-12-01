@@ -110,14 +110,28 @@ def test_the_build_command_stops_before_it_writes_a_row(tmp_path: Path, monkeypa
     recipe.parent.mkdir(parents=True)
     recipe.write_text(json.dumps(RECIPE), encoding="utf-8")
     # the hand-built scene has no carved surface: the build reads it without the real run's requirement
-    monkeypatch.setattr(table, "load_scene_inputs", lambda directory, require_carved=False: load_scene_inputs(directory))
+    monkeypatch.setattr(
+        table, "load_scene_inputs", lambda directory, require_carved=False: load_scene_inputs(directory)
+    )
     splits, _ = _leak_one_seed(_layouts(load_scene_inputs(scene_dir)))
     counts = {"structured": COUNT, "unstructured": 5}
     plan = tmp_path / "plan.json"
-    plan.write_text(json.dumps({"recipe_seed": RECIPE["seed"], "counts": counts, "skipped": [], "scenarios": []}), encoding="utf-8")
+    plan.write_text(
+        json.dumps({"recipe_seed": RECIPE["seed"], "counts": counts, "skipped": [], "scenarios": []}), encoding="utf-8"
+    )
     (tmp_path / "splits.json").write_text(json.dumps(splits), encoding="utf-8")
     out = tmp_path / "table"
-    argv = ["build", "--data", str(data), "--plan", str(plan), "--splits", str(tmp_path / "splits.json"), "--out-dir", str(out)]
+    argv = [
+        "build",
+        "--data",
+        str(data),
+        "--plan",
+        str(plan),
+        "--splits",
+        str(tmp_path / "splits.json"),
+        "--out-dir",
+        str(out),
+    ]
     assert table.main(argv) == 2
     assert not list(out.glob("*.jsonl*")) and not (out / "table.manifest.json").exists()
 
