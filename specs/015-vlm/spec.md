@@ -141,6 +141,7 @@ spec 009.
 | FR-015-53 | Ubiquitous | The VLM run builder shall write, from the stage outputs and nothing else, the `vlm-metrics` document (every row recomputed from the answer records against the ground truth they carry, every arm that did not run as a `not_run` row with its reason), the sampled `vlm-record` document, the chart-series documents and a results summary; every document shall carry its producer, method, version and label; and it shall refuse a fixture input, a record whose `truth` differs from the query set, and an error rate above 2 %. | unit (contract schemas, hand calculation) |
 | FR-015-54 | Ubiquitous | Task C shall write every caption it scored, with its frame id, arm, condition and the mentioned, visible and hallucinated classes, to `captions.jsonl`. | unit |
 | FR-015-55 | Ubiquitous | Every answer of the Qwen control shall carry the `provenance` object of `contracts/vlm-record.schema.json` (model and revision of the pins, Q8_0 GGUF digest, llama.cpp build and archive digest, greedy sampling, date, GPU and driver), written by the stage to its summary. | unit (contract schema) |
+| FR-015-56 | Ubiquitous | The converter tree unpacked from the pinned llama.cpp source archive shall hold `convert_hf_to_gguf.py` with the `gguf-py` and `conversion` packages it imports (build b11381 split its model classes into `conversion/`), every member shall stay inside the target folder, and an archive without the converter or without its `conversion` package shall be refused. | unit (hostile archive) |
 
 ## 4. Correctness properties
 
