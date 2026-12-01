@@ -762,7 +762,7 @@ def assemble(data_dir: Path, out_dir: Path, specs_dir: Path, schema: Path) -> li
     inputs = [
         {"id": "usgs-3dep-bingham", "sha256": dem["source_sha256"], "kind": "source"},
         {"id": "usgs-3dep-bingham-window", "sha256": dem["window_sha256"], "kind": "source"},
-    ] + [{"id": f"c1-onnx-{a}", "sha256": h, "kind": "source"} for a, h in result["onnx_sha256"].items()]
+    ] + [{"id": f"c1-onnx-{c1_charts.slug(a)}", "sha256": h, "kind": "source"} for a, h in result["onnx_sha256"].items()]
     common = {"budget_class": "studio-showcase", "licence_class": "own", "spdx": "CC-BY-4.0"}
     outputs: list[dict[str, Any]] = [
         {
