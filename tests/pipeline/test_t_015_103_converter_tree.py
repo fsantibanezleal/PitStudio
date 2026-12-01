@@ -76,7 +76,7 @@ def test_a_second_unpack_changes_nothing_and_completes_an_older_tree(tmp_path: P
 
 @pytest.mark.req("FR-015-56")
 def test_a_member_that_leaves_the_target_is_refused(tmp_path: Path) -> None:
-    archive = _zip(tmp_path / "src.zip", FILES, {f"{TOP}/conversion/../../evil.py": b"x"})
+    archive = _zip(tmp_path / "src.zip", FILES, {"conversion/../../evil.py": b"x"})
     with pytest.raises(runtime.PinError, match="leaves"):
         jobs.unpack_converter(archive, tmp_path / "tree")
     assert not (tmp_path / "evil.py").exists()

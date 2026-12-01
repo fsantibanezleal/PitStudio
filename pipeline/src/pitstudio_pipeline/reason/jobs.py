@@ -194,6 +194,44 @@ def _safe_extract(archive: Path, dest: Path, only: set[str] | None = None) -> No
             z.extract(info, dest)
 
 
+CONVERTER = "convert_hf_to_gguf.py"
+# build b11381 split the model classes of the converter into `conversion/`
+CONVERTER_PACKAGES = ("gguf-py", "conversion")
+
+
+def unpack_converter(archive: Path, dest: Path) -> Path:
+    """Unpack the converter script with its `gguf-py` and `conversion` packages of the pinned source archive (FR-015-56).
+
+    Only those files are written, below `dest` with the layout of the archive; a file holding the same bytes is left
+    alone. Returns the path of the script."""
+    root = dest.resolve()
+    with zipfile.ZipFile(archive) as z:
+        names = [n for n in z.namelist() if not n.endswith("/")]
+        scripts = [n for n in names if n.endswith(f"/{CONVERTER}") and n.count("/") == 1]
+        if len(scripts) != 1:
+            raise runtime.PinError(CONVERTER, "not found once in the source archive")
+        top = scripts[0].split("/")[0]
+        wanted = {CONVERTER: scripts[0]}
+        for n in names:
+            rel = n[len(top) + 1 :] if n.startswith(f"{top}/") else None
+            if rel and rel.split("/")[0] in CONVERTER_PACKAGES:
+                wanted[rel] = n
+        for rel in wanted:
+            if root not in (dest / rel).resolve().parents:
+                raise runtime.PinError(archive.name, f"member {rel!r} leaves the target folder")
+        for pkg, marker in (("conversion", "conversion/__init__.py"), ("gguf-py", "gguf-py/gguf/__init__.py")):
+            if marker not in wanted:
+                raise runtime.PinError(pkg, f"package missing from the source archive ({marker})")
+        for rel, member in wanted.items():
+            target = dest / rel
+            data = z.read(member)
+            if target.is_file() and target.read_bytes() == data:
+                continue
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+    return dest / CONVERTER
+
+
 def prepare_runtime(p: Paths, pins: Mapping[str, Any]) -> runtime.VerifiedRuntime:
     """Verify the archives, unpack them outside the repository, verify the executables and the converter script."""
     llama = pins["llamacpp"]
@@ -204,22 +242,7 @@ def prepare_runtime(p: Paths, pins: Mapping[str, Any]) -> runtime.VerifiedRuntim
             raise runtime.PinError(pin["name"], "SHA-256 differs from the pin")
         if not (p.runtime_dir / "llama-server.exe").is_file() or key == "cudart":
             _safe_extract(f, p.runtime_dir)
-    src = p.archives / "llama.cpp-b11381-source.zip"
-    if not p.converter.is_file():
-        p.converter.parent.mkdir(parents=True, exist_ok=True)
-        with zipfile.ZipFile(src) as z:
-            names = [n for n in z.namelist() if n.endswith("/convert_hf_to_gguf.py") and n.count("/") == 1]
-            if len(names) != 1:
-                raise runtime.PinError("convert_hf_to_gguf.py", "not found once in the source archive")
-            p.converter.write_bytes(z.read(names[0]))
-        # the converter imports its sibling modules (gguf-py, conversion helpers) from the unpacked source tree
-        with zipfile.ZipFile(src) as z:
-            top = names[0].split("/")[0]
-            for n in z.namelist():
-                if n.startswith(f"{top}/gguf-py/") and not n.endswith("/"):
-                    target = p.converter.parent / n[len(top) + 1 :]
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    target.write_bytes(z.read(n))
+    unpack_converter(p.archives / "llama.cpp-b11381-source.zip", p.converter.parent)
     return runtime.verify_runtime(pins, archive_dir=p.archives, runtime_dir=p.runtime_dir, repo_root=REPO)
 
 
