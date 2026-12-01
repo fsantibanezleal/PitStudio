@@ -8,7 +8,6 @@ tests/contract/test_t_003_013_artefacts.py
 tests/contract/test_t_003_020_jobs_hostile.py
 tests/contract/test_t_003_022_request_hygiene.py
 tests/contract/test_t_003_024_schemathesis.py
-tests/contract/test_t_007_070_haulage_honesty.py
 tests/contract/test_t_009_071_live_lane.py
 tests/contract/test_t_017_045_survey_flights.py
 tests/contract/test_t_017_070_planning_survey_manifests.py
@@ -25,6 +24,7 @@ tests/gpu/test_t_014_063_mpm_smoke.py
 tests/gpu/test_t_015_070_reason_local.py
 tests/gpu/test_t_015_071_agreement_real.py
 tests/gpu/test_t_017_046_reconstruction_smoke.py
+tests/metamorphic/test_t_012_020_pile_metamorphic.py
 tests/metamorphic/test_t_013_043_pinhole.py
 tests/pipeline/test_t_004_054_bingham_scene.py
 tests/pipeline/test_t_006_040_media_acceptance.py
@@ -63,7 +63,6 @@ tests/property/test_t_002_095_thermal_guard_property.py
 tests/property/test_t_003_014_event_stream.py
 tests/property/test_t_003_021_path_params.py
 tests/property/test_t_009_042_rain.py
-tests/property/test_t_012_012_folds_property.py
 tests/property/test_t_017_044_known_volume_scene.py
 tests/unit/test_t_002_002_loc_budget.py
 tests/unit/test_t_002_010_plan.py
@@ -100,8 +99,6 @@ tests/unit/test_t_009_093_coco_polygon_consistency.py
 tests/unit/test_t_009_094_coco_file_name_paths.py
 tests/unit/test_t_009_096_report_duplicate_row.py
 tests/unit/test_t_009_099_input_stale.py
-tests/unit/test_t_012_012_groups_folds.py
-tests/unit/test_t_014_068_il2_seed_table.py
 tests/unit/test_t_017_011_sweeps.py
 tests/unit/test_t_017_046_reconstruction.py
 tests/unit/test_t_017_048_tool_guards.py
@@ -166,4 +163,7 @@ web/src/engines/robots/twin-hostile.test.ts
 web/src/engines/robots/twin-parity.test.ts
 web/src/engines/routing/astar.test.ts
 web/src/engines/watershed/t_018_069_watershed.test.ts
+web/src/theory/t_020_015_figures.test.tsx
+est.ts
+web/src/sim/t_018_119_replay_clock.test.tsx
 web/src/theory/t_020_015_figures.test.tsx
