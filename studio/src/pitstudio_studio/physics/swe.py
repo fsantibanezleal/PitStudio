@@ -56,6 +56,7 @@ class SweParams:
     rho: float = 1000.0
     tau_y: float = 0.0  # Pa, Bingham yield stress
     mu_b: float = 0.0  # Pa s, plastic viscosity
+    n_td: float = 0.0  # s/m^(1/3): turbulent-dispersive Manning-type coefficient of the quadratic rheology (0: none)
     cfl: float = 0.45
     h_dry: float = 1.0e-4  # m: a cell below it has its velocity set to zero; no water is removed or added
     h_thr: float = 0.05  # m: arrival and inundation threshold of the maps
@@ -64,7 +65,7 @@ class SweParams:
     limiter: str = "mc"  # slope limiter of the second-order scheme: "minmod" or "mc"
 
     def validate(self) -> None:
-        for name in ("gravity", "rho", "cfl", "h_dry", "h_thr", "tau_y", "mu_b"):
+        for name in ("gravity", "rho", "cfl", "h_dry", "h_thr", "tau_y", "mu_b", "n_td"):
             if not math.isfinite(getattr(self, name)):
                 raise _invalid(f"{name} is not finite", field=name)
         if self.gravity <= 0:
@@ -77,6 +78,8 @@ class SweParams:
             raise _invalid("tau_y must not be negative", field="tau_y")
         if self.mu_b < 0:
             raise _invalid("mu_b must not be negative", field="mu_b")
+        if self.n_td < 0:
+            raise _invalid("n_td must not be negative", field="n_td")
         if self.h_thr <= 0:
             raise _invalid("h_thr must be positive", field="h_thr")
         if self.h_dry < 0:
@@ -226,38 +229,74 @@ def ghost_bed(code: int, z_c: wp.float64, z_in: wp.float64) -> wp.float64:
 
 @wp.func
 def bingham_scale(
-    m_star: wp.float64, h: wp.float64, dt: wp.float64, rho: wp.float64, tau_y: wp.float64, mu: wp.float64
+    m_star: wp.float64, h: wp.float64, dt: wp.float64, rho: wp.float64, tau_y: wp.float64, mu: wp.float64,
+    g: wp.float64, n_td: wp.float64,
 ) -> wp.float64:  # fmt: skip
     """The factor m / m* by which the bed stress scales the post-flux momentum magnitude m* (implicit, FR-005-29).
 
-    The new magnitude m solves m + dt tau_b(m / h) / rho = m*, with tau_b >= tau_y the stress of the Buckingham-Reiner
-    relation U = (tau_b h / (3 mu)) (1 - r)^2 (1 + r / 2), r = tau_y / tau_b (the factored form of
-    1 - 3r/2 + r^3/2). The left side rises with tau_b, so the root is bracketed by [tau_y, rho m* / dt]."""
+    The new magnitude m solves m + dt tau(m / h) / rho = m*, with the total bed stress tau = tau_b + rho g n_td^2 u^2 /
+    h^(1/3): tau_b >= tau_y is the stress of the Buckingham-Reiner relation U = (tau_b h / (3 mu)) (1 - r)^2 (1 +
+    r / 2),
+    r = tau_y / tau_b (the factored form of 1 - 3r/2 + r^3/2; its Newtonian limit is the K = 24 viscous term), and the
+    second term is the turbulent-dispersive stress of the quadratic rheology of O'Brien, Julien and Fullerton (1993, J.
+    Hydraul. Eng. 119(2):244-261), n_td = 0 giving the Bingham closure alone. The left side rises with tau_b, so
+    the root
+    is bracketed by [tau_y, rho m* / dt]; the cases without yield stress or without viscosity have closed forms."""
     out = ONE
     if m_star > ZERO and dt > ZERO:  # dt = 0 is the idle step after the end time: no friction acts
         stop = dt * tau_y / rho
-        if mu <= ZERO:
-            if tau_y > ZERO:
-                out = wp.max(m_star - stop, ZERO) / m_star
-        elif tau_y <= ZERO:
-            out = ONE / (ONE + wp.float64(3.0) * mu * dt / (rho * h * h))
-        elif m_star <= stop:
-            out = ZERO
+        if n_td <= ZERO:
+            if mu <= ZERO:
+                if tau_y > ZERO:
+                    out = wp.max(m_star - stop, ZERO) / m_star
+            elif tau_y <= ZERO:
+                out = ONE / (ONE + wp.float64(3.0) * mu * dt / (rho * h * h))
+            elif m_star <= stop:
+                out = ZERO
+            else:
+                lo = tau_y
+                hi = rho * m_star / dt
+                for _ in range(200):
+                    mid = HALF * (lo + hi)
+                    r = tau_y / mid
+                    u = mid * h / (wp.float64(3.0) * mu) * (ONE - r) * (ONE - r) * (ONE + HALF * r)
+                    if h * u + dt * mid / rho > m_star:
+                        hi = mid
+                    else:
+                        lo = mid
+                    if hi - lo <= wp.float64(1.0e-15) * hi:
+                        break
+                tau = HALF * (lo + hi)
+                out = wp.max(m_star - dt * tau / rho, ZERO) / m_star
         else:
-            lo = tau_y
-            hi = rho * m_star / dt
-            for _ in range(200):
-                mid = HALF * (lo + hi)
-                r = tau_y / mid
-                u = mid * h / (wp.float64(3.0) * mu) * (ONE - r) * (ONE - r) * (ONE + HALF * r)
-                if h * u + dt * mid / rho > m_star:
-                    hi = mid
-                else:
-                    lo = mid
-                if hi - lo <= wp.float64(1.0e-15) * hi:
-                    break
-            tau = HALF * (lo + hi)
-            out = wp.max(m_star - dt * tau / rho, ZERO) / m_star
+            # a = dt g n_td^2 / (h^(1/3) h^2): the coefficient of m^2 in m + dt (tau_b + rho g n_td^2 (m / h)^2 /
+            # h^(1/3)) / rho
+            cq = g * n_td * n_td / wp.pow(h, wp.float64(1.0 / 3.0))
+            a = dt * cq / (h * h)
+            if m_star <= stop:
+                out = ZERO
+            elif mu <= ZERO:
+                d = m_star - stop
+                out = wp.float64(2.0) * d / (ONE + wp.sqrt(ONE + wp.float64(4.0) * a * d)) / m_star
+            elif tau_y <= ZERO:
+                bb = ONE + wp.float64(3.0) * mu * dt / (rho * h * h)
+                out = wp.float64(2.0) / (bb + wp.sqrt(bb * bb + wp.float64(4.0) * a * m_star))
+            else:
+                lo = tau_y
+                hi = rho * m_star / dt
+                m_root = ZERO
+                for _ in range(200):
+                    mid = HALF * (lo + hi)
+                    r = tau_y / mid
+                    u = mid * h / (wp.float64(3.0) * mu) * (ONE - r) * (ONE - r) * (ONE + HALF * r)
+                    m_root = h * u
+                    if m_root + dt * (mid / rho + cq * u * u) > m_star:
+                        hi = mid
+                    else:
+                        lo = mid
+                    if hi - lo <= wp.float64(1.0e-15) * hi:
+                        break
+                out = m_root / m_star
     return out
 
 
@@ -303,7 +342,7 @@ def step_kernel(
     bc: wp.array(dtype=wp.int32), inflow: wp.array2d(dtype=wp.float64),
     clock: wp.array(dtype=wp.float64), dt_arr: wp.array(dtype=wp.float64),
     dx: wp.float64, dy: wp.float64, g: wp.float64, h_dry: wp.float64, h_thr: wp.float64,
-    rho: wp.float64, tau_y: wp.float64, mu: wp.float64, flag: wp.array(dtype=wp.int32),
+    rho: wp.float64, tau_y: wp.float64, mu: wp.float64, n_td: wp.float64, flag: wp.array(dtype=wp.int32),
 ):  # fmt: skip
     j, i = wp.tid()
     ny = h.shape[0]
@@ -426,7 +465,7 @@ def step_kernel(
         my = ZERO
     else:
         m_star = wp.sqrt(mx * mx + my * my)
-        s = bingham_scale(m_star, hn_, dt, rho, tau_y, mu)
+        s = bingham_scale(m_star, hn_, dt, rho, tau_y, mu, g, n_td)
         mx = mx * s
         my = my * s
 
@@ -678,7 +717,7 @@ class SweSimulation:
                     self._h[1 - k], self._qx[1 - k], self._qy[1 - k],
                     self._out, self._clipped, self._arrival, self._hmax, self._vmax,
                     self._mask, self._bp, self._bc, self._inflow, self._clock, self._dt,
-                    self.dx, self.dy, p.gravity, p.h_dry, p.h_thr, p.rho, p.tau_y, p.mu_b, self._flag,
+                    self.dx, self.dy, p.gravity, p.h_dry, p.h_thr, p.rho, p.tau_y, p.mu_b, p.n_td, self._flag,
                 ],
             )  # fmt: skip
         wp.launch(
@@ -704,7 +743,7 @@ class SweSimulation:
                 m.stage_kernel, dim=self.shape, device=dev,
                 inputs=[
                     *state, self._z, *self._slopes, *out, self._out, self._clipped, self._bc, self._inflow, self._dt,
-                    self.dx, self.dy, p.gravity, p.h_dry, 0.5, p.rho, p.tau_y, p.mu_b, self._eps, self._flag,
+                    self.dx, self.dy, p.gravity, p.h_dry, 0.5, p.rho, p.tau_y, p.mu_b, p.n_td, self._eps, self._flag,
                 ],
             )  # fmt: skip
         wp.launch(

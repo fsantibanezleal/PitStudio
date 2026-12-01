@@ -269,7 +269,8 @@ def stage_kernel(
     h_out: A2, qx_out: A2, qy_out: A2, out_vol: A2, clipped: A2,
     bc: wp.array(dtype=wp.int32), inflow: wp.array2d(dtype=wp.float64), dt_arr: wp.array(dtype=wp.float64),
     dx: wp.float64, dy: wp.float64, g: wp.float64, h_dry: wp.float64, w: wp.float64,
-    rho: wp.float64, tau_y: wp.float64, mu: wp.float64, eps: wp.float64, flag: wp.array(dtype=wp.int32),
+    rho: wp.float64, tau_y: wp.float64, mu: wp.float64, n_td: wp.float64, eps: wp.float64,
+    flag: wp.array(dtype=wp.int32),
 ):  # fmt: skip
     """One forward-Euler stage S + dt L(S) of the flux and bed terms (L is the second-order spatial operator),
     followed by
@@ -379,7 +380,7 @@ def stage_kernel(
         mx = ZERO
         my = ZERO
     else:
-        s_fric = bingham_scale(wp.sqrt(mx * mx + my * my), hn_, dt, rho, tau_y, mu)
+        s_fric = bingham_scale(wp.sqrt(mx * mx + my * my), hn_, dt, rho, tau_y, mu, g, n_td)
         mx = mx * s_fric
         my = my * s_fric
     h_out[j, i] = hn_

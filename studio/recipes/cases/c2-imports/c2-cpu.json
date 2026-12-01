@@ -6,7 +6,7 @@
  "slug": "c2-cpu-40m",
  "supersedes": "20261125T035023Z-c2-cpu-40m",
  "seed": 0,
- "label": "synthetic breach scenario of a hypothetical facility on real terrain, not validated against real data; computed on the CPU at 40 m cells (the 10 m GPU run supersedes it)",
+ "label": "synthetic breach scenario of a hypothetical facility on real terrain, not validated against real data; computed on the CPU at 40 m cells (the GPU run supersedes it)",
  "producer_paths": [
   "studio/src/pitstudio_studio/physics/swe.py",
   "studio/src/pitstudio_studio/physics/swe_benchmarks.py",
@@ -14,8 +14,8 @@
   "studio/recipes/cases/c2-cpu.yaml"
  ],
  "notes": [
-  "Three breach scenarios of a hypothetical facility (volume, hydrograph and rheology are scenario inputs with their sources in the recipe) over the 3DEP 2018 DEM block-averaged to 40 m; the benchmark report is that of the CPU device.",
-  "Second-order MUSCL scheme with SSP-RK2 and the hydrostatic reconstruction of Audusse et al. 2004; the recipe lists the limits."
+  "Second-order MUSCL scheme with SSP-RK2, the hydrostatic reconstruction of Audusse et al. 2004 and the quadratic rheology of O'Brien, Julien and Fullerton 1993 (turbulent-dispersive stress with n_td low, central and high); the recipe lists the limits.",
+  "Three breach scenarios of a hypothetical facility plus two n_td sensitivity rows over the 3DEP 2018 DEM block-averaged to 40 m; the benchmark report is that of the CPU device."
  ],
  "stages": [
   {
@@ -125,6 +125,54 @@
      "budget_class": "studio-showcase",
      "publish": true,
      "id": "c2cpu-arrival-map-s3-large",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-depth-map-s1-ntd-low.json",
+     "from": "charts/c2-depth-map-s1-ntd-low.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-depth-map-s1-ntd-low",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-arrival-map-s1-ntd-low.json",
+     "from": "charts/c2-arrival-map-s1-ntd-low.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-arrival-map-s1-ntd-low",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-depth-map-s1-ntd-high.json",
+     "from": "charts/c2-depth-map-s1-ntd-high.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-depth-map-s1-ntd-high",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-arrival-map-s1-ntd-high.json",
+     "from": "charts/c2-arrival-map-s1-ntd-high.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-arrival-map-s1-ntd-high",
      "media_type": "application/json",
      "licence_class": "public-domain",
      "spdx": "LicenseRef-USGov-PD",

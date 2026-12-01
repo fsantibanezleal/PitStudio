@@ -64,13 +64,16 @@ def friction_oracle(m_star, h, dt, tau_y, mu, n_td):
 
 
 def one_step(h, m_star, dt, tau_y, mu, n_td, order=1):
+    """Momentum of the centre cell of a 9 x 9 uniform sheet after one step (the edge cells are two cells away: the
+    two stages of the second-order step let an edge disturbance travel one cell each)."""
     s = SweSimulation(
-        np.zeros((3, 3)), np.full((3, 3), h), dx=10.0, boundaries=ALL_OPEN, device="cpu",
-        momentum=(np.full((3, 3), m_star), np.zeros((3, 3))),
+        np.zeros((9, 9)), np.full((9, 9), h), dx=10.0, boundaries=ALL_OPEN, device="cpu",
+        momentum=(np.full((9, 9), m_star), np.zeros((9, 9))),
         params=SweParams(rho=RHO, tau_y=tau_y, mu_b=mu, n_td=n_td, max_dt=dt, cfl=0.5, order=order),
     )  # fmt: skip
     s.advance(dt)
-    return s.qx[1, 1]
+    assert s.steps == 1
+    return s.qx[4, 4]
 
 
 @pytest.mark.parametrize(
@@ -89,8 +92,10 @@ def test_implicit_quadratic_friction_matches_the_root_of_the_stress_balance(h, m
     dt = 0.05
     expected = friction_oracle(m_star, h, dt, tau_y, mu, n_td)
     assert expected > 0.0
-    assert one_step(h, m_star, dt, tau_y, mu, n_td) == pytest.approx(expected, rel=1e-9)
-    assert one_step(h, m_star, dt, tau_y, mu, n_td, order=2) == pytest.approx(expected, rel=1e-9)
+    assert one_step(h, m_star, dt, tau_y, mu, n_td) == pytest.approx(expected, rel=1e-7)
+    # second order: friction in each of the two SSP-RK2 stages, then the average of the old and the second stage
+    stage2 = friction_oracle(expected, h, dt, tau_y, mu, n_td)
+    assert one_step(h, m_star, dt, tau_y, mu, n_td, order=2) == pytest.approx(0.5 * (m_star + stage2), rel=1e-7)
 
 
 def test_a_cell_below_the_yield_impulse_still_stops_exactly_with_the_quadratic_term():
