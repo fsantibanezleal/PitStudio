@@ -73,6 +73,8 @@ and are locked after `[red]` (`python tools/lock_tests.py specs/009-perception/t
 - [ ] T-009-107 (FR-009-61) split repair: one split per layout, unstructured frames of non-training seeds kept out — test: tests/pipeline/test_t_009_107_split_repair.py
 - [ ] T-009-108 (FR-009-62) near-duplicate pairs of test and train or validation frames: the non-test frame is excluded, verify fails on a remaining pair — test: tests/pipeline/test_t_009_108_phash_exclusion.py
 - [ ] T-009-109 (FR-009-63) the parameter table build refuses splits that do not match its own cameras — test: tests/unit/test_t_009_109_stale_splits.py
+- [ ] T-009-110 (FR-009-64) the B2 gallery: at most 300 annotated thumbnails by arm and class with the producer label — test: tests/pipeline/test_t_009_110_gallery.py
+- [ ] T-009-111 (FR-009-65) the B2 dataset run: summary, gallery, dataset card and charts from the index, labelled and exact — test: tests/pipeline/test_t_009_111_dataset_run.py
 
 ## Phase 8 — Polish and hostile review
 - [ ] T-009-090 mutation run on the corruption, AP-wrapper and bootstrap modules; record the score (≥ 0.80 numerical core)

@@ -596,16 +596,18 @@
 | FR-009-61 | 009-perception | draft | T-009-107 | tests/pipeline/test_t_009_107_split_repair.py, tests/unit/test_t_009_109_stale_splits.py |
 | FR-009-62 | 009-perception | draft | T-009-108 | tests/pipeline/test_t_009_108_phash_exclusion.py, tests/unit/test_t_009_109_stale_splits.py |
 | FR-009-63 | 009-perception | draft | T-009-109 | tests/unit/test_t_009_109_stale_splits.py |
-| FR-010-01 | 010-slope | draft | T-010-010, T-010-018 | tests/parity/test_t_010_018_geotech_goldens.py, tests/pipeline/test_t_010_105_c1_charts.py, tests/unit/test_t_010_010_lem_search.py, web/src/engines/analytical/geotech/c1SectionParity.test.ts |
+| FR-009-64 | 009-perception | draft | T-009-110 | tests/pipeline/test_t_009_110_gallery.py |
+| FR-009-65 | 009-perception | draft | T-009-111 | tests/pipeline/test_t_009_111_dataset_run.py |
+| FR-010-01 | 010-slope | draft | T-010-010, T-010-018 | tests/parity/test_t_010_018_geotech_goldens.py, tests/pipeline/test_t_010_105_c1_charts.py, tests/unit/test_t_010_010_lem_search.py, web/src/engines/analytical/geotech/c1SectionParity.test.ts, web/src/cases/c1/workbenchModel.test.ts |
 | FR-010-02 | 010-slope | draft | T-010-011 | tests/parity/test_t_010_018_geotech_goldens.py, tests/pipeline/test_t_010_102_c1_walls.py, tests/unit/test_t_010_011_hoek_brown_slices.py |
-| FR-010-03 | 010-slope | draft | T-010-015, T-010-018 | tests/parity/test_t_010_018_geotech_goldens.py, tests/pipeline/test_t_010_102_c1_walls.py, tests/property/test_t_010_015_pof.py |
-| FR-010-04 | 010-slope | draft | T-010-017 | web/e2e/c1-simulate.spec.ts |
-| FR-010-05 | 010-slope | draft | T-010-017 | web/e2e/c1-simulate.spec.ts |
+| FR-010-03 | 010-slope | draft | T-010-015, T-010-018 | tests/parity/test_t_010_018_geotech_goldens.py, tests/pipeline/test_t_010_102_c1_walls.py, tests/pipeline/test_t_010_122_c1_workbench_baked.py, tests/property/test_t_010_015_pof.py |
+| FR-010-04 | 010-slope | draft | T-010-017 | tests/pipeline/test_t_010_122_c1_workbench_baked.py, web/src/cases/c1/workbenchModel.test.ts, web/e2e/c1-simulate.spec.ts |
+| FR-010-05 | 010-slope | draft | T-010-017 | web/src/cases/c1/Workbench.test.tsx, web/e2e/c1-simulate.spec.ts |
 | FR-010-06 | 010-slope | draft | T-010-016 | tests/pipeline/test_t_010_016_sections_from_dem.py, tests/pipeline/test_t_010_102_c1_walls.py |
-| FR-010-07 | 010-slope | draft | T-010-014 | tests/unit/test_t_010_014_section_guards.py |
-| FR-010-08 | 010-slope | draft | T-010-015 | tests/property/test_t_010_015_pof.py |
-| FR-010-09 | 010-slope | draft | T-010-010 | tests/unit/test_t_010_010_lem_search.py |
-| FR-010-10 | 010-slope | draft | T-010-017 | web/e2e/c1-simulate.spec.ts |
+| FR-010-07 | 010-slope | draft | T-010-014 | tests/unit/test_t_010_014_section_guards.py, web/src/engines/analytical/geotech/c1SectionParity.test.ts, web/src/cases/c1/workbenchModel.test.ts |
+| FR-010-08 | 010-slope | draft | T-010-015 | tests/property/test_t_010_015_pof.py, web/src/engines/analytical/geotech/c1SectionParity.test.ts |
+| FR-010-09 | 010-slope | draft | T-010-010 | tests/unit/test_t_010_010_lem_search.py, web/src/engines/analytical/geotech/c1SectionParity.test.ts |
+| FR-010-10 | 010-slope | draft | T-010-017 | web/src/cases/c1/workbenchModel.test.ts, web/e2e/c1-simulate.spec.ts |
 | FR-010-11 | 010-slope | draft | T-010-020 | tests/pipeline/test_t_010_101_c1_event_curves.py, tests/unit/test_t_010_020_voight_events.py |
 | FR-010-12 | 010-slope | draft | T-010-021 | tests/pipeline/test_t_010_110_dewit_prisms.py, tests/property/test_t_010_021_snr.py |
 | FR-010-13 | 010-slope | draft | T-010-040 | tests/pipeline/test_t_010_040_dewit_ingest.py, tests/pipeline/test_t_010_104_c1_real_event.py, tests/pipeline/test_t_010_110_dewit_prisms.py, tests/pipeline/test_t_010_112_c1_real_charts.py |
@@ -1214,7 +1216,7 @@
 | NFR-009-03 | 009-perception | draft | T-009-031 | tests/unit/test_t_009_016_exposure_fog.py, tests/unit/test_t_009_016_frame_history.py, tests/unit/test_t_009_016_resume_quality.py, tests/unit/test_t_009_016_shard_driver.py, tests/unit/test_t_009_016_visible_sky.py, tests/unit/test_t_009_031_oom_resume.py |
 | NFR-009-04 | 009-perception | draft | T-009-033 | tests/unit/test_t_009_033_support_determinism.py |
 | NFR-009-05 | 009-perception | draft | T-009-020 | tests/pipeline/test_t_009_016_sdg_verify.py, tests/property/test_t_009_020_splits.py |
-| NFR-009-06 | 009-perception | draft | T-009-071 | tests/contract/test_t_009_071_live_lane.py |
+| NFR-009-06 | 009-perception | draft | T-009-071 | tests/contract/test_t_009_071_live_lane.py, tests/pipeline/test_t_009_110_gallery.py |
 | NFR-010-01 | 010-slope | draft | T-010-061 | web/e2e/c1-lane-gates.spec.ts |
 | NFR-010-02 | 010-slope | draft | T-010-061 | web/e2e/c1-lane-gates.spec.ts |
 | NFR-010-03 | 010-slope | draft | T-010-034 | web/e2e/c1-cutoff-slider.spec.ts |
