@@ -208,7 +208,8 @@ def test_sensitivity_has_the_base_the_two_variants_and_the_unapplied_offset(run)
     assert no_offset["v_cut_m3"] == pytest.approx(195_000.0, rel=0.01)
     assert no_offset["v_fill_m3"] == pytest.approx(4_800.0, rel=0.05)
     chart = json.loads((out / "charts" / "e2-ground-sensitivity.json").read_text(encoding="utf-8"))
-    assert chart["type"] == "table" and len(chart["table"]["rows"]) == 4
+    assert chart["chart_type"] == "table"
+    assert len(chart["table"]["rows"]) == 4
 
 
 @pytest.mark.req("FR-017-51")
