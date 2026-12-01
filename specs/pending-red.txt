@@ -10,7 +10,6 @@ tests/contract/test_t_003_022_request_hygiene.py
 tests/contract/test_t_003_024_schemathesis.py
 tests/contract/test_t_007_070_haulage_honesty.py
 tests/contract/test_t_009_071_live_lane.py
-tests/contract/test_t_017_033_e1_outputs.py
 tests/contract/test_t_017_045_survey_flights.py
 tests/contract/test_t_017_070_planning_survey_manifests.py
 tests/contract/test_t_018_090_web_quality_scores.py
@@ -52,8 +51,6 @@ tests/pipeline/test_t_017_014_meta_model_export.py
 tests/pipeline/test_t_017_015_meta_model_guards.py
 tests/pipeline/test_t_017_023_mincut_ortools.py
 tests/pipeline/test_t_017_025_minelib_marvin.py
-tests/pipeline/test_t_017_030_schedule.py
-tests/pipeline/test_t_017_032_schedule_enumeration.py
 tests/pipeline/test_t_017_042_dem_prepare.py
 tests/pipeline/test_t_017_047_survey_report.py
 tests/pipeline/test_t_017_049_splat_package.py
@@ -70,7 +67,6 @@ tests/property/test_t_003_014_event_stream.py
 tests/property/test_t_003_021_path_params.py
 tests/property/test_t_009_042_rain.py
 tests/property/test_t_012_012_folds_property.py
-tests/property/test_t_017_031_schedule_checker.py
 tests/property/test_t_017_044_known_volume_scene.py
 tests/unit/test_t_002_002_loc_budget.py
 tests/unit/test_t_002_010_plan.py
