@@ -27,48 +27,50 @@ export function KpiTable({ items }: { items: KpiItem[] }) {
   const lang: Lang = i18n.resolvedLanguage === "es" ? "es" : "en";
 
   return (
-    <table className={styles.table}>
-      <thead>
-        <tr>
-          <th scope="col">{t("kpi.name")}</th>
-          <th scope="col">{t("kpi.value")}</th>
-          <th scope="col">{t("kpi.provenance")}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {items.map(({ kpi, value, artefact, runLabel, partial }) => {
-          const published = artefact !== null && typeof value === "number" && Number.isFinite(value);
-          const unit = unitSymbol(kpi.unit);
-          return (
-            <tr key={kpi.id} data-kpi={kpi.id}>
-              <th scope="row">{pick(kpi.name, lang)}</th>
-              <td>
-                {published ? (
-                  <span className={styles.value}>{formatValue(value, lang)}</span>
-                ) : (
-                  <span className={styles.pending}>{t("notYetRun")}</span>
-                )}
-                {published && unit && <span className={styles.unit}> {unit}</span>}
-              </td>
-              <td>
-                {published && (
-                  <>
-                    <span className={styles.lane} data-lane={artefact.lane}>
-                      {t(`lane.${artefact.lane}`)}
-                    </span>{" "}
-                    <span className={styles.chip} title={runLabel}>
-                      {artefact.producer.tool} ·{" "}
-                      <Link to={studioRunPath(artefact.run_id)}>{artefact.run_id}</Link> ·{" "}
-                      {artefact.git_sha.slice(0, 7)}
-                    </span>
-                    {partial && <span className={styles.unit}> {t("results.partial")}</span>}
-                  </>
-                )}
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+    <div className={styles.tableWrap}>
+      <table className={styles.table}>
+        <thead>
+          <tr>
+            <th scope="col">{t("kpi.name")}</th>
+            <th scope="col">{t("kpi.value")}</th>
+            <th scope="col">{t("kpi.provenance")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map(({ kpi, value, artefact, runLabel, partial }) => {
+            const published = artefact !== null && typeof value === "number" && Number.isFinite(value);
+            const unit = unitSymbol(kpi.unit);
+            return (
+              <tr key={kpi.id} data-kpi={kpi.id}>
+                <th scope="row">{pick(kpi.name, lang)}</th>
+                <td>
+                  {published ? (
+                    <span className={styles.value}>{formatValue(value, lang)}</span>
+                  ) : (
+                    <span className={styles.pending}>{t("notYetRun")}</span>
+                  )}
+                  {published && unit && <span className={styles.unit}> {unit}</span>}
+                </td>
+                <td>
+                  {published && (
+                    <>
+                      <span className={styles.lane} data-lane={artefact.lane}>
+                        {t(`lane.${artefact.lane}`)}
+                      </span>{" "}
+                      <span className={styles.chip} title={runLabel}>
+                        {artefact.producer.tool} ·{" "}
+                        <Link to={studioRunPath(artefact.run_id)}>{artefact.run_id}</Link> ·{" "}
+                        {artefact.git_sha.slice(0, 7)}
+                      </span>
+                      {partial && <span className={styles.unit}> {t("results.partial")}</span>}
+                    </>
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }

@@ -61,41 +61,43 @@ export function RunsLedger({
       {published.length === 0 ? (
         <p data-testid="no-runs">{t("runs.none")}</p>
       ) : (
-        <table data-testid="runs-table" className={styles.table}>
-          <thead>
-            <tr>
-              {["run", "cases", "tools", "date", "determinism", "artefacts"].map((c) => (
-                <th key={c} scope="col">
-                  {t(`runs.col.${c}`)}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map(({ run, cases: runCases, tools: runTools, classes }) => (
-              <tr key={run.run_id} data-run={run.run_id}>
-                <td data-col="run">
-                  <Link to={studioRunPath(run.run_id)}>{clip(run.run_id)}</Link>
-                  {run.stale && (
-                    <span className={styles.badge} data-testid="stale-badge">
-                      {t("stale")}
-                    </span>
-                  )}
-                  {run.fixture && (
-                    <span className={styles.badge} data-testid="fixture-badge">
-                      {t("fixture")}
-                    </span>
-                  )}
-                </td>
-                <td data-col="cases">{runCases.map(clip).join(", ")}</td>
-                <td data-col="tools">{runTools.map(clip).join(", ")}</td>
-                <td data-col="date">{utcDate(run.created) ?? ""}</td>
-                <td data-col="determinism">{classes.map(clip).join(", ")}</td>
-                <td data-col="artefacts">{run.artefacts.length}</td>
+        <div className={styles.tableWrap}>
+          <table data-testid="runs-table" className={styles.table}>
+            <thead>
+              <tr>
+                {["run", "cases", "tools", "date", "determinism", "artefacts"].map((c) => (
+                  <th key={c} scope="col">
+                    {t(`runs.col.${c}`)}
+                  </th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {rows.map(({ run, cases: runCases, tools: runTools, classes }) => (
+                <tr key={run.run_id} data-run={run.run_id}>
+                  <td data-col="run">
+                    <Link to={studioRunPath(run.run_id)}>{clip(run.run_id)}</Link>
+                    {run.stale && (
+                      <span className={styles.badge} data-testid="stale-badge">
+                        {t("stale")}
+                      </span>
+                    )}
+                    {run.fixture && (
+                      <span className={styles.badge} data-testid="fixture-badge">
+                        {t("fixture")}
+                      </span>
+                    )}
+                  </td>
+                  <td data-col="cases">{runCases.map(clip).join(", ")}</td>
+                  <td data-col="tools">{runTools.map(clip).join(", ")}</td>
+                  <td data-col="date">{utcDate(run.created) ?? ""}</td>
+                  <td data-col="determinism">{classes.map(clip).join(", ")}</td>
+                  <td data-col="artefacts">{run.artefacts.length}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   );

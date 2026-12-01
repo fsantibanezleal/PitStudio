@@ -199,34 +199,36 @@ export function StaticMap({
           {outTools.map(renderNode)}
         </g>
       </svg>
-      <table data-testid="tool-table" className={styles.table}>
-        <caption>{t("map.tableCaption")}</caption>
-        <thead>
-          <tr>
-            {["tool", "env", "lane", "ring", "licence", "status", "inbound", "outbound"].map((c) => (
-              <th key={c} scope="col">
-                {t(`map.col.${c}`)}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {[...mapTools, ...outTools].map(({ tool }) => (
-            <tr key={tool.id} data-tool={tool.id}>
-              <td>
-                <Link to={studioToolPath(tool.id)}>{clip(tool.name)}</Link>
-              </td>
-              <td>{tool.envs.join(", ")}</td>
-              <td>{t(`lane.${tool.lane}`)}</td>
-              <td>{tool.ring}</td>
-              <td>{tool.licence_class}</td>
-              <td>{t(`status.${statusKey(tool.status)}`)}</td>
-              <td>{neighbours(tool.id, "in")}</td>
-              <td>{neighbours(tool.id, "out")}</td>
+      <div className={styles.tableWrap}>
+        <table data-testid="tool-table" className={styles.table}>
+          <caption>{t("map.tableCaption")}</caption>
+          <thead>
+            <tr>
+              {["tool", "env", "lane", "ring", "licence", "status", "inbound", "outbound"].map((c) => (
+                <th key={c} scope="col">
+                  {t(`map.col.${c}`)}
+                </th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {[...mapTools, ...outTools].map(({ tool }) => (
+              <tr key={tool.id} data-tool={tool.id}>
+                <td>
+                  <Link to={studioToolPath(tool.id)}>{clip(tool.name)}</Link>
+                </td>
+                <td>{tool.envs.join(", ")}</td>
+                <td>{t(`lane.${tool.lane}`)}</td>
+                <td>{tool.ring}</td>
+                <td>{tool.licence_class}</td>
+                <td>{t(`status.${statusKey(tool.status)}`)}</td>
+                <td>{neighbours(tool.id, "in")}</td>
+                <td>{neighbours(tool.id, "out")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
   );
 }

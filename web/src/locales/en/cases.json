@@ -336,5 +336,14 @@
     "latest": "Latest run",
     "open": "Open",
     "catalogueSummary": "Catalogue, coverage matrix and tool matrix"
+  },
+  "gallery": {
+    "title": "Annotated gallery: {{count}} thumbnails",
+    "producer": "Rendered with {{producer}}.",
+    "honesty": "Calibrated synthetic, not validated against real data; sim-to-real not measured. The frames are renders of one procedural pit; no real image is in the set.",
+    "noInstance": "No instance in the dataset for: {{classes}}.",
+    "arm": "{{arm}} arm",
+    "alt": "{{count}} annotated thumbnails of the class {{class}}, {{arm}} arm: the rendered frame with its labelled boxes",
+    "caption": "{{class}}: {{count}} thumbnails"
   }
 }

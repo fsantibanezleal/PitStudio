@@ -59,26 +59,28 @@ export function EquationsSection({ equations, evaluate }: { equations: EquationR
               <code>{e.latex}</code>
             )}
           </div>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th scope="col">{t("knowledge.eq.symbol")}</th>
-                <th scope="col">{t("knowledge.eq.meaning")}</th>
-                <th scope="col">{t("knowledge.eq.units")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {e.symbols.map((s) => (
-                <tr key={s.symbol}>
-                  <td>
-                    <code>{s.symbol}</code>
-                  </td>
-                  <td>{s.meaning}</td>
-                  <td>{s.units}</td>
+          <div className={styles.tableWrap}>
+            <table className={styles.table}>
+              <thead>
+                <tr>
+                  <th scope="col">{t("knowledge.eq.symbol")}</th>
+                  <th scope="col">{t("knowledge.eq.meaning")}</th>
+                  <th scope="col">{t("knowledge.eq.units")}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {e.symbols.map((s) => (
+                  <tr key={s.symbol}>
+                    <td>
+                      <code>{s.symbol}</code>
+                    </td>
+                    <td>{s.meaning}</td>
+                    <td>{s.units}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
           {e.citation && (
             <p>
               <Link to={`/knowledge/?section=bibliography#${e.citation}`}>

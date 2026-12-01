@@ -541,3 +541,22 @@
   height: auto;
   background: var(--surface-2);
 }
+
+.gallery {
+  display: grid;
+  gap: 0.5rem;
+  margin-block: 1rem;
+}
+
+.sheet {
+  margin: 0 0 0.75rem;
+}
+
+.sheetImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}

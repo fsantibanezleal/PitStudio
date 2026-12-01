@@ -23,6 +23,7 @@ import {
   type PublishedResult,
   usePublishedResults,
 } from "./publishedResults";
+import { RunGallery } from "./RunGallery";
 import { useRenderSummary } from "./renderSummary";
 import type { ArtefactRecord, CaseEntry, Lang } from "./types";
 import { pick } from "./types";
@@ -176,6 +177,7 @@ function ResultCard({
         ))}
       </ul>
       {result.partial && <p className={styles.unit}>{t("results.partial")}</p>}
+      <RunGallery runId={result.runId} />
       <RunChartList caseId={caseId} runId={result.runId} />
       <p className={styles.producer} data-producer="result">
         {attributionText(t("attribution.result"), own.slice(0, 3), methods, words)}

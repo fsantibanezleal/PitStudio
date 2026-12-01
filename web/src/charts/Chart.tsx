@@ -180,6 +180,23 @@ export function fmt(value: number, lang: string): string {
   return new Intl.NumberFormat(lang, { maximumSignificantDigits: 4, useGrouping: false }).format(value);
 }
 
+/**
+ * The labels of one axis (FR-020-58): every tick keeps the decimals the set of ticks needs and every integer digit, so whole UTM
+ * coordinates (4486500) are not cut to four significant digits and no two ticks share a label. A non-finite value gives "".
+ */
+export function fmtTicks(values: readonly number[], lang: string): string[] {
+  const finite = values.filter(Number.isFinite);
+  let decimals = 0;
+  while (
+    decimals < 10 &&
+    finite.some((v) => Math.abs(v - Number(v.toFixed(decimals))) > 1e-9 * Math.max(1, Math.abs(v)))
+  ) {
+    decimals++;
+  }
+  const format = new Intl.NumberFormat(lang, { maximumFractionDigits: decimals, useGrouping: false });
+  return values.map((v) => (Number.isFinite(v) ? format.format(v) : ""));
+}
+
 function toSi(si: SiUnit, value: number): number {
   return value * si.factor + (si.offset ?? 0);
 }
@@ -383,23 +400,25 @@ export function Chart(props: ChartProps) {
     g.fillStyle = colors.axis;
     g.textAlign = "center";
     g.textBaseline = "top";
-    for (const v of xt) {
+    const xLabels = fmtTicks(xt, lang);
+    const yLabels = fmtTicks(yt, lang);
+    for (const [k, v] of xt.entries()) {
       const { px } = toScreen(view, v, ranges.y0);
       g.beginPath();
       g.moveTo(px + 0.5, 0);
       g.lineTo(px + 0.5, view.height);
       g.stroke();
-      g.fillText(fmt(v, lang), px, view.height + 4);
+      g.fillText(xLabels[k] ?? "", px, view.height + 4);
     }
     g.textAlign = "right";
     g.textBaseline = "middle";
-    for (const v of yt) {
+    for (const [k, v] of yt.entries()) {
       const { py } = toScreen(view, ranges.x0, v);
       g.beginPath();
       g.moveTo(0, py + 0.5);
       g.lineTo(view.width, py + 0.5);
       g.stroke();
-      g.fillText(fmt(v, lang), -6, py);
+      g.fillText(yLabels[k] ?? "", -6, py);
     }
     g.strokeStyle = colors.axis;
     g.strokeRect(0.5, 0.5, view.width - 1, view.height - 1);

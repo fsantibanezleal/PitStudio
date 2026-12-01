@@ -15,7 +15,9 @@ function walk(dir: string): string[] {
   });
 }
 
-const sources = walk(ROOT).filter((f) => f.endsWith(".tsx") && !f.includes(".test.") && !f.includes("generated"));
+const sources = walk(ROOT).filter(
+  (f) => f.endsWith(".tsx") && !f.includes(".test.") && !f.includes("generated"),
+);
 
 describe("FR-018-93 · tables scroll inside their card", () => {
   it("FR-018-93 · every <table> has a tableWrap wrapper within the three lines above it", () => {
@@ -33,7 +35,9 @@ describe("FR-018-93 · tables scroll inside their card", () => {
   });
 
   it("FR-018-93 · the wrapper class scrolls horizontally in every style sheet that defines it", () => {
-    const sheets = walk(ROOT).filter((f) => f.endsWith(".module.css") && readFileSync(f, "utf8").includes(".tableWrap"));
+    const sheets = walk(ROOT).filter(
+      (f) => f.endsWith(".module.css") && readFileSync(f, "utf8").includes(".tableWrap"),
+    );
     expect(sheets.length).toBeGreaterThanOrEqual(2);
     for (const f of sheets) {
       const css = readFileSync(f, "utf8");

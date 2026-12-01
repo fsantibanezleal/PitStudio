@@ -339,3 +339,7 @@
 .how {
   display: inline-block;
 }
+
+.tableWrap {
+  overflow-x: auto;
+}

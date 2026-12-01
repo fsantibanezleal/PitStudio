@@ -336,5 +336,14 @@
     "latest": "Última ejecución",
     "open": "Abrir",
     "catalogueSummary": "Catálogo, matriz de cobertura y matriz de herramientas"
+  },
+  "gallery": {
+    "title": "Galería anotada: {{count}} miniaturas",
+    "producer": "Renderizado con {{producer}}.",
+    "honesty": "Sintético calibrado, no validado con datos reales; sim-a-real no medido. Los cuadros son renders de un solo rajo procedural; el conjunto no tiene ninguna imagen real.",
+    "noInstance": "Sin instancias en el conjunto de datos: {{classes}}.",
+    "arm": "brazo {{arm}}",
+    "alt": "{{count}} miniaturas anotadas de la clase {{class}}, brazo {{arm}}: el cuadro renderizado con sus cajas etiquetadas",
+    "caption": "{{class}}: {{count}} miniaturas"
   }
 }

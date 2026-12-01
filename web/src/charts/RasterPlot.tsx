@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useTranslation } from "react-i18next";
-import { fmt, ticks } from "./Chart";
+import { fmt, fmtTicks, ticks } from "./Chart";
 import type { ChartDoc } from "./chartSeries";
 import { colormap, rgbText } from "./colormaps";
 import { DataTable } from "./DataTable";
@@ -97,17 +97,21 @@ export function RasterPlot({ doc, lang, title }: { doc: ChartDoc; lang: Lang; ti
     g.fillStyle = c.axis;
     g.textAlign = "center";
     g.textBaseline = "top";
-    for (const v of ticks(e.x0, e.x1, "linear", 5)) {
+    const xTicks = ticks(e.x0, e.x1, "linear", 5);
+    const xLabels = fmtTicks(xTicks, lang);
+    for (const [k, v] of xTicks.entries()) {
       const x = MARGIN.left + ((v - e.x0) / dx) * PLOT_W;
       g.fillRect(x, MARGIN.top + plotH, 1, 4);
-      g.fillText(fmt(v, lang), x, MARGIN.top + plotH + 6);
+      g.fillText(xLabels[k] ?? "", x, MARGIN.top + plotH + 6);
     }
     g.textAlign = "right";
     g.textBaseline = "middle";
-    for (const v of ticks(e.y0, e.y1, "linear", 5)) {
+    const yTicks = ticks(e.y0, e.y1, "linear", 5);
+    const yLabels = fmtTicks(yTicks, lang);
+    for (const [k, v] of yTicks.entries()) {
       const y = MARGIN.top + plotH - ((v - e.y0) / dy) * plotH;
       g.fillRect(MARGIN.left - 4, y, 4, 1);
-      g.fillText(fmt(v, lang), MARGIN.left - 6, y);
+      g.fillText(yLabels[k] ?? "", MARGIN.left - 6, y);
     }
     if (xAxis && yAxis) {
       g.font = "12px system-ui, sans-serif";
