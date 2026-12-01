@@ -721,22 +721,22 @@
 | FR-012-20 | 012-fragmentation | draft | T-012-015 | tests/unit/test_t_012_015_unet_loss.py |
 | FR-012-21 | 012-fragmentation | draft | T-012-015 | tests/unit/test_t_012_015_unet_loss.py |
 | FR-012-22 | 012-fragmentation | draft | T-012-016 | tests/unit/test_t_012_016_training_arms.py |
-| FR-012-23 | 012-fragmentation | draft | T-012-016, T-012-031 | tests/unit/test_t_012_016_training_arms.py |
+| FR-012-23 | 012-fragmentation | draft | T-012-016, T-012-031 | tests/unit/test_t_012_016_training_arms.py, tests/unit/test_t_012_031_watershed.py |
 | FR-012-24 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_030_psd_fit.py, tests/unit/test_t_012_061_fold_psd.py, tests/unit/test_t_012_062_fold_report.py |
 | FR-012-25 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_030_psd_fit.py, tests/unit/test_t_012_061_fold_psd.py, tests/unit/test_t_012_062_fold_report.py |
 | FR-012-26 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_030_psd_fit.py |
 | FR-012-27 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_030_psd_fit.py, tests/unit/test_t_012_061_fold_psd.py |
-| FR-012-28 | 012-fragmentation | draft | T-012-031 | - |
+| FR-012-28 | 012-fragmentation | draft | T-012-031 | tests/unit/test_t_012_031_watershed.py |
 | FR-012-29 | 012-fragmentation | draft | T-012-017 | tests/unit/test_t_012_017_iou_ratio.py, tests/unit/test_t_012_062_fold_report.py, tests/unit/test_t_012_063_d1_run.py |
 | FR-012-30 | 012-fragmentation | draft | T-012-017 | tests/unit/test_t_012_017_iou_ratio.py |
-| FR-012-31 | 012-fragmentation | draft | T-012-032 | tests/unit/test_t_012_062_fold_report.py |
-| FR-012-32 | 012-fragmentation | draft | T-012-032 | - |
-| FR-012-33 | 012-fragmentation | draft | T-012-040 | - |
-| FR-012-34 | 012-fragmentation | draft | T-012-040 | - |
-| FR-012-35 | 012-fragmentation | draft | T-012-040 | - |
-| FR-012-36 | 012-fragmentation | draft | T-012-041 | - |
-| FR-012-37 | 012-fragmentation | draft | T-012-040 | - |
-| FR-012-38 | 012-fragmentation | draft | T-012-042 | tests/unit/test_t_012_062_fold_report.py, tests/unit/test_t_012_063_d1_run.py |
+| FR-012-31 | 012-fragmentation | draft | T-012-032 | tests/unit/test_t_012_032_x50_comparison.py, tests/unit/test_t_012_062_fold_report.py |
+| FR-012-32 | 012-fragmentation | draft | T-012-032 | tests/unit/test_t_012_032_x50_comparison.py |
+| FR-012-33 | 012-fragmentation | draft | T-012-040 | tests/unit/test_t_012_040_c2st.py |
+| FR-012-34 | 012-fragmentation | draft | T-012-040 | tests/property/test_t_012_040_c2st_gaussian.py |
+| FR-012-35 | 012-fragmentation | draft | T-012-040 | tests/property/test_t_012_040_c2st_gaussian.py |
+| FR-012-36 | 012-fragmentation | draft | T-012-041 | tests/unit/test_t_012_041_duplicates.py |
+| FR-012-37 | 012-fragmentation | draft | T-012-040 | tests/unit/test_t_012_040_c2st.py |
+| FR-012-38 | 012-fragmentation | draft | T-012-042 | tests/contract/test_t_012_042_metrics_only_guard.py, tests/unit/test_t_012_062_fold_report.py, tests/unit/test_t_012_063_d1_run.py |
 | FR-012-39 | 012-fragmentation | draft | T-012-024 | tests/unit/test_t_012_024_synthetic_not_run.py |
 | FR-012-40 | 012-fragmentation | draft | T-012-019 | tests/unit/test_t_012_024_synthetic_not_run.py |
 | FR-012-41 | 012-fragmentation | draft | T-012-060 | tests/unit/test_t_012_060_d1_design_grid.py, tests/unit/test_t_012_063_d1_run.py |
@@ -968,11 +968,11 @@
 | FR-017-27 | 017-planning-survey | draft | T-017-026 | tests/unit/test_t_017_026_block_model_guards.py |
 | FR-017-28 | 017-planning-survey | draft | T-017-030 | tests/pipeline/test_t_017_030_schedule.py, tests/pipeline/test_t_017_104_e1_schedule_run.py |
 | FR-017-29 | 017-planning-survey | draft | T-017-034 | web/e2e/e1-composer-captures.spec.ts |
-| FR-017-30 | 017-planning-survey | draft | T-017-040 | tests/pipeline/test_t_017_102_e2_run.py, tests/pipeline/test_t_017_103_coarse_pair.py, tests/property/test_t_017_040_dem_difference.py, web/src/engines/volume/t_018_072_volume.test.ts |
-| FR-017-31 | 017-planning-survey | draft | T-017-042 | tests/pipeline/test_t_017_042_dem_prepare.py, tests/pipeline/test_t_017_102_e2_run.py |
-| FR-017-32 | 017-planning-survey | draft | T-017-042 | tests/pipeline/test_t_017_042_dem_prepare.py, tests/pipeline/test_t_017_103_coarse_pair.py |
-| FR-017-33 | 017-planning-survey | draft | T-017-041 | tests/pipeline/test_t_017_102_e2_run.py, tests/pipeline/test_t_017_103_coarse_pair.py, tests/unit/test_t_017_041_volume_uncertainty.py, web/src/engines/volume/t_018_072_volume.test.ts |
-| FR-017-34 | 017-planning-survey | draft | T-017-043 | tests/pipeline/test_t_017_043_bingham_volume.py, tests/pipeline/test_t_017_102_e2_run.py, tests/pipeline/test_t_017_103_coarse_pair.py |
+| FR-017-30 | 017-planning-survey | draft | T-017-040, T-017-106 | tests/pipeline/test_t_017_102_e2_run.py, tests/pipeline/test_t_017_103_coarse_pair.py, tests/pipeline/test_t_017_106_lidar_pair.py, tests/property/test_t_017_040_dem_difference.py, web/src/engines/volume/t_018_072_volume.test.ts |
+| FR-017-31 | 017-planning-survey | draft | T-017-042, T-017-105 | tests/pipeline/test_t_017_042_dem_prepare.py, tests/pipeline/test_t_017_102_e2_run.py, tests/pipeline/test_t_017_105_lidar_ground.py |
+| FR-017-32 | 017-planning-survey | draft | T-017-042 | tests/pipeline/test_t_017_042_dem_prepare.py, tests/pipeline/test_t_017_103_coarse_pair.py, tests/pipeline/test_t_017_106_lidar_pair.py |
+| FR-017-33 | 017-planning-survey | draft | T-017-041, T-017-106 | tests/pipeline/test_t_017_102_e2_run.py, tests/pipeline/test_t_017_103_coarse_pair.py, tests/pipeline/test_t_017_106_lidar_pair.py, tests/unit/test_t_017_041_volume_uncertainty.py, web/src/engines/volume/t_018_072_volume.test.ts |
+| FR-017-34 | 017-planning-survey | draft | T-017-043, T-017-106 | tests/pipeline/test_t_017_043_bingham_volume.py, tests/pipeline/test_t_017_102_e2_run.py, tests/pipeline/test_t_017_103_coarse_pair.py, tests/pipeline/test_t_017_106_lidar_pair.py |
 | FR-017-35 | 017-planning-survey | draft | T-017-044 | tests/property/test_t_017_044_known_volume_scene.py |
 | FR-017-36 | 017-planning-survey | draft | T-017-045 | tests/contract/test_t_017_045_survey_flights.py |
 | FR-017-37 | 017-planning-survey | draft | T-017-046 | tests/gpu/test_t_017_046_reconstruction_smoke.py, tests/unit/test_t_017_046_reconstruction.py |
@@ -989,9 +989,11 @@
 | FR-017-48 | 017-planning-survey | draft | T-017-040 | tests/property/test_t_017_040_dem_difference.py, web/src/engines/volume/t_018_072_volume.test.ts |
 | FR-017-49 | 017-planning-survey | draft | T-017-049 | tests/pipeline/test_t_017_049_splat_package.py, web/e2e/e2-splat-view.spec.ts |
 | FR-017-50 | 017-planning-survey | draft | T-017-050 | tests/unit/test_t_017_050_survey_fake_gpu.py |
-| FR-017-51 | 017-planning-survey | draft | T-017-070 | tests/contract/test_t_017_070_planning_survey_manifests.py, tests/pipeline/test_t_017_101_e1_run.py, tests/pipeline/test_t_017_102_e2_run.py, tests/pipeline/test_t_017_103_coarse_pair.py |
+| FR-017-51 | 017-planning-survey | draft | T-017-070 | tests/contract/test_t_017_070_planning_survey_manifests.py, tests/pipeline/test_t_017_101_e1_run.py, tests/pipeline/test_t_017_102_e2_run.py, tests/pipeline/test_t_017_103_coarse_pair.py, tests/pipeline/test_t_017_106_lidar_pair.py |
 | FR-017-52 | 017-planning-survey | draft | T-017-092 | tests/pipeline/test_t_017_092_fixture_propagation.py |
 | FR-017-53 | 017-planning-survey | draft | T-017-093 | tests/pipeline/test_t_017_093_partial_cells.py |
+| FR-017-54 | 017-planning-survey | draft | T-017-105 | tests/pipeline/test_t_017_105_lidar_ground.py, tests/pipeline/test_t_017_106_lidar_pair.py |
+| FR-017-55 | 017-planning-survey | draft | T-017-106 | tests/pipeline/test_t_017_106_lidar_pair.py |
 | FR-018-01 | 018-web-cases | draft | T-018-020 | web/e2e/t_018_020_explore_pit.spec.ts |
 | FR-018-02 | 018-web-cases | draft | T-018-021, T-018-115 | web/src/cases/t_018_115_app_structure.test.tsx, web/src/routes/t_018_021_case_rail.test.tsx, web/e2e/t_018_021_case_rail.spec.ts |
 | FR-018-03 | 018-web-cases | draft | T-018-021 | web/e2e/t_018_021_case_rail.spec.ts |
@@ -1076,7 +1078,7 @@
 | FR-018-86 | 018-web-cases | draft | T-018-111 | tests/unit/test_t_018_111_a3_chart_series.py |
 | FR-018-87 | 018-web-cases | draft | T-018-112 | web/src/cases/t_018_112_placeholders.test.tsx |
 | FR-018-88 | 018-web-cases | draft | T-018-115 | web/src/shell/t_018_115_paths.test.ts |
-| FR-018-89 | 018-web-cases | draft | - | web/src/cases/t_018_115_app_structure.test.tsx |
+| FR-018-89 | 018-web-cases | draft | - | web/src/cases/t_018_115_app_structure.test.tsx, web/e2e/t_018_021_case_rail.spec.ts |
 | FR-018-90 | 018-web-cases | draft | - | web/src/cases/t_018_115_app_structure.test.tsx, web/src/shell/t_018_115_paths.test.ts |
 | FR-018-91 | 018-web-cases | draft | T-018-115 | web/src/cases/t_018_115_app_structure.test.tsx, web/src/shell/t_018_115_paths.test.ts |
 | FR-018-92 | 018-web-cases | draft | T-018-116 | web/src/cases/t_018_116_sdg_gallery.test.tsx |
@@ -1470,11 +1472,11 @@
 | P-012-11 | 012-fragmentation | draft | T-012-020 | tests/metamorphic/test_t_012_020_pile_metamorphic.py |
 | P-012-12 | 012-fragmentation | draft | T-012-020 | tests/property/test_t_012_020_pile_bound.py |
 | P-012-13 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_030_psd_fit.py |
-| P-012-14 | 012-fragmentation | draft | T-012-040 | - |
-| P-012-15 | 012-fragmentation | draft | T-012-040 | - |
+| P-012-14 | 012-fragmentation | draft | T-012-040 | tests/unit/test_t_012_040_c2st.py |
+| P-012-15 | 012-fragmentation | draft | T-012-040 | tests/property/test_t_012_040_c2st_gaussian.py |
 | P-012-16 | 012-fragmentation | draft | T-012-015 | tests/unit/test_t_012_015_unet_loss.py |
 | P-012-17 | 012-fragmentation | draft | T-012-023 | tests/metamorphic/test_t_012_020_pile_metamorphic.py, tests/unit/test_t_012_023_synthetic_truth.py |
-| P-012-18 | 012-fragmentation | draft | T-012-032 | - |
+| P-012-18 | 012-fragmentation | draft | T-012-032 | tests/unit/test_t_012_032_x50_comparison.py |
 | P-013-01 | 013-sensors | draft | T-013-020 | tests/property/test_t_013_020_dust_optical_depth.py |
 | P-013-02 | 013-sensors | draft | T-013-020 | tests/property/test_t_013_020_dust_optical_depth.py |
 | P-013-03 | 013-sensors | draft | T-013-021 | tests/metamorphic/test_t_013_021_dust_rule.py |
@@ -1697,10 +1699,10 @@
 | SC-011-04 | 011-surrogates | draft | T-011-016, T-011-054 | tests/pipeline/test_011_gns_v4_rest_parity.py, tests/pipeline/test_t_011_016_gns_parity.py, tests/pipeline/test_t_011_054_fno_export.py |
 | SC-011-05 | 011-surrogates | draft | T-011-035 | tests/pipeline/test_t_011_035_coverage_study.py |
 | SC-011-06 | 011-surrogates | draft | T-011-036 | tests/contract/test_t_011_036_calibration_result.py |
-| SC-012-01 | 012-fragmentation | draft | T-012-033 | - |
-| SC-012-02 | 012-fragmentation | draft | T-012-018 | - |
-| SC-012-03 | 012-fragmentation | draft | T-012-033 | - |
-| SC-012-04 | 012-fragmentation | draft | T-012-043 | - |
+| SC-012-01 | 012-fragmentation | draft | T-012-033 | tests/pipeline/test_t_012_033_x50_acceptance.py |
+| SC-012-02 | 012-fragmentation | draft | T-012-018 | tests/pipeline/test_t_012_018_tstr_acceptance.py |
+| SC-012-03 | 012-fragmentation | draft | T-012-033 | tests/pipeline/test_t_012_033_x50_acceptance.py |
+| SC-012-04 | 012-fragmentation | draft | T-012-043 | tests/pipeline/test_t_012_043_realism_acceptance.py |
 | SC-012-05 | 012-fragmentation | draft | T-012-050 | - |
 | SC-013-01 | 013-sensors | draft | T-013-021 | - |
 | SC-013-02 | 013-sensors | draft | T-013-017 | tests/contract/test_t_013_017_manifest_local_only.py |
@@ -1830,7 +1832,7 @@
 | US-017-1 | 017-planning-survey | draft | T-017-010, T-017-011, T-017-012, T-017-013, T-017-014, T-017-015, T-017-016 | - |
 | US-017-2 | 017-planning-survey | draft | T-017-020, T-017-021, T-017-022, T-017-023, T-017-024, T-017-025, T-017-026, T-017-027, T-017-028 | - |
 | US-017-3 | 017-planning-survey | draft | T-017-030, T-017-031, T-017-032, T-017-033, T-017-034 | - |
-| US-017-4 | 017-planning-survey | draft | T-017-040, T-017-041, T-017-042, T-017-043, T-017-044, T-017-045, T-017-046, T-017-047, T-017-048, T-017-049, T-017-050 | - |
+| US-017-4 | 017-planning-survey | draft | T-017-040, T-017-041, T-017-042, T-017-043, T-017-044, T-017-045, T-017-046, T-017-047, T-017-048, T-017-049, T-017-050, T-017-105, T-017-106 | - |
 | US-017-5 | 017-planning-survey | draft | T-017-060 | - |
 | US-018-1 | 018-web-cases | draft | T-018-020, T-018-021, T-018-022, T-018-023, T-018-037 | - |
 | US-018-2 | 018-web-cases | draft | T-018-030, T-018-031, T-018-032, T-018-033, T-018-034, T-018-119, T-018-089 | - |

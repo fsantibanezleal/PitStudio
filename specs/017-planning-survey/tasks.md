@@ -59,6 +59,8 @@ reconstruction work.
 
 - [ ] T-017-092 (FR-017-52) fixture propagation through the planning and survey stages — test: tests/pipeline/test_t_017_092_fixture_propagation.py
 - [ ] T-017-093 (FR-017-53) partial survey cells: listed, no summary over incomplete groups — test: tests/pipeline/test_t_017_093_partial_cells.py
+- [ ] T-017-105 [US-017-4] (FR-017-54, FR-017-31) PDAL SMRF ground surface of unclassified lidar, gridded with the no-data rule — test: tests/pipeline/test_t_017_105_lidar_ground.py
+- [ ] T-017-106 [US-017-4] (FR-017-55, FR-017-30, FR-017-33, FR-017-34) E2 survey pair from 2006 lidar tiles against 2018 at 4 m: stable-ground offset, bounds, sensitivity, coverage rule — test: tests/pipeline/test_t_017_106_lidar_pair.py
 
 ## Phase 8 — Polish and independent review
 - [ ] T-017-090 mutation run on `src/pitstudio/planning/`, `src/pitstudio/survey/` and `src/pitstudio/cases/d2/`; record the scores
