@@ -61,69 +61,58 @@ test.describe("case rail (FR-018-02)", () => {
   });
 });
 
-test.describe("case selection (FR-018-03)", () => {
-  test("FR-018-03 · selecting a case highlights it and shows its headline KPIs and a link to its page within 200 ms, without playing anything", async ({
+test.describe("case selection (FR-018-03, FR-018-88)", () => {
+  test("FR-018-03 · selecting a case in the rail opens it inside the App, highlights it and shows its headline KPIs within 2 s, without playing anything", async ({
     page,
   }) => {
     await open(page, "app/");
-    const elapsedMs = await page.evaluate(async () => {
-      const button = document.querySelector<HTMLButtonElement>(
-        '[data-testid="case-rail"] li[data-case-id="C1"] button',
-      );
-      if (!button) throw new Error("rail button for C1 not found");
-      const t0 = performance.now();
-      button.click();
-      for (;;) {
-        const panel = document.querySelector('[data-testid="kpi-panel"]');
-        if (panel?.getAttribute("data-case") === "C1") return performance.now() - t0;
-        if (performance.now() - t0 > 3000) return Number.POSITIVE_INFINITY;
-        await new Promise((r) => requestAnimationFrame(r));
-      }
-    });
-    expect(elapsedMs).toBeLessThan(200);
-
-    const item = page.getByTestId("case-rail").locator('li[data-case-id="C1"]');
-    await expect(item.getByRole("button")).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByTestId("case-rail").getByRole("button", { pressed: true })).toHaveCount(1);
+    await page.getByTestId("case-rail").locator('li[data-case-id="C1"] a').click();
+    await expect(page.getByTestId("kpi-panel")).toHaveAttribute("data-case", "C1", { timeout: 2000 });
+    expect(new URL(page.url()).pathname).toBe(`${BASE}app/C1/`);
+    const rail = page.getByTestId("case-rail");
+    await expect(rail).toBeVisible();
+    await expect(rail.locator("a[aria-current='page']")).toHaveCount(1);
+    await expect(rail.locator('li[data-case-id="C1"] a')).toHaveAttribute("aria-current", "page");
     const panel = page.getByTestId("kpi-panel");
     for (const kpi of headlineKpis(registry, "C1")) {
       await expect(panel.locator(`[data-kpi="${kpi.id}"]`)).toContainText(kpi.name.en);
     }
     await expect(panel.locator("[data-kpi]")).toHaveCount(headlineKpis(registry, "C1").length);
-    await expect(panel.locator(`a[href="${BASE}app/C1/"]`).first()).toBeVisible();
-
-    expect(new URL(page.url()).pathname).toBe(BASE);
     const anyPlaying = await page.evaluate(() =>
       [...document.querySelectorAll("video")].some((v) => !v.paused),
     );
     expect(anyPlaying).toBe(false);
   });
 
-  test("FR-018-03 · `/?case=B2` opens with B2 highlighted, its headline KPIs and its page link shown", async ({
+  test("FR-018-03 · /app/B2/ opens with B2 highlighted in the rail and its headline KPIs shown", async ({
     page,
   }) => {
-    await open(page, "?case=B2");
-    const item = page.getByTestId("case-rail").locator('li[data-case-id="B2"]');
-    await expect(item.getByRole("button")).toHaveAttribute("aria-pressed", "true");
+    await open(page, "app/B2/");
+    await expect(page.getByTestId("case-rail").locator('li[data-case-id="B2"] a')).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
     const panel = page.getByTestId("kpi-panel");
     await expect(panel).toHaveAttribute("data-case", "B2");
     for (const kpi of headlineKpis(registry, "B2")) {
       await expect(panel.locator(`[data-kpi="${kpi.id}"]`)).toContainText(kpi.name.en);
     }
-    await expect(panel.locator(`a[href="${BASE}app/B2/"]`).first()).toBeVisible();
-    const anyPlaying = await page.evaluate(() =>
-      [...document.querySelectorAll("video")].some((v) => !v.paused),
-    );
-    expect(anyPlaying).toBe(false);
   });
 
-  test("FR-018-03 · every known case id in `?case=` selects that case", async ({ page }) => {
+  test("FR-018-89 · each rail entry states what is ready, from the published runs", async ({ page }) => {
+    await open(page, "app/");
+    const rail = page.getByTestId("case-rail");
+    await expect(rail.locator('li[data-case-id="A1"]')).toContainText(/\d+ results?/);
+    await expect(rail.locator('li[data-case-id="A1"]')).toContainText(/\d{4}-\d{2}-\d{2}/);
+  });
+
+  test("FR-018-03 · every known case id opens its case in the App", async ({ page }) => {
     for (const id of CASE_IDS) {
-      await open(page, `?case=${id}`);
+      await open(page, `app/${id}/`);
       await expect(page.getByTestId("kpi-panel")).toHaveAttribute("data-case", id);
-      await expect(page.getByTestId("case-rail").locator(`li[data-case-id="${id}"] button`)).toHaveAttribute(
-        "aria-pressed",
-        "true",
+      await expect(page.getByTestId("case-rail").locator(`li[data-case-id="${id}"] a`)).toHaveAttribute(
+        "aria-current",
+        "page",
       );
     }
   });

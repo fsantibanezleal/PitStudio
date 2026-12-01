@@ -5,6 +5,16 @@
 import { expect, test } from "@playwright/test";
 import { open } from "./helpers";
 
+// With SHOTS_DIR set, the gate keeps a screenshot of the scene at each clock time it reads (described in the gate report).
+async function shot(page: import("@playwright/test").Page, name: string): Promise<void> {
+  const dir = process.env.SHOTS_DIR;
+  if (!dir) return;
+  const canvas = page.getByTestId("scene-canvas");
+  await canvas.scrollIntoViewIfNeeded();
+  const box = await canvas.boundingBox();
+  if (box) await page.screenshot({ path: `${dir}/${name}.png`, clip: box });
+}
+
 const SHARD = /replay-shard|shards\/shard-000\.bin/;
 
 test.describe("the clock drives the replay (FR-018-96)", () => {
@@ -23,10 +33,11 @@ test.describe("the clock drives the replay (FR-018-96)", () => {
     await expect(page.getByTestId("replay-label")).toContainText("minehaulsim");
 
     await page.getByRole("combobox", { name: /speed/i }).selectOption("60");
-    await page.getByRole("button", { name: "Play" }).click();
+    await page.getByTestId("sim-clock").getByRole("button", { name: "Play" }).click();
     const canvas = page.getByTestId("scene-canvas");
     await expect(canvas).toHaveAttribute("data-replay-t", /.+/, { timeout: 30000 });
     expect(shardRequests.length).toBeGreaterThan(0);
+    await shot(page, "a1-play-first");
     const first = await canvas.evaluate((el) => ({
       t: el.getAttribute("data-replay-t"),
       x: el.getAttribute("data-replay-x0"),
@@ -38,6 +49,7 @@ test.describe("the clock drives the replay (FR-018-96)", () => {
       x: el.getAttribute("data-replay-x0"),
       y: el.getAttribute("data-replay-y0"),
     }));
+    await shot(page, "a1-play-later");
     expect(Number(later.t)).toBeGreaterThan(Number(first.t));
     expect(`${later.x},${later.y}`).not.toBe(`${first.x},${first.y}`);
   });

@@ -73,7 +73,7 @@ test.describe("prerendered pages (FR-018-11)", () => {
     await open(page, "app/A1/");
     const tabs = page.getByRole("tablist").getByRole("tab");
     await expect(tabs).toHaveCount(4);
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < CASE_TABS.length; i++) {
       const tab = tabs.nth(i);
       const selected = i === 0;
       await expect(tab).toHaveAttribute("aria-selected", String(selected));
