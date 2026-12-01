@@ -12,7 +12,8 @@
   "studio/recipes/cases/e1.yaml"
  ],
  "notes": [
-  "Exact minimum-cut shells at 40 revenue factors, the pushback rule, and the oracle comparison with the oreblocks stamped optimum; the scheduler is not part of this run."
+  "Exact minimum-cut shells at 40 revenue factors, the pushback rule, and the oracle comparison with the oreblocks stamped optimum; the scheduler is not part of this run.",
+  "Supersedes the run of 2026-11-24 03:13Z: the producer versions and the run record name the minephys revision the install was built from (cabb880, the pin), not the older 98d5b25; the numbers are identical."
  ],
  "stages": [
   {
@@ -109,5 +110,6 @@
     }
    ]
   }
- ]
+ ],
+ "supersedes": "20261124T031351Z-e1-shells"
 }
