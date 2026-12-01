@@ -31,7 +31,6 @@ tests/pipeline/test_t_006_040_media_acceptance.py
 tests/pipeline/test_t_007_014_scenario_hostile.py
 tests/pipeline/test_t_007_020_golden_coverage.py
 tests/pipeline/test_t_007_022_adapter_limits.py
-tests/pipeline/test_t_007_040_lp_highs.py
 tests/pipeline/test_t_007_042_lp_dispatch.py
 tests/pipeline/test_t_007_050_env.py
 tests/pipeline/test_t_007_051_gae.py
@@ -104,6 +103,7 @@ tests/unit/test_t_009_094_coco_file_name_paths.py
 tests/unit/test_t_009_096_report_duplicate_row.py
 tests/unit/test_t_009_099_input_stale.py
 tests/unit/test_t_012_012_groups_folds.py
+tests/unit/test_t_014_064_ramp_route.py
 tests/unit/test_t_017_011_sweeps.py
 tests/unit/test_t_017_046_reconstruction.py
 tests/unit/test_t_017_048_tool_guards.py
@@ -150,6 +150,7 @@ web/e2e/t_020_016_hostile.spec.ts
 web/e2e/t_020_063_first_view.spec.ts
 web/e2e/t_020_064_a11y_matrix.spec.ts
 web/src/cases/d2/metaModelGuards.test.ts
+web/src/cases/t_018_116_sdg_gallery.test.tsx
 web/src/engines/analytical/comminution/t_018_070_comminution.test.ts
 web/src/engines/des/policy.parity.test.ts
 web/src/engines/des/scenario.hostile.test.ts
