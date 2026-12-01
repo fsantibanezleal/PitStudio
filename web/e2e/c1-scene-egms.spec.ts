@@ -1,6 +1,6 @@
 // T-010-053 [red] · FR-010-38: the optional EGMS layer on the C1 Scene tab and its "Not run" state.
 //
-// What the green commit must deliver (route `cases/C1/?tab=scene`, layer `egms` of the C1 Scene tab, derived-only):
+// What the green commit must deliver (route `app/C1/?tab=scene`, layer `egms` of the C1 Scene tab, derived-only):
 //   - a layer toggle named "EGMS deformation (Hambach)" in the layer list (`role="checkbox"` inside the group named "Layers");
 //   - fixture WITH the EGMS summaries (`?fixture=egms`): toggling the layer on shows the label "derived-only (EGMS)" and the attribution
 //     text of the EGMS summaries in an element `data-testid="egms-attribution"`; the layer holds summary values, never per-point
@@ -23,7 +23,7 @@ test.describe("C1 Scene tab: EGMS layer", () => {
   test("FR-010-38 · with EGMS summaries present the layer is labelled derived-only and carries its attribution", async ({
     page,
   }) => {
-    await open(page, "cases/C1/?tab=scene&fixture=egms");
+    await open(page, "app/C1/?tab=scene&fixture=egms");
     const toggle = page
       .getByRole("group", { name: "Layers" })
       .getByRole("checkbox", { name: "EGMS deformation (Hambach)" });
@@ -37,7 +37,7 @@ test.describe("C1 Scene tab: EGMS layer", () => {
   });
 
   test("FR-010-38 · without EGMS access the layer says Not run and shows no value", async ({ page }) => {
-    await open(page, "cases/C1/?tab=scene&fixture=no-egms");
+    await open(page, "app/C1/?tab=scene&fixture=no-egms");
     const toggle = page
       .getByRole("group", { name: "Layers" })
       .getByRole("checkbox", { name: "EGMS deformation (Hambach)" });
@@ -51,7 +51,7 @@ test.describe("C1 Scene tab: EGMS layer", () => {
   test("FR-010-38 · no C1 key figure depends on the layer", async ({ page }) => {
     const states: string[][] = [];
     for (const fixture of ["egms", "no-egms"]) {
-      await open(page, `cases/C1/?tab=scene&fixture=${fixture}`);
+      await open(page, `app/C1/?tab=scene&fixture=${fixture}`);
       await expect(page.getByRole("table", { name: "Key figures" })).toBeVisible();
       states.push(await kpiCells(page));
       await page
@@ -68,7 +68,7 @@ test.describe("C1 Scene tab: EGMS layer", () => {
     page,
   }) => {
     for (const fixture of ["egms", "no-egms"]) {
-      await open(page, `cases/C1/?tab=scene&fixture=${fixture}`);
+      await open(page, `app/C1/?tab=scene&fixture=${fixture}`);
       await expect(page.getByRole("tabpanel")).toBeVisible();
       const toggle = page
         .getByRole("group", { name: "Layers" })

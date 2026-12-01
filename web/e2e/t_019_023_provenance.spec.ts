@@ -95,7 +95,7 @@ test.describe("provenance chips (FR-019-15)", () => {
     page,
   }) => {
     await publish(page);
-    await open(page, "studio/tools/warp/");
+    await open(page, "knowledge/studio/tools/warp/");
     const chips = page
       .locator('article[data-artefact="warp-field-c2"]')
       .locator("..")
@@ -120,7 +120,7 @@ test.describe("provenance chips (FR-019-15)", () => {
     page,
   }) => {
     await publish(page);
-    await open(page, "studio/tools/isaac-sim-replicator/");
+    await open(page, "knowledge/studio/tools/isaac-sim-replicator/");
     const chips = page.locator('[data-testid="provenance"]').first();
     await expect(chips.locator('[data-chip="local-only"]')).toContainText(
       "measured locally, not published (licence)",
@@ -138,7 +138,7 @@ test.describe("Built on NVIDIA Cosmos (FR-019-37)", () => {
     page,
   }) => {
     await publish(page);
-    await open(page, "studio/tools/cosmos-reason-2/");
+    await open(page, "knowledge/studio/tools/cosmos-reason-2/");
     const card = page.locator('article[data-artefact="cosmos-caption-b1"]');
     await expect(card).toBeVisible({ timeout: 15_000 });
     await expect(card).toContainText("Built on NVIDIA Cosmos");
@@ -147,7 +147,7 @@ test.describe("Built on NVIDIA Cosmos (FR-019-37)", () => {
 
   test("FR-019-37 · the attribution is absent from the artefacts of other tools", async ({ page }) => {
     await publish(page);
-    await open(page, "studio/tools/warp/");
+    await open(page, "knowledge/studio/tools/warp/");
     await expect(page.locator('article[data-artefact="warp-field-c2"]')).toBeVisible({ timeout: 15_000 });
     await expect(page.locator("main")).not.toContainText("Built on NVIDIA Cosmos");
     await expect(page.locator("main")).not.toContainText("display-only");

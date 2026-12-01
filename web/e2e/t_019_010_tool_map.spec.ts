@@ -66,7 +66,7 @@ const KINDS = [
 ];
 
 async function openMap(page: Page): Promise<void> {
-  await open(page, "studio/");
+  await open(page, "knowledge/studio/");
   await expect(page.getByTestId("tool-map")).toHaveAttribute("data-ready", "true", { timeout: 30_000 });
 }
 const flowNodes = (page: Page) => page.getByTestId("tool-map").locator('[data-testid="tool-node"]');

@@ -58,7 +58,7 @@ test.describe("the index (FR-020-01)", () => {
   test("FR-020-01 · /knowledge/theory/ lists the 13 phenomena, each with title, summary, methods and cases, linked to its page", async ({
     page,
   }) => {
-    await open(page, "theory/");
+    await open(page, "knowledge/theory/");
     const items = page.locator("li[data-theory]");
     expect(await items.evaluateAll((els) => els.map((e) => e.getAttribute("data-theory")))).toEqual(IDS);
     for (const id of IDS) {
@@ -73,7 +73,7 @@ test.describe("the index (FR-020-01)", () => {
 test.describe("the 13 pages (FR-020-01)", () => {
   for (const id of IDS) {
     test(`FR-020-01 · /knowledge/theory/${id}/ is a prerendered page answering 200`, async ({ request }) => {
-      const res = await request.get(`theory/${id}/`);
+      const res = await request.get(`knowledge/theory/${id}/`);
       expect(res.status()).toBe(200);
       expect(await res.text()).toContain("<title>");
     });
@@ -89,9 +89,9 @@ test.describe("the 13 pages (FR-020-01)", () => {
     ["markup", "%3Cscript%3E"],
   ] as Array<[string, string]>) {
     test(`FR-020-01 · ${what}: HTTP 404 and the not-found page`, async ({ page }) => {
-      const res = await page.goto(`theory/${id}/`);
+      const res = await page.goto(`knowledge/theory/${id}/`);
       expect(res?.status()).toBe(404);
-      await open(page, `theory/${id}/`);
+      await open(page, `knowledge/theory/${id}/`);
       await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
     });
   }
@@ -102,7 +102,7 @@ test.describe("equations (FR-020-04)", () => {
     test(`FR-020-04 · /knowledge/theory/${id}/ renders its ${EQUATIONS[id]} display equations to HTML and MathML, each with an #eq-<label> anchor and a symbol table`, async ({
       page,
     }) => {
-      await open(page, `theory/${id}/`);
+      await open(page, `knowledge/theory/${id}/`);
       const blocks = page.locator('main [id^="eq-"]');
       await expect(blocks).toHaveCount(EQUATIONS[id] ?? -1);
       expect(
@@ -122,15 +122,15 @@ test.describe("equations (FR-020-04)", () => {
   }
 
   test("FR-020-04 · a symbol table has the header cells Symbol, Meaning and Unit", async ({ page }) => {
-    await open(page, "theory/comminution/");
+    await open(page, "knowledge/theory/comminution/");
     const table = page.locator('main table[data-testid="symbol-table"]').first();
     expect(await table.locator("thead th").allTextContents()).toEqual(["Symbol", "Meaning", "Unit"]);
   });
 
   test("FR-020-04 · the anchor of an equation scrolls to it", async ({ page }) => {
-    await open(page, "theory/comminution/");
+    await open(page, "knowledge/theory/comminution/");
     const label = await page.locator('main [id^="eq-"]').first().getAttribute("id");
-    await page.goto(`theory/comminution/#${label}`);
+    await page.goto(`knowledge/theory/comminution/#${label}`);
     await expect(page.locator(`#${label}`)).toBeInViewport();
   });
 });
@@ -140,7 +140,7 @@ test.describe("references and unverified badges (FR-020-05)", () => {
     test(`FR-020-05 · /knowledge/theory/${id}/ lists its references with a DOI or URL, and has ${UNVERIFIED[id]} UNVERIFIED badges`, async ({
       page,
     }) => {
-      await open(page, `theory/${id}/`);
+      await open(page, `knowledge/theory/${id}/`);
       const refs = page.locator('[data-testid="references"] li');
       expect(await refs.count()).toBeGreaterThan(0);
       for (const href of await refs
@@ -159,10 +159,10 @@ test.describe("English and Spanish (FR-020-47)", () => {
     test(`FR-020-47 · /knowledge/theory/${id}/ has the same equation labels in Spanish as in English, and its title differs`, async ({
       page,
     }) => {
-      await open(page, `theory/${id}/?lang=en`);
+      await open(page, `knowledge/theory/${id}/?lang=en`);
       const en = await page.locator('main [id^="eq-"]').evaluateAll((els) => els.map((e) => e.id));
       const titleEn = await page.locator("main h1").innerText();
-      await open(page, `theory/${id}/?lang=es`);
+      await open(page, `knowledge/theory/${id}/?lang=es`);
       const es = await page.locator('main [id^="eq-"]').evaluateAll((els) => els.map((e) => e.id));
       expect([...es].sort()).toEqual([...en].sort());
       expect(await page.locator("main h1").innerText()).not.toBe(titleEn);

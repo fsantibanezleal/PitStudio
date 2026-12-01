@@ -20,7 +20,7 @@ test.describe("the GPU page (FR-019-27)", () => {
   test("FR-019-27 · every public stage with published telemetry has a block, and no local-only stage has one", async ({
     page,
   }) => {
-    await open(page, "studio/gpu/");
+    await open(page, "knowledge/studio/gpu/");
     for (const [run, id] of STAGES) await expect(stage(page, run, id)).toHaveCount(1);
     for (const [run, id] of [
       [RUN_A, "st53_sensors"],
@@ -35,7 +35,7 @@ test.describe("the GPU page (FR-019-27)", () => {
     test(`FR-019-27 · ${id} of ${run}: busy, memory, power, SM clock and throttle charts`, async ({
       page,
     }) => {
-      await open(page, "studio/gpu/");
+      await open(page, "knowledge/studio/gpu/");
       for (const name of ["busy", "memory", "power", "sm_clock", "throttle"])
         await expect(
           stage(page, run, id).locator(`[data-testid="chart"][data-chart="${name}"]`),
@@ -49,7 +49,7 @@ test.describe("the GPU page (FR-019-27)", () => {
   test("FR-019-27 · the memory chart has the card's 16 GB reference and the power chart the 175 W limit", async ({
     page,
   }) => {
-    await open(page, "studio/gpu/");
+    await open(page, "knowledge/studio/gpu/");
     const s = stage(page, RUN_B, "st50_physics");
     await expect(s.locator('[data-chart="memory"] [data-ref="vram_total"]')).toHaveAttribute(
       "data-value",
@@ -64,7 +64,7 @@ test.describe("the GPU page (FR-019-27)", () => {
   });
 
   test("FR-019-27 · the throttle chart is a stacked band with the five reasons", async ({ page }) => {
-    await open(page, "studio/gpu/");
+    await open(page, "knowledge/studio/gpu/");
     const band = stage(page, RUN_B, "st50_physics").locator('[data-chart="throttle"]');
     await expect(band).toHaveAttribute("data-kind", "stacked-band");
     expect(
@@ -80,7 +80,7 @@ test.describe("busy next to power at limit (FR-019-28)", () => {
     test(`FR-019-28 · ${id} of ${run}: the busy chart holds the power-at-limit fraction`, async ({
       page,
     }) => {
-      await open(page, "studio/gpu/");
+      await open(page, "knowledge/studio/gpu/");
       await expect(
         stage(page, run, id).locator('[data-chart="busy"] [data-testid="power-at-limit"]'),
       ).toContainText(/\d+(\.\d+)?\s?%|not available on this GPU/);
@@ -88,7 +88,7 @@ test.describe("busy next to power at limit (FR-019-28)", () => {
   }
 
   test("FR-019-28 · the physics stage reads the 6.25 % of its run card", async ({ page }) => {
-    await open(page, "studio/gpu/");
+    await open(page, "knowledge/studio/gpu/");
     await expect(
       stage(page, RUN_B, "st50_physics").locator('[data-chart="busy"] [data-testid="power-at-limit"]'),
     ).toContainText(/6\.25\s?%/);
@@ -99,7 +99,7 @@ test.describe("a missing reading (FR-019-31)", () => {
   test("FR-019-31 · the null power value of the physics stage reads 'not available on this GPU' in the data table and is not drawn as zero", async ({
     page,
   }) => {
-    await open(page, "studio/gpu/");
+    await open(page, "knowledge/studio/gpu/");
     const chart = stage(page, RUN_B, "st50_physics").locator('[data-chart="power"]');
     await expect(chart).toHaveAttribute("data-missing", "1");
     await chart.getByRole("button", { name: /Show data/i }).click();
@@ -114,7 +114,7 @@ test.describe("How measured (FR-019-29)", () => {
   test("FR-019-29 · the popover names the run's sampling rate, the definitions and the NVML pages, and Escape returns the focus", async ({
     page,
   }) => {
-    await open(page, "studio/gpu/");
+    await open(page, "knowledge/studio/gpu/");
     const button = stage(page, RUN_B, "st50_physics")
       .locator('[data-chart="busy"]')
       .getByTestId("how-measured");

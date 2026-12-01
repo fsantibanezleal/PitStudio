@@ -40,11 +40,11 @@ const TOOLS = [
 ];
 /** One instance of each template. */
 const TEMPLATES: Array<[string, string]> = [
-  ["the tool map", "studio/"],
-  ["a tool page", "studio/tools/warp/"],
-  ["the runs ledger", "studio/runs/"],
-  ["a run page", `studio/runs/${RUN_B}/`],
-  ["the GPU page", "studio/gpu/"],
+  ["the tool map", "knowledge/studio/"],
+  ["a tool page", "knowledge/studio/tools/warp/"],
+  ["the runs ledger", "knowledge/studio/runs/"],
+  ["a run page", `knowledge/studio/runs/${RUN_B}/`],
+  ["the GPU page", "knowledge/studio/gpu/"],
 ];
 
 async function openThemed(page: Page, route: string, theme: "light" | "dark", lang: string): Promise<void> {
@@ -86,7 +86,7 @@ test.describe("every instance in light English (NFR-019-04)", () => {
     test(`NFR-019-04 · /knowledge/studio/tools/${id}/ light en: no serious or critical axe finding`, async ({
       page,
     }) => {
-      await openThemed(page, `studio/tools/${id}/`, "light", "en");
+      await openThemed(page, `knowledge/studio/tools/${id}/`, "light", "en");
       expect(await blocking(page)).toEqual([]);
     });
   }
@@ -95,7 +95,7 @@ test.describe("every instance in light English (NFR-019-04)", () => {
     test(`NFR-019-04 · /knowledge/studio/runs/${id}/ light en: no serious or critical axe finding`, async ({
       page,
     }) => {
-      await openThemed(page, `studio/runs/${id}/`, "light", "en");
+      await openThemed(page, `knowledge/studio/runs/${id}/`, "light", "en");
       expect(await blocking(page)).toEqual([]);
     });
   }
@@ -105,11 +105,11 @@ test.describe("interactive parts keep the bar (NFR-019-04)", () => {
   test("NFR-019-04 · with the 'How measured' popover open and the manifest tree expanded, axe still finds nothing serious", async ({
     page,
   }) => {
-    await openThemed(page, "studio/gpu/", "dark", "es");
+    await openThemed(page, "knowledge/studio/gpu/", "dark", "es");
     await page.getByTestId("how-measured").first().click();
     expect(await blocking(page)).toEqual([]);
     await page.keyboard.press("Escape");
-    await openThemed(page, `studio/runs/${RUN_A}/`, "dark", "en");
+    await openThemed(page, `knowledge/studio/runs/${RUN_A}/`, "dark", "en");
     await page.getByTestId("manifest-tree").locator('[data-path="/stages"]').focus();
     await page.keyboard.press("*");
     expect(await blocking(page)).toEqual([]);
@@ -118,7 +118,7 @@ test.describe("interactive parts keep the bar (NFR-019-04)", () => {
   test("NFR-019-04 · the tool map nodes and the connect control are reachable by keyboard and have accessible names", async ({
     page,
   }) => {
-    await openThemed(page, "studio/", "light", "en");
+    await openThemed(page, "knowledge/studio/", "light", "en");
     await expect(page.getByTestId("connect-port")).toHaveAccessibleName(/\S/);
     await expect(page.getByTestId("connect-button")).toHaveAccessibleName(/\S/);
     await page.getByTestId("tool-map").waitFor({ state: "attached" });

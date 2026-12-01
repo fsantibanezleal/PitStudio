@@ -38,7 +38,7 @@ test.describe("case rail (FR-018-02)", () => {
         const item = group.locator("li[data-case-id]").nth(j);
         await expect(item).toHaveAttribute("data-case-id", id);
         await expect(item).toContainText(registry.cases[id]?.title.en as string);
-        await expect(item.getByRole("link")).toHaveAttribute("href", `${BASE}cases/${id}/`);
+        await expect(item.getByRole("link")).toHaveAttribute("href", `${BASE}app/${id}/`);
       }
     }
     await expect(rail.locator("li[data-case-id]")).toHaveCount(12);
@@ -90,7 +90,7 @@ test.describe("case selection (FR-018-03)", () => {
       await expect(panel.locator(`[data-kpi="${kpi.id}"]`)).toContainText(kpi.name.en);
     }
     await expect(panel.locator("[data-kpi]")).toHaveCount(headlineKpis(registry, "C1").length);
-    await expect(panel.locator(`a[href="${BASE}cases/C1/"]`).first()).toBeVisible();
+    await expect(panel.locator(`a[href="${BASE}app/C1/"]`).first()).toBeVisible();
 
     expect(new URL(page.url()).pathname).toBe(BASE);
     const anyPlaying = await page.evaluate(() =>
@@ -110,7 +110,7 @@ test.describe("case selection (FR-018-03)", () => {
     for (const kpi of headlineKpis(registry, "B2")) {
       await expect(panel.locator(`[data-kpi="${kpi.id}"]`)).toContainText(kpi.name.en);
     }
-    await expect(panel.locator(`a[href="${BASE}cases/B2/"]`).first()).toBeVisible();
+    await expect(panel.locator(`a[href="${BASE}app/B2/"]`).first()).toBeVisible();
     const anyPlaying = await page.evaluate(() =>
       [...document.querySelectorAll("video")].some((v) => !v.paused),
     );

@@ -13,7 +13,15 @@ import { open } from "./helpers";
 import { enginePanel, isLoopbackHost, openSimulate, RUNTIME_URL, recordRequests } from "./support/simulate";
 
 const CASE_IDS = ["A1", "A2", "A3", "B1", "B2", "C1", "C2", "C3", "D1", "D2", "E1", "E2"];
-const ROUTES = ["", "cases/", "studio/", "theory/", "methods/", "results/", "knowledge/"];
+const ROUTES = [
+  "",
+  "app/",
+  "knowledge/studio/",
+  "knowledge/theory/",
+  "knowledge/methods/",
+  "knowledge/results/",
+  "knowledge/",
+];
 
 test.describe("lazy runtime loading (FR-018-33)", () => {
   test("FR-018-33 · no ORT-web, Rapier or Pyodide file, model or wheel is requested while browsing every route and case page", async ({
@@ -21,7 +29,7 @@ test.describe("lazy runtime loading (FR-018-33)", () => {
   }) => {
     const rec = recordRequests(page);
     for (const route of ROUTES) await open(page, `${route}?tier=t2`);
-    for (const id of CASE_IDS) await open(page, `cases/${id}/?tier=t2`);
+    for (const id of CASE_IDS) await open(page, `app/${id}/?tier=t2`);
     await page.waitForLoadState("networkidle");
     expect(rec.runtime()).toEqual([]);
     expect(rec.urls().filter((u) => /\.(onnx|whl)(\?|$)/.test(u))).toEqual([]);
@@ -31,7 +39,7 @@ test.describe("lazy runtime loading (FR-018-33)", () => {
     page,
   }) => {
     const rec = recordRequests(page);
-    await open(page, "cases/C1/?tier=t2");
+    await open(page, "app/C1/?tier=t2");
     expect(rec.runtime()).toEqual([]);
     await page.getByRole("tab", { name: /Simulate/ }).click();
     await expect
@@ -44,7 +52,7 @@ test.describe("lazy runtime loading (FR-018-33)", () => {
     page,
   }) => {
     const rec = recordRequests(page);
-    await open(page, "cases/B1/?tier=t2");
+    await open(page, "app/B1/?tier=t2");
     expect(rec.runtime()).toEqual([]);
     await page.getByRole("tab", { name: /Simulate/ }).click();
     await expect
@@ -85,7 +93,7 @@ test.describe("same origin only (FR-018-34, FR-000-11)", () => {
     context.on("request", (r) => all.push(r.url()));
     for (const route of ROUTES) await open(page, route);
     for (const id of CASE_IDS) {
-      for (const tab of ["scene", "replay", "charts", "context"]) await open(page, `cases/${id}/?tab=${tab}`);
+      for (const tab of ["scene", "replay", "charts", "context"]) await open(page, `app/${id}/?tab=${tab}`);
       await openSimulate(page, id, "&tier=t2");
       await page.waitForTimeout(500);
     }
@@ -124,11 +132,11 @@ test.describe("no cross-origin isolation, no SharedArrayBuffer (FR-018-35)", () 
   test("FR-018-35 · with engines running the page is not cross-origin isolated, has no SharedArrayBuffer and ORT runs on one thread", async ({
     page,
   }) => {
-    const res = await page.goto("cases/C1/?tab=simulate&tier=t2");
+    const res = await page.goto("app/C1/?tab=simulate&tier=t2");
     const headers = res?.headers() ?? {};
     expect(headers["cross-origin-opener-policy"]).toBeUndefined();
     expect(headers["cross-origin-embedder-policy"]).toBeUndefined();
-    await open(page, "cases/C1/?tab=simulate&tier=t2");
+    await open(page, "app/C1/?tab=simulate&tier=t2");
     await expect(enginePanel(page, "forecasters")).toBeVisible();
     await expect
       .poll(() => enginePanel(page, "forecasters").getAttribute("data-state"), { timeout: 60_000 })
@@ -171,7 +179,7 @@ test.describe("progress and Abort (FR-018-37)", () => {
     page.on("requestfailed", (r) => {
       if (RUNTIME_URL.test(r.url())) failed.push(r.url());
     });
-    await open(page, "cases/C1/?tier=t2");
+    await open(page, "app/C1/?tier=t2");
     const cdp = await context.newCDPSession(page);
     await cdp.send("Network.enable");
     await cdp.send("Network.emulateNetworkConditions", {

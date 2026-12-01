@@ -100,11 +100,6 @@
    "sha256": "b8f62105d9e36d910ab838187eca7be6c8f5da2b3118ebd34500a7a975ff2b57"
   },
   {
-   "run_id": "20261201T021548Z-e1-shells",
-   "manifest": "20261201T021548Z-e1-shells/manifest.json",
-   "sha256": "ab057200e8f60c61d4f1a69745a1fe1026b1d6b22a0451ac07747e9a4c692112"
-  },
-  {
    "run_id": "20261201T025350Z-c1-radar-los",
    "manifest": "20261201T025350Z-c1-radar-los/manifest.json",
    "sha256": "3b11b57ba6e9d20d9b59ad94400b862446dc7996a59fed95f73220cd8467ca34"
@@ -123,6 +118,11 @@
    "run_id": "20261201T051646Z-b2-sdg-gallery",
    "manifest": "20261201T051646Z-b2-sdg-gallery/manifest.json",
    "sha256": "940e1965cb3b6f0c7b5044ce8bde0e7879f7dfa594521b162b6d12e17a903aa6"
+  },
+  {
+   "run_id": "20261201T143814Z-e1-shells",
+   "manifest": "20261201T143814Z-e1-shells/manifest.json",
+   "sha256": "0241d98b27e6ad0d809169c56ed1644356a1e4cc736f46a90c27c23394b746ef"
   }
  ],
  "artefacts": [
@@ -6004,188 +6004,6 @@
    "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
   },
   {
-   "id": "e1-shells-document",
-   "run_id": "20261201T021548Z-e1-shells",
-   "git_sha": "2f050ea29673ab7384f6f661f2d706c7115c8f64",
-   "path": "assets/20261201T021548Z-e1-shells/e1-shells.json",
-   "bytes": 509917,
-   "sha256": "be2a056c609ec173dca469fad2dd78c9cf1804a84998aa1ef68e2bf430b94423",
-   "kind": "table",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "s50_evaluate",
-     "variant": "shells"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "E1"
-   ],
-   "media_type": "application/json"
-  },
-  {
-   "id": "e1-shells-run-summary",
-   "run_id": "20261201T021548Z-e1-shells",
-   "git_sha": "2f050ea29673ab7384f6f661f2d706c7115c8f64",
-   "path": "assets/20261201T021548Z-e1-shells/e1-run.json",
-   "bytes": 3818,
-   "sha256": "b28454d12b1189e71f05119420ec814e87d87fdc9d2a0b70f553ce7752bcf084",
-   "kind": "table",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "s50_evaluate",
-     "variant": "shells"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "E1"
-   ],
-   "media_type": "application/json"
-  },
-  {
-   "id": "e1-e1-value-vs-lambda",
-   "run_id": "20261201T021548Z-e1-shells",
-   "git_sha": "2f050ea29673ab7384f6f661f2d706c7115c8f64",
-   "path": "assets/20261201T021548Z-e1-shells/e1-value-vs-lambda.json",
-   "bytes": 2559,
-   "sha256": "5d22fa6772242b014d8c5e13035a899038c5a1d55e8d1d36f30ffc5805544b14",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "s50_evaluate",
-     "variant": "shells"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "E1"
-   ],
-   "media_type": "application/json"
-  },
-  {
-   "id": "e1-e1-strip-ratio-vs-lambda",
-   "run_id": "20261201T021548Z-e1-shells",
-   "git_sha": "2f050ea29673ab7384f6f661f2d706c7115c8f64",
-   "path": "assets/20261201T021548Z-e1-shells/e1-strip-ratio-vs-lambda.json",
-   "bytes": 2355,
-   "sha256": "db04c95a3f3f1eeb20fc749e8350ffa6fb21f38cc8dede87f1078edf9dff59a0",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "s50_evaluate",
-     "variant": "shells"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "E1"
-   ],
-   "media_type": "application/json"
-  },
-  {
-   "id": "e1-e1-shell-table",
-   "run_id": "20261201T021548Z-e1-shells",
-   "git_sha": "2f050ea29673ab7384f6f661f2d706c7115c8f64",
-   "path": "assets/20261201T021548Z-e1-shells/e1-shell-table.json",
-   "bytes": 5253,
-   "sha256": "bd02cd036b85f258eb5c0698f13415651403a987a148b7528f99d76130c78a58",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "s50_evaluate",
-     "variant": "shells"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "E1"
-   ],
-   "media_type": "application/json"
-  },
-  {
-   "id": "e1-e1-pushbacks",
-   "run_id": "20261201T021548Z-e1-shells",
-   "git_sha": "2f050ea29673ab7384f6f661f2d706c7115c8f64",
-   "path": "assets/20261201T021548Z-e1-shells/e1-pushbacks.json",
-   "bytes": 2017,
-   "sha256": "967d25573be0e2eff34d94cdce77fc07c685caf5996e2fc0433694cdac236e7f",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "s50_evaluate",
-     "variant": "shells"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "E1"
-   ],
-   "media_type": "application/json"
-  },
-  {
-   "id": "e1-e1-sections",
-   "run_id": "20261201T021548Z-e1-shells",
-   "git_sha": "2f050ea29673ab7384f6f661f2d706c7115c8f64",
-   "path": "assets/20261201T021548Z-e1-shells/e1-sections.json",
-   "bytes": 21140,
-   "sha256": "d5ecab715bb010b6cf6b6f97bffb9dd2f2d640a64783550567d03d2b5f68fcd5",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "s50_evaluate",
-     "variant": "shells"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "E1"
-   ],
-   "media_type": "application/json"
-  },
-  {
    "id": "c1-radar-los-map-psi0",
    "run_id": "20261201T025350Z-c1-radar-los",
    "git_sha": "e3500da43258385b3af4b492169d79d81c5b30e2",
@@ -7506,6 +7324,396 @@
    ],
    "media_type": "application/json",
    "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic, sim-to-real not measured."
+  },
+  {
+   "id": "e1-shells-document",
+   "run_id": "20261201T143814Z-e1-shells",
+   "git_sha": "8d472cee70c7732fb79d14910a7fa2570e62770b",
+   "path": "assets/20261201T143814Z-e1-shells/e1-shells.json",
+   "bytes": 535523,
+   "sha256": "3442cc6334262137b558eeb1d15dca88f1e83597b15c3f0b13e059028c10ee81",
+   "kind": "table",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-shells-run-summary",
+   "run_id": "20261201T143814Z-e1-shells",
+   "git_sha": "8d472cee70c7732fb79d14910a7fa2570e62770b",
+   "path": "assets/20261201T143814Z-e1-shells/e1-run.json",
+   "bytes": 18920,
+   "sha256": "bfc4d186afc32dd1afe1a06122444eb61c134c22ddfe4717e1d3d37d49b04057",
+   "kind": "table",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-value-vs-lambda",
+   "run_id": "20261201T143814Z-e1-shells",
+   "git_sha": "8d472cee70c7732fb79d14910a7fa2570e62770b",
+   "path": "assets/20261201T143814Z-e1-shells/e1-value-vs-lambda.json",
+   "bytes": 2559,
+   "sha256": "5d22fa6772242b014d8c5e13035a899038c5a1d55e8d1d36f30ffc5805544b14",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-strip-ratio-vs-lambda",
+   "run_id": "20261201T143814Z-e1-shells",
+   "git_sha": "8d472cee70c7732fb79d14910a7fa2570e62770b",
+   "path": "assets/20261201T143814Z-e1-shells/e1-strip-ratio-vs-lambda.json",
+   "bytes": 2355,
+   "sha256": "db04c95a3f3f1eeb20fc749e8350ffa6fb21f38cc8dede87f1078edf9dff59a0",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-shell-table",
+   "run_id": "20261201T143814Z-e1-shells",
+   "git_sha": "8d472cee70c7732fb79d14910a7fa2570e62770b",
+   "path": "assets/20261201T143814Z-e1-shells/e1-shell-table.json",
+   "bytes": 5253,
+   "sha256": "bd02cd036b85f258eb5c0698f13415651403a987a148b7528f99d76130c78a58",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-pushbacks",
+   "run_id": "20261201T143814Z-e1-shells",
+   "git_sha": "8d472cee70c7732fb79d14910a7fa2570e62770b",
+   "path": "assets/20261201T143814Z-e1-shells/e1-pushbacks.json",
+   "bytes": 2017,
+   "sha256": "967d25573be0e2eff34d94cdce77fc07c685caf5996e2fc0433694cdac236e7f",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-sections",
+   "run_id": "20261201T143814Z-e1-shells",
+   "git_sha": "8d472cee70c7732fb79d14910a7fa2570e62770b",
+   "path": "assets/20261201T143814Z-e1-shells/e1-sections.json",
+   "bytes": 21140,
+   "sha256": "d5ecab715bb010b6cf6b6f97bffb9dd2f2d640a64783550567d03d2b5f68fcd5",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-schedule-npv",
+   "run_id": "20261201T143814Z-e1-shells",
+   "git_sha": "8d472cee70c7732fb79d14910a7fa2570e62770b",
+   "path": "assets/20261201T143814Z-e1-shells/e1-schedule-npv.json",
+   "bytes": 2006,
+   "sha256": "0e3d0d003ba13fcc6e7c49c32f2fd6dffee92d0771d0b0b6a8d022bf6f1828f9",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-schedule-cash-flow",
+   "run_id": "20261201T143814Z-e1-shells",
+   "git_sha": "8d472cee70c7732fb79d14910a7fa2570e62770b",
+   "path": "assets/20261201T143814Z-e1-shells/e1-schedule-cash-flow.json",
+   "bytes": 3767,
+   "sha256": "8899acfb194f90c3e7326f8b4ac24d00d25581916dc0a296b345c082d8f892a7",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-schedule-tonnage",
+   "run_id": "20261201T143814Z-e1-shells",
+   "git_sha": "8d472cee70c7732fb79d14910a7fa2570e62770b",
+   "path": "assets/20261201T143814Z-e1-shells/e1-schedule-tonnage.json",
+   "bytes": 3547,
+   "sha256": "ff080e6f81cd9e68ec6136fabf751bbef976e7bc6363cac9f06c0305e3568c2e",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-schedule-grade",
+   "run_id": "20261201T143814Z-e1-shells",
+   "git_sha": "8d472cee70c7732fb79d14910a7fa2570e62770b",
+   "path": "assets/20261201T143814Z-e1-shells/e1-schedule-grade.json",
+   "bytes": 1620,
+   "sha256": "93ee1dd94f31684c20d7b0b215959adc09298a7d01b13c420dc6870c28827ee6",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-schedule-pushbacks",
+   "run_id": "20261201T143814Z-e1-shells",
+   "git_sha": "8d472cee70c7732fb79d14910a7fa2570e62770b",
+   "path": "assets/20261201T143814Z-e1-shells/e1-schedule-pushbacks.json",
+   "bytes": 5370,
+   "sha256": "995c94a321d4591e4cccaed39768743443a77bff0c69a51f88a1ceb089e68efd",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-schedule-haul-distance",
+   "run_id": "20261201T143814Z-e1-shells",
+   "git_sha": "8d472cee70c7732fb79d14910a7fa2570e62770b",
+   "path": "assets/20261201T143814Z-e1-shells/e1-schedule-haul-distance.json",
+   "bytes": 2077,
+   "sha256": "eb493f611137b959c4329108d8789440a4330ad19402768371283ea84800d955",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-schedule-lift",
+   "run_id": "20261201T143814Z-e1-shells",
+   "git_sha": "8d472cee70c7732fb79d14910a7fa2570e62770b",
+   "path": "assets/20261201T143814Z-e1-shells/e1-schedule-lift.json",
+   "bytes": 1580,
+   "sha256": "b6e7c4a87c96dfbbe4dd2babf8a9c5e7218717fcad1bf8030f32dd15af1a6adb",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-schedule-table",
+   "run_id": "20261201T143814Z-e1-shells",
+   "git_sha": "8d472cee70c7732fb79d14910a7fa2570e62770b",
+   "path": "assets/20261201T143814Z-e1-shells/e1-schedule-table.json",
+   "bytes": 5398,
+   "sha256": "6adcdc58ded703965fc8b9b7975c1b6a2ec700febb392531688225272562138b",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
   }
  ]
 }

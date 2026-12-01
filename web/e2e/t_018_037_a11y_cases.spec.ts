@@ -18,7 +18,7 @@ import { open } from "./helpers";
 import { routeTiles } from "./support/tiles";
 
 const CASE_IDS = ["A1", "A2", "A3", "B1", "B2", "C1", "C2", "C3", "D1", "D2", "E1", "E2"];
-const ROUTES = ["", "cases/", ...CASE_IDS.map((id) => `cases/${id}/`)];
+const ROUTES = ["", "app/", ...CASE_IDS.map((id) => `app/${id}/`)];
 const WEB = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const TAGS = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"];
 
@@ -62,7 +62,7 @@ test.describe("axe on every case route (NFR-018-04, NFR-000-02)", () => {
       page,
     }) => {
       for (const tab of ["scene", "simulate", "replay", "charts"]) {
-        await openThemed(page, `cases/${id}/?tab=${tab}`, "dark", "es");
+        await openThemed(page, `app/${id}/?tab=${tab}`, "dark", "es");
         expect(await blocking(page), tab).toEqual([]);
       }
     });
@@ -72,7 +72,7 @@ test.describe("axe on every case route (NFR-018-04, NFR-000-02)", () => {
 test.describe("the canvas has a text alternative (NFR-018-04)", () => {
   const pages: Array<[string, string]> = [
     ["/ with a case", "?case=A1"],
-    ...CASE_IDS.map((id): [string, string] => [`/app/${id}/ scene`, `cases/${id}/?tab=scene`]),
+    ...CASE_IDS.map((id): [string, string] => [`/app/${id}/ scene`, `app/${id}/?tab=scene`]),
   ];
   for (const [label, path] of pages) {
     test(`NFR-018-04 · ${label}: the 3D canvas is described by a visible text summary and the KPI table is on the page`, async ({

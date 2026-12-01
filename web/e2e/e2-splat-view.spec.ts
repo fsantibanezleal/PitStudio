@@ -11,8 +11,8 @@
 // the label texts above (em dash written as the escape —); a deliberately corrupt SPZ served for the asset URL
 // (bytes that are not gzip) that the viewer must reject.
 //
-// What the green commit must deliver (route `cases/E2/`, the case page of spec 018; the splat route is `?tab=scene&view=splat`):
-//   - the first view of `cases/E2/` (default tab) offers a link `data-testid="e2-splat-link"` to the splat route and
+// What the green commit must deliver (route `app/E2/`, the case page of spec 018; the splat route is `?tab=scene&view=splat`):
+//   - the first view of `app/E2/` (default tab) offers a link `data-testid="e2-splat-link"` to the splat route and
 //     requests no `.spz` file and no splat viewer chunk named `spark*`;
 //   - the splat route requests one `.spz` asset under `<base>assets/e2/` (the baked, pruned splat), shows
 //     `data-testid="e2-splat-badge"` with the text "captured (photogrammetry), not simulated" and a canvas
@@ -41,7 +41,7 @@ test("NFR-017-05 · the first view of the E2 case page requests no splat asset",
     const path = new URL(req.url()).pathname;
     if (/spark/i.test(path)) chunks.push(path);
   });
-  await open(page, "cases/E2/");
+  await open(page, "app/E2/");
   await expect(page.locator("main h1")).toContainText("E2");
   await expect(page.getByTestId("e2-splat-link")).toBeVisible(); // the splat is offered, but only as a link to its route
   await page.waitForLoadState("networkidle");
@@ -58,7 +58,7 @@ test("NFR-017-05 · the splat route requests exactly one splat asset of at most 
       sizes.push(length);
     }
   });
-  await open(page, "cases/E2/?tab=scene&view=splat");
+  await open(page, "app/E2/?tab=scene&view=splat");
   await page.waitForLoadState("networkidle");
   expect(spz).toHaveLength(1);
   expect(spz[0]).toContain("/assets/e2/");
@@ -66,7 +66,7 @@ test("NFR-017-05 · the splat route requests exactly one splat asset of at most 
 });
 
 test("FR-017-41 · the splat view carries the captured-not-simulated badge", async ({ page }) => {
-  await open(page, "cases/E2/?tab=scene&view=splat");
+  await open(page, "app/E2/?tab=scene&view=splat");
   await expect(page.getByTestId("e2-splat-badge")).toHaveText("captured (photogrammetry), not simulated");
   await expect(page.getByTestId("e2-splat-canvas")).toBeVisible();
 });
@@ -81,7 +81,7 @@ test("FR-017-49 · a splat asset that does not parse gives 'Not run' with a reas
       body: Buffer.from("this is not a gzip stream"),
     }),
   );
-  await open(page, "cases/E2/?tab=scene&view=splat");
+  await open(page, "app/E2/?tab=scene&view=splat");
   const note = page.getByTestId("e2-splat-not-run");
   await expect(note).toBeVisible();
   await expect(note).toHaveText(new RegExp(`^Not run ${EM_DASH} .+`));
@@ -92,7 +92,7 @@ test("FR-017-49 · a missing splat asset also gives 'Not run' and the rest of th
   page,
 }) => {
   await page.route("**/*.spz", (route) => route.fulfill({ status: 404, body: "" }));
-  await open(page, "cases/E2/?tab=scene&view=splat");
+  await open(page, "app/E2/?tab=scene&view=splat");
   await expect(page.getByTestId("e2-splat-not-run")).toHaveText(new RegExp(`^Not run ${EM_DASH} .+`));
   await expect(page.locator("main h1")).toContainText("E2");
 });

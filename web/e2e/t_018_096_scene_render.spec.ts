@@ -11,7 +11,7 @@ const LABEL = "Rendered with NVIDIA Omniverse RTX (ovrtx)";
 const yes = { supported: true, smooth: true, powerEfficient: true };
 
 async function openCase(page: Page, id: string): Promise<void> {
-  await open(page, `cases/${id}/`);
+  await open(page, `app/${id}/`);
   await expect(page.getByTestId("scene-render")).toHaveCount(1);
 }
 

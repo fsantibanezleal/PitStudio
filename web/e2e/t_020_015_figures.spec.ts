@@ -31,7 +31,7 @@ test.describe("figures on their pages (FR-020-06)", () => {
     test(`FR-020-06 · /knowledge/theory/${topic}/ holds the figure ${id} with ${controls} controls and ${features} marked features`, async ({
       page,
     }) => {
-      await open(page, `theory/${topic}/`);
+      await open(page, `knowledge/theory/${topic}/`);
       const f = fig(page, id);
       await expect(f).toBeVisible();
       await expect(f.locator("[data-control]")).toHaveCount(controls);
@@ -44,7 +44,7 @@ test.describe("figures on their pages (FR-020-06)", () => {
   test("FR-020-06 · the independent test of US-020-1: on /knowledge/theory/slopes-and-monitoring/ the predicted failure time is on its marker and in the read-out", async ({
     page,
   }) => {
-    await open(page, "theory/slopes-and-monitoring/");
+    await open(page, "knowledge/theory/slopes-and-monitoring/");
     const f = fig(page, "inverse-velocity");
     const marker = f.locator('[data-testid="chart-marker"]').first();
     const feature = (await marker.getAttribute("data-feature")) ?? "";
@@ -59,7 +59,7 @@ test.describe("markers and read-out (FR-020-08)", () => {
     test(`FR-020-08 · ${id}: every marker's label equals its read-out item, and a marker is labelled`, async ({
       page,
     }) => {
-      await open(page, `theory/${topic}/`);
+      await open(page, `knowledge/theory/${topic}/`);
       const markers = fig(page, id).locator('[data-testid="chart-marker"]');
       const features = await markers.evaluateAll((els) =>
         els.map((e) => [e.getAttribute("data-feature") ?? "", e.textContent?.trim() ?? ""]),
@@ -122,13 +122,13 @@ test.describe("every control of every figure (FR-020-13)", () => {
       page,
     }) => {
       test.setTimeout(120_000);
-      await open(page, `theory/${topic}/`);
+      await open(page, `knowledge/theory/${topic}/`);
       const f = fig(page, id);
       await expect(f).toBeVisible();
       const n = await f.locator("[data-control]").count();
       expect(n).toBe(controls);
       for (let i = 0; i < n; i++) {
-        await open(page, `theory/${topic}/`); // a fresh page for every control: the same starting digest
+        await open(page, `knowledge/theory/${topic}/`); // a fresh page for every control: the same starting digest
         const result = await changeAndTime(fig(page, id).locator("[data-control]").nth(i));
         expect(result.changed, `control ${i} of ${id}`).toBe(true);
         expect(result.ms, `control ${i} of ${id}`).toBeLessThanOrEqual(100);
@@ -139,7 +139,7 @@ test.describe("every control of every figure (FR-020-13)", () => {
   test("FR-020-13 · two different settings give two different digests, and setting the first one again gives the first digest back", async ({
     page,
   }) => {
-    await open(page, "theory/robot-learning/");
+    await open(page, "knowledge/theory/robot-learning/");
     const f = fig(page, "ppo-clip");
     const d0 = await f.getAttribute("data-digest");
     const input = f.locator('input[data-control="clip_epsilon"]');

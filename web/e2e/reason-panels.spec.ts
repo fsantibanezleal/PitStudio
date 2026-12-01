@@ -57,7 +57,7 @@ async function serve(page: Page, id: string, records: string, digest: string): P
 test.describe("Cosmos panels without published records (FR-015-07)", () => {
   for (const id of CASES) {
     test(`FR-015-07 · the panel of case ${id} reads "not run" and shows no answer card`, async ({ page }) => {
-      await open(page, `cases/${id}/?tab=charts`);
+      await open(page, `app/${id}/?tab=charts`);
       const panel = page.getByTestId("reason-panel");
       await expect(panel).toBeVisible();
       await expect(panel).toContainText("Cosmos Reason 2");
@@ -68,7 +68,7 @@ test.describe("Cosmos panels without published records (FR-015-07)", () => {
   }
 
   test("FR-015-07 · the Cosmos tool on the Studio page reads 'not run'", async ({ page }) => {
-    await open(page, "studio/");
+    await open(page, "knowledge/studio/");
     const tool = page.locator('[data-tool="cosmos-reason-2"]');
     await expect(tool).toHaveCount(1);
     await expect(tool).toContainText(/not run/i);
@@ -81,7 +81,7 @@ test.describe("Cosmos panels with published records (FR-015-41)", () => {
       page,
     }) => {
       await serve(page, id, EXAMPLE, DIGEST);
-      await open(page, `cases/${id}/?tab=charts`);
+      await open(page, `app/${id}/?tab=charts`);
       const panel = page.getByTestId("reason-panel");
       await expect(panel).toHaveAttribute("data-reason-state", "records");
       await expect(panel).toContainText(COSMOS);
@@ -110,7 +110,7 @@ test.describe("Cosmos panels with published records (FR-015-41)", () => {
     first.output = '<img src=x onerror="window.__pwned=1"><b id="injected">bold</b>';
     const body = JSON.stringify(doc);
     await serve(page, "B1", body, createHash("sha256").update(body, "utf8").digest("hex"));
-    await open(page, "cases/B1/?tab=charts");
+    await open(page, "app/B1/?tab=charts");
     const panel = page.getByTestId("reason-panel");
     await expect(panel).toHaveAttribute("data-reason-state", "records");
     await expect(panel.locator("#injected")).toHaveCount(0);
@@ -125,7 +125,7 @@ test.describe("Cosmos panels with published records (FR-015-41)", () => {
     const tampered = EXAMPLE.replace('"<answer>no</answer>"', `"${CANARY}"`);
     expect(tampered).not.toBe(EXAMPLE);
     await serve(page, "B1", tampered, DIGEST);
-    await open(page, "cases/B1/?tab=charts");
+    await open(page, "app/B1/?tab=charts");
     const panel = page.getByTestId("reason-panel");
     await expect(panel).toHaveAttribute("data-reason-state", "unavailable");
     await expect(panel).toContainText("answers unavailable");
@@ -141,7 +141,7 @@ test.describe("Cosmos panels with published records (FR-015-41)", () => {
     doc.records[0] = { ...doc.records[0], output: CANARY, licence_class: "own" };
     const body = JSON.stringify(doc);
     await serve(page, "B2", body, createHash("sha256").update(body, "utf8").digest("hex"));
-    await open(page, "cases/B2/?tab=charts");
+    await open(page, "app/B2/?tab=charts");
     const panel = page.getByTestId("reason-panel");
     await expect(panel).toHaveAttribute("data-reason-state", "unavailable");
     await expect(panel).toContainText("answers unavailable");
@@ -172,7 +172,7 @@ test.describe("Cosmos metrics are never headline KPIs (FR-015-42)", () => {
 
     test(`FR-015-42 · the KPI tiles of the case page ${id} hold no Cosmos metric`, async ({ page }) => {
       await serve(page, id, EXAMPLE, DIGEST);
-      await open(page, `cases/${id}/`);
+      await open(page, `app/${id}/`);
       const kpis = page.locator("[data-kpi]");
       const n = await kpis.count();
       for (let i = 0; i < n; i++) {
@@ -188,7 +188,7 @@ test.describe("Cosmos results table (FR-015-41)", () => {
   test("FR-015-41 · the results tab 'Cosmos vs Qwen vs detector' shows both notices whenever it shows a comparison row", async ({
     page,
   }) => {
-    await open(page, "results/?tab=cosmos");
+    await open(page, "knowledge/results/?tab=cosmos");
     const rows = await page.locator("[data-comparison-row]").count();
     if (rows === 0) {
       await expect(page.getByRole("tabpanel")).toContainText(/not yet run|not run/i);

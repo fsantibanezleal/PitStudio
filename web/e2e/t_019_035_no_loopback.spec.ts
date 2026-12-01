@@ -54,7 +54,7 @@ test.describe("studio pages stay on their own origin (FR-000-11)", () => {
     page,
   }) => {
     const seen = await watch(page);
-    await open(page, "studio/");
+    await open(page, "knowledge/studio/");
     await expect(page.getByTestId("connect-port")).toBeVisible();
     await expect(page.getByTestId("connect-button")).toBeVisible();
     await expect(page.getByTestId("tool-map")).toHaveAttribute("data-ready", "true", { timeout: 30_000 });
@@ -69,7 +69,7 @@ test.describe("studio pages stay on their own origin (FR-000-11)", () => {
     test.setTimeout(180_000);
     const seen = await watch(page);
     for (const id of TOOLS) {
-      await open(page, `studio/tools/${id}/`);
+      await open(page, `knowledge/studio/tools/${id}/`);
       await page.waitForLoadState("networkidle");
     }
     await page.waitForTimeout(1000);
@@ -79,9 +79,9 @@ test.describe("studio pages stay on their own origin (FR-000-11)", () => {
 
   test("FR-000-11 · the ledger and the run pages, with the manifest tree opened", async ({ page }) => {
     const seen = await watch(page);
-    await open(page, "studio/runs/");
+    await open(page, "knowledge/studio/runs/");
     for (const id of [RUN_A, RUN_B, RUN_BIG]) {
-      await open(page, `studio/runs/${id}/`);
+      await open(page, `knowledge/studio/runs/${id}/`);
       await page.getByTestId("manifest-tree").locator('[data-path="/recipe"]').focus();
       await page.keyboard.press("ArrowRight");
       await page.waitForLoadState("networkidle");
@@ -93,7 +93,7 @@ test.describe("studio pages stay on their own origin (FR-000-11)", () => {
 
   test("FR-000-11 · the GPU page, with a 'How measured' popover opened", async ({ page }) => {
     const seen = await watch(page);
-    await open(page, "studio/gpu/");
+    await open(page, "knowledge/studio/gpu/");
     await page.getByTestId("how-measured").first().click();
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(1000);
@@ -105,7 +105,7 @@ test.describe("studio pages stay on their own origin (FR-000-11)", () => {
     page,
   }) => {
     const seen = await watch(page);
-    for (const route of ["", "cases/", "cases/A1/", "cases/C2/?tab=simulate"]) {
+    for (const route of ["", "app/", "app/A1/", "app/C2/?tab=simulate"]) {
       await open(page, route);
       await page.waitForLoadState("networkidle");
     }
@@ -119,7 +119,7 @@ test.describe("studio pages stay on their own origin (FR-000-11)", () => {
     const seen = await watch(page);
     await open(
       page,
-      "studio/?console=http://127.0.0.1:8765&port=8765&host=localhost:8765&url=http://localhost:8765/health",
+      "knowledge/studio/?console=http://127.0.0.1:8765&port=8765&host=localhost:8765&url=http://localhost:8765/health",
     );
     await page.waitForLoadState("networkidle");
     await page.waitForTimeout(1000);
@@ -130,7 +130,7 @@ test.describe("studio pages stay on their own origin (FR-000-11)", () => {
     page,
   }) => {
     const seen = await watch(page);
-    await open(page, "studio/");
+    await open(page, "knowledge/studio/");
     await page.evaluate(() => fetch("http://127.0.0.1:9/never", { mode: "no-cors" }).catch(() => undefined));
     await page.waitForTimeout(300);
     expect(seen.foreign().some((u) => u.includes("127.0.0.1:9"))).toBe(true);

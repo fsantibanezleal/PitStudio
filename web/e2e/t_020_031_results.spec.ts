@@ -26,7 +26,7 @@ test.describe("/knowledge/results tabs (FR-020-20)", () => {
   test("FR-020-20 · /knowledge/results offers the seven tabs in order as a WAI-ARIA tab list, the first selected", async ({
     page,
   }) => {
-    await open(page, "results/");
+    await open(page, "knowledge/results/");
     await expect(page.locator("main h1")).toHaveText("Results");
     const tablist = page.getByRole("tablist");
     await expect(tablist).toHaveCount(1);
@@ -45,7 +45,7 @@ test.describe("/knowledge/results tabs (FR-020-20)", () => {
   test("FR-020-20 · selecting a tab keeps it in ?tab= together with the other parameters, without a new document", async ({
     page,
   }) => {
-    await open(page, "results/?foo=bar");
+    await open(page, "knowledge/results/?foo=bar");
     await page.evaluate(() => {
       (window as unknown as { __marker?: number }).__marker = 7;
     });
@@ -55,7 +55,7 @@ test.describe("/knowledge/results tabs (FR-020-20)", () => {
       await expect(tabs.nth(i)).toHaveAttribute("aria-selected", "true");
       await expect(page).toHaveURL((url) => url.searchParams.get("tab") === id);
       const url = new URL(page.url());
-      expect(url.pathname).toBe(`${BASE}results/`);
+      expect(url.pathname).toBe(`${BASE}knowledge/results/`);
       expect(url.searchParams.get("foo")).toBe("bar");
       expect(await page.evaluate(() => (window as unknown as { __marker?: number }).__marker)).toBe(7);
     }
@@ -63,7 +63,7 @@ test.describe("/knowledge/results tabs (FR-020-20)", () => {
 
   test("FR-020-20 · loading ?tab=<id> opens that tab", async ({ page }) => {
     for (const [i, [, id]] of TABS.entries()) {
-      await open(page, `results/?tab=${id}`);
+      await open(page, `knowledge/results/?tab=${id}`);
       await expect(page.getByRole("tablist").getByRole("tab").nth(i)).toHaveAttribute(
         "aria-selected",
         "true",
@@ -73,7 +73,7 @@ test.describe("/knowledge/results tabs (FR-020-20)", () => {
   });
 
   test("FR-020-20 · arrow keys, Home and End move between the tabs", async ({ page }) => {
-    await open(page, "results/");
+    await open(page, "knowledge/results/");
     const tabs = page.getByRole("tablist").getByRole("tab");
     await tabs.nth(0).focus();
     await page.keyboard.press("ArrowRight");
@@ -94,7 +94,7 @@ test.describe("/knowledge/results tabs (FR-020-20)", () => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     for (const value of ["nope", "PARITY", "%3Cscript%3E", "__proto__", "a".repeat(3000), ""]) {
-      await open(page, `results/?tab=${value}`);
+      await open(page, `knowledge/results/?tab=${value}`);
       await expect(page.getByRole("tablist").getByRole("tab").nth(0)).toHaveAttribute(
         "aria-selected",
         "true",
@@ -109,7 +109,7 @@ test.describe("/knowledge/results without published results (FR-020-31)", () => 
     page,
   }) => {
     for (const [, id] of TABS) {
-      await open(page, `results/?tab=${id}`);
+      await open(page, `knowledge/results/?tab=${id}`);
       const panel = page.getByRole("tabpanel");
       await expect(panel).toContainText("Not yet run");
       await expect(panel).toContainText(/criterion/i);

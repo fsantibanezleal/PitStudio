@@ -81,7 +81,12 @@ async function press(page: Page, port: string | number): Promise<void> {
 }
 
 test.describe("the control is on the studio pages (FR-019-44)", () => {
-  for (const route of ["studio/", "studio/tools/warp/", "studio/runs/", "studio/gpu/"]) {
+  for (const route of [
+    "knowledge/studio/",
+    "knowledge/studio/tools/warp/",
+    "knowledge/studio/runs/",
+    "knowledge/studio/gpu/",
+  ]) {
     test(`FR-019-44 · /${route} has the port field and the button, and no request is made by loading it`, async ({
       page,
     }) => {
@@ -107,7 +112,7 @@ test.describe("a press (FR-019-44)", () => {
     const s = await stub("ok");
     try {
       await context.addCookies([{ name: "session", value: "secret", url: `http://127.0.0.1:${s.port}` }]);
-      await open(page, "studio/");
+      await open(page, "knowledge/studio/");
       await press(page, s.port);
       await expect(label(page)).toHaveText("connected — console 1.2.3", { timeout: 10_000 });
       await page.waitForTimeout(1500);
@@ -125,7 +130,7 @@ test.describe("a press (FR-019-44)", () => {
   test("FR-019-44 · each press is one request: a second press makes a second one", async ({ page }) => {
     const s = await stub("ok");
     try {
-      await open(page, "studio/");
+      await open(page, "knowledge/studio/");
       await press(page, s.port);
       await expect(label(page)).toHaveText(/connected/, { timeout: 10_000 });
       await page.getByTestId("connect-button").click();
@@ -141,7 +146,7 @@ test.describe("a press (FR-019-44)", () => {
     test(`FR-019-44 · a console that answers ${behaviour}: 'not connected'`, async ({ page }) => {
       const s = await stub(behaviour);
       try {
-        await open(page, "studio/");
+        await open(page, "knowledge/studio/");
         await press(page, s.port);
         await expect(label(page)).toHaveText("not connected", { timeout: 10_000 });
         expect(s.requests).toHaveLength(1);
@@ -154,7 +159,7 @@ test.describe("a press (FR-019-44)", () => {
   test("FR-019-44 · an 8 MB body is not accepted: 'not connected'", async ({ page }) => {
     const s = await stub("oversized");
     try {
-      await open(page, "studio/");
+      await open(page, "knowledge/studio/");
       await press(page, s.port);
       await expect(label(page)).toHaveText("not connected", { timeout: 15_000 });
       expect(s.requests).toHaveLength(1);
@@ -168,7 +173,7 @@ test.describe("a press (FR-019-44)", () => {
   }) => {
     const s = await stub("hang");
     try {
-      await open(page, "studio/");
+      await open(page, "knowledge/studio/");
       const t0 = Date.now();
       await press(page, s.port);
       await expect(label(page)).toHaveText("not connected", { timeout: 10_000 });
@@ -187,7 +192,7 @@ test.describe("a press (FR-019-44)", () => {
   }) => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
-    await open(page, "studio/");
+    await open(page, "knowledge/studio/");
     await press(page, await freePort());
     await expect(label(page)).toHaveText("not connected", { timeout: 10_000 });
     expect(errors).toEqual([]);
@@ -199,7 +204,7 @@ test.describe("a press (FR-019-44)", () => {
     const s = await stub("ok");
     try {
       await page.route(/127\.0\.0\.1/, (route) => route.abort("blockedbyclient"));
-      await open(page, "studio/");
+      await open(page, "knowledge/studio/");
       await press(page, s.port);
       await expect(label(page)).toHaveText("not connected", { timeout: 10_000 });
       expect(s.requests).toHaveLength(0);
@@ -209,7 +214,7 @@ test.describe("a press (FR-019-44)", () => {
   });
 
   test("FR-019-44 · a failed attempt changes nothing else on the page", async ({ page }) => {
-    await open(page, "studio/");
+    await open(page, "knowledge/studio/");
     const before = await page.locator("main").evaluate((m) => {
       const clone = m.cloneNode(true) as HTMLElement;
       for (const el of clone.querySelectorAll('[data-testid="connect-label"], [data-testid="connect-port"]'))
@@ -242,7 +247,7 @@ test.describe("an invalid port (FR-019-45)", () => {
         )
           local.push(r.url());
       });
-      await open(page, "studio/");
+      await open(page, "knowledge/studio/");
       for (const text of [
         "",
         "abc",
@@ -275,7 +280,7 @@ test.describe("an invalid port (FR-019-45)", () => {
   }) => {
     const s = await stub("ok");
     try {
-      await open(page, "studio/");
+      await open(page, "knowledge/studio/");
       await press(page, "80");
       await expect(page.getByTestId("connect-error")).toBeVisible();
       await press(page, s.port);

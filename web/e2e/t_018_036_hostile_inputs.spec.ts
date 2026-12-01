@@ -343,7 +343,7 @@ test.describe("hostile URL parameters (FR-018-42)", () => {
   test("FR-018-42 · a case page with a hostile tab shows its first tab and is usable", async ({ page }) => {
     for (const [, value] of HOSTILE_VALUES) {
       const seen = watch(page);
-      await open(page, `cases/A1/?tab=${value}&tier=${value}&renderer=${value}&lang=${value}`);
+      await open(page, `app/A1/?tab=${value}&tier=${value}&renderer=${value}&lang=${value}`);
       await expect(page.locator("main h1")).toBeVisible();
       await expect(page.getByRole("tab", { selected: true })).toHaveCount(1);
       await expect(page.getByRole("tab").first()).toHaveAttribute("aria-selected", "true");
@@ -417,7 +417,7 @@ test.describe("the time parameter t (FR-018-42)", () => {
     const seen = watch(page);
     await stubCapabilities(page, { av1: SUPPORTED, h264: SUPPORTED });
     await routeVideo(page, video);
-    await open(page, `cases/C2/?tab=replay&t=${t}`);
+    await open(page, `app/C2/?tab=replay&t=${t}`);
     await expect(page.getByTestId("sim-clock")).toBeVisible();
     return seen;
   }

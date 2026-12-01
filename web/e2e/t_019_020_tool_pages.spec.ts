@@ -46,14 +46,14 @@ const BLOCKS: Array<[string, string]> = [
 test.describe("the 20 tool pages (FR-019-08)", () => {
   for (const id of IDS) {
     test(`FR-019-08 · /knowledge/studio/tools/${id}/ answers 200 and is a prerendered page`, async ({ request }) => {
-      const res = await request.get(`studio/tools/${id}/`);
+      const res = await request.get(`knowledge/studio/tools/${id}/`);
       expect(res.status()).toBe(200);
       expect(res.headers()["content-type"]).toContain("text/html");
       const html = await res.text();
       expect(html).toContain("<title>");
       for (const [block] of BLOCKS)
         expect(html, `block ${block} is in the HTML as served`).toContain(`data-block="${block}"`);
-      expect(readFileSync(resolve("build/client", "studio/tools", id, "index.html"), "utf8")).toContain(
+      expect(readFileSync(resolve("build/client", "knowledge/studio/tools", id, "index.html"), "utf8")).toContain(
         `data-block="identity"`,
       );
     });
@@ -61,7 +61,7 @@ test.describe("the 20 tool pages (FR-019-08)", () => {
     test(`FR-019-08 · /knowledge/studio/tools/${id}/ has the eight blocks in the order of the spec, each with its title`, async ({
       page,
     }) => {
-      await open(page, `studio/tools/${id}/`);
+      await open(page, `knowledge/studio/tools/${id}/`);
       await expect(page.locator("main h1")).not.toHaveText("Page not found");
       expect(await page.locator("main h1").innerText()).not.toBe("");
       const blocks = await page
@@ -80,13 +80,13 @@ test.describe("the 20 tool pages (FR-019-08)", () => {
     request,
   }) => {
     for (const id of ["warp-lang", "cosmos", "tool"])
-      expect((await request.get(`studio/tools/${id}/`)).status()).toBe(404);
+      expect((await request.get(`knowledge/studio/tools/${id}/`)).status()).toBe(404);
   });
 
   test("FR-019-08 · the block titles follow the language and the order is the same in Spanish", async ({
     page,
   }) => {
-    await open(page, "studio/tools/warp/?lang=es");
+    await open(page, "knowledge/studio/tools/warp/?lang=es");
     const titles = await page.locator("section[data-block] h2").allTextContents();
     expect(titles).toHaveLength(8);
     expect(titles).not.toEqual(BLOCKS.map(([, t]) => t));
@@ -126,7 +126,7 @@ test.describe("other ids are not found (FR-019-20)", () => {
       page.on("request", (r) => {
         if (!r.isNavigationRequest()) urls.push(r.url());
       });
-      const path = `studio/tools/${id}/`;
+      const path = `knowledge/studio/tools/${id}/`;
       const res = await page.goto(path);
       expect(res?.status()).toBe(404);
       await open(page, path);
@@ -145,7 +145,7 @@ test.describe("other ids are not found (FR-019-20)", () => {
     request,
   }) => {
     for (const id of ["no-such-tool", "Warp", "warp/extra", "warp.html"]) {
-      const res = await request.get(`studio/tools/${id}/`);
+      const res = await request.get(`knowledge/studio/tools/${id}/`);
       expect(res.status(), id).toBe(404);
     }
   });

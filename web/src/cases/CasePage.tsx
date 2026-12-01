@@ -39,7 +39,7 @@ if (typeof window !== "undefined") {
   if (named && Object.hasOwn(TAB_CHUNKS, named)) void TAB_CHUNKS[named as keyof typeof TAB_CHUNKS]();
 }
 
-export const CASE_TAB_IDS = ["scene", "simulate", "replay", "charts", "context"] as const;
+export const CASE_TAB_IDS = ["charts", "simulate", "replay", "context"] as const;
 
 function Workbench({ caseId, entry }: { caseId: CaseId; entry: CaseEntry }) {
   const { t, i18n } = useTranslation("cases");
@@ -78,6 +78,14 @@ function Workbench({ caseId, entry }: { caseId: CaseId; entry: CaseEntry }) {
         entry={entry}
         artefacts={manifest.artefacts}
         ready={manifest.status === "ready"}
+        lead={<Stage caseId={caseId} entry={entry} />}
+        footer={
+          hydrated ? (
+            <Suspense fallback={null}>
+              <ReproduceWithRuns caseId={caseId} runId={latestRunId(own)} />
+            </Suspense>
+          ) : null
+        }
       >
         {/* the clock is shown once the manifest is known: its duration is the longest replay video */}
         {manifest.status === "ready" && !transportInReplay && <ClockControls clock={clock} />}
@@ -88,7 +96,6 @@ function Workbench({ caseId, entry }: { caseId: CaseId; entry: CaseEntry }) {
           selected={selected}
           onSelect={select}
         >
-          {selected === "scene" && <Stage caseId={caseId} entry={entry} />}
           <Suspense fallback={<p>{t("case.tabLoading")}</p>}>
             {selected === "simulate" && <SimulateTab caseId={caseId} registry={caseRegistry} />}
             {selected === "replay" && (
@@ -104,11 +111,6 @@ function Workbench({ caseId, entry }: { caseId: CaseId; entry: CaseEntry }) {
             {selected === "context" && <ContextTab caseId={caseId} registry={caseRegistry} sources={[]} />}
           </Suspense>
         </Tabs>
-        {hydrated && (
-          <Suspense fallback={null}>
-            <ReproduceWithRuns caseId={caseId} runId={latestRunId(own)} />
-          </Suspense>
-        )}
       </CaseStory>
     </article>
   );

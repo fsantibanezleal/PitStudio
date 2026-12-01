@@ -1,6 +1,6 @@
 // T-010-034 [red] · FR-010-32, NFR-010-03, NFR-010-05: the C1 cut-off slider and the forecaster lanes.
 //
-// What the green commit must deliver (route `cases/C1/?tab=charts&tier=t2`, engines `geotech` and `forecasters` of spec 018). UI contract:
+// What the green commit must deliver (route `app/C1/?tab=charts&tier=t2`, engines `geotech` and `forecasters` of spec 018). UI contract:
 //   - `role="slider"` named "Forecast cut-off" with min 0.30, max 0.95, step 0.01 (attributes `aria-valuemin`, `aria-valuemax`, and the
 //     step 0.01 of the keyboard: ArrowRight adds 0.01); its value is shown as `data-testid="c1-cutoff-value"` with two decimals.
 //   - one row per method with `data-testid="c1-forecast-<method>"` for inverse_velocity, bayesian_ttf, tcn, patchtst, chronos_bolt_zero_shot,
@@ -16,7 +16,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { open } from "./helpers";
 
-const CHARTS = "cases/C1/?tab=charts&tier=t2";
+const CHARTS = "app/C1/?tab=charts&tier=t2";
 const METHODS = [
   "inverse_velocity",
   "bayesian_ttf",

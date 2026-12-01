@@ -14,7 +14,7 @@ import { gzipSync } from "node:zlib";
 import { expect, test } from "@playwright/test";
 import { open } from "./helpers";
 
-const PAGE = "cases/B1/?tab=simulate";
+const PAGE = "app/B1/?tab=simulate";
 const LIMIT_BYTES = 10_000_000;
 const WORKER_GZIP_BYTES = 50 * 1024;
 

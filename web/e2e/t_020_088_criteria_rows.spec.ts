@@ -37,14 +37,14 @@ test.describe("13 of 13 model rows (SC-020-02)", () => {
   test("SC-020-02 · /knowledge/results/ lists the 13 model rows in the order of plan section 7", async ({
     page,
   }) => {
-    await open(page, "results/");
+    await open(page, "knowledge/results/");
     const rows = page.locator('[data-testid="criteria"] [data-model-row]');
     expect(await rows.evaluateAll((els) => els.map((e) => e.getAttribute("data-model-row")))).toEqual(ROWS);
   });
 
   for (const id of ROWS) {
     test(`SC-020-02 · ${id}: a criterion text and a status (pass, fail or Not yet run)`, async ({ page }) => {
-      await open(page, "results/");
+      await open(page, "knowledge/results/");
       const row = page.locator(`[data-testid="criteria"] [data-model-row="${id}"]`);
       await expect(row).toBeVisible();
       expect(((await row.getByTestId("criterion").textContent()) ?? "").trim().length).toBeGreaterThan(15);
@@ -56,7 +56,7 @@ test.describe("13 of 13 model rows (SC-020-02)", () => {
 
   test("SC-020-02 · the criteria are on every tab of /results, not only the first", async ({ page }) => {
     for (const tab of TABS) {
-      await open(page, `results/?tab=${tab}`);
+      await open(page, `knowledge/results/?tab=${tab}`);
       await expect(page.locator('[data-testid="criteria"] [data-model-row]'), tab).toHaveCount(13);
     }
   });
@@ -66,7 +66,7 @@ test.describe("computed statuses (FR-020-24)", () => {
   test("FR-020-24 · the Cosmos row is 'fail' because SC-015-03 is recorded as fail in the published bundle", async ({
     page,
   }) => {
-    await open(page, "results/");
+    await open(page, "knowledge/results/");
     const status = page.locator('[data-model-row="cosmos"] [data-testid="status"]');
     await expect(status).toHaveAttribute("data-status", "fail");
     await expect(status).toHaveText("fail");
@@ -75,7 +75,7 @@ test.describe("computed statuses (FR-020-24)", () => {
   test("FR-020-24 · a model with no published result reads 'Not yet run', never pass: the detector rows have no bundle", async ({
     page,
   }) => {
-    await open(page, "results/");
+    await open(page, "knowledge/results/");
     for (const id of ["dfine", "rfdetr-seg", "fno", "il2"])
       await expect(page.locator(`[data-model-row="${id}"] [data-testid="status"]`), id).toHaveAttribute(
         "data-status",
@@ -86,7 +86,7 @@ test.describe("computed statuses (FR-020-24)", () => {
   test("FR-020-24 · a row that has only some of its criteria recorded is not a pass: the dispatch row (SC-007-01 recorded as pass, SC-007-02 not) reads 'Not yet run'", async ({
     page,
   }) => {
-    await open(page, "results/");
+    await open(page, "knowledge/results/");
     await expect(page.locator('[data-model-row="dispatch"] [data-testid="status"]')).toHaveAttribute(
       "data-status",
       "not-yet-run",
@@ -96,9 +96,9 @@ test.describe("computed statuses (FR-020-24)", () => {
   test("FR-020-24 · the criterion text follows the language: Spanish differs from English for the dispatch row", async ({
     page,
   }) => {
-    await open(page, "results/?lang=en");
+    await open(page, "knowledge/results/?lang=en");
     const en = await page.locator('[data-model-row="dispatch"] [data-testid="criterion"]').innerText();
-    await open(page, "results/?lang=es");
+    await open(page, "knowledge/results/?lang=es");
     // the Spanish resources arrive as a chunk after hydration: wait for the text to change, then read it
     await expect(page.locator('[data-model-row="dispatch"] [data-testid="criterion"]')).not.toHaveText(en);
     const es = await page.locator('[data-model-row="dispatch"] [data-testid="criterion"]').innerText();

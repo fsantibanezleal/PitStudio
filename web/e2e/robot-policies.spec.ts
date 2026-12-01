@@ -29,7 +29,7 @@ const SENTENCE =
 const CLAMPED = "clamped to the training range";
 
 async function openLive(page: import("@playwright/test").Page, id: "A2" | "A3") {
-  await open(page, `cases/${id}/?tab=simulate`);
+  await open(page, `app/${id}/?tab=simulate`);
   return page.getByTestId(id === "A2" ? "policy-panel-il1" : "policy-panel-il2");
 }
 
@@ -147,25 +147,25 @@ test.describe("honesty statements (FR-014-45)", () => {
     test(`FR-014-45 · the ${id} panel states that it is simulation only, compared on the same simulator, no field claim`, async ({
       page,
     }) => {
-      await open(page, `cases/${id}/?tab=simulate`);
+      await open(page, `app/${id}/?tab=simulate`);
       await expect(page.getByTestId(testId)).toContainText(SENTENCE);
     });
   }
 
   test("FR-014-45 · every IL result card on the replay tab states it too", async ({ page }) => {
-    await open(page, "cases/A2/?tab=replay");
+    await open(page, "app/A2/?tab=replay");
     const cards = page.getByTestId("il-result-card");
     expect(await cards.count()).toBeGreaterThan(0);
     for (const card of await cards.all()) await expect(card).toContainText(SENTENCE);
   });
 
   test("FR-014-45 · field results appear only as context, never as comparison targets", async ({ page }) => {
-    await open(page, "cases/A2/?tab=context");
+    await open(page, "app/A2/?tab=context");
     const field = page.getByTestId("il-field-context");
     await expect(field).toBeVisible();
     await expect(field).toContainText(/context/i);
     await expect(page.getByTestId("policy-panel-il1")).toHaveCount(0); // the context tab holds no comparison panel
-    await open(page, "cases/A2/?tab=simulate");
+    await open(page, "app/A2/?tab=simulate");
     await expect(
       page
         .getByTestId("policy-panel-il1")
@@ -219,7 +219,7 @@ test.describe("lane gating states (FR-014-03, FR-014-24)", () => {
         body: JSON.stringify({ adopted: true, il3: { status: "not run" } }),
       }),
     );
-    await open(page, "cases/A3/?tab=simulate");
+    await open(page, "app/A3/?tab=simulate");
     const il3 = page.getByTestId("policy-panel-il3");
     await expect(il3).toContainText("not run");
     await expect(il3.getByTestId("mode-badge")).toHaveCount(0);
@@ -233,7 +233,7 @@ test.describe("lane gating states (FR-014-03, FR-014-24)", () => {
         body: JSON.stringify({ adopted: true, il3: { status: "complete" } }),
       }),
     );
-    await open(page, "cases/A3/?tab=simulate");
+    await open(page, "app/A3/?tab=simulate");
     const il3 = page.getByTestId("policy-panel-il3");
     await expect(il3).not.toContainText("not run");
     for (const name of ["fill factor", "cycle time", "productivity", "stall"])

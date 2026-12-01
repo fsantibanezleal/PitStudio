@@ -9,17 +9,24 @@ import { expect, type Page, test } from "@playwright/test";
 import { open } from "./helpers";
 import { RUN_A } from "./support/studio-runs";
 
-const TOP = ["cases/", "studio/", "theory/", "methods/", "results/", "knowledge/"];
+const TOP = [
+  "app/",
+  "knowledge/studio/",
+  "knowledge/theory/",
+  "knowledge/methods/",
+  "knowledge/results/",
+  "knowledge/",
+];
 const TEMPLATES = [
-  "cases/A1/",
-  "cases/C2/?tab=simulate",
-  "studio/tools/warp/",
-  `studio/runs/${RUN_A}/`,
-  "studio/gpu/",
-  "theory/haulage/",
-  "theory/tailings/",
-  "methods/m04/",
-  "results/?tab=acceleration",
+  "app/A1/",
+  "app/C2/?tab=simulate",
+  "knowledge/studio/tools/warp/",
+  `knowledge/studio/runs/${RUN_A}/`,
+  "knowledge/studio/gpu/",
+  "knowledge/theory/haulage/",
+  "knowledge/theory/tailings/",
+  "knowledge/methods/m04/",
+  "knowledge/results/?tab=acceleration",
   "knowledge/?section=parameters",
 ];
 
@@ -69,7 +76,7 @@ test.describe("figures render fast (NFR-020-07)", () => {
     ["dust", "plume-ground-field"],
   ] as Array<[string, string]>) {
     test(`NFR-020-07 · ${id} is interactive within 1 s of entering the viewport`, async ({ page }) => {
-      await open(page, `theory/${topic}/`);
+      await open(page, `knowledge/theory/${topic}/`);
       const fig = page.locator(`[data-testid="figure"][data-figure="${id}"]`);
       await fig.scrollIntoViewIfNeeded();
       await expect(fig).toHaveAttribute("data-first-render-ms", /^\d+(\.\d+)?$/, { timeout: 5000 });

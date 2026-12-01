@@ -21,7 +21,7 @@ test.describe("the index (FR-020-17)", () => {
   test("FR-020-17 · /knowledge/methods/ lists M1 to M23, each with tier, implementation, SPDX licence, lane, cases, learned flag and status", async ({
     page,
   }) => {
-    await open(page, "methods/");
+    await open(page, "knowledge/methods/");
     const rows = page.locator('[data-testid="methods-table"] tr[data-method]');
     expect(await rows.evaluateAll((els) => els.map((e) => e.getAttribute("data-method")))).toEqual(
       IDS.map((id) => `M${Number(id.slice(1))}`),
@@ -34,7 +34,7 @@ test.describe("the index (FR-020-17)", () => {
   });
 
   test("FR-020-17 · every row links to its page, which opens", async ({ page }) => {
-    await open(page, "methods/");
+    await open(page, "knowledge/methods/");
     await page.locator('tr[data-method="M2"] a').first().click();
     await expect(page).toHaveURL(/\/methods\/m02\/?$/);
     await expect(page.locator("main h1")).toBeVisible();
@@ -44,7 +44,7 @@ test.describe("the index (FR-020-17)", () => {
 test.describe("the 23 pages (FR-020-17)", () => {
   for (const id of IDS) {
     test(`FR-020-17 · /knowledge/methods/${id}/ is a prerendered page answering 200`, async ({ request }) => {
-      const res = await request.get(`methods/${id}/`);
+      const res = await request.get(`knowledge/methods/${id}/`);
       expect(res.status()).toBe(200);
       expect(await res.text()).toContain("<title>");
     });
@@ -62,9 +62,9 @@ test.describe("the 23 pages (FR-020-17)", () => {
     ["markup", "%3Cscript%3E"],
   ] as Array<[string, string]>) {
     test(`FR-020-17 · ${what}: HTTP 404 and the not-found page`, async ({ page }) => {
-      const res = await page.goto(`methods/${id}/`);
+      const res = await page.goto(`knowledge/methods/${id}/`);
       expect(res?.status()).toBe(404);
-      await open(page, `methods/${id}/`);
+      await open(page, `knowledge/methods/${id}/`);
       await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
     });
   }
@@ -74,7 +74,7 @@ test.describe("a method page (FR-020-18)", () => {
   test("FR-020-18 · /knowledge/methods/m02/ shows what it computes, its lanes, its docs page and links to the Simulate tab of A1", async ({
     page,
   }) => {
-    await open(page, "methods/m02/");
+    await open(page, "knowledge/methods/m02/");
     await expect(page.locator("main h1")).toContainText("Haulage DES");
     await expect(page.getByTestId("computes")).toContainText("minehaulsim");
     await expect(page.getByTestId("lane")).toContainText(/live/);
@@ -89,7 +89,7 @@ test.describe("a method page (FR-020-18)", () => {
   test("FR-020-18 · /knowledge/methods/m04/ shows the comparison design and the recorded criterion of the PPO method", async ({
     page,
   }) => {
-    await open(page, "methods/m04/");
+    await open(page, "knowledge/methods/m04/");
     await expect(page.getByTestId("design")).toContainText("SPTF and two-stage LP");
     await expect(page.getByTestId("design")).toContainText("t/h");
     await expect(page.getByTestId("criterion")).toContainText("SC-007-01");
@@ -97,14 +97,14 @@ test.describe("a method page (FR-020-18)", () => {
   });
 
   test("FR-020-18 · following the Simulate link opens the live tab of the case", async ({ page }) => {
-    await open(page, "methods/m02/");
+    await open(page, "knowledge/methods/m02/");
     await page.locator('[data-testid="simulate-links"] a').first().click();
     await expect(page).toHaveURL(/\/cases\/A1\/\?tab=simulate$/);
     await expect(page.getByRole("tab", { selected: true })).toContainText(/Simulate/);
   });
 
   test("FR-020-18 · the page is available in Spanish with the same blocks", async ({ page }) => {
-    await open(page, "methods/m04/?lang=es");
+    await open(page, "knowledge/methods/m04/?lang=es");
     await expect(page.getByTestId("criterion")).toContainText("supera a SPTF o LP");
     await expect(page.getByTestId("design")).toContainText("semilla");
   });

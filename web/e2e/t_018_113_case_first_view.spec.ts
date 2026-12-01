@@ -51,7 +51,7 @@ test.describe("NFR-018-01 · the first view of a case page", () => {
     test(`NFR-018-01 · /app/${id}/ transfers at most 2,000,000 encoded bytes until 2 s of network idle`, async ({
       page,
     }) => {
-      const { total } = await firstView(page, `cases/${id}/`);
+      const { total } = await firstView(page, `app/${id}/`);
       expect(total).toBeGreaterThan(100_000);
       expect(total).toBeLessThanOrEqual(2_000_000);
     });
@@ -60,7 +60,7 @@ test.describe("NFR-018-01 · the first view of a case page", () => {
   test("NFR-018-01 · the manifest is requested once and no chart file or still before they are wanted (C1)", async ({
     page,
   }) => {
-    const { urls } = await firstView(page, "cases/C1/");
+    const { urls } = await firstView(page, "app/C1/");
     expect(urls.filter((u) => /assets\/manifest\.json/.test(u))).toHaveLength(1);
     expect(urls.filter((u) => /\/charts\/[^/]+\.json/.test(u))).toEqual([]);
     expect(urls.filter((u) => /flyover-\d+s\.webp/.test(u))).toEqual([]);
@@ -71,7 +71,7 @@ test.describe("NFR-018-01 · the first view of a case page", () => {
   }) => {
     const urls: string[] = [];
     page.on("request", (r) => urls.push(r.url()));
-    await open(page, "cases/C1/?tab=charts");
+    await open(page, "app/C1/?tab=charts");
     await expect
       .poll(() => urls.filter((u) => /\/charts\/[^/]+\.json/.test(u)).length, { timeout: 30_000 })
       .toBeGreaterThan(0);
@@ -79,7 +79,7 @@ test.describe("NFR-018-01 · the first view of a case page", () => {
   });
 
   test("NFR-018-01 · scrolling the rendered scene into view requests its three stills", async ({ page }) => {
-    await open(page, "cases/D2/");
+    await open(page, "app/D2/");
     const stills = page.locator("figure[data-still] img");
     await expect(stills).toHaveCount(3);
     await stills.first().scrollIntoViewIfNeeded();

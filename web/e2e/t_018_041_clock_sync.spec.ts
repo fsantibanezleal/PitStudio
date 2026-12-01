@@ -21,7 +21,7 @@ const SUPPORTED = { supported: true, smooth: true, powerEfficient: true };
 async function openReplay(page: Page, extra = ""): Promise<void> {
   await stubCapabilities(page, { av1: SUPPORTED, h264: SUPPORTED });
   await routeVideo(page, video);
-  await open(page, `cases/C2/?tab=replay${extra}`);
+  await open(page, `app/C2/?tab=replay${extra}`);
   await expect(page.getByTestId("sim-clock")).toBeVisible();
 }
 

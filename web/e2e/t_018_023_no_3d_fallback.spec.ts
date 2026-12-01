@@ -65,7 +65,7 @@ test.describe("no WebGL 2 and no WebGPU (FR-018-08)", () => {
       page,
     }) => {
       const errors = await noThreeD(page);
-      await open(page, `cases/${id}/?tab=scene`);
+      await open(page, `app/${id}/?tab=scene`);
       await expect(page.getByTestId("scene-poster")).toHaveAttribute("src", /\.webp(\?|$)/);
       await expect(page.getByText(NOTICE)).toBeVisible();
       await expect(page.getByTestId("kpi-panel")).toBeVisible();
@@ -77,7 +77,7 @@ test.describe("no WebGL 2 and no WebGPU (FR-018-08)", () => {
     page,
   }) => {
     await noThreeD(page);
-    await open(page, "cases/A1/?tab=scene");
+    await open(page, "app/A1/?tab=scene");
     await expect(page.getByText(NOTICE)).toBeVisible();
     const tabs = page.getByRole("tab");
     await tabs.first().focus();

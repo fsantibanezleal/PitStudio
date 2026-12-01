@@ -17,7 +17,7 @@ test.describe("the ledger (FR-019-21)", () => {
   test("FR-019-21 · lists exactly the three published runs, newest first, each linked to its page", async ({
     page,
   }) => {
-    await open(page, "studio/runs/");
+    await open(page, "knowledge/studio/runs/");
     expect(await runIds(page)).toEqual(LEDGER_ORDER);
     for (const id of LEDGER_ORDER) {
       await expect(page.locator(`tr[data-run="${id}"] a`).first()).toHaveAttribute(
@@ -31,7 +31,7 @@ test.describe("the ledger (FR-019-21)", () => {
   test("FR-019-21 · each row shows its cases, producer tools, UTC date, determinism class and artefact count", async ({
     page,
   }) => {
-    await open(page, "studio/runs/");
+    await open(page, "knowledge/studio/runs/");
     for (const id of LEDGER_ORDER) {
       const fact = RUNS[id];
       const row = page.locator(`tr[data-run="${id}"]`);
@@ -58,14 +58,14 @@ test.describe("the ledger (FR-019-21)", () => {
       ["?tool=pytorch", [RUN_BIG]],
       ["?case=B1", []],
     ] as Array<[string, string[]]>) {
-      await open(page, `studio/runs/${query}`);
+      await open(page, `knowledge/studio/runs/${query}`);
       expect(await runIds(page), query).toEqual(expected);
       await expect(page.getByTestId("filter-note"), query).toHaveCount(0);
     }
   });
 
   test("FR-019-21 · no run card of an unpublished run is listed", async ({ page }) => {
-    await open(page, "studio/runs/");
+    await open(page, "knowledge/studio/runs/");
     await expect(page.locator(`tr[data-run="${UNPUBLISHED_RUN}"]`)).toHaveCount(0);
   });
 });
@@ -90,7 +90,7 @@ test.describe("hostile filters (FR-019-41)", () => {
         if (!r.isNavigationRequest())
           urls.push(decodeURIComponent(r.url().replace(/%(?![0-9a-f]{2})/gi, "%25")));
       });
-      await open(page, `studio/runs/${query}`);
+      await open(page, `knowledge/studio/runs/${query}`);
       expect(await runIds(page)).toEqual(LEDGER_ORDER);
       await expect(page.getByTestId("filter-note")).toContainText("unknown filter ignored");
       await page.waitForLoadState("networkidle");
@@ -106,7 +106,7 @@ test.describe("run ids that are not published runs (FR-019-26)", () => {
     test(`FR-019-26 · /knowledge/studio/runs/${id}/ is a published run and answers 200`, async ({
       request,
     }) => {
-      expect((await request.get(`studio/runs/${id}/`)).status()).toBe(200);
+      expect((await request.get(`knowledge/studio/runs/${id}/`)).status()).toBe(200);
     });
   }
 
@@ -129,9 +129,9 @@ test.describe("run ids that are not published runs (FR-019-26)", () => {
       page.on("request", (r) => {
         if (!r.isNavigationRequest()) urls.push(r.url());
       });
-      const res = await page.goto(`studio/runs/${id}/`);
+      const res = await page.goto(`knowledge/studio/runs/${id}/`);
       expect(res?.status()).toBe(404);
-      await open(page, `studio/runs/${id}/`);
+      await open(page, `knowledge/studio/runs/${id}/`);
       await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
       await page.waitForLoadState("networkidle");
       expect(urls.filter((u) => /\/assets\/runs\//.test(new URL(u).pathname))).toEqual([]);

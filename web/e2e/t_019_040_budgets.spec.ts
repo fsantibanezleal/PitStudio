@@ -38,12 +38,12 @@ const TOOLS = [
 ];
 const ROUTES = [
   "studio",
-  "studio/runs",
-  "studio/gpu",
-  `studio/runs/${RUN_A}`,
-  `studio/runs/${RUN_B}`,
-  `studio/runs/${RUN_BIG}`,
-  ...TOOLS.map((id) => `studio/tools/${id}`),
+  "knowledge/studio/runs",
+  "knowledge/studio/gpu",
+  `knowledge/studio/runs/${RUN_A}`,
+  `knowledge/studio/runs/${RUN_B}`,
+  `knowledge/studio/runs/${RUN_BIG}`,
+  ...TOOLS.map((id) => `knowledge/studio/tools/${id}`),
 ];
 
 const initialJs = (route: string): number => {
@@ -78,7 +78,7 @@ test.describe("initial JavaScript (NFR-019-01)", () => {
           u,
         ).toBe(false);
     }
-    await open(page, "studio/");
+    await open(page, "knowledge/studio/");
     await expect(page.getByTestId("tool-map")).toHaveAttribute("data-ready", "true", { timeout: 30_000 });
   });
 });
@@ -87,7 +87,7 @@ test.describe("the map is interactive soon (NFR-019-02)", () => {
   test("NFR-019-02 · the nodes are focusable and clickable within 1.5 s of navigation start on Chromium", async ({
     page,
   }) => {
-    await open(page, "studio/");
+    await open(page, "knowledge/studio/");
     await expect(page.getByTestId("tool-map")).toHaveAttribute("data-ready", "true", { timeout: 30_000 });
     const ms = await page.evaluate(
       () => performance.getEntriesByName("studio:map-interactive", "mark").at(-1)?.startTime ?? Number.NaN,

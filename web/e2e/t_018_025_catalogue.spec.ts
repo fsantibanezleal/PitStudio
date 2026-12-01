@@ -21,7 +21,7 @@ test.describe("/app catalogue and matrices (FR-018-09)", () => {
   test("FR-018-09 · /app shows the catalogue of 12 cases with id, title, category, KPIs, real and synthetic data", async ({
     page,
   }) => {
-    await open(page, "cases/");
+    await open(page, "app/");
     const table = page.locator('table[data-table="catalogue"]');
     await expect(table).toBeVisible();
     const rows = table.locator("tbody tr[data-case-id]");
@@ -46,7 +46,7 @@ test.describe("/app catalogue and matrices (FR-018-09)", () => {
   test("FR-018-09 · the coverage matrix is 23 methods x 12 cases with 34 marks as in docs/cases/coverage-matrix.md", async ({
     page,
   }) => {
-    await open(page, "cases/");
+    await open(page, "app/");
     const table = page.locator('table[data-table="coverage"]');
     const rows = table.locator("tbody tr[data-method]");
     await expect(rows).toHaveCount(23);
@@ -66,7 +66,7 @@ test.describe("/app catalogue and matrices (FR-018-09)", () => {
   test("FR-018-09 · the tool matrix is 17 studio tools x 12 cases with the marks of docs/cases/tool-matrix.md", async ({
     page,
   }) => {
-    await open(page, "cases/");
+    await open(page, "app/");
     const table = page.locator('table[data-table="tools"]');
     const rows = table.locator("tbody tr[data-tool]");
     await expect(rows).toHaveCount(17);
@@ -91,7 +91,7 @@ test.describe("/app catalogue and matrices (FR-018-09)", () => {
   });
 
   test("FR-018-09 · every table header cell carries a scope", async ({ page }) => {
-    await open(page, "cases/");
+    await open(page, "app/");
     for (const name of ["catalogue", "coverage", "tools"]) {
       const headers = page.locator(`table[data-table="${name}"] th`);
       const count = await headers.count();
@@ -103,7 +103,7 @@ test.describe("/app catalogue and matrices (FR-018-09)", () => {
   });
 
   test("FR-018-09 · the catalogue follows the active language", async ({ page }) => {
-    await open(page, "cases/?lang=es");
+    await open(page, "app/?lang=es");
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
     const rows = page.locator('table[data-table="catalogue"] tbody tr[data-case-id]');
     await expect(rows).toHaveCount(12);

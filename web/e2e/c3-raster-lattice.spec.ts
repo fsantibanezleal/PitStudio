@@ -8,7 +8,7 @@ import { open } from "./helpers";
 test("FR-020-56 · the C3 plume raster has no blended cell edges: at most nx colour runs per row, all plot pixels opaque, units on the axes and the colour scale", async ({
   page,
 }) => {
-  await open(page, "cases/C3/?tab=charts&lang=en");
+  await open(page, "app/C3/?tab=charts&lang=en");
   const raster = page.locator('[data-testid="series-raster"]').first();
   await expect(raster).toBeVisible({ timeout: 30_000 });
   const canvas = raster.locator("canvas");

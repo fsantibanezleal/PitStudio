@@ -10,7 +10,7 @@
 // frame times, GPU names or throughput of the Kit lane, and must not request files whose name contains "kit-perf" or
 // "kit_performance").
 //
-// What the green commit must deliver (route `cases/E1/?tab=replay&fixture=<name>`):
+// What the green commit must deliver (route `app/E1/?tab=replay&fixture=<name>`):
 //   - with `composer-captures`: `data-testid="e1-composer-captures"` holding one `<img data-testid="e1-capture">` per pushback
 //     (three), each with a non-empty alt "Pushback <n> review capture" and a natural width above 0, and a caption naming the
 //     pushback; no `e1-composer-not-run`;
@@ -30,7 +30,7 @@ function kitPerfRequests(page: Page): string[] {
 }
 
 async function openFixture(page: Page, name: string): Promise<void> {
-  await open(page, `cases/E1/?tab=replay&fixture=${name}`);
+  await open(page, `app/E1/?tab=replay&fixture=${name}`);
   await expect(page.locator("main h1")).toContainText("E1");
 }
 

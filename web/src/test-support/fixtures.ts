@@ -25,10 +25,9 @@ export const GROUPS: ReadonlyArray<readonly [letter: string, ids: readonly CaseI
 
 /** Display tab names of the case page (FR-018-11), in order, with the `tab=` query values of FR-018-12. */
 export const CASE_TABS: ReadonlyArray<readonly [label: string, param: string]> = [
-  ["Scene", "scene"],
+  ["Charts", "charts"],
   ["Simulate (live)", "simulate"],
   ["Studio replay", "replay"],
-  ["Charts", "charts"],
   ["Context", "context"],
 ];
 

@@ -14,7 +14,7 @@
 // (spec section 7 monotonicity, hand-checked on the Bond formula 10 W_i (1/sqrt(P80) - 1/sqrt(F80))); the training box of
 // section 7 (burden 3 to 6 m); the label texts above, with the em dash written as the escape --.
 //
-// What the green commit must deliver (route `cases/D2/?tab=simulate`, see web/src/cases/d2/):
+// What the green commit must deliver (route `app/D2/?tab=simulate`, see web/src/cases/d2/):
 //   - number inputs `data-testid="d2-input-<name>"` for the 15 inputs of section 7 (names as DC-017-01, e.g.
 //     `d2-input-burden_m`, `d2-input-target_p80_um`, `d2-input-mill_power_kw`, `d2-input-efficiency`);
 //   - `data-testid="d2-chain-answer"` and `data-testid="d2-meta-answer"`, each containing three `data-testid`
@@ -35,7 +35,7 @@ const EXTRAPOLATION = `extrapolation ${EM_DASH} outside the training box`;
 const OUTPUTS = ["kwh_per_t", "t_per_h", "cost_per_t"] as const;
 
 async function openSimulate(page: Page): Promise<void> {
-  await open(page, "cases/D2/?tab=simulate");
+  await open(page, "app/D2/?tab=simulate");
   await expect(page.getByTestId("d2-chain-answer")).toBeVisible();
 }
 

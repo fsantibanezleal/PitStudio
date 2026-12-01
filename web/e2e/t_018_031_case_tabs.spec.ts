@@ -124,7 +124,7 @@ test.describe("Studio replay tab (FR-018-15)", () => {
     page,
   }) => {
     await serve(page);
-    await open(page, "cases/C2/?tab=replay");
+    await open(page, "app/C2/?tab=replay");
     const ids = page.locator("article[data-artefact]");
     await expect(ids).toHaveCount(3);
     const shown = await ids.evaluateAll((els) => els.map((e) => e.getAttribute("data-artefact")).sort());
@@ -137,7 +137,7 @@ test.describe("Studio replay tab (FR-018-15)", () => {
     page,
   }) => {
     await serve(page);
-    await open(page, "cases/D2/?tab=replay");
+    await open(page, "app/D2/?tab=replay");
     await expect(page.getByRole("tabpanel")).toContainText("Not yet run");
     await expect(page.locator("article[data-artefact]")).toHaveCount(0);
   });
@@ -146,7 +146,7 @@ test.describe("Studio replay tab (FR-018-15)", () => {
     page,
   }) => {
     for (const id of CASE_IDS) {
-      await open(page, `cases/${id}/?tab=replay`);
+      await open(page, `app/${id}/?tab=replay`);
       await expect(page.getByRole("tabpanel")).toContainText("Not yet run");
       await expect(page.locator("article[data-artefact]")).toHaveCount(0);
     }

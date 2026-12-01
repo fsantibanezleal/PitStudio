@@ -38,7 +38,7 @@ async function readTruth(request: APIRequestContext): Promise<Record<string, Run
 }
 
 async function render(page: Page, id: string, tab: string, lang: string): Promise<void> {
-  await open(page, `cases/${id}/?tab=${tab}&lang=${lang}`);
+  await open(page, `app/${id}/?tab=${tab}&lang=${lang}`);
   await expect(page.getByTestId("case-question")).toBeVisible();
   await expect(page.getByTestId("scene-render")).toHaveCount(1);
   await expect(page.getByRole("tabpanel")).toBeVisible();

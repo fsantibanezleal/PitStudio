@@ -1,6 +1,6 @@
 // T-010-043 [red] · FR-010-27, SC-010-03: the C1 Charts real-event panel in EN and ES, fixed order, no highlight.
 //
-// What the green commit must deliver (route `cases/C1/?tab=charts`, panel from the baked `real_event` block of the TTF results):
+// What the green commit must deliver (route `app/C1/?tab=charts`, panel from the baked `real_event` block of the TTF results):
 //   - a region `role="region"` named "Real event" (ES: "Evento real") containing the label with the exact text
 //       EN "single real event — no significance test"   ES "evento real único — sin prueba de significancia"
 //     and a table `role="table"` with 12 body rows (2 cut-offs x 6 methods) in the fixed order inverse velocity, Bayesian TTF, TCN, PatchTST,
@@ -35,7 +35,7 @@ for (const [lang, label, regionName] of [
 ] as const) {
   test.describe(`real-event panel (${lang})`, () => {
     test(`FR-010-27 · the ${lang} label, 12 rows in the fixed order, SNR_obs shown`, async ({ page }) => {
-      await open(page, `cases/C1/?tab=charts&lang=${lang}`);
+      await open(page, `app/C1/?tab=charts&lang=${lang}`);
       const panel = page.getByRole("region", { name: regionName });
       await expect(panel).toBeVisible();
       await expect(panel.getByText(label, { exact: true })).toBeVisible();
@@ -51,7 +51,7 @@ for (const [lang, label, regionName] of [
     test(`FR-010-27 · ${lang}: no method is highlighted and no interval, rank or verdict is shown for the real event`, async ({
       page,
     }) => {
-      await open(page, `cases/C1/?tab=charts&lang=${lang}`);
+      await open(page, `app/C1/?tab=charts&lang=${lang}`);
       const panel = page.getByRole("region", { name: regionName });
       await expect(panel).toBeVisible();
       const marked = await panel.evaluate((root) => {
@@ -75,7 +75,7 @@ for (const [lang, label, regionName] of [
 }
 
 test("FR-010-27 · the English column headers of the real-event table", async ({ page }) => {
-  await open(page, "cases/C1/?tab=charts&lang=en");
+  await open(page, "app/C1/?tab=charts&lang=en");
   const headers = page.getByRole("region", { name: "Real event" }).getByRole("columnheader");
   await expect(headers).toHaveText([
     "Cut-off",
@@ -87,7 +87,7 @@ test("FR-010-27 · the English column headers of the real-event table", async ({
 });
 
 test("FR-010-27 · the synthetic results sit next to it with intervals and verdicts", async ({ page }) => {
-  await open(page, "cases/C1/?tab=charts&lang=en");
+  await open(page, "app/C1/?tab=charts&lang=en");
   const synthetic = page.getByRole("table", { name: "Synthetic events" });
   await expect(synthetic).toBeVisible();
   await expect(synthetic.getByRole("columnheader", { name: "Interval" })).toBeVisible();
@@ -101,11 +101,11 @@ test("FR-010-27 · the synthetic results sit next to it with intervals and verdi
 test("SC-010-03 · without the real series the panel says Not run and shows no TTF number", async ({
   page,
 }) => {
-  await open(page, "cases/C1/?tab=charts&lang=en&fixture=no-real-event");
+  await open(page, "app/C1/?tab=charts&lang=en&fixture=no-real-event");
   const panel = page.getByRole("region", { name: "Real event" });
   await expect(panel).toContainText(/Not run — .+/);
   await expect(panel.locator("tbody tr")).toHaveCount(0);
   await expect(panel.getByText(EN, { exact: true })).toBeVisible();
-  await open(page, "cases/C1/?tab=charts&lang=es&fixture=no-real-event");
+  await open(page, "app/C1/?tab=charts&lang=es&fixture=no-real-event");
   await expect(page.getByRole("region", { name: "Evento real" })).toContainText(/No ejecutado — .+/);
 });

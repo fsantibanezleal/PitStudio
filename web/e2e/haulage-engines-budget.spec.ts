@@ -8,7 +8,7 @@
 // page loads; the stopwatch of the test for the shift.
 //
 // Contract with the build and the page (spec 018 hosts the case page): (1) Vite names every chunk of `web/src/engines/<name>/` `assets/engine-<name>-<hash>.js` (names: random, des, lp, haulage,
-// routing); (2) the A1 case page `cases/a1/` offers a button named "Run shift" (accessible name) that runs the default 8 h shift in the twin and shows the result in the element with
+// routing); (2) the A1 case page `app/a1/` offers a button named "Run shift" (accessible name) that runs the default 8 h shift in the twin and shows the result in the element with
 // `data-testid="a1-kpi-tph"` (text: the t/h figure), and any element of the page carries `data-running="true"` while a run is in progress; (3) the tier is T2 (WASM) in a headless Chromium. Build first: `BASE_PATH=/PitStudio/ pnpm build`.
 
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -51,7 +51,7 @@ test("NFR-007-02 · no haulage engine is in the initial JS of the A1 page", asyn
     const u = new URL(r.url()).pathname;
     if (u.endsWith(".js")) loaded.push(u.split("/").pop() as string);
   });
-  await page.goto("cases/a1/", { waitUntil: "networkidle" });
+  await page.goto("app/a1/", { waitUntil: "networkidle" });
   expect(loaded.length).toBeGreaterThan(0);
   expect(loaded.filter((f) => ENGINE.test(f))).toEqual([]);
 });
@@ -64,7 +64,7 @@ test("NFR-007-01 · an 8 h shift in the twin takes at most one second after the 
     const u = new URL(r.url()).pathname;
     if (u.endsWith(".js")) loaded.push(u.split("/").pop() as string);
   });
-  await page.goto("cases/a1/", { waitUntil: "networkidle" });
+  await page.goto("app/a1/", { waitUntil: "networkidle" });
   const run = page.getByRole("button", { name: "Run shift" });
   const out = page.getByTestId("a1-kpi-tph");
   await run.click();

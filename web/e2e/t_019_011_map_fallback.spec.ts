@@ -14,16 +14,16 @@ const IDS = 20;
 const FLOW = "react-flow__";
 const ROUTES = [
   "",
-  "cases/",
-  "cases/A1/",
-  "cases/E2/",
-  "studio/tools/warp/",
-  "studio/tools/cuopt/",
-  "studio/runs/",
-  "studio/gpu/",
-  "theory/",
-  "methods/",
-  "results/",
+  "app/",
+  "app/A1/",
+  "app/E2/",
+  "knowledge/studio/tools/warp/",
+  "knowledge/studio/tools/cuopt/",
+  "knowledge/studio/runs/",
+  "knowledge/studio/gpu/",
+  "knowledge/theory/",
+  "knowledge/methods/",
+  "knowledge/results/",
   "knowledge/",
 ];
 
@@ -54,7 +54,7 @@ async function failFlowChunk(
 }
 
 test.describe("the React Flow chunk is lazy (FR-019-03)", () => {
-  for (const route of ["studio/", ...ROUTES]) {
+  for (const route of ["knowledge/studio/", ...ROUTES]) {
     test(`FR-019-03 · /${route}: no script of the prerendered HTML contains React Flow`, async ({
       request,
     }) => {
@@ -83,10 +83,10 @@ test.describe("the React Flow chunk is lazy (FR-019-03)", () => {
       await page.waitForLoadState("networkidle");
       expect(flowUrls, `/${route}`).toEqual([]);
     }
-    await open(page, "studio/");
+    await open(page, "knowledge/studio/");
     await expect(page.getByTestId("tool-map")).toHaveAttribute("data-ready", "true", { timeout: 30_000 });
     expect(flowUrls.length).toBeGreaterThan(0);
-    const html = await (await page.request.get("studio/")).text();
+    const html = await (await page.request.get("knowledge/studio/")).text();
     for (const u of flowUrls)
       expect(html, "the chunk is not referenced by the HTML").not.toContain(new URL(u).pathname);
   });
@@ -100,7 +100,7 @@ test.describe("the React Flow chunk is lazy (FR-019-03)", () => {
       if (body.includes(FLOW)) await new Promise((r) => setTimeout(r, 3000));
       await route.fulfill({ response: res, body });
     });
-    await open(page, "studio/");
+    await open(page, "knowledge/studio/");
     await expect(page.getByTestId("static-map")).toBeVisible();
     await expect(page.getByTestId("tool-table")).toBeVisible();
     await expect(page.getByTestId("tool-map")).toHaveAttribute("data-ready", "true", { timeout: 30_000 });
@@ -111,7 +111,7 @@ test.describe("no JavaScript (FR-019-04)", () => {
   test("FR-019-04 · the prerendered HTML of /knowledge/studio/ has the static SVG with 20 tool nodes and the table with 20 rows", async ({
     request,
   }) => {
-    const html = await (await request.get("studio/")).text();
+    const html = await (await request.get("knowledge/studio/")).text();
     expect((html.match(/data-testid="tool-node"/g) ?? []).length).toBe(IDS);
     expect((html.match(/<tr[^>]*data-tool="/g) ?? []).length).toBe(IDS);
     expect(html).toContain('data-testid="static-map"');
@@ -129,7 +129,7 @@ test.describe("no JavaScript (FR-019-04)", () => {
       baseURL: `http://localhost:${process.env.PORT ?? 4173}${BASE}`,
     });
     const page = await context.newPage();
-    await page.goto("studio/");
+    await page.goto("knowledge/studio/");
     await expect(page.getByTestId("static-map")).toBeVisible();
     await expect(page.getByTestId("tool-table")).toBeVisible();
     await expect(page.getByTestId("tool-map")).toHaveCount(0);
@@ -150,7 +150,7 @@ test.describe("chunk failure (FR-019-39)", () => {
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(e.message));
       const probe = await failFlowChunk(page, mode);
-      await open(page, "studio/");
+      await open(page, "knowledge/studio/");
       await expect(page.getByText("Interactive map unavailable")).toBeVisible({ timeout: 30_000 });
       expect(probe.hit()).toBe(true);
       await expect(page.getByTestId("static-map")).toBeVisible();

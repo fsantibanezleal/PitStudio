@@ -109,7 +109,7 @@ test.describe("offline after load (FR-018-44)", () => {
     context,
   }) => {
     const rejections = await trackRejections(page);
-    await page.goto("cases/C1/?tier=t2");
+    await page.goto("app/C1/?tier=t2");
     await expect(page.getByRole("tab", { name: /Simulate/ })).toBeVisible();
     await context.setOffline(true);
     await page.getByRole("tab", { name: /Simulate/ }).click();

@@ -19,8 +19,8 @@ test.describe("the run page (FR-019-22)", () => {
       page,
       request,
     }) => {
-      expect((await request.get(`studio/runs/${id}/`)).status()).toBe(200);
-      await open(page, `studio/runs/${id}/`);
+      expect((await request.get(`knowledge/studio/runs/${id}/`)).status()).toBe(200);
+      await open(page, `knowledge/studio/runs/${id}/`);
       await expect(page.getByTestId("manifest-tree")).toBeVisible();
       await expect(page.getByTestId("telemetry-charts")).toBeVisible();
       await expect(page.getByTestId("stage-dag")).toBeVisible();
@@ -34,7 +34,7 @@ test.describe("the run page (FR-019-22)", () => {
     test(`FR-019-22 · ${id}: the artefacts block has one card per artefact of the run card`, async ({
       page,
     }) => {
-      await open(page, `studio/runs/${id}/`);
+      await open(page, `knowledge/studio/runs/${id}/`);
       const facts = RUNS[id];
       await expect(page.getByTestId("run-artefacts").locator("article[data-artefact]")).toHaveCount(
         facts?.artefacts.length ?? -1,
@@ -49,12 +49,12 @@ test.describe("the run page (FR-019-22)", () => {
   test("FR-019-22 · telemetry charts exist for the public stages with published telemetry and for no local-only stage", async ({
     page,
   }) => {
-    await open(page, `studio/runs/${RUN_A}/`);
+    await open(page, `knowledge/studio/runs/${RUN_A}/`);
     const charts = page.getByTestId("telemetry-charts");
     await expect(charts.locator('[data-testid="chart"][data-stage="st56_encode"]')).not.toHaveCount(0);
     await expect(charts.locator('[data-stage="st53_sensors"]')).toHaveCount(0);
     await expect(charts.locator('[data-stage="st45b_kit_validate"]')).toHaveCount(0);
-    await open(page, `studio/runs/${RUN_B}/`);
+    await open(page, `knowledge/studio/runs/${RUN_B}/`);
     await expect(
       page.getByTestId("telemetry-charts").locator('[data-testid="chart"][data-stage="st50_physics"]'),
     ).not.toHaveCount(0);
@@ -64,7 +64,7 @@ test.describe("the run page (FR-019-22)", () => {
   test("FR-019-22 · the stage DAG names every stage of the run card, with its cache result as text", async ({
     page,
   }) => {
-    await open(page, `studio/runs/${RUN_B}/`);
+    await open(page, `knowledge/studio/runs/${RUN_B}/`);
     const dag = page.getByTestId("stage-dag");
     for (const s of RUNS[RUN_B]?.stages ?? []) {
       const node = dag.locator(`[data-stage="${s.id}"]${s.variant ? `[data-variant="${s.variant}"]` : ""}`);
@@ -74,7 +74,7 @@ test.describe("the run page (FR-019-22)", () => {
   });
 
   test("FR-019-22 · the determinism block names the class of the run's stages", async ({ page }) => {
-    await open(page, `studio/runs/${RUN_A}/`);
+    await open(page, `knowledge/studio/runs/${RUN_A}/`);
     await expect(page.getByTestId("determinism")).toContainText(/statistical/);
   });
 });
@@ -83,7 +83,7 @@ test.describe("the manifest viewer (FR-019-23)", () => {
   test("FR-019-23 · is a tree: Tab enters it, the arrow keys open and move, and a digest is shown in full", async ({
     page,
   }) => {
-    await open(page, `studio/runs/${RUN_A}/`);
+    await open(page, `knowledge/studio/runs/${RUN_A}/`);
     const tree = page.getByTestId("manifest-tree");
     await expect(tree).toHaveAttribute("role", "tree");
     await tree.locator('[role="treeitem"][data-path="/artefacts"]').focus();
@@ -99,7 +99,7 @@ test.describe("the manifest viewer (FR-019-23)", () => {
 
   test("FR-019-23 · the copy control puts the whole digest on the clipboard", async ({ page, context }) => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-    await open(page, `studio/runs/${RUN_A}/`);
+    await open(page, `knowledge/studio/runs/${RUN_A}/`);
     const tree = page.getByTestId("manifest-tree");
     await tree.locator('[data-path="/recipe"]').focus();
     await page.keyboard.press("ArrowRight");
@@ -110,7 +110,7 @@ test.describe("the manifest viewer (FR-019-23)", () => {
   test("FR-019-23 · every string of the card is text: nothing in the viewer is parsed as markup", async ({
     page,
   }) => {
-    await open(page, `studio/runs/${RUN_A}/`);
+    await open(page, `knowledge/studio/runs/${RUN_A}/`);
     const tree = page.getByTestId("manifest-tree");
     await tree.locator('[data-path="/notes"]').focus();
     await page.keyboard.press("ArrowRight");
@@ -123,7 +123,7 @@ test.describe("the manifest viewer (FR-019-23)", () => {
   test("FR-019-23 · a 199,866-byte run card is rendered by the viewer in at most 500 ms on Chromium", async ({
     page,
   }) => {
-    await open(page, `studio/runs/${RUN_BIG}/`);
+    await open(page, `knowledge/studio/runs/${RUN_BIG}/`);
     await expect(page.getByTestId("manifest-tree")).toBeVisible();
     const ms = await page.evaluate(
       () => performance.getEntriesByName("studio:manifest-render", "measure").at(-1)?.duration ?? Number.NaN,

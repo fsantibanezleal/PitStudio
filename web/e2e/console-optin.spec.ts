@@ -143,7 +143,7 @@ test.describe("the request log", () => {
 
 const THEMES = ["light", "dark"] as const;
 const LANGS = ["en", "es"] as const;
-const DEEP = ["theory/", "cases/", "studio/", "methods/"];
+const DEEP = ["knowledge/theory/", "app/", "knowledge/studio/", "knowledge/methods/"];
 const ALL_ROUTES = [...ROUTES, ...DEEP, "no/such/page"];
 
 test.describe("the public site is quiet", () => {

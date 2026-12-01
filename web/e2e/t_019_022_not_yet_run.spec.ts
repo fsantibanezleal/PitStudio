@@ -47,7 +47,7 @@ test.describe("nothing published (FR-019-13, FR-000-07)", () => {
     test(`FR-019-13 · /knowledge/studio/tools/${id}/ reads 'Not yet run' and shows no image, video or metric`, async ({
       page,
     }) => {
-      await open(page, `studio/tools/${id}/`);
+      await open(page, `knowledge/studio/tools/${id}/`);
       const block = page.locator('section[data-block="artefacts"]');
       await expect(block.getByTestId("not-yet-run")).toContainText("Not yet run");
       await expect(block.locator("article[data-artefact]")).toHaveCount(0);
@@ -59,7 +59,7 @@ test.describe("nothing published (FR-019-13, FR-000-07)", () => {
   test("FR-000-07 · on the map every studio tool is 'not yet run' and none is marked done", async ({
     page,
   }) => {
-    await open(page, "studio/");
+    await open(page, "knowledge/studio/");
     for (const id of ADOPTED) {
       const node = page
         .locator(`[data-testid="static-map"] [data-testid="tool-node"][data-tool="${id}"]`)
@@ -77,7 +77,7 @@ test.describe("evaluated, not adopted (FR-019-14)", () => {
       page,
     }) => {
       await serve(page, [art("stray-artefact", id, { cases: ["A1"] })]);
-      await open(page, `studio/tools/${id}/`);
+      await open(page, `knowledge/studio/tools/${id}/`);
       const box = page.locator('section[data-block="artefacts"]').getByTestId("not-adopted");
       await expect(box).toContainText("Evaluated, not adopted");
       expect(
@@ -108,7 +108,7 @@ test.describe("a fixture manifest (FR-019-12, FR-000-06)", () => {
     page,
   }) => {
     await serve(page, manifest);
-    await open(page, "studio/tools/warp/");
+    await open(page, "knowledge/studio/tools/warp/");
     const block = page.locator('section[data-block="artefacts"]');
     await expect(block.locator("article[data-artefact]")).toHaveCount(4, { timeout: 15_000 });
     const ids = await block
@@ -127,7 +127,7 @@ test.describe("a fixture manifest (FR-019-12, FR-000-06)", () => {
 
   test("FR-000-06 · every card shows its producing tool, run id and commit", async ({ page }) => {
     await serve(page, manifest);
-    await open(page, "studio/tools/warp/");
+    await open(page, "knowledge/studio/tools/warp/");
     const card = page.locator('section[data-block="artefacts"] article[data-artefact="warp-dust-c3"]');
     await expect(card).toContainText("warp");
     await expect(card).toContainText("20261011T083000Z-a1");
@@ -138,13 +138,13 @@ test.describe("a fixture manifest (FR-019-12, FR-000-06)", () => {
     page,
   }) => {
     await serve(page, manifest);
-    await open(page, "studio/tools/openusd/");
+    await open(page, "knowledge/studio/tools/openusd/");
     await expect(page.locator('section[data-block="artefacts"]').getByTestId("not-yet-run")).toContainText(
       "Not yet run",
     );
     await expect(page.locator("article[data-artefact]")).toHaveCount(0);
     await serve(page, []);
-    await open(page, "studio/tools/warp/");
+    await open(page, "knowledge/studio/tools/warp/");
     await expect(page.locator('section[data-block="artefacts"]').getByTestId("not-yet-run")).toContainText(
       "Not yet run",
     );
@@ -154,7 +154,7 @@ test.describe("a fixture manifest (FR-019-12, FR-000-06)", () => {
     page,
   }) => {
     await serve(page, manifest);
-    await open(page, "studio/tools/newton/");
+    await open(page, "knowledge/studio/tools/newton/");
     await expect(
       page.locator('section[data-block="artefacts"] article[data-artefact="newton-a2"]'),
     ).toBeVisible({ timeout: 15_000 });

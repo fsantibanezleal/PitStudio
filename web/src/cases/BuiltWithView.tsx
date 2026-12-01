@@ -190,20 +190,26 @@ function ResultCard({
 }
 
 /**
- * The case story at the top of a case page (FR-018-72): the question, the Built with section, the published results; its context
- * gives every visual below it a readable producer attribution.
+ * The case story (FR-018-94): the question, the visuals (lead, rendered scene, tabs), then the published results, the Built with section and
+ * the footer; its context gives every visual a readable producer attribution.
  */
 export function CaseStory({
   caseId,
   entry,
   artefacts,
   ready,
+  lead,
+  footer,
   children,
 }: {
   caseId: string;
   entry: CaseEntry;
   artefacts: readonly ArtefactRecord[];
   ready: boolean;
+  /** The case's visual first: the Scene, drawn right after the question (FR-018-94). */
+  lead?: ReactNode;
+  /** Drawn last, after Built with (the Reproduce block). */
+  footer?: ReactNode;
   children: ReactNode;
 }) {
   const { t, i18n } = useTranslation("cases");
@@ -250,7 +256,14 @@ export function CaseStory({
         <p className={styles.question} data-testid="case-question">
           {pick(entry.question, lang)}
         </p>
-        <BuiltWithSection groups={groups} />
+        {lead}
+        {/* drawn once the results are known, so its stills are not taken for visible while the page above is still short */}
+        {published.status === "ready" && (
+          <Suspense fallback={null}>
+            <SceneRender state={render} tools={toolInfos} />
+          </Suspense>
+        )}
+        <div data-testid="case-main">{children}</div>
         {published.results.length > 0 && (
           <section aria-labelledby="results-title" data-testid="published-results">
             <h2 id="results-title">{t("results.title")}</h2>
@@ -259,13 +272,8 @@ export function CaseStory({
             ))}
           </section>
         )}
-        {/* drawn once the results above it are in place, so its stills are not taken for visible while the page above is still short */}
-        {published.status === "ready" && (
-          <Suspense fallback={null}>
-            <SceneRender state={render} tools={toolInfos} />
-          </Suspense>
-        )}
-        {children}
+        <BuiltWithSection groups={groups} />
+        {footer}
       </AttributionContext.Provider>
     </PublishedCaseContext.Provider>
   );

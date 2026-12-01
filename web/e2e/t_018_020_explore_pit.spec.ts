@@ -140,7 +140,7 @@ test.describe("budgets (NFR-018-01, NFR-018-02)", () => {
     expect(total).toBeLessThanOrEqual(2_000_000);
   });
 
-  for (const route of ["", "cases", ...CASE_IDS.map((id) => `cases/${id}`)]) {
+  for (const route of ["", "cases", ...CASE_IDS.map((id) => `app/${id}`)]) {
     test(`NFR-018-02 · /${route}: the scripts referenced by the prerendered HTML weigh at most 200,000 bytes gzip`, () => {
       const dir = route === "" ? "" : `${route}/`;
       const html = readFileSync(resolve("build/client", dir, "index.html"), "utf8");

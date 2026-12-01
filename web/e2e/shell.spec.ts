@@ -40,7 +40,7 @@ test.describe("access gate", () => {
     await page.getByRole("button", { name: "Enter" }).click();
     await expect(page.locator("main h1")).toHaveText("Introduction");
 
-    await page.goto("theory/");
+    await page.goto("knowledge/theory/");
     await expect(page.locator("main h1")).toHaveText("Theory");
   });
 

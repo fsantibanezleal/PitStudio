@@ -29,7 +29,7 @@ export const RUNTIME_URL = /\/assets\/runtimes\/(ort|rapier|pyodide)\//;
 
 /** Opens the Simulate tab of a case through its URL and waits for the tab list. */
 export async function openSimulate(page: Page, caseId: string, extra = ""): Promise<void> {
-  await open(page, `cases/${caseId}/?tab=simulate${extra}`);
+  await open(page, `app/${caseId}/?tab=simulate${extra}`);
   await expect(page.getByRole("tab", { selected: true })).toContainText(/Simulate|Simular/);
 }
 

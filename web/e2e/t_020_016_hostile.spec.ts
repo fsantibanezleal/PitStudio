@@ -52,7 +52,7 @@ test.describe("hostile figure controls (FR-020-14)", () => {
       page,
     }) => {
       test.setTimeout(120_000);
-      await open(page, `theory/${topic}/`);
+      await open(page, `knowledge/theory/${topic}/`);
       const fig = page.locator(`[data-testid="figure"][data-figure="${id}"]`);
       await expect(fig).toBeVisible();
       const controls = fig.locator("input[data-control]");
@@ -92,7 +92,7 @@ test.describe("hostile figure controls (FR-020-14)", () => {
   test("FR-020-14 · a valid value after a rejected one is accepted, the message goes away and the engine is called once", async ({
     page,
   }) => {
-    await open(page, "theory/robot-learning/");
+    await open(page, "knowledge/theory/robot-learning/");
     const fig = page.locator('[data-testid="figure"][data-figure="ppo-clip"]');
     const input = fig.locator('input[data-control="clip_epsilon"]');
     await enter(input, "abc");
@@ -117,11 +117,11 @@ test.describe("hostile URL parameters on the content routes (FR-020-48)", () => 
     ["longer than 2,000 characters", `${"a".repeat(2100)}sentinel-8e41`],
   ];
   const ROUTES: Array<[string, string[]]> = [
-    ["theory/", ["tab", "q", "lang"]],
-    ["theory/haulage/", ["tab", "q", "lang"]],
-    ["methods/", ["tab", "q", "module", "status", "lang"]],
-    ["methods/m04/", ["tab", "lang"]],
-    ["results/", ["tab", "q", "module", "status", "lang"]],
+    ["knowledge/theory/", ["tab", "q", "lang"]],
+    ["knowledge/theory/haulage/", ["tab", "q", "lang"]],
+    ["knowledge/methods/", ["tab", "q", "module", "status", "lang"]],
+    ["knowledge/methods/m04/", ["tab", "lang"]],
+    ["knowledge/results/", ["tab", "q", "module", "status", "lang"]],
     ["knowledge/", ["tab", "q", "module", "status", "lang"]],
   ];
   for (const [route, params] of ROUTES) {
@@ -154,20 +154,20 @@ test.describe("hostile URL parameters on the content routes (FR-020-48)", () => 
   test("FR-020-48 · the results page falls back to its first tab, the knowledge page to the glossary, the methods page to no filter", async ({
     page,
   }) => {
-    await open(page, "results/?tab=zz-sentinel-8e41");
+    await open(page, "knowledge/results/?tab=zz-sentinel-8e41");
     await expect(page.getByRole("tab", { selected: true })).toHaveText(/Learned vs classical|Aprendido/);
     await open(page, "knowledge/?section=zz-sentinel-8e41");
     await expect(page.locator('a[data-section="glossary"]')).toHaveAttribute("aria-current", "page");
-    await open(page, "methods/?module=zz-sentinel-8e41&status=zz");
+    await open(page, "knowledge/methods/?module=zz-sentinel-8e41&status=zz");
     await expect(page.locator("tr[data-method]")).toHaveCount(23);
   });
 
   test("FR-020-48 · a valid parameter is honoured (control): ?tab=cosmos selects the Cosmos tab, ?lang=es switches the language", async ({
     page,
   }) => {
-    await open(page, "results/?tab=cosmos");
+    await open(page, "knowledge/results/?tab=cosmos");
     await expect(page.getByRole("tab", { selected: true })).toContainText(/Cosmos/);
-    await open(page, "results/?lang=es");
+    await open(page, "knowledge/results/?lang=es");
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
   });
 });

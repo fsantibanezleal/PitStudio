@@ -52,7 +52,7 @@ test.describe("A1 (DES, haulage, LP) on the open lane (SC-018-02)", () => {
   test("SC-018-02 · the A1 scene shows the real Bingham terrain from the LOD-0 tileset with its public-domain provenance and the STATIC badge", async ({
     page,
   }) => {
-    await page.goto("cases/A1/?tab=scene&tier=t2");
+    await page.goto("app/A1/?tab=scene&tier=t2");
     const chip = page.getByTestId("provenance-chip").first();
     await expect(chip).toContainText("usgs-3dep-bingham");
     await expect(chip).toContainText("public domain (US Government work)");

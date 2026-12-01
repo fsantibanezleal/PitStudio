@@ -16,7 +16,7 @@ for (const [lang, used, planned] of [
     test(`FR-018-80 · ${id} · ${lang} · Built with is collapsed on load, counts the chips, opens by click, Enter and Space`, async ({
       page,
     }) => {
-      await open(page, `cases/${id}/?lang=${lang}`);
+      await open(page, `app/${id}/?lang=${lang}`);
       const section = page.getByTestId("built-with");
       const details = section.locator("details");
       const summary = details.locator("summary");

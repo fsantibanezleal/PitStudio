@@ -15,7 +15,7 @@ test.describe("the Cosmos tab (FR-020-27)", () => {
   test("FR-020-27 · /knowledge/results/?tab=cosmos shows the question type with Cosmos 0.81, Qwen 0.78 and their intervals", async ({
     page,
   }) => {
-    await open(page, "results/?tab=cosmos");
+    await open(page, "knowledge/results/?tab=cosmos");
     const type = page.locator('[data-testid="cosmos-type"][data-qtype="person-in-zone"]');
     await expect(type).toBeVisible();
     await expect(
@@ -35,7 +35,7 @@ test.describe("the Cosmos tab (FR-020-27)", () => {
   test("FR-020-27 · the McNemar line reads p = 0.27 and 'no significant difference'; the Q8_0 agreement reads 0.97 against 95 %", async ({
     page,
   }) => {
-    await open(page, "results/?tab=cosmos");
+    await open(page, "knowledge/results/?tab=cosmos");
     await expect(page.getByTestId("cosmos-mcnemar")).toContainText("0.27");
     await expect(page.getByTestId("cosmos-mcnemar")).toContainText("no significant difference");
     await expect(page.getByTestId("q8-agreement")).toContainText("0.97");
@@ -45,9 +45,9 @@ test.describe("the Cosmos tab (FR-020-27)", () => {
   test("FR-020-27 · the tab carries 'Built on NVIDIA Cosmos', in English and in Spanish", async ({
     page,
   }) => {
-    await open(page, "results/?tab=cosmos");
+    await open(page, "knowledge/results/?tab=cosmos");
     await expect(page.getByTestId("cosmos-attribution")).toContainText("Built on NVIDIA Cosmos");
-    await open(page, "results/?tab=cosmos&lang=es");
+    await open(page, "knowledge/results/?tab=cosmos&lang=es");
     await expect(page.getByTestId("cosmos-attribution")).toContainText("NVIDIA Cosmos");
   });
 });
@@ -74,7 +74,7 @@ test.describe("no Cosmos result as a headline (FR-020-27)", () => {
 
   for (const id of ["B1", "B2"]) {
     test(`FR-020-27 · /app/${id}/ lists its registry KPIs only and no Cosmos KPI`, async ({ page }) => {
-      await open(page, `cases/${id}/?tab=charts`);
+      await open(page, `app/${id}/?tab=charts`);
       const names = (await page.locator("main [data-kpi]").allTextContents()).join(" ");
       expect(names).not.toMatch(/Cosmos|Qwen/i);
       const kpis = await page

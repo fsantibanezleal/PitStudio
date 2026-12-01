@@ -44,7 +44,7 @@ async function hostile(page: Page): Promise<{ dialogs: string[]; errors: string[
     kind: "run",
     schema_version: "1.0",
     run_id: RUN,
-    recipe: { id: "evil", path: "cases/evil.yaml", sha256: "e".repeat(64) },
+    recipe: { id: "evil", path: "app/evil.yaml", sha256: "e".repeat(64) },
     git_sha: "c".repeat(40),
     git_dirty: false,
     runner_version: "0.1.0",
@@ -83,7 +83,7 @@ test.describe("hostile strings on the studio pages (FR-019-40)", () => {
     page,
   }) => {
     const seen = await hostile(page);
-    await open(page, "studio/tools/warp/");
+    await open(page, "knowledge/studio/tools/warp/");
     const card = page.locator('article[data-artefact="warp-evil"]');
     await expect(card).toBeVisible({ timeout: 15_000 });
     const text = card.getByTestId("safe-text").first();
@@ -101,7 +101,7 @@ test.describe("hostile strings on the studio pages (FR-019-40)", () => {
     page,
   }) => {
     const seen = await hostile(page);
-    await open(page, `studio/runs/${RUN}/`);
+    await open(page, `knowledge/studio/runs/${RUN}/`);
     await expect(page.locator("main h1")).toBeVisible();
     await expect(page.getByTestId("safe-text").first()).toBeVisible({ timeout: 15_000 });
     const all = await page.locator("main").innerText();
@@ -119,7 +119,7 @@ test.describe("hostile strings on the studio pages (FR-019-40)", () => {
 
   test("FR-019-40 · the runs ledger and the GPU page survive the same fixture", async ({ page }) => {
     const seen = await hostile(page);
-    for (const route of ["studio/runs/", "studio/gpu/", "studio/"]) {
+    for (const route of ["knowledge/studio/runs/", "knowledge/studio/gpu/", "knowledge/studio/"]) {
       await open(page, route);
       await expect(page.locator("main h1")).toBeVisible();
       await page.waitForLoadState("networkidle");
@@ -129,7 +129,7 @@ test.describe("hostile strings on the studio pages (FR-019-40)", () => {
 
   test("FR-019-40 · a hostile string is never injected as HTML into the document", async ({ page }) => {
     const seen = await hostile(page);
-    await open(page, "studio/tools/warp/");
+    await open(page, "knowledge/studio/tools/warp/");
     await expect(page.locator('article[data-artefact="warp-evil"]')).toBeVisible({ timeout: 15_000 });
     const html = await page.content();
     expect(html).not.toContain(`<img src=x onerror="window.__pwned=1">`);

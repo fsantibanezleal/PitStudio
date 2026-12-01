@@ -43,17 +43,17 @@ const RESULTS_TABS = [
 const SECTIONS = ["glossary", "equations", "parameters", "datasets", "frameworks", "bibliography"];
 const TOP: Array<[string, string]> = [
   ["Explore", ""],
-  ["Cases", "cases/"],
-  ["Studio", "studio/"],
-  ["Theory", "theory/"],
-  ["Methods", "methods/"],
-  ["Results", "results/"],
+  ["Cases", "app/"],
+  ["Studio", "knowledge/studio/"],
+  ["Theory", "knowledge/theory/"],
+  ["Methods", "knowledge/methods/"],
+  ["Results", "knowledge/results/"],
   ["Knowledge", "knowledge/"],
 ];
 const TEMPLATES: Array<[string, string]> = [
-  ["a theory page", "theory/tailings/"],
-  ["a method page", "methods/m04/"],
-  ["a results tab", "results/?tab=cosmos"],
+  ["a theory page", "knowledge/theory/tailings/"],
+  ["a method page", "knowledge/methods/m04/"],
+  ["a results tab", "knowledge/results/?tab=cosmos"],
   ["a knowledge section", "knowledge/?section=parameters"],
 ];
 
@@ -107,9 +107,9 @@ test.describe("one instance of each dynamic template in four combinations (NFR-0
 
 test.describe("every prerendered instance in light English (NFR-020-05, SC-020-01)", () => {
   const all: string[] = [
-    ...THEORY.map((id) => `theory/${id}/`),
-    ...METHODS.map((id) => `methods/${id}/`),
-    ...RESULTS_TABS.map((t) => `results/?tab=${t}`),
+    ...THEORY.map((id) => `knowledge/theory/${id}/`),
+    ...METHODS.map((id) => `knowledge/methods/${id}/`),
+    ...RESULTS_TABS.map((t) => `knowledge/results/?tab=${t}`),
     ...SECTIONS.map((s) => `knowledge/?section=${s}`),
   ];
   for (const route of all) {
@@ -124,7 +124,7 @@ test.describe("the interactive parts keep the bar (NFR-020-05)", () => {
   test("NFR-020-05 · a figure with its controls and a chart with its data table open: no serious or critical finding in dark Spanish", async ({
     page,
   }) => {
-    await openThemed(page, "theory/robot-learning/", "dark", "es");
+    await openThemed(page, "knowledge/theory/robot-learning/", "dark", "es");
     await page
       .locator('[data-testid="figure"]')
       .first()

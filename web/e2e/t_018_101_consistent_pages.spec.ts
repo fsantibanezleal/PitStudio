@@ -61,7 +61,7 @@ async function readTruth(request: APIRequestContext): Promise<Truth> {
 }
 
 async function openCase(page: Page, id: string): Promise<void> {
-  await open(page, `cases/${id}/`);
+  await open(page, `app/${id}/`);
   await expect(page.getByTestId("case-question")).toBeVisible();
   await expect(page.getByTestId("scene-render")).toHaveCount(1);
 }
@@ -156,7 +156,7 @@ test.describe("consistent case pages (FR-018-78)", () => {
   });
 
   test("FR-018-75 · the footer and a KPI row are written in Spanish", async ({ page }) => {
-    await open(page, "cases/C1/?lang=es");
+    await open(page, "app/C1/?lang=es");
     await expect(page.getByRole("contentinfo")).toContainText(`${truth.runCount} ejecuciones publicadas`);
     await expect(page.locator('[data-testid="kpi-panel"]').first().locator('[data-kpi="fos"]')).toContainText(
       "Aún no ejecutado",

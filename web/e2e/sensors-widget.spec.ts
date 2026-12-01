@@ -31,7 +31,7 @@ test.describe("sensor comparison widget", () => {
   test("FR-013-40 · shows RGB, semantic, lidar and radar views with REPLAY badges and provenance", async ({
     page,
   }) => {
-    await open(page, "cases/B1/?tab=studio-replay");
+    await open(page, "app/B1/?tab=studio-replay");
     const widget = page.getByRole("region", { name: "Sensor comparison" });
     await expect(widget).toBeVisible();
     for (const view of ["RGB", "Semantic", "Lidar", "Radar"]) {
@@ -53,7 +53,7 @@ test.describe("sensor comparison widget", () => {
   });
 
   test("FR-013-40 · the radar view has a diverging Doppler colour map centred on 0 m/s", async ({ page }) => {
-    await open(page, "cases/B1/?tab=studio-replay");
+    await open(page, "app/B1/?tab=studio-replay");
     const widget = page.getByRole("region", { name: "Sensor comparison" });
     const radar = widget.getByRole("tab", { name: "Radar" });
     if (await radar.count()) await radar.click();
@@ -66,7 +66,7 @@ test.describe("sensor comparison widget", () => {
   test("FR-013-40 · rendering performance appears only as the local-only card, never as a number", async ({
     page,
   }) => {
-    await open(page, "cases/B1/?tab=studio-replay");
+    await open(page, "app/B1/?tab=studio-replay");
     const widget = page.getByRole("region", { name: "Sensor comparison" });
     await expect(widget.getByText("measured locally, not published (licence)")).toBeVisible();
     const text = (await widget.innerText()).toLowerCase();
@@ -77,7 +77,7 @@ test.describe("sensor comparison widget", () => {
   });
 
   test("FR-013-24 · the lidar-versus-radar chart carries the radar-immunity label", async ({ page }) => {
-    await open(page, "cases/B1/?tab=charts");
+    await open(page, "app/B1/?tab=charts");
     const chart = page.getByRole("region", { name: "Lidar versus radar" });
     await expect(chart).toBeVisible();
     await expect(chart.getByText("radar dust immunity assumed (UNVERIFIED)")).toBeVisible();
@@ -89,7 +89,7 @@ test.describe("sensor comparison widget", () => {
       if (!/sensors\/.*\.(bin|json)(\?|$)/.test(res.url()) || !res.ok()) return;
       sizes.push({ url: res.url(), bytes: (await res.body().catch(() => Buffer.alloc(0))).length });
     });
-    await open(page, "cases/B1/?tab=studio-replay");
+    await open(page, "app/B1/?tab=studio-replay");
     await page.waitForLoadState("networkidle");
     expect(sizes.length, "the page loaded at least one sensor shard").toBeGreaterThanOrEqual(1);
     for (const s of sizes) expect(s.bytes, s.url).toBeLessThanOrEqual(SHARD_LIMIT);
@@ -107,7 +107,7 @@ test.describe("honesty states without published sensor artefacts (FR-000-07)", (
     test(`FR-013-41 · the ${id} sensor panel says "not yet run" and shows no placeholder image`, async ({
       page,
     }) => {
-      await open(page, `cases/${id}/?tab=studio-replay`);
+      await open(page, `app/${id}/?tab=studio-replay`);
       const panel = page.getByRole("region", { name: /sensor/i }).first();
       await expect(panel.getByText(/not yet run/i)).toBeVisible();
       await expect(panel.locator("img")).toHaveCount(0);
@@ -118,7 +118,7 @@ test.describe("honesty states without published sensor artefacts (FR-000-07)", (
   test("FR-013-41 · the ovrtx tool page says 'not yet run' and shows no placeholder image", async ({
     page,
   }) => {
-    await open(page, "studio/tools/ovrtx/");
+    await open(page, "knowledge/studio/tools/ovrtx/");
     await expect(page.getByText(/not yet run/i).first()).toBeVisible();
     await expect(page.getByRole("region", { name: /artefacts/i }).locator("img")).toHaveCount(0);
   });

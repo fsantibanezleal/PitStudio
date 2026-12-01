@@ -38,7 +38,7 @@ test.describe("Reproduce this (FR-018-19, FR-018-20)", () => {
     page,
   }) => {
     for (const id of CASE_IDS) {
-      await open(page, `cases/${id}/`);
+      await open(page, `app/${id}/`);
       const heading = page.getByRole("heading", { name: "Reproduce this" });
       await expect(heading).toBeVisible();
       const panel = await page.getByRole("tabpanel").boundingBox();
@@ -52,7 +52,7 @@ test.describe("Reproduce this (FR-018-19, FR-018-20)", () => {
 
   test("FR-018-19 · the block is present on every sub-tab", async ({ page }) => {
     for (const [, param] of CASE_TABS) {
-      await open(page, `cases/A1/?tab=${param}`);
+      await open(page, `app/A1/?tab=${param}`);
       await expect(page.getByRole("heading", { name: "Reproduce this" })).toBeVisible();
     }
   });
@@ -61,7 +61,7 @@ test.describe("Reproduce this (FR-018-19, FR-018-20)", () => {
     page,
   }) => {
     for (const id of CASE_IDS) {
-      await open(page, `cases/${id}/`);
+      await open(page, `app/${id}/`);
       const path = `studio/recipes/cases/${id.toLowerCase()}.yaml`;
       // the recipe commands only: a published imported run adds its own commands in its own block (FR-018-77)
       const commands = page.locator('section[aria-labelledby="reproduce-title"] > [data-command]');
@@ -88,7 +88,7 @@ test.describe("Reproduce this (FR-018-19, FR-018-20)", () => {
   });
 
   test("FR-018-19 · the page text contains no absolute path, host name or user name", async ({ page }) => {
-    await open(page, "cases/A1/");
+    await open(page, "app/A1/");
     await expect(page.getByRole("heading", { name: "Reproduce this" })).toBeVisible();
     const text = await page.locator("main").innerText();
     expect(text).not.toMatch(/[A-Za-z]:[\\/]/);

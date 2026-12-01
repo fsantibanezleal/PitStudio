@@ -9,7 +9,7 @@ const STEPS = ["scene", "sensors", "labels", "training", "validation", "accelera
 test("FR-019-07 · /knowledge/studio/ lists the eight loop steps in order, all 'Not yet run' while nothing is published", async ({
   page,
 }) => {
-  await open(page, "studio/");
+  await open(page, "knowledge/studio/");
   const loop = page.getByTestId("loop");
   await expect(loop).toBeVisible();
   expect(
@@ -21,7 +21,7 @@ test("FR-019-07 · /knowledge/studio/ lists the eight loop steps in order, all '
 });
 
 test("FR-019-07 · the loop is below the map in the page", async ({ page }) => {
-  await open(page, "studio/");
+  await open(page, "knowledge/studio/");
   const map = page.getByTestId("static-map").or(page.getByTestId("tool-map")).first();
   const loopBox = await page.getByTestId("loop").boundingBox();
   const mapBox = await map.boundingBox();
@@ -29,10 +29,10 @@ test("FR-019-07 · the loop is below the map in the page", async ({ page }) => {
 });
 
 test("FR-019-07 · the loop is readable without JavaScript and in Spanish", async ({ page }) => {
-  const html = await (await page.request.get("studio/")).text();
+  const html = await (await page.request.get("knowledge/studio/")).text();
   expect(html).toContain('data-testid="loop"');
   expect((html.match(/data-step="/g) ?? []).length).toBe(8);
-  await open(page, "studio/?lang=es");
+  await open(page, "knowledge/studio/?lang=es");
   await expect(page.getByTestId("loop")).toBeVisible();
   await expect(page.getByTestId("loop").locator('li[data-step="scene"]')).not.toContainText("Scene");
 });
