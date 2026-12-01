@@ -65,9 +65,12 @@ def draw_annotations(image: Image.Image, annotations: Sequence[Mapping[str, Any]
         inside = np.asarray(mask) > 0
         rgb[inside] = (1.0 - BLEND) * rgb[inside] + BLEND * np.array(colour)
         x, y, w, h = (float(v) for v in a["bbox"])
-        outlines.append(
-            ((round(x * scale), round(y * scale), round((x + w) * scale) - 1, round((y + h) * scale) - 1), colour)
-        )
+        # a box below one thumbnail pixel is drawn as one pixel, inside the thumbnail
+        x0 = min(max(round(x * scale), 0), image.width - 1)
+        y0 = min(max(round(y * scale), 0), image.height - 1)
+        x1 = min(max(round((x + w) * scale) - 1, x0), image.width - 1)
+        y1 = min(max(round((y + h) * scale) - 1, y0), image.height - 1)
+        outlines.append(((x0, y0, x1, y1), colour))
     out = Image.fromarray(np.round(rgb).astype(np.uint8))
     draw = ImageDraw.Draw(out)
     for box, colour in outlines:
