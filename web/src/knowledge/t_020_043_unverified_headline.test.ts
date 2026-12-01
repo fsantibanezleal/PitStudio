@@ -1,5 +1,5 @@
 // T-020-043 [red] · FR-020-42 (a headline KPI whose manifest lists an UNVERIFIED knowledge row among its inputs, an input with `kind: knowledge` and the knowledge-table row id as its `id`, is not shown as a headline on `/` or
-// `/results` and carries the UNVERIFIED badge wherever it appears) and SC-020-03 (at release no headline KPI depends on an UNVERIFIED value).
+// `/knowledge/results` and carries the UNVERIFIED badge wherever it appears) and SC-020-03 (at release no headline KPI depends on an UNVERIFIED value).
 //
 // Expected API (web/src/knowledge/headline.ts):
 //   UNVERIFIED_BADGE = "UNVERIFIED — pinned at specification"

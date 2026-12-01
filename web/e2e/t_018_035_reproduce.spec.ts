@@ -1,4 +1,4 @@
-// T-018-035 [red] · FR-018-19, FR-018-20 (E2E half): the "Reproduce this" block on every `/cases/<id>/` page of the production build.
+// T-018-035 [red] · FR-018-19, FR-018-20 (E2E half): the "Reproduce this" block on every `/app/<id>/` page of the production build.
 // Component contract: see web/src/routes/t_018_035_reproduce.test.tsx (`[data-command]` lines, copy button, heading).
 // The state to expect is derived from the repository, not from the app: a case whose recipe file `studio/recipes/cases/<id>.yaml`
 // exists at build time shows the recipe path and the three commands; one without shows "Not yet run — recipe planned" and no command.

@@ -1,4 +1,4 @@
-// T-019-030 [red] · FR-019-21 (/studio/runs lists only published runs, newest first, filterable by ?case= and ?tool=), FR-019-41 (hostile filters are ignored with the note "unknown filter ignored" and nothing is requested
+// T-019-030 [red] · FR-019-21 (/knowledge/studio/runs lists only published runs, newest first, filterable by ?case= and ?tool=), FR-019-41 (hostile filters are ignored with the note "unknown filter ignored" and nothing is requested
 // from their value) and FR-019-26 (a run id that is not a published run, unknown, local, malformed or traversing, answers HTTP 404 and requests no run asset). Unit half: web/src/studio/t_019_030_runs_ledger.test.tsx.
 //
 // The build under test holds the three fixture runs of web/e2e/support/studio-runs.ts (run A 2026-10-07T12:00Z, run B 2026-10-07T21:00Z, run BIG 2026-10-06T12:00Z). Hooks: see the unit half (table[data-testid="runs-table"], tr[data-run],
@@ -22,7 +22,7 @@ test.describe("the ledger (FR-019-21)", () => {
     for (const id of LEDGER_ORDER) {
       await expect(page.locator(`tr[data-run="${id}"] a`).first()).toHaveAttribute(
         "href",
-        new RegExp(`/studio/runs/${id}/?$`),
+        new RegExp(`/knowledge/studio/runs/${id}/?$`),
       );
     }
     await expect(page.getByTestId("no-runs")).toHaveCount(0);
@@ -103,7 +103,9 @@ test.describe("hostile filters (FR-019-41)", () => {
 
 test.describe("run ids that are not published runs (FR-019-26)", () => {
   for (const id of [RUN_A, RUN_B, RUN_BIG]) {
-    test(`FR-019-26 · /studio/runs/${id}/ is a published run and answers 200`, async ({ request }) => {
+    test(`FR-019-26 · /knowledge/studio/runs/${id}/ is a published run and answers 200`, async ({
+      request,
+    }) => {
       expect((await request.get(`studio/runs/${id}/`)).status()).toBe(200);
     });
   }

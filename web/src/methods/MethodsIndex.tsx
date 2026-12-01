@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import styles from "~/cases/cases.module.css";
 import { pick } from "~/cases/types";
+import { methodPath } from "~/shell/paths";
 import { type MethodEntry, type MethodStatus, methodSlug } from "./registry";
 import { statusText } from "./status";
 
@@ -45,7 +46,7 @@ export function MethodsIndex({
             return (
               <tr key={m.id} data-method={m.id}>
                 <th scope="row" data-field="id">
-                  {slug ? <Link to={`/methods/${slug}/`}>{m.id}</Link> : m.id}
+                  {slug ? <Link to={methodPath(slug)}>{m.id}</Link> : m.id}
                 </th>
                 <td data-field="name">{pick(m.name, lang)}</td>
                 <td data-field="tiers">{m.tiers.join(", ")}</td>

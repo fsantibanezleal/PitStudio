@@ -37,7 +37,11 @@ describe("FR-018-72 deriveBuiltWith", () => {
       "RTX sensor simulation",
     ]);
     for (const m of g.methods) expect(m.name).not.toMatch(/classical|SOTA|beyond/i);
-    expect(g.methods.map((m) => m.href)).toEqual(["/methods/m13/", "/methods/m14/", "/methods/m23/"]);
+    expect(g.methods.map((m) => m.href)).toEqual([
+      "/knowledge/methods/m13/",
+      "/knowledge/methods/m14/",
+      "/knowledge/methods/m23/",
+    ]);
   });
 
   it("marks NVIDIA and Omniverse tools, links studio tools and keeps the others as frameworks", () => {
@@ -52,7 +56,7 @@ describe("FR-018-72 deriveBuiltWith", () => {
     const replicator = g.omniverse.find((i) => i.id === "isaac-sim-replicator");
     expect(replicator).toMatchObject({
       nvidia: true,
-      href: "/studio/tools/isaac-sim-replicator/",
+      href: "/knowledge/studio/tools/isaac-sim-replicator/",
       status: "planned",
     });
     expect(g.frameworks.map((i) => i.id)).toContain("pytorch");

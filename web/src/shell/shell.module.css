@@ -316,3 +316,36 @@
   padding-top: 1rem;
   max-width: 70ch;
 }
+
+.subnav {
+  margin-block: 0.5rem 1rem;
+}
+
+.subnav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.subnav a {
+  display: inline-block;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--fg-muted);
+  text-decoration: none;
+}
+
+.subnav a:hover {
+  color: var(--fg);
+  background: var(--surface-2);
+}
+
+.subnav a[aria-current="page"] {
+  color: var(--primary-soft-fg);
+  background: var(--primary-soft);
+  font-weight: 600;
+}

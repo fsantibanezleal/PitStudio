@@ -15,6 +15,7 @@ import { Lock } from "lucide-react";
 import { type KeyboardEvent, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
+import { studioToolPath } from "~/shell/paths";
 import { clip } from "./format";
 import { LICENCE_ICONS, NODE_H, NODE_W, nodeLabel, orderedTools, statusKey } from "./StaticMap";
 import styles from "./studio.module.css";
@@ -35,7 +36,7 @@ function ToolNode({ data }: NodeProps<Node<ToolNodeData>>) {
   const navigate = useNavigate();
   const { tool, band, order } = data;
   const Icon = LICENCE_ICONS[tool.licence_class] ?? Lock;
-  const to = `/studio/tools/${encodeURIComponent(tool.id)}/`;
+  const to = studioToolPath(tool.id);
   const onKeyDown = (event: KeyboardEvent<HTMLAnchorElement>) => {
     // Enter activates a link natively; Space does not, and the map promises both (FR-019-05).
     if (event.key === " ") {

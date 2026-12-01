@@ -1,9 +1,9 @@
 // T-020-016 [red] · FR-020-14 (a figure control that receives an empty, non-numeric, NaN, infinite or out-of-range value keeps its last valid value, shows the allowed range and unit inline and does not call the engine) and FR-020-48 (`?tab=`,
-// `?q=`, `?module=`, `?status=` and `?lang=` on /theory, /methods, /results and /knowledge, when unknown, malformed or longer than 2,000 characters, fall back to the default, render normally, raise no uncaught error and request no resource derived
+// `?q=`, `?module=`, `?status=` and `?lang=` on /theory, /methods, /knowledge/results and /knowledge, when unknown, malformed or longer than 2,000 characters, fall back to the default, render normally, raise no uncaught error and request no resource derived
 // from the value).
 //
 // Hooks: figures as in T-020-015 (input[data-control][data-min][data-max][data-unit], [data-testid="figure"][data-digest]), plus per control a message [data-testid="control-message"][data-control="<id>"] (the allowed range and the unit) and the
-// engine-call counter [data-testid="figure"][data-calls] (the number of calls of the engine so far: 1 after the first draw, +1 per accepted change, never for a rejected value); the tabs of /results are role=tab (`?tab=`), the knowledge sections
+// engine-call counter [data-testid="figure"][data-calls] (the number of calls of the engine so far: 1 after the first draw, +1 per accepted change, never for a rejected value); the tabs of /knowledge/results are role=tab (`?tab=`), the knowledge sections
 // `a[data-section]`, the filters of the parameter section select[data-testid="filter-module"] and select[data-testid="filter-status"], the search field [data-testid="search"].
 // Oracles: the EARS text; hostile values written below (empty, abc, NaN, 1e309, -1, markup, 20,000 characters); the default of each parameter (the first tab, the glossary section, no filter, English).
 import { expect, type Page, test } from "@playwright/test";

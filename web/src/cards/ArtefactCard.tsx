@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import styles from "~/cases/cases.module.css";
 import type { ArtefactRecord, RunSummary } from "~/cases/types";
+import { studioRunPath, studioToolPath } from "~/shell/paths";
 import { SafeText } from "~/studio/SafeText";
 
 /** UTC calendar date (YYYY-MM-DD) of an ISO timestamp, or null when it does not parse. */
@@ -31,10 +32,10 @@ export function ArtefactCard({ artefact, run }: { artefact: ArtefactRecord; run?
         <strong>{artefact.id}</strong>
       </div>
       <div className={styles.chips}>
-        <Link to={`/studio/tools/${encodeURIComponent(artefact.producer.tool)}/`} className={styles.chip}>
+        <Link to={studioToolPath(artefact.producer.tool)} className={styles.chip}>
           {artefact.producer.tool}
         </Link>
-        <Link to={`/studio/runs/${encodeURIComponent(artefact.run_id)}/`} className={styles.chip}>
+        <Link to={studioRunPath(artefact.run_id)} className={styles.chip}>
           {artefact.run_id}
         </Link>
         <span className={styles.chip}>{artefact.git_sha.slice(0, 7)}</span>

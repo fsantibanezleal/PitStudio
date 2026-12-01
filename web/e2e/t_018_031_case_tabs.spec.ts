@@ -120,7 +120,7 @@ test.describe("Studio replay tab (FR-018-15)", () => {
       route.fulfill({ contentType: "application/json", body: JSON.stringify(manifest) }),
     );
 
-  test("FR-018-15 · /cases/C2/?tab=replay lists exactly the replay artefacts that name C2 as cards", async ({
+  test("FR-018-15 · /app/C2/?tab=replay lists exactly the replay artefacts that name C2 as cards", async ({
     page,
   }) => {
     await serve(page);

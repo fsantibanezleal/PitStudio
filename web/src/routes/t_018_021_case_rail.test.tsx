@@ -13,12 +13,11 @@
 //     - inside group X one `li[data-case-id="<id>"]` per case of category X, in canonical order (A1 A2 A3 | B1 B2 | ...),
 //       whatever the key order of the registry objects, and nothing for ids outside the 12 canonical ids;
 //     - each `li` holds exactly one `button` (selects; `aria-pressed="true"` iff the entry is the selected one; its accessible
-//       name contains the case id and `title[lang]`) and exactly one `a` whose href is `/cases/<id>/` (FR-018-02);
+//       name contains the case id and `title[lang]`) and exactly one `a` whose href is `/app/<id>/` (FR-018-02);
 //     - titles are rendered as text, never as markup.
 // Oracles: FR-018-02 (12 entries, 5 groups, order); titles and category names from the valid registry example of DC-018-01.
 import { screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { CaseRail } from "~/cases/CaseRail";
 import {
   CASE_IDS,
@@ -59,20 +58,17 @@ describe("case rail (FR-018-02)", () => {
     expect(groups.map((g) => items(g).length)).toEqual([3, 2, 3, 2, 2]);
   });
 
-  it("FR-018-02 · each entry shows its registry title and links to /cases/<id>/", async () => {
+  it("FR-018-02 · each entry shows its registry title and links to /app/<id>/", async () => {
     const { container } = await renderApp(<CaseRail registry={props(registry)} />);
     expect(items(container)).toHaveLength(12);
     for (const li of items(container)) {
       const id = li.dataset.caseId as string;
       const title = registry.cases[id]?.title.en as string;
-      expect(li.textContent).toContain(title);
       const links = within(li).getAllByRole("link");
       expect(links).toHaveLength(1);
-      expect(links[0]?.getAttribute("href")).toBe(`/cases/${id}/`);
-      const buttons = within(li).getAllByRole("button");
-      expect(buttons).toHaveLength(1);
-      expect(buttons[0]?.textContent).toContain(id);
-      expect(buttons[0]?.textContent).toContain(title);
+      expect(links[0]?.getAttribute("href")).toBe(`/app/${id}/`);
+      expect(links[0]?.textContent).toContain(id);
+      expect(links[0]?.textContent).toContain(title);
     }
   });
 
@@ -91,28 +87,11 @@ describe("case rail (FR-018-02)", () => {
 });
 
 describe("case rail selection (FR-018-03, component half)", () => {
-  it("FR-018-02 · marks exactly the selected entry with aria-pressed and the rest as not pressed", async () => {
-    await renderApp(<CaseRail registry={props(registry)} selected="C1" />);
-    const pressed = screen.getAllByRole("button", { pressed: true });
-    expect(pressed).toHaveLength(1);
-    expect(pressed[0]?.closest("li")?.dataset.caseId).toBe("C1");
-    expect(screen.getAllByRole("button", { pressed: false })).toHaveLength(11);
-  });
-
-  it("FR-018-02 · selecting an entry by click or by keyboard calls onSelect with its id and does not navigate", async () => {
-    const onSelect = vi.fn();
-    const user = userEvent.setup();
-    const { container } = await renderApp(<CaseRail registry={props(registry)} onSelect={onSelect} />);
-    const b2 = items(container).find((li) => li.dataset.caseId === "B2") as HTMLElement;
-    await user.click(within(b2).getByRole("button"));
-    expect(onSelect).toHaveBeenCalledTimes(1);
-    expect(onSelect).toHaveBeenLastCalledWith("B2");
-    const e1 = items(container).find((li) => li.dataset.caseId === "E1") as HTMLElement;
-    within(e1).getByRole("button").focus();
-    await user.keyboard("{Enter}");
-    expect(onSelect).toHaveBeenLastCalledWith("E1");
-    await user.keyboard(" ");
-    expect(onSelect).toHaveBeenCalledTimes(3);
+  it("FR-018-02 · marks exactly the selected entry with aria-current and the rest not", async () => {
+    const { container } = await renderApp(<CaseRail registry={props(registry)} selected="C1" />);
+    const current = [...container.querySelectorAll("a[aria-current='page']")];
+    expect(current).toHaveLength(1);
+    expect(current[0]?.closest("li")?.dataset.caseId).toBe("C1");
   });
 });
 
@@ -137,14 +116,14 @@ describe("case rail hostile inputs (FR-018-02)", () => {
     const hrefs = within(container)
       .getAllByRole("link")
       .map((a) => a.getAttribute("href"));
-    expect(hrefs).toEqual(CASE_IDS.map((id) => `/cases/${id}/`));
+    expect(hrefs).toEqual(CASE_IDS.map((id) => `/app/${id}/`));
   });
 
   it("FR-018-02 · an unknown, lower-case, empty or hostile `selected` value selects nothing and does not throw", async () => {
     for (const selected of ["a1", "X9", "", "../B1", "<b>", null, undefined]) {
       const { unmount } = await renderApp(<CaseRail registry={props(registry)} selected={selected} />);
-      expect(screen.getAllByRole("button", { pressed: false })).toHaveLength(12);
-      expect(screen.queryAllByRole("button", { pressed: true })).toHaveLength(0);
+      expect(screen.getAllByRole("link")).toHaveLength(12);
+      expect(document.querySelectorAll("a[aria-current='page']")).toHaveLength(0);
       unmount();
     }
   });

@@ -4,7 +4,7 @@
 // that every E2E task about engines, runtimes and hostile inputs relies on. They are test hooks invented by the test author
 // (flagged in the red report); the green commit must provide them.
 //
-//   Route:  /cases/<ID>/?tab=simulate  (or a click on the "Simulate (live)" tab)
+//   Route:  /app/<ID>/?tab=simulate  (or a click on the "Simulate (live)" tab)
 //   One engine panel per engine listed for the case in the registry (`engines`, spec 018 section 7.1):
 //     [data-testid="engine-panel"][data-engine="<engine id>"]
 //        data-state     idle | loading | running | done | error | replay     "replay": the T0 fallback, or a GPU-compute engine on T2

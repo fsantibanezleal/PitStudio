@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { type CaseRegistry, orderedCaseIds } from "~/cases/types";
+import { casePath } from "~/shell/paths";
 import { SafeText } from "../SafeText";
 import styles from "../studio.module.css";
 import type { StudioTool } from "../types";
@@ -19,7 +20,7 @@ export function RoleBlock({ tool, cases }: { tool: StudioTool; cases: CaseRegist
         <p>
           {t("blocks.role.cases")}:{" "}
           {users.map((id) => (
-            <Link key={id} to={`/cases/${id}/`} className={styles.chip}>
+            <Link key={id} to={casePath(id)} className={styles.chip}>
               {id}
             </Link>
           ))}

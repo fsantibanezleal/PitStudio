@@ -2,6 +2,7 @@ import { Eye, Globe, House, Lock, Quote, Repeat, Unlock } from "lucide-react";
 import type { ComponentType } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { studioToolPath } from "~/shell/paths";
 import { clip } from "./format";
 import styles from "./studio.module.css";
 import type { IndexEdgeJson, InfoEntry, StudioIndex, StudioTool } from "./types";
@@ -98,7 +99,7 @@ export function StaticMap({
     return (
       <Link
         key={tool.id}
-        to={`/studio/tools/${encodeURIComponent(tool.id)}/`}
+        to={studioToolPath(tool.id)}
         data-testid="tool-node"
         data-tool={tool.id}
         data-lane={tool.lane}
@@ -213,7 +214,7 @@ export function StaticMap({
           {[...mapTools, ...outTools].map(({ tool }) => (
             <tr key={tool.id} data-tool={tool.id}>
               <td>
-                <Link to={`/studio/tools/${encodeURIComponent(tool.id)}/`}>{clip(tool.name)}</Link>
+                <Link to={studioToolPath(tool.id)}>{clip(tool.name)}</Link>
               </td>
               <td>{tool.envs.join(", ")}</td>
               <td>{t(`lane.${tool.lane}`)}</td>

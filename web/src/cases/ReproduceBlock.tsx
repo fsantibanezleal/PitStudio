@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { studioRunPath } from "~/shell/paths";
 import styles from "./cases.module.css";
 import type { ImportedRun } from "./importedRuns";
 import { isCaseId } from "./types";
@@ -110,7 +111,7 @@ function PublishedRuns({ runs }: { runs: readonly ImportedRun[] }) {
       {runs.map((run) => (
         <div key={run.runId} data-run={run.runId}>
           <p>
-            <Link to={`/studio/runs/${run.runId}/`}>{run.runId}</Link> · {run.label}
+            <Link to={studioRunPath(run.runId)}>{run.runId}</Link> · {run.label}
           </p>
           {run.verdict === "failed" && <p className={styles.failed}>{t("results.failed")}</p>}
           {run.partialReasons.length > 0 && (

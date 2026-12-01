@@ -10,10 +10,10 @@ import { ClockControls } from "~/sim/ClockControls";
 import { DEFAULT_DURATION_S, useSimClock } from "~/sim/useSimClock";
 import { TierBadge } from "~/tier/TierBadge";
 import { CaseStory } from "./BuiltWithView";
-import { Stage } from "./ExploreView";
 import { artefactsOfCase, latestRunId, useWebManifest } from "./manifest";
 import { caseRegistry } from "./registry";
 import { replayDuration, replayVideosOf } from "./replayVideos";
+import { Stage } from "./Stage";
 import { type CaseEntry, type CaseId, caseEntry, isCaseId, type Lang, pick } from "./types";
 
 // Each tab other than the Scene is its own chunk, requested when the visitor opens it (NFR-018-02): the initial JavaScript of a case
@@ -71,7 +71,7 @@ function Workbench({ caseId, entry }: { caseId: CaseId; entry: CaseEntry }) {
       </h1>
       <TierBadge />
       <p>
-        <Link to="/cases/">{t("case.back")}</Link>
+        <Link to="/app/">{t("case.back")}</Link>
       </p>
       <CaseStory
         caseId={caseId}

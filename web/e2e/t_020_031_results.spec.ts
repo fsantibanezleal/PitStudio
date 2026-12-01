@@ -1,4 +1,4 @@
-// T-020-031 [red] · FR-020-20, FR-020-31 (E2E half) on the production build, route `/results/`.
+// T-020-031 [red] · FR-020-20, FR-020-31 (E2E half) on the production build, route `/knowledge/results/`.
 // Contract the green commit must deliver (row and pending-item DOM: see web/src/results/t_020_031_rows.test.tsx):
 //   - `main h1` "Results" and one `role="tablist"` with seven `role="tab"` named, in order,
 //     "Learned vs classical", "Sim-to-real and sim-to-sim", "Parity", "DR ablation", "Isaac Lab vs baselines",
@@ -22,8 +22,8 @@ const TABS: ReadonlyArray<readonly [label: string, id: string]> = [
   ["Acceleration", "acceleration"],
 ];
 
-test.describe("/results tabs (FR-020-20)", () => {
-  test("FR-020-20 · /results offers the seven tabs in order as a WAI-ARIA tab list, the first selected", async ({
+test.describe("/knowledge/results tabs (FR-020-20)", () => {
+  test("FR-020-20 · /knowledge/results offers the seven tabs in order as a WAI-ARIA tab list, the first selected", async ({
     page,
   }) => {
     await open(page, "results/");
@@ -104,7 +104,7 @@ test.describe("/results tabs (FR-020-20)", () => {
   });
 });
 
-test.describe("/results without published results (FR-020-31)", () => {
+test.describe("/knowledge/results without published results (FR-020-31)", () => {
   test("FR-020-31 · every tab shows 'Not yet run' with its pre-registered criterion and no placeholder number", async ({
     page,
   }) => {

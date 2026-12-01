@@ -2,9 +2,9 @@
 // FR-019-14 ("Evaluated, not adopted" with its reason and evidence link, no artefact grid), FR-000-06 (badge and provenance on every card) and FR-000-07 (the map node says "not yet run").
 // Unit half: web/src/studio/blocks/t_019_022_artefacts.test.tsx.
 //
-// US-019-2 independent test: with a fixture manifest `/studio/tools/warp/` lists exactly the Warp artefacts, with an empty one it reads "Not yet run". The fixture manifest is served with page.route
+// US-019-2 independent test: with a fixture manifest `/knowledge/studio/tools/warp/` lists exactly the Warp artefacts, with an empty one it reads "Not yet run". The fixture manifest is served with page.route
 // at `**/assets/manifest.json` (the same hook the case pages use in T-018-031), so the Artefacts block reads the published web manifest in the browser; the prerendered HTML (empty manifest) says "Not yet run".
-// Hooks: section[data-block="artefacts"] with [data-testid="not-yet-run"], [data-testid="not-adopted"], [data-case-group="<id>"], article[data-artefact] with [data-lane]; the map node of /studio/ is
+// Hooks: section[data-block="artefacts"] with [data-testid="not-yet-run"], [data-testid="not-adopted"], [data-case-group="<id>"], article[data-artefact] with [data-lane]; the map node of /knowledge/studio/ is
 // [data-testid="tool-node"][data-tool][data-status].
 // Oracles: the EARS strings; the 20 ids and the three evaluated-not-adopted entries of spec section 7.1; hand-built manifests (web/src/test-support/fixtures.ts, data-model 001 section 2.5).
 import { expect, type Page, test } from "@playwright/test";
@@ -44,7 +44,7 @@ const serve = (page: Page, artefacts: unknown[]) =>
 
 test.describe("nothing published (FR-019-13, FR-000-07)", () => {
   for (const id of ADOPTED) {
-    test(`FR-019-13 · /studio/tools/${id}/ reads 'Not yet run' and shows no image, video or metric`, async ({
+    test(`FR-019-13 · /knowledge/studio/tools/${id}/ reads 'Not yet run' and shows no image, video or metric`, async ({
       page,
     }) => {
       await open(page, `studio/tools/${id}/`);
@@ -73,7 +73,7 @@ test.describe("nothing published (FR-019-13, FR-000-07)", () => {
 
 test.describe("evaluated, not adopted (FR-019-14)", () => {
   for (const id of NOT_ADOPTED) {
-    test(`FR-019-14 · /studio/tools/${id}/ shows 'Evaluated, not adopted', its reason and its evidence page, and no artefact grid`, async ({
+    test(`FR-019-14 · /knowledge/studio/tools/${id}/ shows 'Evaluated, not adopted', its reason and its evidence page, and no artefact grid`, async ({
       page,
     }) => {
       await serve(page, [art("stray-artefact", id, { cases: ["A1"] })]);
@@ -104,7 +104,7 @@ test.describe("a fixture manifest (FR-019-12, FR-000-06)", () => {
     art("pytorch-c1", "pytorch", { cases: ["C1"] }),
   ];
 
-  test("FR-019-12 · /studio/tools/warp/ lists exactly the Warp artefacts, grouped by case, each with its badge", async ({
+  test("FR-019-12 · /knowledge/studio/tools/warp/ lists exactly the Warp artefacts, grouped by case, each with its badge", async ({
     page,
   }) => {
     await serve(page, manifest);

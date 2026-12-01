@@ -1,15 +1,15 @@
-// T-020-020 [red] · FR-020-17 (/methods lists M1 to M23 from the method registry with tier, implementation and SPDX licence, lane, cases, learned flag and status) and FR-020-18 (each method page shows what the method computes, its baseline and
+// T-020-020 [red] · FR-020-17 (/knowledge/methods lists M1 to M23 from the method registry with tier, implementation and SPDX licence, lane, cases, learned flag and status) and FR-020-18 (each method page shows what the method computes, its baseline and
 // comparison design (metric with unit and orientation, pairing unit, number of pairs), its pre-registered acceptance criterion as recorded in the registry, its lane with the measured gate values or the word "estimate", a link to the case
 // Simulate tab where it runs live, its docs page, and its status, "Not yet run" until a published result exists). E2E half: web/e2e/t_020_020_methods.spec.ts.
 //
 // Expected API (web/src/methods/):
 //   MethodsIndex.tsx   MethodsIndex({ methods: MethodEntry[]; statuses?: Record<string, "pass" | "fail" | "not-yet-run"> }) (DC-020-01 entries): table[data-testid="methods-table"] with tr[data-method="<M id>"] in registry order, cells
-//       [data-field="id|name|tiers|implementation|spdx|lanes|cases|learned|status"], the id linking to `/methods/<m01..m23>/` (the id lower-cased with its number padded to two digits); learned shows "learned" or "classical" wording
+//       [data-field="id|name|tiers|implementation|spdx|lanes|cases|learned|status"], the id linking to `/knowledge/methods/<m01..m23>/` (the id lower-cased with its number padded to two digits); learned shows "learned" or "classical" wording
 //       and `data-learned`; status defaults to "Not yet run".
 //   MethodPage.tsx     MethodPage({ method: MethodEntry; measurement?: LaneMeasurement | null; status?: "pass" | "fail" | "not-yet-run" }): h1 = the method name in the active language; [data-testid="computes"] the implementation text;
 //       [data-testid="design"] (only for a method with a `comparison`): baseline, metric with unit symbol and orientation words, pairing unit, n; [data-testid="criterion"] the recorded criterion text in the active language with its requirement
 //       (SC-nnn-nn) and spec; [data-testid="lane"]: each lane of the method, and the measured gate values of `measurement` (interaction_ms, run_ms_t2, max_asset_bytes and the measuring tier, date and browser) or the word "estimate" when there is none;
-//       [data-testid="simulate-links"]: one a[href="/cases/<case>/?tab=simulate"] per case of the method when its lanes include `live`, none otherwise; [data-testid="docs-link"] the docs page of the registry; [data-testid="status"].
+//       [data-testid="simulate-links"]: one a[href="/app/<case>/?tab=simulate"] per case of the method when its lanes include `live`, none otherwise; [data-testid="docs-link"] the docs page of the registry; [data-testid="status"].
 // Oracles: the valid method registry of DC-020-01 (specs/020-web-knowledge/contracts/examples/methods.valid.json: 23 entries; M2 classical, lanes live and precompute, cases A1 A2 B1 C3; M4 learned with its comparison design and criterion SC-007-01),
 // the lane-measurement record of DC-018-06 (hand-built), the EARS text.
 import { readFileSync } from "node:fs";
@@ -91,11 +91,11 @@ describe("the method index (FR-020-17)", () => {
     expect(f("M4", "status")).toContain("Not yet run");
   });
 
-  it("FR-020-17 · each id links to its page: M2 to /methods/m02/, M23 to /methods/m23/", async () => {
+  it("FR-020-17 · each id links to its page: M2 to /knowledge/methods/m02/, M23 to /knowledge/methods/m23/", async () => {
     await renderApp(createElement(MethodsIndex, { methods: methods as never }));
-    expect(q('tr[data-method="M2"] a')?.getAttribute("href")).toBe("/methods/m02/");
-    expect(q('tr[data-method="M23"] a')?.getAttribute("href")).toBe("/methods/m23/");
-    expect(q('tr[data-method="M10"] a')?.getAttribute("href")).toBe("/methods/m10/");
+    expect(q('tr[data-method="M2"] a')?.getAttribute("href")).toBe("/knowledge/methods/m02/");
+    expect(q('tr[data-method="M23"] a')?.getAttribute("href")).toBe("/knowledge/methods/m23/");
+    expect(q('tr[data-method="M10"] a')?.getAttribute("href")).toBe("/knowledge/methods/m10/");
   });
 
   it("FR-020-17 · a computed status replaces 'Not yet run' for the method that has one", async () => {
@@ -195,10 +195,10 @@ describe("a method page (FR-020-18)", () => {
       a.getAttribute("href"),
     );
     expect(hrefs).toEqual([
-      "/cases/A1/?tab=simulate",
-      "/cases/A2/?tab=simulate",
-      "/cases/B1/?tab=simulate",
-      "/cases/C3/?tab=simulate",
+      "/app/A1/?tab=simulate",
+      "/app/A2/?tab=simulate",
+      "/app/B1/?tab=simulate",
+      "/app/C3/?tab=simulate",
     ]);
   });
 
@@ -227,6 +227,6 @@ describe("a method page (FR-020-18)", () => {
     const hrefs = Array.from(container.querySelectorAll('[data-testid="simulate-links"] a')).map((a) =>
       a.getAttribute("href"),
     );
-    expect(hrefs).toEqual(["/cases/A1/?tab=simulate"]);
+    expect(hrefs).toEqual(["/app/A1/?tab=simulate"]);
   });
 });

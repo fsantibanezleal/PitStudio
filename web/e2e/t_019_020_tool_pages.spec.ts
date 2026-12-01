@@ -1,4 +1,4 @@
-// T-019-020 [red] · FR-019-08 (for every registry id of spec section 7.1, /studio/tools/<id>/ is a prerendered page answering HTTP 200 with eight blocks in this order: Identity, Role in
+// T-019-020 [red] · FR-019-08 (for every registry id of spec section 7.1, /knowledge/studio/tools/<id>/ is a prerendered page answering HTTP 200 with eight blocks in this order: Identity, Role in
 // mining, Artefacts it produced, Provenance, Where it ran, Limits and failures, Reproduce, Alternatives rejected) and FR-019-20 (any other id, other spellings, encoded separators and `..`
 // included, answers HTTP 404 with the not-found page and requests no tool asset).
 //
@@ -45,7 +45,7 @@ const BLOCKS: Array<[string, string]> = [
 
 test.describe("the 20 tool pages (FR-019-08)", () => {
   for (const id of IDS) {
-    test(`FR-019-08 · /studio/tools/${id}/ answers 200 and is a prerendered page`, async ({ request }) => {
+    test(`FR-019-08 · /knowledge/studio/tools/${id}/ answers 200 and is a prerendered page`, async ({ request }) => {
       const res = await request.get(`studio/tools/${id}/`);
       expect(res.status()).toBe(200);
       expect(res.headers()["content-type"]).toContain("text/html");
@@ -58,7 +58,7 @@ test.describe("the 20 tool pages (FR-019-08)", () => {
       );
     });
 
-    test(`FR-019-08 · /studio/tools/${id}/ has the eight blocks in the order of the spec, each with its title`, async ({
+    test(`FR-019-08 · /knowledge/studio/tools/${id}/ has the eight blocks in the order of the spec, each with its title`, async ({
       page,
     }) => {
       await open(page, `studio/tools/${id}/`);

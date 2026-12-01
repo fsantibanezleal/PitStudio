@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { RunChartList } from "~/charts/RunChartList";
 import { methodRegistry, methodSlug } from "~/methods/registry";
+import { studioRunPath, studioToolPath } from "~/shell/paths";
 import { studioIndex, studioTools } from "~/studio/data";
 import {
   attributionText,
@@ -140,7 +141,7 @@ function ResultCard({
       ? [
           {
             ...info,
-            href: `/studio/tools/${id}/`,
+            href: studioToolPath(id),
             nvidia: groups.omniverse.some((i) => i.id === id),
             status: "used" as const,
           },
@@ -180,7 +181,7 @@ function ResultCard({
         {attributionText(t("attribution.result"), own.slice(0, 3), methods, words)}
       </p>
       <p className={styles.unit}>
-        <Link to={`/studio/runs/${result.runId}/`}>{t("results.run")}</Link>
+        <Link to={studioRunPath(result.runId)}>{t("results.run")}</Link>
       </p>
     </section>
   );

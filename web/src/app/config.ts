@@ -12,14 +12,9 @@ export const shellConfig: ShellConfig = {
   ...__BUILD_INFO__,
   repoUrl: "https://github.com/fsantibanezleal/PitStudio",
   routes: [
-    // The App stays the leftmost entry and the landing never moves it (problem-context-first, 2026-10-13).
-    { path: "/app", labelKey: "nav.explore" },
+    // Three entries (FR-018-91): Knowledge holds Reference, Theory, Methods, Results and Studio under its own sub-navigation.
     { path: "/", labelKey: "nav.introduction", end: true },
-    { path: "/cases", labelKey: "nav.cases" },
-    { path: "/studio", labelKey: "nav.studio" },
-    { path: "/theory", labelKey: "nav.theory" },
-    { path: "/methods", labelKey: "nav.methods" },
-    { path: "/results", labelKey: "nav.results" },
+    { path: "/app", labelKey: "nav.explore" },
     { path: "/knowledge", labelKey: "nav.knowledge" },
   ],
   links: [

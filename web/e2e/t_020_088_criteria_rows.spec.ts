@@ -1,6 +1,6 @@
 // T-020-088 [red] · SC-020-02 (every model row of plan section 7 has its criterion and a computed status on /results: 13 of 13 rows present) and FR-020-24 on the release build. Unit half: web/src/results/t_020_032_criteria.test.ts.
 //
-// Hooks: [data-testid="criteria"] on /results/ (on every tab) with one [data-model-row="<id>"] per model row, holding [data-testid="criterion"] (the pre-registered criterion text of the registry) and [data-testid="status"]
+// Hooks: [data-testid="criteria"] on /knowledge/results/ (on every tab) with one [data-model-row="<id>"] per model row, holding [data-testid="criterion"] (the pre-registered criterion text of the registry) and [data-testid="status"]
 // (`data-status` "pass" | "fail" | "not-yet-run" and the text "pass", "fail" or "Not yet run"). The build under test holds the published results bundles of web/e2e/fixtures/results/ (RESULTS_DIR contract of T-020-034): the Cosmos bundle records
 // SC-015-01 as pass and SC-015-03 as fail, the comparison bundle SC-007-01 as pass, the acceleration bundle SC-016-01 as pass.
 // Oracles: the 13 model rows of plan section 7 in their order (dfine, rfdetr-seg, unet, gns, fno, dispatch, il1, il2, slope-forecasters, meta-model, dem-calibration, cosmos, tensorrt-engines), the rule of FR-020-24 (fail beats pass beats not yet run;
@@ -34,7 +34,9 @@ const TABS = [
 ];
 
 test.describe("13 of 13 model rows (SC-020-02)", () => {
-  test("SC-020-02 · /results/ lists the 13 model rows in the order of plan section 7", async ({ page }) => {
+  test("SC-020-02 · /knowledge/results/ lists the 13 model rows in the order of plan section 7", async ({
+    page,
+  }) => {
     await open(page, "results/");
     const rows = page.locator('[data-testid="criteria"] [data-model-row]');
     expect(await rows.evaluateAll((els) => els.map((e) => e.getAttribute("data-model-row")))).toEqual(ROWS);

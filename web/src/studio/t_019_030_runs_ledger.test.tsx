@@ -4,7 +4,7 @@
 //
 // Expected API: `~/studio/RunsLedger` (web/src/studio/RunsLedger.tsx): named export RunsLedger({ runs: RunCard[]; cases: string[]; tools: string[] }) where `runs` are the run cards (DC-001-01) found in the Pages artifact
 // (a card with `published: false` is not a published run and is not listed) and `cases` / `tools` are the known case ids and tool ids of the registries; it reads `case` and `tool` from the URL query.
-// Hooks: table[data-testid="runs-table"] with tr[data-run="<run id>"] and td[data-col="run|cases|tools|date|determinism|artefacts"]; the run cell holds a[href="/studio/runs/<run id>/"] with the run id;
+// Hooks: table[data-testid="runs-table"] with tr[data-run="<run id>"] and td[data-col="run|cases|tools|date|determinism|artefacts"]; the run cell holds a[href="/knowledge/studio/runs/<run id>/"] with the run id;
 // [data-testid="no-runs"] ("No published runs yet"); [data-testid="filter-note"] ("unknown filter ignored").
 // Definitions (assumptions flagged in the report): the cases of a run are the union of the `cases` of its artefacts, the producer tools are the union of the `producer.tool` of its artefacts, the date is the UTC date of
 // `created`, the determinism column names every class found among the run's stages, the artefact count is the length of the run card's `artefacts`.
@@ -50,7 +50,7 @@ const DRAFT = run("20261009T080000Z-draft", "2026-10-09T08:00:00Z", { published:
 
 const render = (runs: unknown[], query = "") =>
   renderApp(createElement(RunsLedger, { runs: runs as never, cases: CASES, tools: TOOL_IDS }), {
-    route: `/studio/runs/${query}`,
+    route: `/knowledge/studio/runs/${query}`,
   });
 const ids = () =>
   Array.from(document.querySelectorAll("tr[data-run]")).map((r) => r.getAttribute("data-run"));
@@ -66,7 +66,7 @@ describe("the ledger (FR-019-21)", () => {
   it("FR-019-21 · each row shows the run id (a link to its page), cases, producer tools, UTC date, determinism class and artefact count", async () => {
     await render([R2]);
     expect(document.querySelector('tr[data-run="20261003T080000Z-a1"] a')?.getAttribute("href")).toBe(
-      "/studio/runs/20261003T080000Z-a1/",
+      "/knowledge/studio/runs/20261003T080000Z-a1/",
     );
     expect(cell("20261003T080000Z-a1", "run")).toContain("20261003T080000Z-a1");
     const cases = cell("20261003T080000Z-a1", "cases");
@@ -130,7 +130,7 @@ describe("the ledger (FR-019-21)", () => {
     const { container } = await render([odd]);
     expect(container.querySelector("b")).toBeNull();
     expect(container.querySelector("tr[data-run] a")?.getAttribute("href")).toBe(
-      `/studio/runs/${encodeURIComponent("20261007T120000Z-<b>x</b> y")}/`,
+      `/knowledge/studio/runs/${encodeURIComponent("20261007T120000Z-<b>x</b> y")}/`,
     );
   });
 });

@@ -128,10 +128,10 @@ export function headlineKpis(entry: CaseEntry): Kpi[] {
   return entry.kpis.filter((k) => k.headline);
 }
 
-/** `M7` -> `/methods/m07/` (FR-020-17 page pattern). Anything that is not M1 to M99 gives null. */
+/** `M7` -> `/knowledge/methods/m07/` (FR-020-17 page pattern). Anything that is not M1 to M99 gives null. */
 export function methodHref(method: string): string | null {
   const m = /^M([1-9][0-9]?)$/.exec(method);
-  return m?.[1] ? `/methods/m${m[1].padStart(2, "0")}/` : null;
+  return m?.[1] ? `/knowledge/methods/m${m[1].padStart(2, "0")}/` : null;
 }
 
 export function methodNumber(method: string): number {

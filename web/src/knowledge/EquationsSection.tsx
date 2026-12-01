@@ -94,7 +94,7 @@ export function EquationsSection({ equations, evaluate }: { equations: EquationR
           )}
           {e.theory && (
             <p>
-              <Link data-testid="theory-link" to={`/theory/${e.theory.topic}/#${e.theory.anchor}`}>
+              <Link data-testid="theory-link" to={`/knowledge/theory/${e.theory.topic}/#${e.theory.anchor}`}>
                 {t("knowledge.eq.theory")}
               </Link>
             </p>

@@ -103,7 +103,7 @@ test.describe("consistent case pages (FR-018-78)", () => {
           await expect(row).toContainText(num(f.value));
           await expect(row).toContainText(f.run.runId);
           await expect(row).not.toContainText("Not yet run");
-          await expect(row.locator(`a[href$="/studio/runs/${f.run.runId}/"]`)).toHaveCount(1);
+          await expect(row.locator(`a[href$="/knowledge/studio/runs/${f.run.runId}/"]`)).toHaveCount(1);
           if (f.run.partial) await expect(row).toContainText("Partial provenance");
         } else {
           await expect(row).toContainText("Not yet run");

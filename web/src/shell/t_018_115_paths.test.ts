@@ -53,7 +53,12 @@ describe("FR-018-90 · legacyTarget", () => {
   });
 
   it("FR-018-90 · the target is always inside the app, never a protocol-relative or external address", () => {
-    for (const p of ["/cases/%2F%2Fevil.example", "/studio//evil.example", "/cases//evil.example/", "/cases/\\\\x"]) {
+    for (const p of [
+      "/cases/%2F%2Fevil.example",
+      "/studio//evil.example",
+      "/cases//evil.example/",
+      "/cases/\\\\x",
+    ]) {
       const target = legacyTarget(p);
       expect(target?.startsWith("/")).toBe(true);
       expect(target?.startsWith("//")).toBe(false);

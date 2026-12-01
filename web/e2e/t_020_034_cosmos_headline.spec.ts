@@ -1,4 +1,4 @@
-// T-020-034 [red] · FR-020-27 (E2E half): the Cosmos tab of /results shows the published Cosmos bundle (balanced accuracy per question type with its interval, the Q8_0 agreement, the McNemar verdict, the attribution
+// T-020-034 [red] · FR-020-27 (E2E half): the Cosmos tab of /knowledge/results shows the published Cosmos bundle (balanced accuracy per question type with its interval, the Q8_0 agreement, the McNemar verdict, the attribution
 // "Built on NVIDIA Cosmos") and no Cosmos result is a headline KPI on `/` or on a case page. Unit half: web/src/results/t_020_034_cosmos.test.tsx.
 //
 // The build under test holds the published results bundles of web/e2e/fixtures/results/ (the four valid examples of DC-020-02: a comparison, a single event, a Cosmos comparison and an acceleration bundle), copied to
@@ -12,7 +12,7 @@ import { open } from "./helpers";
 const registry = loadCaseRegistry();
 
 test.describe("the Cosmos tab (FR-020-27)", () => {
-  test("FR-020-27 · /results/?tab=cosmos shows the question type with Cosmos 0.81, Qwen 0.78 and their intervals", async ({
+  test("FR-020-27 · /knowledge/results/?tab=cosmos shows the question type with Cosmos 0.81, Qwen 0.78 and their intervals", async ({
     page,
   }) => {
     await open(page, "results/?tab=cosmos");
@@ -73,7 +73,7 @@ test.describe("no Cosmos result as a headline (FR-020-27)", () => {
   });
 
   for (const id of ["B1", "B2"]) {
-    test(`FR-020-27 · /cases/${id}/ lists its registry KPIs only and no Cosmos KPI`, async ({ page }) => {
+    test(`FR-020-27 · /app/${id}/ lists its registry KPIs only and no Cosmos KPI`, async ({ page }) => {
       await open(page, `cases/${id}/?tab=charts`);
       const names = (await page.locator("main [data-kpi]").allTextContents()).join(" ");
       expect(names).not.toMatch(/Cosmos|Qwen/i);

@@ -3,7 +3,14 @@
   "rail": {
     "title": "Casos",
     "open": "Abrir la página del caso {{id}}",
-    "page": "Página"
+    "page": "Página",
+    "results_one": "{{count}} resultado",
+    "results_other": "{{count}} resultados",
+    "latest": "última ejecución {{date}}",
+    "overview": "Resumen de los casos",
+    "status": "Estado",
+    "latestColumn": "Última ejecución",
+    "notRun": "Sin ejecutar"
   },
   "kpi": {
     "name": "KPI",
@@ -317,5 +324,17 @@
       "fos": "el FS está bajo este nivel",
       "pof": "la PoF está bajo este nivel"
     }
+  },
+  "overview": {
+    "title": "Los doce casos",
+    "lead": "Elija un caso a la izquierda o en esta tabla. Cada uno muestra lo que está listo según las ejecuciones publicadas.",
+    "caption": "Los doce casos con su estado",
+    "case": "Caso",
+    "name": "Nombre",
+    "category": "Categoría",
+    "status": "Estado",
+    "latest": "Última ejecución",
+    "open": "Abrir",
+    "catalogueSummary": "Catálogo, matriz de cobertura y matriz de herramientas"
   }
 }

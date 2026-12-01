@@ -1,6 +1,6 @@
 // T-020-040 [red] · FR-020-32 (/knowledge offers the sections Glossary, Equations, Parameters, Datasets, Frameworks, Bibliography, generated at build time, and shows the `minephys` version and commit it was generated from),
 // FR-020-36 (datasets: every `data/sources.yaml` entry with id, real or synthetic, SPDX licence, redistribution class, landing URL and dataset-card link, "fetched by the pipeline, never redistributed" for third-party data),
-// FR-020-37 (frameworks: every `studio/tools.yaml` entry, the evaluated-not-adopted ones included, linking to `/studio/tools/<id>/`) and FR-020-38 (bibliography: every entry with its DOI or URL, a stable anchor equal to its citation
+// FR-020-37 (frameworks: every `studio/tools.yaml` entry, the evaluated-not-adopted ones included, linking to `/knowledge/studio/tools/<id>/`) and FR-020-38 (bibliography: every entry with its DOI or URL, a stable anchor equal to its citation
 // key, and the parameters and equations that cite it). E2E half: web/e2e/t_020_040_knowledge.spec.ts.
 //
 // Expected API (web/src/knowledge/): `KnowledgeView({ bundle: KnowledgeBundle; section?: string })` (KnowledgeView.tsx), `bundle` the knowledge bundle of DC-020-03; `section` one of glossary, equations, parameters, datasets,
@@ -9,7 +9,7 @@
 //   [data-testid="knowledge-provenance"]: the `minephys` version and the commit (the 7 first hex characters, the whole commit in its title attribute);
 //   datasets: tr[data-dataset="<id>"] with cells id, kind ("real" or "synthetic"), SPDX, redistribution, an a[href=<landing_url>] and an a[href$="<card>"] (the dataset card); `[data-field="provenance"]` "fetched by the pipeline, never redistributed" on every
 //     row whose kind is real (third-party data) and not on a synthetic one;
-//   frameworks: li[data-framework="<id>"] with the name, the status ("Not yet run" / "Evaluated, not adopted" / done) and, for a studio tool, a[href="/studio/tools/<id>/"]; a component entry (category component) is listed without link (the 20 tool
+//   frameworks: li[data-framework="<id>"] with the name, the status ("Not yet run" / "Evaluated, not adopted" / done) and, for a studio tool, a[href="/knowledge/studio/tools/<id>/"]; a component entry (category component) is listed without link (the 20 tool
 //     pages are the only ones that exist, FR-019-20);
 //   bibliography: article[data-bib="<key>"][id="<key>"] with the authors, title, year, a link `https://doi.org/<doi>` (DOI) or the `url`, and the citing parameters and equations as [data-cited-parameter] / [data-cited-equation] items.
 // Oracles: the valid knowledge bundle of DC-020-03 (specs/020-web-knowledge/contracts/examples/knowledge-bundle.valid.json: 3 parameters, 1 equation, 2 glossary terms, 1 dataset, 2 frameworks, 3 bibliography entries, minephys 0.1.0 at
@@ -149,8 +149,8 @@ describe("frameworks (FR-020-37)", () => {
       e.getAttribute("data-framework"),
     );
     expect(ids).toEqual(["warp", "cuopt"]);
-    expect(q('li[data-framework="warp"] a[href="/studio/tools/warp/"]')).not.toBeNull();
-    expect(q('li[data-framework="cuopt"] a[href="/studio/tools/cuopt/"]')).not.toBeNull();
+    expect(q('li[data-framework="warp"] a[href="/knowledge/studio/tools/warp/"]')).not.toBeNull();
+    expect(q('li[data-framework="cuopt"] a[href="/knowledge/studio/tools/cuopt/"]')).not.toBeNull();
     expect(q('li[data-framework="cuopt"]')?.textContent).toContain("Evaluated, not adopted");
     expect(q('li[data-framework="warp"]')?.textContent).toContain("Not yet run");
   });
@@ -170,7 +170,7 @@ describe("frameworks (FR-020-37)", () => {
       ],
     });
     expect(q('li[data-framework="minephys"]')).not.toBeNull();
-    expect(q('li[data-framework="minephys"] a[href^="/studio/tools/"]')).toBeNull();
+    expect(q('li[data-framework="minephys"] a[href^="/knowledge/studio/tools/"]')).toBeNull();
   });
 
   it("FR-020-37 · the 20 studio tools each link to their page, for any ids the bundle holds (encoded)", async () => {
@@ -183,7 +183,10 @@ describe("frameworks (FR-020-37)", () => {
     }));
     await render("frameworks", { ...bundle, frameworks: tools });
     for (const t of tools)
-      expect(q(`li[data-framework="${t.id}"] a[href="/studio/tools/${t.id}/"]`), t.id).not.toBeNull();
+      expect(
+        q(`li[data-framework="${t.id}"] a[href="/knowledge/studio/tools/${t.id}/"]`),
+        t.id,
+      ).not.toBeNull();
   });
 });
 

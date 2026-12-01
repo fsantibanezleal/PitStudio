@@ -1,5 +1,7 @@
 // FR-018-72: what each case is built with, derived from the case registry (DC-018-01), the tool registry (DC-000-04), the method
 // registry (DC-020-01) and the published runs of the case. A pure module: the components and the unit test both read it.
+
+import { casePath, methodPath, studioToolPath } from "~/shell/paths";
 import { caseRegistry } from "./registry";
 import type { CaseEntry, Lang } from "./types";
 
@@ -89,7 +91,7 @@ export function deriveBuiltWith(i: BuiltWithInput): BuiltGroups {
       name: t.name,
       version: t.version,
       licence: t.licence,
-      href: `/studio/tools/${id}/`,
+      href: studioToolPath(id),
       nvidia: nvidia.has(id),
       status: i.usedTools.has(id) || render.has(id) ? "used" : "planned",
     };
@@ -103,12 +105,12 @@ export function deriveBuiltWith(i: BuiltWithInput): BuiltGroups {
       name: m.name[i.lang],
       version: null,
       licence: null,
-      href: `/methods/${m.slug}/`,
+      href: methodPath(m.slug),
       nvidia: false,
       status: i.usedMethods.has(id) ? "used" : "planned",
     });
   }
-  const dataHref = `/cases/${caseId ?? ""}/?tab=context`;
+  const dataHref = casePath(caseId ?? "", "context");
   // no published summary names the data it used, so a data chip never claims more than "planned" (ADR-0040)
   const status: BuiltStatus = "planned";
   for (const s of i.entry.sources)

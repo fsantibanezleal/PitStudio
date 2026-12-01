@@ -382,7 +382,7 @@ describe("FR-018-72 and FR-018-73 the render tools in Built with", () => {
     expect(used(g.omniverse, "openusd")).toBe("used");
     expect(used(g.frameworks, "nvenc-ffmpeg")).toBe("used");
     expect([...g.omniverse, ...g.frameworks].some((i) => i.id === "not-a-tool")).toBe(false);
-    expect(g.omniverse.find((i) => i.id === "ovrtx")?.href).toBe("/studio/tools/ovrtx/");
+    expect(g.omniverse.find((i) => i.id === "ovrtx")?.href).toBe("/knowledge/studio/tools/ovrtx/");
   });
 
   it("lists a tool once when the case already names it, and without render tools nothing changes", () => {

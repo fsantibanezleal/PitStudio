@@ -3,7 +3,7 @@
 // Oracle: the thresholds of the spec (one level change on a baked frame of at most 150,000 returns in at most 16 ms; baked slider asset at most 10 MB per frame;
 // dust worker JavaScript at most 50 KB gzip) measured on the served production build (Playwright, the reference browser); the clean-frame fallback text of FR-013-39.
 //
-// Expected page contract (case B1, tab "Simulate (live)": `/cases/B1/?tab=simulate`):
+// Expected page contract (case B1, tab "Simulate (live)": `/app/B1/?tab=simulate`):
 //   - a region named "Dust slider" holding: a slider (role "slider", min 0, max 40, step 1, the baked level), the badge text "LIVE", the label text
 //     "own Beer–Lambert dust model", and a live status region (role "status") whose text matches "kept <n> of <m>" with n the kept clean returns at the current level;
 //   - every level change runs `attenuate` in the Web Worker and records `performance.measure("dust-slider-apply", ...)` around the apply (request to updated frame);

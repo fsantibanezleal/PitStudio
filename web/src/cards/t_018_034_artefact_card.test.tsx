@@ -7,8 +7,8 @@
 //                                    })
 //   DOM contract (rendered inside a router; no basename):
 //     - a badge whose text is exactly LIVE, REPLAY or STATIC (from `artefact.lane`), and only that one;
-//     - a producer chip: link with href `/studio/tools/<producer.tool>/` whose text contains the tool id;
-//     - a run chip: link with href `/studio/runs/<run_id>/` whose text contains the run id;
+//     - a producer chip: link with href `/knowledge/studio/tools/<producer.tool>/` whose text contains the tool id;
+//     - a run chip: link with href `/knowledge/studio/runs/<run_id>/` whose text contains the run id;
 //     - the first 7 hex digits of `git_sha`;
 //     - the licence class (text containing the class, with a hyphen or a space: "public-domain" / "public domain");
 //     - every input of kind "source" by its id (FR-000-01: data source);
@@ -57,12 +57,12 @@ describe("badge (FR-018-18, FR-000-06)", () => {
 });
 
 describe("provenance chips (FR-018-18, FR-000-06)", () => {
-  it("FR-000-06 · links the producing tool to /studio/tools/<tool>/ and the run to /studio/runs/<run id>/", async () => {
+  it("FR-000-06 · links the producing tool to /knowledge/studio/tools/<tool>/ and the run to /knowledge/studio/runs/<run id>/", async () => {
     await card(makeArtefact({ producer: { tool: "isaac-lab", stage: { id: "st60_il_train" } } }));
     const tool = screen.getByRole("link", { name: /isaac-lab/ });
-    expect(tool.getAttribute("href")).toBe("/studio/tools/isaac-lab/");
+    expect(tool.getAttribute("href")).toBe("/knowledge/studio/tools/isaac-lab/");
     const run = screen.getByRole("link", { name: new RegExp(RUN_ID) });
-    expect(run.getAttribute("href")).toBe(`/studio/runs/${RUN_ID}/`);
+    expect(run.getAttribute("href")).toBe(`/knowledge/studio/runs/${RUN_ID}/`);
   });
 
   it("FR-000-06 · shows the 7-hex commit", async () => {

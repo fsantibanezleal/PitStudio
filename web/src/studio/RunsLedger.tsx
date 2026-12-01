@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router";
+import { studioRunPath } from "~/shell/paths";
 import { useHydrated } from "~/shell/useHydrated";
 import { clip, utcDate } from "./format";
 import { newestFirst } from "./Loop";
@@ -74,7 +75,7 @@ export function RunsLedger({
             {rows.map(({ run, cases: runCases, tools: runTools, classes }) => (
               <tr key={run.run_id} data-run={run.run_id}>
                 <td data-col="run">
-                  <Link to={`/studio/runs/${encodeURIComponent(run.run_id)}/`}>{clip(run.run_id)}</Link>
+                  <Link to={studioRunPath(run.run_id)}>{clip(run.run_id)}</Link>
                   {run.stale && (
                     <span className={styles.badge} data-testid="stale-badge">
                       {t("stale")}

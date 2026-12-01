@@ -1,4 +1,4 @@
-// T-019-033 [red] · FR-019-27 (/studio/gpu: timelines of every published public stage: busy %, memory against the GPU's total, power against the enforced limit, SM clock, throttle reasons), FR-019-28 (busy % with power-at-limit
+// T-019-033 [red] · FR-019-27 (/knowledge/studio/gpu: timelines of every published public stage: busy %, memory against the GPU's total, power against the enforced limit, SM clock, throttle reasons), FR-019-28 (busy % with power-at-limit
 // beside it), FR-019-29 (the "How measured" popover) and FR-019-31 (a null telemetry value reads "not available on this GPU"). Unit half: web/src/studio/telemetry/t_019_033_timelines.test.tsx.
 //
 // Fixture runs: web/e2e/support/studio-runs.ts. Hooks as in the unit half: [data-testid="gpu-stage"][data-run][data-stage], [data-testid="chart"][data-chart], [data-testid="power-at-limit"], [data-testid="chart-reference"][data-ref][data-value],

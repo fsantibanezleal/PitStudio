@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import { loadAsset } from "~/assets/loader";
 import { type MediaCapabilitiesLike, pickVideoSource } from "~/media/pickVideoSource";
+import { studioToolPath } from "~/shell/paths";
 import { NVIDIA_TOOL_IDS, type ToolInfo } from "./builtWith";
 import styles from "./cases.module.css";
 import { LazyImg } from "./LazyImg";
@@ -208,7 +209,7 @@ export function SceneRender({
                 data-nvidia={String(nvidia)}
                 data-status="used"
               >
-                <Link to={`/studio/tools/${id}/`}>
+                <Link to={studioToolPath(id)}>
                   {info.name}
                   {info.version ? ` ${info.version}` : ""}
                 </Link>

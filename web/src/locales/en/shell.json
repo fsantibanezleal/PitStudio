@@ -3,12 +3,7 @@
   "home": "PitStudio home",
   "nav": {
     "label": "Main",
-    "explore": "Explore",
-    "cases": "Cases",
-    "studio": "Studio",
-    "theory": "Theory",
-    "methods": "Methods",
-    "results": "Results",
+    "explore": "App",
     "knowledge": "Knowledge",
     "introduction": "Introduction"
   },
@@ -64,5 +59,15 @@
   "stub": {
     "badge": "Not built yet",
     "body": "This section is planned and will be filled from the repository's real pipelines and results. Nothing shown here is a placeholder result."
+  },
+  "moved": "This page has moved to",
+  "movedLink": "the new page",
+  "knowledgeNav": {
+    "label": "Knowledge sections",
+    "reference": "Reference",
+    "theory": "Theory",
+    "methods": "Methods",
+    "results": "Results",
+    "studio": "Studio"
   }
 }

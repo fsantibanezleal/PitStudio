@@ -5,13 +5,14 @@ import { useLocation } from "react-router";
 import { fetchWebManifest } from "~/cases/manifest";
 import { isCaseId } from "~/cases/types";
 import type { ProvenanceItem } from "~/shell/config";
+import { studioRunsPath } from "~/shell/paths";
 import { publishedRunIds } from "~/studio/data";
 
 /** Items of the footer line for a published-run count: null while the manifest is being read. */
 export function provenanceItems(runs: number | null): ProvenanceItem[] {
   if (runs === null) return [{ labelKey: "footer.provenanceLoading" }];
   if (runs === 0) return [{ labelKey: "footer.provenanceNone" }];
-  return [{ labelKey: "footer.provenanceRuns", values: { count: runs }, href: "/studio/runs/" }];
+  return [{ labelKey: "footer.provenanceRuns", values: { count: runs }, href: studioRunsPath() }];
 }
 
 /** Distinct run ids of the web index: its `runs` list and the run of every artefact record. A damaged file lists none. */
@@ -37,7 +38,7 @@ export function countRuns(index: unknown): number {
 export function usePublishedProvenance(): ProvenanceItem[] {
   const [runs, setRuns] = useState<number | null>(publishedRunIds.length);
   const { pathname } = useLocation();
-  const id = /^\/cases\/([^/]+)/.exec(pathname)?.[1];
+  const id = /^\/app\/([^/]+)/.exec(pathname)?.[1];
   const notFound = id !== undefined && !isCaseId(id);
   useEffect(() => {
     if (notFound || document.querySelector("[data-not-found]")) return;

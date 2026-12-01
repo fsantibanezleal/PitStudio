@@ -1,5 +1,5 @@
 // T-020-032 [red] · FR-020-24: for each model of plan section 7 (D-FINE-N/S, RF-DETR-Seg-N, U-Net, GNS, FNO, PPO and attention dispatch, IL-1, IL-2, slope forecasters, mine-to-mill meta-model, DEM calibration, Cosmos Reason 2, TensorRT
-// engines) /results shows its pre-registered acceptance criterion as recorded in DC-020-01 and the status pass, fail or "Not yet run" computed from the results bundle against that criterion.
+// engines) /knowledge/results shows its pre-registered acceptance criterion as recorded in DC-020-01 and the status pass, fail or "Not yet run" computed from the results bundle against that criterion.
 //
 // Expected API (web/src/results/criteria.ts, plus a change of `readBundle` in web/src/results/bundles.ts):
 //   readBundle(raw) now also returns `criteria: Array<{ requirement: string; status: "pass" | "fail" | "not-run" }>` (the `criteria` array of DC-020-02, [] when absent or malformed entries are dropped).

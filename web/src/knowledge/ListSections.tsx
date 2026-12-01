@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
 import styles from "~/cases/cases.module.css";
+import { studioToolPath } from "~/shell/paths";
 import { type BibliographyRow, type DatasetRow, type FrameworkRow, httpsUrl } from "./types";
 
 // Scheme-relative on purpose: the card lives in the repository, and only the dataset landing page is an https link.
@@ -77,13 +78,7 @@ export function FrameworksSection({ frameworks }: { frameworks: FrameworkRow[] }
       <ul className={styles.rows}>
         {frameworks.map((f) => (
           <li key={f.id} data-framework={f.id} className={styles.card}>
-            <h4>
-              {f.category === "studio-tool" ? (
-                <Link to={`/studio/tools/${encodeURIComponent(f.id)}/`}>{f.name}</Link>
-              ) : (
-                f.name
-              )}
-            </h4>
+            <h4>{f.category === "studio-tool" ? <Link to={studioToolPath(f.id)}>{f.name}</Link> : f.name}</h4>
             <p>{t(`knowledge.frameworks.${STATUS_KEY[f.status] ?? "notYetRun"}`)}</p>
             {f.licence_class && (
               <p className={styles.unit}>{t("knowledge.frameworks.licence", { value: f.licence_class })}</p>

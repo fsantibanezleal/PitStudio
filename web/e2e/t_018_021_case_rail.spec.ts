@@ -14,7 +14,9 @@ const registry = loadCaseRegistry();
 const BASE = process.env.BASE_PATH ?? "/";
 
 test.describe("case rail (FR-018-02)", () => {
-  test("SHF-011 · the root lands on the Introduction with its executive view, not on Explore", async ({ page }) => {
+  test("SHF-011 · the root lands on the Introduction with its executive view, not on Explore", async ({
+    page,
+  }) => {
     await open(page, "");
     await expect(page.locator("[data-exec-tabs]")).toBeVisible();
     await expect(page.getByTestId("case-rail")).toHaveCount(0);

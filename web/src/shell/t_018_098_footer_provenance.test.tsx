@@ -39,10 +39,10 @@ describe("FR-018-75 the provenance items", () => {
   it("FR-018-75 · counts the runs: none, one and several", () => {
     expect(provenanceItems(0)).toEqual([{ labelKey: "footer.provenanceNone" }]);
     expect(provenanceItems(1)).toEqual([
-      { labelKey: "footer.provenanceRuns", values: { count: 1 }, href: "/studio/runs/" },
+      { labelKey: "footer.provenanceRuns", values: { count: 1 }, href: "/knowledge/studio/runs/" },
     ]);
     expect(provenanceItems(6)).toEqual([
-      { labelKey: "footer.provenanceRuns", values: { count: 6 }, href: "/studio/runs/" },
+      { labelKey: "footer.provenanceRuns", values: { count: 6 }, href: "/knowledge/studio/runs/" },
     ]);
   });
 
@@ -63,7 +63,9 @@ describe("FR-018-75 the footer of the app", () => {
     await footer();
     await waitFor(() => expect(screen.getByRole("contentinfo").textContent).toContain("3 published runs"));
     expect(screen.getByRole("contentinfo").textContent).not.toContain(NONE);
-    expect(screen.getByRole("link", { name: /3 published runs/ }).getAttribute("href")).toBe("/studio/runs/");
+    expect(screen.getByRole("link", { name: /3 published runs/ }).getAttribute("href")).toBe(
+      "/knowledge/studio/runs/",
+    );
   });
 
   it("FR-018-75 · uses the singular for one run", async () => {

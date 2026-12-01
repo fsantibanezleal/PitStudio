@@ -47,7 +47,7 @@ test.describe("prerendered pages (FR-018-11)", () => {
   });
 
   for (const id of CASE_IDS) {
-    test(`FR-018-11 · /cases/${id}/ is a prerendered page answering 200`, async ({ request }) => {
+    test(`FR-018-11 · /app/${id}/ is a prerendered page answering 200`, async ({ request }) => {
       const res = await request.get(`cases/${id}/`);
       expect(res.status()).toBe(200);
       expect(res.headers()["content-type"]).toContain("text/html");
@@ -161,7 +161,7 @@ test.describe("?tab= (FR-018-12)", () => {
 
 test.describe("unknown ids (FR-018-13, hostile)", () => {
   for (const bad of ["Z9", "A4", "AA", "A1x", "A", "0", "%E2%80%A6", "A1-2"]) {
-    test(`FR-018-13 · /cases/${bad}/ answers 404 with the app's not-found page and requests no case asset`, async ({
+    test(`FR-018-13 · /app/${bad}/ answers 404 with the app's not-found page and requests no case asset`, async ({
       page,
     }) => {
       const assets = caseAssetRequests(page);

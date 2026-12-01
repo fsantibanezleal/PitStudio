@@ -28,7 +28,7 @@ const fig = (page: Page, id: string) => page.locator(`[data-testid="figure"][dat
 
 test.describe("figures on their pages (FR-020-06)", () => {
   for (const [id, topic, controls, features] of FIGURES) {
-    test(`FR-020-06 · /theory/${topic}/ holds the figure ${id} with ${controls} controls and ${features} marked features`, async ({
+    test(`FR-020-06 · /knowledge/theory/${topic}/ holds the figure ${id} with ${controls} controls and ${features} marked features`, async ({
       page,
     }) => {
       await open(page, `theory/${topic}/`);
@@ -41,7 +41,7 @@ test.describe("figures on their pages (FR-020-06)", () => {
     });
   }
 
-  test("FR-020-06 · the independent test of US-020-1: on /theory/slopes-and-monitoring/ the predicted failure time is on its marker and in the read-out", async ({
+  test("FR-020-06 · the independent test of US-020-1: on /knowledge/theory/slopes-and-monitoring/ the predicted failure time is on its marker and in the read-out", async ({
     page,
   }) => {
     await open(page, "theory/slopes-and-monitoring/");

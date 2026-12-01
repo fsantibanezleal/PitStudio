@@ -48,7 +48,7 @@
   background: var(--surface);
 }
 
-.railItem:has(button[aria-pressed="true"]) {
+.railItem:has(a[aria-current="page"]) {
   border-color: var(--primary);
   background: var(--primary-soft);
 }
@@ -63,10 +63,14 @@
   color: var(--fg);
   font: inherit;
   text-align: start;
-  cursor: pointer;
+  text-decoration: none;
 }
 
-.railSelect[aria-pressed="true"] {
+.railSelect:hover {
+  background: var(--surface-2);
+}
+
+.railSelect[aria-current="page"] {
   font-weight: 600;
   color: var(--primary-soft-fg);
 }
@@ -76,14 +80,6 @@
   min-width: 2rem;
   font-family: var(--font-mono);
   font-weight: 700;
-}
-
-.railOpen {
-  display: inline-flex;
-  align-items: center;
-  padding-inline: 0.625rem;
-  border-inline-start: 1px solid var(--border);
-  font-size: 0.875rem;
 }
 
 .stage {

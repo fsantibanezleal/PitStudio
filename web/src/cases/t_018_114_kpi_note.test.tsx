@@ -21,7 +21,9 @@ const rows = (
 const registry = loadCaseRegistry();
 const note = () => {
   const s = document.querySelector('section[data-kpi-chart="tstr_trtr_iou"]') as HTMLElement;
-  return [...s.querySelectorAll("p")].map((p) => p.textContent ?? "").find((t) => /shows|muestra/.test(t)) ?? "";
+  return (
+    [...s.querySelectorAll("p")].map((p) => p.textContent ?? "").find((t) => /shows|muestra/.test(t)) ?? ""
+  );
 };
 
 describe("FR-018-85 · the note of a chart that plots another quantity than its KPI", () => {
@@ -37,7 +39,9 @@ describe("FR-018-85 · the note of a chart that plots another quantity than its 
   it("FR-018-85 · Spanish: the same two facts in Spanish", async () => {
     await renderApp(createElement(ChartsTab, { caseId: "D1", registry, rows }), { lang: "es" });
     const text = note();
-    expect(text).toContain("Este gráfico muestra IoU de primer plano, entrenado y probado en imágenes reales");
+    expect(text).toContain(
+      "Este gráfico muestra IoU de primer plano, entrenado y probado en imágenes reales",
+    );
     expect(text).toContain("lo mide una corrida que aún no está publicada");
     expect(text).not.toContain("no es el KPI");
   });

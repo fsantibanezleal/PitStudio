@@ -1,6 +1,6 @@
 // Shared, locked render helper for the P6 web-structure unit tests. Not a test file.
 // Renders a component inside the app's i18n instance (the shell's singleton, `~/shell/i18n`) and a MemoryRouter
-// without a basename, so a link to `/cases/A1/` has the href "/cases/A1/". The language is set on every call
+// without a basename, so a link to `/app/A1/` has the href "/app/A1/". The language is set on every call
 // (default "en"), so no state leaks between tests.
 import { render } from "@testing-library/react";
 import type { ReactElement } from "react";

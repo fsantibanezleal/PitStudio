@@ -1,8 +1,8 @@
-// T-020-020 [red] · FR-020-17 (/methods lists M1 to M23 and /methods/<m01...m23>/ is a prerendered page answering 200, any other id 404) and FR-020-18 (a method page: design, criterion, lane, Simulate link, docs page, status) on the built site.
+// T-020-020 [red] · FR-020-17 (/knowledge/methods lists M1 to M23 and /knowledge/methods/<m01...m23>/ is a prerendered page answering 200, any other id 404) and FR-020-18 (a method page: design, criterion, lane, Simulate link, docs page, status) on the built site.
 // Unit half: web/src/routes/t_020_020_methods.test.tsx.
 //
 // Oracles: the 23 page stems of docs/methods/ (m01-match-factor-queueing ... m23-rtx-sensor-simulation) for the ids; for the page of M2 the registry example (lanes live and precompute, cases A1, A2, B1, C3, docs page docs/methods/m02-haulage-des.md);
-// the independent test of US-020-4 ("/methods/m02/ shows the DES comparison design and links to /cases/A1/?tab=simulate"). Hooks as in the unit half.
+// the independent test of US-020-4 ("/knowledge/methods/m02/ shows the DES comparison design and links to /app/A1/?tab=simulate"). Hooks as in the unit half.
 import { readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, test } from "@playwright/test";
@@ -18,7 +18,7 @@ test.describe("the index (FR-020-17)", () => {
     expect(STEMS.sort()).toEqual(IDS);
   });
 
-  test("FR-020-17 · /methods/ lists M1 to M23, each with tier, implementation, SPDX licence, lane, cases, learned flag and status", async ({
+  test("FR-020-17 · /knowledge/methods/ lists M1 to M23, each with tier, implementation, SPDX licence, lane, cases, learned flag and status", async ({
     page,
   }) => {
     await open(page, "methods/");
@@ -29,7 +29,7 @@ test.describe("the index (FR-020-17)", () => {
     for (const field of ["tiers", "implementation", "spdx", "lanes", "cases", "learned", "status"])
       await expect(rows.first().locator(`[data-field="${field}"]`)).toBeVisible();
     await expect(
-      rows.nth(1).locator('[data-field="name"] a, a[href$="/methods/m02/"]').first(),
+      rows.nth(1).locator('[data-field="name"] a, a[href$="/knowledge/methods/m02/"]').first(),
     ).toBeVisible();
   });
 
@@ -43,7 +43,7 @@ test.describe("the index (FR-020-17)", () => {
 
 test.describe("the 23 pages (FR-020-17)", () => {
   for (const id of IDS) {
-    test(`FR-020-17 · /methods/${id}/ is a prerendered page answering 200`, async ({ request }) => {
+    test(`FR-020-17 · /knowledge/methods/${id}/ is a prerendered page answering 200`, async ({ request }) => {
       const res = await request.get(`methods/${id}/`);
       expect(res.status()).toBe(200);
       expect(await res.text()).toContain("<title>");
@@ -71,7 +71,7 @@ test.describe("the 23 pages (FR-020-17)", () => {
 });
 
 test.describe("a method page (FR-020-18)", () => {
-  test("FR-020-18 · /methods/m02/ shows what it computes, its lanes, its docs page and links to the Simulate tab of A1", async ({
+  test("FR-020-18 · /knowledge/methods/m02/ shows what it computes, its lanes, its docs page and links to the Simulate tab of A1", async ({
     page,
   }) => {
     await open(page, "methods/m02/");
@@ -79,14 +79,14 @@ test.describe("a method page (FR-020-18)", () => {
     await expect(page.getByTestId("computes")).toContainText("minehaulsim");
     await expect(page.getByTestId("lane")).toContainText(/live/);
     await expect(page.getByTestId("lane")).toContainText(/estimate|T2/);
-    await expect(
-      page.locator('[data-testid="simulate-links"] a[href$="/cases/A1/?tab=simulate"]'),
-    ).toHaveCount(1);
+    await expect(page.locator('[data-testid="simulate-links"] a[href$="/app/A1/?tab=simulate"]')).toHaveCount(
+      1,
+    );
     await expect(page.locator('[data-testid="docs-link"]')).toContainText(/m02-haulage-des/);
     await expect(page.getByTestId("status")).toContainText("Not yet run");
   });
 
-  test("FR-020-18 · /methods/m04/ shows the comparison design and the recorded criterion of the PPO method", async ({
+  test("FR-020-18 · /knowledge/methods/m04/ shows the comparison design and the recorded criterion of the PPO method", async ({
     page,
   }) => {
     await open(page, "methods/m04/");

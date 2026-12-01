@@ -5,7 +5,7 @@
 // Expected API (web/src/studio/blocks/*.tsx, each a named export rendering `section[data-block="<id>"]` with an h2 title; `ToolEntry` is the registry entry of DC-001-03,
 // `InfoEntry` the tool's entry of the studio index (DC-019-03: version { value, release_date, from, lock? }, probe, artefacts), `RunCard` the published run manifest (DC-001-01)):
 //   Identity.tsx     IdentityBlock({ tool, info })                     data-block="identity"      [data-testid="probe-status"][data-status="pass|fail|skip|not-probed"]
-//   Role.tsx         RoleBlock({ tool, cases: CaseRegistryJson })      data-block="role"          the role text and one a[href="/cases/<id>/"] per case whose `tools` lists the tool
+//   Role.tsx         RoleBlock({ tool, cases: CaseRegistryJson })      data-block="role"          the role text and one a[href="/app/<id>/"] per case whose `tools` lists the tool
 //   WhereRan.tsx     WhereRanBlock({ artefacts: Artefact[], runs: RunCard[] })   data-block="where-ran"   li[data-artefact="<id>"] per artefact
 //   Limits.tsx       LimitsBlock({ tool, runs })                       data-block="limits"        li[data-testid="limit"] for the recorded notice, li[data-testid="failed-variant"] per failed or rejected variant
 //   Reproduce.tsx    ReproduceBlock({ tool, runs })                    data-block="reproduce"     [data-run="<run id>"] with [data-command] lines
@@ -152,13 +152,15 @@ describe("Identity (FR-019-09, FR-019-42)", () => {
         date: "2026-10-03",
         gpu: "G",
         driver: "1",
-        error: "CUDA error: out of memory at <repo>/studio/probes/warp.py:41",
+        error: "CUDA error: out of memory at <repo>/knowledge/studio/probes/warp.py:41",
       },
     });
     const probe = within(block("identity")).getByTestId("probe-status");
     expect(probe.getAttribute("data-status")).toBe("fail");
     expect(probe.textContent).toContain("probe failed");
-    expect(probe.textContent).toContain("CUDA error: out of memory at <repo>/studio/probes/warp.py:41");
+    expect(probe.textContent).toContain(
+      "CUDA error: out of memory at <repo>/knowledge/studio/probes/warp.py:41",
+    );
     expect(probe.textContent).not.toMatch(/\bpass\b/i);
   });
 
@@ -197,7 +199,7 @@ describe("Role in mining (FR-019-11)", () => {
       .filter(([, c]) => id in c.tools)
       .map(([k]) => k);
 
-  it("FR-019-11 · shows the role and links every case of the case registry that lists the tool, to /cases/<id>/", async () => {
+  it("FR-019-11 · shows the role and links every case of the case registry that lists the tool, to /app/<id>/", async () => {
     await renderApp(
       createElement(RoleBlock, {
         tool: makeTool("warp", { role: "GPU kernels for granular flow." }) as never,
@@ -208,7 +210,7 @@ describe("Role in mining (FR-019-11)", () => {
     const hrefs = Array.from(block("role").querySelectorAll("a")).map((a) => a.getAttribute("href"));
     const expected = usedBy("warp");
     expect(expected.length).toBeGreaterThan(0);
-    expect([...hrefs].sort()).toEqual(expected.map((id) => `/cases/${id}/`).sort());
+    expect([...hrefs].sort()).toEqual(expected.map((id) => `/app/${id}/`).sort());
     expect(block("role").querySelector("h2")?.textContent).toBe("Role in mining");
   });
 

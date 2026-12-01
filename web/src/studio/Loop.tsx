@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { studioRunPath } from "~/shell/paths";
 import { clip } from "./format";
 import styles from "./studio.module.css";
 import type { RunCard } from "./types";
@@ -45,11 +46,7 @@ export function Loop({ runs }: { runs: readonly RunCard[] }) {
               <span>{t("notYetRun")}</span>
             ) : (
               hits.map((r) => (
-                <Link
-                  key={r.run_id}
-                  to={`/studio/runs/${encodeURIComponent(r.run_id)}/`}
-                  className={styles.chip}
-                >
+                <Link key={r.run_id} to={studioRunPath(r.run_id)} className={styles.chip}>
                   {clip(r.run_id)}
                 </Link>
               ))

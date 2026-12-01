@@ -1,4 +1,4 @@
-// T-020-040 [red] · FR-020-32 (the sections and the provenance of /knowledge), FR-020-36 (datasets), FR-020-37 (frameworks link to /studio/tools/<id>/), FR-020-38 (bibliography anchors) on the built site. Unit half:
+// T-020-040 [red] · FR-020-32 (the sections and the provenance of /knowledge), FR-020-36 (datasets), FR-020-37 (frameworks link to /knowledge/studio/tools/<id>/), FR-020-38 (bibliography anchors) on the built site. Unit half:
 // web/src/knowledge/t_020_040_sections.test.tsx.
 //
 // Oracles: the `minephys` version and commit recorded in `uv.lock` (read here by regular expression over the raw text: version = "0.0.0", git source commit 143e709d119258f2defc4a7953663ba6377bd6ae in the repository state of this
@@ -92,7 +92,7 @@ test.describe("datasets, frameworks and bibliography (FR-020-36, FR-020-37, FR-0
     await open(page, "knowledge/?section=frameworks");
     for (const id of TOOLS)
       await expect(
-        page.locator(`li[data-framework="${id}"] a[href$="/studio/tools/${id}/"]`),
+        page.locator(`li[data-framework="${id}"] a[href$="/knowledge/studio/tools/${id}/"]`),
         id,
       ).toHaveCount(1);
     for (const id of ["cuopt", "physicsnemo", "cosmos-predict-transfer"])

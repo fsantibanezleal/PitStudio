@@ -15,7 +15,8 @@ import type { CaseEntry } from "./types";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const EXAMPLES = resolve(HERE, "../../../specs/020-web-knowledge/contracts/examples");
-const example = (name: string) => JSON.parse(readFileSync(join(EXAMPLES, `chart-series.${name}.json`), "utf-8"));
+const example = (name: string) =>
+  JSON.parse(readFileSync(join(EXAMPLES, `chart-series.${name}.json`), "utf-8"));
 const registry = loadCaseRegistry();
 const e1 = registry.cases.E1 as unknown as CaseEntry;
 const RUN = "20261124T031351Z-e1-shells";
@@ -45,11 +46,14 @@ function serve(charts: Record<string, unknown>) {
     "fetch",
     vi.fn(async (url: string) => {
       const key = String(url).replace(/^.*?(assets\/)/, "$1");
-      return key in files ? { ok: true, json: async () => files[key] } : { ok: false, json: async () => null };
+      return key in files
+        ? { ok: true, json: async () => files[key] }
+        : { ok: false, json: async () => null };
     }),
   );
 }
-const cards = () => [...document.querySelectorAll("section[data-kpi-chart]")].map((s) => s.getAttribute("data-kpi-chart"));
+const cards = () =>
+  [...document.querySelectorAll("section[data-kpi-chart]")].map((s) => s.getAttribute("data-kpi-chart"));
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -62,7 +66,7 @@ describe("FR-018-87 · no empty placeholder beside published chart series", () =
     expect(cards()).toEqual([]);
     const list = screen.getByTestId("kpis-not-run");
     const names = e1.kpis.slice(1).map((k) => k.name.en);
-    for (const n of names) expect(within(list).getByText(new RegExp(n.replace(/[()]/g, "\$&")))).toBeTruthy();
+    for (const n of names) expect(within(list).getByText(new RegExp(n.replace(/[()]/g, "$&")))).toBeTruthy();
     expect(list.textContent).not.toContain(e1.kpis[0]?.name.en as string);
     expect(list.textContent).toContain("Not yet run");
   });

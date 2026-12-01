@@ -9,7 +9,7 @@
 //   <section data-testid="static-map">
 //     svg [role="img"] with, per edge, g[data-testid="map-edge"][data-from][data-to][data-kind][data-state="observed"|"planned"], solid when observed (no stroke-dasharray)
 //       and dashed when planned (stroke-dasharray set), carrying the text of its kind and "observed in run <run id>" or "planned"
-//     per tool an anchor a[data-testid="tool-node"][data-tool][data-lane][data-ring][data-licence-class][data-status][data-x][data-y][href="/studio/tools/<id>/"]
+//     per tool an anchor a[data-testid="tool-node"][data-tool][data-lane][data-ring][data-licence-class][data-status][data-x][data-y][href="/knowledge/studio/tools/<id>/"]
 //       (data-x, data-y: the build-time position x_px, y_px of the index) whose aria-label is
 //       "<name> — lane <lane>, ring <ring>, licence <class>, status <status>" (values as in the registry), and inside it [data-testid="lane-label"] (the lane in words),
 //       [data-testid="ring-badge"] (the ring), [data-testid="licence-icon"] holding a lucide svg, and the text "Not yet run" when the status is not-yet-run
@@ -145,7 +145,7 @@ describe("accessible names, keyboard order and activation (FR-019-05)", () => {
     for (const t of registry) {
       const n = node(t.id);
       expect(n.tagName.toLowerCase()).toBe("a");
-      expect(n.getAttribute("href")).toBe(`/studio/tools/${t.id}/`);
+      expect(n.getAttribute("href")).toBe(`/knowledge/studio/tools/${t.id}/`);
       expect(n.getAttribute("tabindex") ?? "0").not.toMatch(/^-/);
     }
   });

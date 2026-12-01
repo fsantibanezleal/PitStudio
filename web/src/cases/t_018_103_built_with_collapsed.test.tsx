@@ -11,7 +11,7 @@ const item = (id: string, status: "used" | "planned", nvidia = false): BuiltItem
   name: id.toUpperCase(),
   version: null,
   licence: null,
-  href: `/studio/tools/${id}/`,
+  href: `/knowledge/studio/tools/${id}/`,
   nvidia,
   status,
 });

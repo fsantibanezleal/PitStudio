@@ -1,4 +1,4 @@
-// T-019-040 [red] · NFR-019-01 (initial JavaScript of /studio, the tool pages, /studio/runs, a run page and /studio/gpu is at most 200,000 bytes gzip each; the React Flow chunk loads after hydration), NFR-019-02 (the tool map is
+// T-019-040 [red] · NFR-019-01 (initial JavaScript of /studio, the tool pages, /knowledge/studio/runs, a run page and /knowledge/studio/gpu is at most 200,000 bytes gzip each; the React Flow chunk loads after hydration), NFR-019-02 (the tool map is
 // interactive, nodes focusable and clickable, within 1.5 s of load on CI Chromium) and NFR-019-03 (published telemetry per run <= 200,000 bytes, the generated studio index <= 1,000,000 bytes, the studio showcase class within
 // its 25 MB budget).
 //
@@ -66,7 +66,7 @@ test.describe("initial JavaScript (NFR-019-01)", () => {
     });
   }
 
-  test("NFR-019-01 · the React Flow chunk is not among the initial scripts of /studio/ and is requested after the page is up", async ({
+  test("NFR-019-01 · the React Flow chunk is not among the initial scripts of /knowledge/studio/ and is requested after the page is up", async ({
     page,
   }) => {
     const html = readFileSync(resolve("build/client", "studio", "index.html"), "utf8");

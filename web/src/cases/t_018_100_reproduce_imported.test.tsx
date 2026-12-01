@@ -79,7 +79,7 @@ describe("FR-018-77 the Reproduce block", () => {
       "uv run studio import-run 21-dem-repose-n20k --from <job output folder>",
       `uv run studio publish ${A3_RUN}`,
     ]);
-    expect(container.querySelector(`a[href="/studio/runs/${A3_RUN}/"]`)).not.toBeNull();
+    expect(container.querySelector(`a[href="/knowledge/studio/runs/${A3_RUN}/"]`)).not.toBeNull();
     expect(container.textContent).toMatch(/no recipe/i);
   });
 

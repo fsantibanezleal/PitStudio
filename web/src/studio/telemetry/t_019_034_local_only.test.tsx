@@ -1,10 +1,10 @@
-// T-019-034 [red] · FR-019-30 (stages that ran Isaac Sim, Kit, Replicator, ovrtx or TensorRT for RTX appear on /studio/gpu with links to their outputs, the note "Performance measured locally, not published (licence: NVIDIA SLA §8.9 /
+// T-019-034 [red] · FR-019-30 (stages that ran Isaac Sim, Kit, Replicator, ovrtx or TensorRT for RTX appear on /knowledge/studio/gpu with links to their outputs, the note "Performance measured locally, not published (licence: NVIDIA SLA §8.9 /
 // TensorRT for RTX SLA §2.13)" and no numeric telemetry, while stages that ran regular TensorRT on PitStudio's own models show full telemetry), FR-019-32 (every published timing states the GPU model, driver, enforced power
 // limit and the share of time in each throttle state, and the text "our hardware, not a comparative benchmark"), FR-000-08.
 //
 // Expected API (web/src/studio/telemetry/*.tsx):
 //   LocalOnly.tsx    LocalOnlyCards({ run: RunCard }): one `[data-testid="local-only-stage"][data-stage]` for every stage of the run card whose `performance` is `local-only` (the registry class of Isaac Sim, Kit, Replicator, ovrtx and
-//                    TensorRT for RTX), holding the tool, the exact note above, one `a[data-testid="output-link"]` per artefact of the run card produced by that stage (href `/studio/runs/<run id>/#<artefact id>`), and NO number of the
+//                    TensorRT for RTX), holding the tool, the exact note above, one `a[data-testid="output-link"]` per artefact of the run card produced by that stage (href `/knowledge/studio/runs/<run id>/#<artefact id>`), and NO number of the
 //                    stage (wall time, energy, VRAM, utilisation, clocks, throttle shares: none is printed, even when the run card holds them).
 //   Conditions.tsx   ConditionsNote({ run: RunCard; stage: string }): `[data-testid="conditions"]` with the GPU model, the driver, "<W> W" for the enforced power limit, the five throttle shares of the stage
 //                    (clocks_event_frac: software power cap, software thermal, hardware thermal, hardware slowdown, power brake, as percentages) and "our hardware, not a comparative benchmark".
@@ -82,7 +82,7 @@ describe("local-only stages on the GPU page (FR-019-30, FR-000-08)", () => {
       const links = Array.from(c.querySelectorAll('a[data-testid="output-link"]')).map((a) =>
         a.getAttribute("href"),
       );
-      expect(links).toEqual([`/studio/runs/${RUN}/#out-1`, `/studio/runs/${RUN}/#out-2`]);
+      expect(links).toEqual([`/knowledge/studio/runs/${RUN}/#out-1`, `/knowledge/studio/runs/${RUN}/#out-2`]);
       for (const planted of [
         "913.75",
         "4567",
@@ -141,7 +141,7 @@ describe("local-only stages on the GPU page (FR-019-30, FR-000-08)", () => {
     const { container } = await renderApp(createElement(LocalOnlyCards, { run: run as never }));
     expect(container.querySelector("b")).toBeNull();
     expect(container.querySelector('a[data-testid="output-link"]')?.getAttribute("href")).toBe(
-      `/studio/runs/${RUN}/#${encodeURIComponent("a b#c")}`,
+      `/knowledge/studio/runs/${RUN}/#${encodeURIComponent("a b#c")}`,
     );
   });
 });

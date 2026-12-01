@@ -1,8 +1,8 @@
-// T-019-041 [red] · NFR-019-04 (axe reports 0 serious or critical findings on /studio, every tool page, /studio/runs, one run page and /studio/gpu: one instance of each template in light and dark x EN and ES, every instance in
-// light/EN), NFR-019-05 (Lighthouse on /studio, /studio/gpu and one tool page: accessibility >= 0.95, performance warns below 0.80), NFR-000-02 and FR-000-03 (theme and language).
+// T-019-041 [red] · NFR-019-04 (axe reports 0 serious or critical findings on /studio, every tool page, /knowledge/studio/runs, one run page and /knowledge/studio/gpu: one instance of each template in light and dark x EN and ES, every instance in
+// light/EN), NFR-019-05 (Lighthouse on /studio, /knowledge/studio/gpu and one tool page: accessibility >= 0.95, performance warns below 0.80), NFR-000-02 and FR-000-03 (theme and language).
 //
 // Lighthouse runs in CI through LHCI; the test fixes the configuration that makes it run, as T-018-037 does for the case routes. The studio set has its own file so that the two sets of URLs stay separate:
-//   web/lighthouserc.studio.json   ci.collect.url = `/studio/`, `/studio/gpu/` and `/studio/tools/warp/` on the served base path; ci.assert.assertions["categories:accessibility"] = ["error", { "minScore": 0.95 }] and
+//   web/lighthouserc.studio.json   ci.collect.url = `/knowledge/studio/`, `/knowledge/studio/gpu/` and `/knowledge/studio/tools/warp/` on the served base path; ci.assert.assertions["categories:accessibility"] = ["error", { "minScore": 0.95 }] and
 //                                  ["categories:performance"] = ["warn", { "minScore": 0.8 }]; a package script "lhci:studio" that runs `lhci autorun` with `--config=lighthouserc.studio.json`; a step running it in .github/workflows/ci.yml.
 // The build under test holds the fixture runs of web/e2e/support/studio-runs.ts (templates: the run page of RUN_B).
 // Oracles: WCAG 2.2 AA as tagged in axe-core 4.13 (wcag2a, wcag2aa, wcag21aa, wcag22aa); the thresholds of the NFR rows.
@@ -83,7 +83,7 @@ test.describe("one instance of each template in four combinations (NFR-019-04)",
 
 test.describe("every instance in light English (NFR-019-04)", () => {
   for (const id of TOOLS) {
-    test(`NFR-019-04 · /studio/tools/${id}/ light en: no serious or critical axe finding`, async ({
+    test(`NFR-019-04 · /knowledge/studio/tools/${id}/ light en: no serious or critical axe finding`, async ({
       page,
     }) => {
       await openThemed(page, `studio/tools/${id}/`, "light", "en");
@@ -92,7 +92,7 @@ test.describe("every instance in light English (NFR-019-04)", () => {
   }
 
   for (const id of [RUN_A, RUN_B, RUN_BIG]) {
-    test(`NFR-019-04 · /studio/runs/${id}/ light en: no serious or critical axe finding`, async ({
+    test(`NFR-019-04 · /knowledge/studio/runs/${id}/ light en: no serious or critical axe finding`, async ({
       page,
     }) => {
       await openThemed(page, `studio/runs/${id}/`, "light", "en");
@@ -135,12 +135,12 @@ test.describe("Lighthouse configuration (NFR-019-05)", () => {
       ci?: { collect?: { url?: string[] }; assert?: { assertions?: Record<string, unknown> } };
     };
 
-  test("NFR-019-05 · web/lighthouserc.studio.json collects /studio/, /studio/gpu/ and one tool page on the served base path", () => {
+  test("NFR-019-05 · web/lighthouserc.studio.json collects /knowledge/studio/, /knowledge/studio/gpu/ and one tool page on the served base path", () => {
     const urls = rc().ci?.collect?.url ?? [];
     expect(urls).toHaveLength(3);
     const base = process.env.BASE_PATH ?? "/";
     const paths = urls.map((u) => new URL(u).pathname.slice(base.length - 1));
-    expect(paths.slice(0, 2)).toEqual(["/studio/", "/studio/gpu/"]);
+    expect(paths.slice(0, 2)).toEqual(["/knowledge/studio/", "/knowledge/studio/gpu/"]);
     expect(paths[2]).toMatch(/^\/studio\/tools\/[a-z0-9-]+\/$/);
   });
 

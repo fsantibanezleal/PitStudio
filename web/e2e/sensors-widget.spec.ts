@@ -4,14 +4,14 @@
 // asset budget of NFR-013-03 (each web sensor shard at most 10 MB), read from the served production build with Playwright.
 //
 // Expected page contract:
-//   - case B1, tab "Studio replay" (`/cases/B1/?tab=studio-replay`): a region named "Sensor comparison" with four views named "RGB", "Semantic", "Lidar" and "Radar"
+//   - case B1, tab "Studio replay" (`/app/B1/?tab=studio-replay`): a region named "Sensor comparison" with four views named "RGB", "Semantic", "Lidar" and "Radar"
 //     (role "tab" or "region"), each carrying the badge text "REPLAY" and a provenance line naming the producing tool, the run id and the 7-hex commit; the Radar view
 //     has a diverging colour-map legend (role "img", name containing "diverging" and "0 m/s") whose centre is 0 m/s; a card with the text
 //     "measured locally, not published (licence)" and no rendering-performance number anywhere in the widget;
-//   - case B1, tab "Charts" (`/cases/B1/?tab=charts`): the lidar-versus-radar chart region (role "region", name "Lidar versus radar") shows the label
+//   - case B1, tab "Charts" (`/app/B1/?tab=charts`): the lidar-versus-radar chart region (role "region", name "Lidar versus radar") shows the label
 //     "radar dust immunity assumed (UNVERIFIED)";
 //   - without any published S1 to S4a artefact (the web index `assets/manifest.json` has no sensor artefact) the sensor panels of cases B1, B2 and E2 and the
-//     tool page `/studio/tools/ovrtx/` show "not yet run" (any case) and no `<img>` placeholder inside the sensor panel.
+//     tool page `/knowledge/studio/tools/ovrtx/` show "not yet run" (any case) and no `<img>` placeholder inside the sensor panel.
 
 import { expect, test } from "@playwright/test";
 import { open } from "./helpers";

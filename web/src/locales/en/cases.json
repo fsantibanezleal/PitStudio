@@ -3,7 +3,14 @@
   "rail": {
     "title": "Cases",
     "open": "Open the page of case {{id}}",
-    "page": "Page"
+    "page": "Page",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "latest": "latest run {{date}}",
+    "overview": "Overview of the cases",
+    "status": "Status",
+    "latestColumn": "Latest run",
+    "notRun": "Not yet run"
   },
   "kpi": {
     "name": "KPI",
@@ -317,5 +324,17 @@
       "fos": "FoS is below this level",
       "pof": "PoF is below this level"
     }
+  },
+  "overview": {
+    "title": "The twelve cases",
+    "lead": "Pick a case on the left, or from this table. Each shows what is ready from the published runs.",
+    "caption": "The twelve cases with their status",
+    "case": "Case",
+    "name": "Name",
+    "category": "Category",
+    "status": "Status",
+    "latest": "Latest run",
+    "open": "Open",
+    "catalogueSummary": "Catalogue, coverage matrix and tool matrix"
   }
 }

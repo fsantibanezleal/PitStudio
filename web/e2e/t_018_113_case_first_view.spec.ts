@@ -48,7 +48,7 @@ async function firstView(page: Page, path: string): Promise<{ total: number; url
 
 test.describe("NFR-018-01 · the first view of a case page", () => {
   for (const id of CASE_IDS) {
-    test(`NFR-018-01 · /cases/${id}/ transfers at most 2,000,000 encoded bytes until 2 s of network idle`, async ({
+    test(`NFR-018-01 · /app/${id}/ transfers at most 2,000,000 encoded bytes until 2 s of network idle`, async ({
       page,
     }) => {
       const { total } = await firstView(page, `cases/${id}/`);
@@ -66,11 +66,15 @@ test.describe("NFR-018-01 · the first view of a case page", () => {
     expect(urls.filter((u) => /flyover-\d+s\.webp/.test(u))).toEqual([]);
   });
 
-  test("NFR-018-01 · the Charts tab requests the chart files of the case when it opens (C1)", async ({ page }) => {
+  test("NFR-018-01 · the Charts tab requests the chart files of the case when it opens (C1)", async ({
+    page,
+  }) => {
     const urls: string[] = [];
     page.on("request", (r) => urls.push(r.url()));
     await open(page, "cases/C1/?tab=charts");
-    await expect.poll(() => urls.filter((u) => /\/charts\/[^/]+\.json/.test(u)).length, { timeout: 30_000 }).toBeGreaterThan(0);
+    await expect
+      .poll(() => urls.filter((u) => /\/charts\/[^/]+\.json/.test(u)).length, { timeout: 30_000 })
+      .toBeGreaterThan(0);
     await expect(page.getByTestId("chart-series").first()).toBeVisible({ timeout: 30_000 });
   });
 
@@ -81,7 +85,9 @@ test.describe("NFR-018-01 · the first view of a case page", () => {
     await stills.first().scrollIntoViewIfNeeded();
     for (let i = 0; i < 3; i++) await stills.nth(i).scrollIntoViewIfNeeded();
     await expect
-      .poll(() => stills.evaluateAll((els) => els.map((e) => (e as HTMLImageElement).naturalWidth)), { timeout: 30_000 })
+      .poll(() => stills.evaluateAll((els) => els.map((e) => (e as HTMLImageElement).naturalWidth)), {
+        timeout: 30_000,
+      })
       .toEqual([1920, 1920, 1920]);
   });
 });

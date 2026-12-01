@@ -61,7 +61,7 @@ test.describe("no WebGL 2 and no WebGPU (FR-018-08)", () => {
   });
 
   for (const id of CASE_IDS) {
-    test(`FR-018-08 · /cases/${id}/ Scene tab shows the poster, the notice and the KPI table`, async ({
+    test(`FR-018-08 · /app/${id}/ Scene tab shows the poster, the notice and the KPI table`, async ({
       page,
     }) => {
       const errors = await noThreeD(page);

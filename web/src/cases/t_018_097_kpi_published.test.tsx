@@ -136,7 +136,7 @@ describe("FR-018-74 the KPI table of a published value", () => {
     expect(row.textContent).toContain("STATIC");
     expect(row.textContent).toContain(RUN);
     expect(row.textContent).not.toContain("Not yet run");
-    expect(row.querySelector(`a[href="/studio/runs/${RUN}/"]`)).not.toBeNull();
+    expect(row.querySelector(`a[href="/knowledge/studio/runs/${RUN}/"]`)).not.toBeNull();
     expect(container.querySelector('[data-kpi="fos"]')?.textContent).toContain("Not yet run");
   });
 

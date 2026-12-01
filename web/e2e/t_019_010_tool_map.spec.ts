@@ -2,7 +2,7 @@
 // edges labelled with the artefact kind and dashed while planned), FR-019-05 (accessible name, Tab order in band order, activation by click, Enter and Space opens the tool page)
 // and US-019-1 (the map and the data table describe the same graph). Unit half: web/src/studio/t_019_010_tool_map.test.tsx.
 //
-// Hooks on `/studio/` once the React Flow map is mounted (the static SVG of FR-019-04 is then hidden or removed):
+// Hooks on `/knowledge/studio/` once the React Flow map is mounted (the static SVG of FR-019-04 is then hidden or removed):
 //   [data-testid="tool-map"][data-ready="true"]                         the interactive map
 //     a/[role="link"] [data-testid="tool-node"][data-tool][data-lane][data-ring][data-licence-class][data-status][data-band][data-order]   one per entry, with the accessible
 //                                                                       name "<name> — lane <lane>, ring <ring>, licence <class>, status <status>"
@@ -218,7 +218,7 @@ test.describe("keyboard and activation (FR-019-05)", () => {
   });
 
   for (const how of ["click", "Enter", "Space"] as const) {
-    test(`FR-019-05 · ${how} on a node opens /studio/tools/<id>/`, async ({ page }) => {
+    test(`FR-019-05 · ${how} on a node opens /knowledge/studio/tools/<id>/`, async ({ page }) => {
       await openMap(page);
       const node = page.getByTestId("tool-map").locator('[data-testid="tool-node"][data-tool="warp"]');
       if (how === "click") await node.click();

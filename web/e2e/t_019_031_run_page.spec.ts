@@ -1,4 +1,4 @@
-// T-019-031 [red] · FR-019-22 (/studio/runs/<run id>/ is a prerendered page answering 200 with a manifest viewer, telemetry charts of its open-runtime stages, the stage DAG with cache hits, the determinism
+// T-019-031 [red] · FR-019-22 (/knowledge/studio/runs/<run id>/ is a prerendered page answering 200 with a manifest viewer, telemetry charts of its open-runtime stages, the stage DAG with cache hits, the determinism
 // block and its artefacts) and FR-019-23 (the manifest viewer is a collapsible tree with the WAI-ARIA tree keys, shows each SHA-256 in full with a copy control, and renders a 200 KB run card within 500 ms
 // on CI Chromium). Unit half of the tree: web/src/studio/t_019_031_manifest_tree.test.tsx.
 //
@@ -15,7 +15,7 @@ const D64 = "d".repeat(64);
 
 test.describe("the run page (FR-019-22)", () => {
   for (const id of [RUN_A, RUN_B, RUN_BIG]) {
-    test(`FR-019-22 · /studio/runs/${id}/ answers 200 and holds the five blocks`, async ({
+    test(`FR-019-22 · /knowledge/studio/runs/${id}/ answers 200 and holds the five blocks`, async ({
       page,
       request,
     }) => {

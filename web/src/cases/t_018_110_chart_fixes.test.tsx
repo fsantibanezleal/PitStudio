@@ -23,11 +23,15 @@ const section = (id: string) => document.querySelector(`section[data-kpi-chart="
 
 describe("FR-018-85 · the C1 forecast-error interval", () => {
   it("FR-018-85 · each paired interval is an interval with its two end points, plus the zero reference", async () => {
-    await renderApp(createElement(ChartsTab, { caseId: "C1", registry, rows: rowsOf("c1-slope-forecasters.json") }));
+    await renderApp(
+      createElement(ChartsTab, { caseId: "C1", registry, rows: rowsOf("c1-slope-forecasters.json") }),
+    );
     const s = section("forecast_error");
     const intervals = [...s.querySelectorAll("[data-interval]")];
     expect(intervals).toHaveLength(2);
-    expect(intervals.map((i) => [Number(i.getAttribute("data-lo")), Number(i.getAttribute("data-hi"))])).toEqual([
+    expect(
+      intervals.map((i) => [Number(i.getAttribute("data-lo")), Number(i.getAttribute("data-hi"))]),
+    ).toEqual([
       [-227.512, -131.959],
       [-218.236, -122.738],
     ]);
@@ -37,7 +41,9 @@ describe("FR-018-85 · the C1 forecast-error interval", () => {
   });
 
   it("FR-018-85 · both challengers are named with their interval text and verdict, the unit is on the axis", async () => {
-    await renderApp(createElement(ChartsTab, { caseId: "C1", registry, rows: rowsOf("c1-slope-forecasters.json") }));
+    await renderApp(
+      createElement(ChartsTab, { caseId: "C1", registry, rows: rowsOf("c1-slope-forecasters.json") }),
+    );
     const text = section("forecast_error").textContent ?? "";
     expect(text).toContain("TCN");
     expect(text).toContain("PatchTST");
@@ -49,7 +55,9 @@ describe("FR-018-85 · the C1 forecast-error interval", () => {
   });
 
   it("FR-018-85 · the data table lists the end points with their unit", async () => {
-    await renderApp(createElement(ChartsTab, { caseId: "C1", registry, rows: rowsOf("c1-slope-forecasters.json") }));
+    await renderApp(
+      createElement(ChartsTab, { caseId: "C1", registry, rows: rowsOf("c1-slope-forecasters.json") }),
+    );
     const chart = within(section("forecast_error")).getByTestId("chart");
     (within(chart).getByRole("button", { name: /Show data/ }) as HTMLButtonElement).click();
     const table = await within(chart).findByTestId("chart-table");
@@ -62,7 +70,9 @@ describe("FR-018-85 · the C1 forecast-error interval", () => {
 
 describe("FR-018-85 · the D1 chart is titled with what it plots", () => {
   it("FR-018-85 · the real-image IoU is not called a ratio", async () => {
-    await renderApp(createElement(ChartsTab, { caseId: "D1", registry, rows: rowsOf("d1-unet-trtr-iou.json") }));
+    await renderApp(
+      createElement(ChartsTab, { caseId: "D1", registry, rows: rowsOf("d1-unet-trtr-iou.json") }),
+    );
     const s = section("tstr_trtr_iou");
     expect(within(s).getByRole("heading", { level: 3 }).textContent).toContain(
       "Foreground IoU, trained and tested on real images",
@@ -72,18 +82,25 @@ describe("FR-018-85 · the D1 chart is titled with what it plots", () => {
   });
 
   it("FR-018-85 · the estimate is drawn with its point and its interval and no zero reference", async () => {
-    await renderApp(createElement(ChartsTab, { caseId: "D1", registry, rows: rowsOf("d1-unet-trtr-iou.json") }));
+    await renderApp(
+      createElement(ChartsTab, { caseId: "D1", registry, rows: rowsOf("d1-unet-trtr-iou.json") }),
+    );
     const s = section("tstr_trtr_iou");
     const [one] = [...s.querySelectorAll("[data-interval]")];
-    expect([Number(one?.getAttribute("data-lo")), Number(one?.getAttribute("data-hi"))]).toEqual([0.88311, 0.89875]);
+    expect([Number(one?.getAttribute("data-lo")), Number(one?.getAttribute("data-hi"))]).toEqual([
+      0.88311, 0.89875,
+    ]);
     expect(one?.querySelector("circle")).not.toBeNull();
     expect(s.querySelector("[data-zero-reference]")).toBeNull();
   });
 
   it("FR-018-85 · the Spanish page says the same in Spanish", async () => {
-    await renderApp(createElement(ChartsTab, { caseId: "D1", registry, rows: rowsOf("d1-unet-trtr-iou.json") }), {
-      lang: "es",
-    });
+    await renderApp(
+      createElement(ChartsTab, { caseId: "D1", registry, rows: rowsOf("d1-unet-trtr-iou.json") }),
+      {
+        lang: "es",
+      },
+    );
     const s = section("tstr_trtr_iou");
     expect(s.textContent).toContain("IoU de primer plano, entrenado y probado en imágenes reales");
     expect(s.textContent).toContain("lo mide una corrida que aún no está publicada");

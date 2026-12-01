@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { studioRunPath } from "~/shell/paths";
 import { clip } from "../format";
 import styles from "../studio.module.css";
 import type { RunCard } from "../types";
@@ -38,7 +39,7 @@ export function LocalOnlyCards({ run }: { run: RunCard }) {
                   <li key={a.id}>
                     <Link
                       data-testid="output-link"
-                      to={`/studio/runs/${encodeURIComponent(run.run_id)}/#${encodeURIComponent(a.id)}`}
+                      to={`${studioRunPath(run.run_id)}#${encodeURIComponent(a.id)}`}
                     >
                       {clip(a.id)}
                     </Link>

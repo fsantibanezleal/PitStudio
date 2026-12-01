@@ -1,14 +1,14 @@
-// T-018-037 [red] · NFR-018-04 (accessibility of `/`, `/cases` and the 12 case pages in light and dark, EN and ES: axe reports 0 serious or critical findings; the 3D
-// canvas has a visible text summary and the KPI table as its alternative; Lighthouse accessibility >= 0.95 on `/`, `/cases` and `/cases/A1/`), NFR-000-02 (WCAG 2.2 AA in both
+// T-018-037 [red] · NFR-018-04 (accessibility of `/`, `/app` and the 12 case pages in light and dark, EN and ES: axe reports 0 serious or critical findings; the 3D
+// canvas has a visible text summary and the KPI table as its alternative; Lighthouse accessibility >= 0.95 on `/`, `/app` and `/app/A1/`), NFR-000-02 (WCAG 2.2 AA in both
 // themes and both languages) and FR-000-03 (theme and language).
 //
 // Lighthouse is run by LHCI in CI, not in this browser: the test fixes the CONFIGURATION that makes it run, as the oracle the EARS row names ("LHCI"):
-//   web/lighthouserc.json   ci.collect.url = the three pages (`/`, `/cases/`, `/cases/A1/`, on the served base path), ci.assert.assertions["categories:accessibility"] =
+//   web/lighthouserc.json   ci.collect.url = the three pages (`/`, `/app/`, `/app/A1/`, on the served base path), ci.assert.assertions["categories:accessibility"] =
 //                           ["error", { "minScore": 0.95 }]; devDependency "@lhci/cli" and a package script "lhci" in web/package.json; a step `lhci autorun` in
 //                           the web job of .github/workflows/ci.yml.
 // Hooks for the canvas alternative: [data-testid="scene-canvas"] has aria-describedby pointing at [data-testid="scene-summary"] (visible text, at least 20 characters, in the
 // active language); the KPI table [data-testid="kpi-panel"] is on the same page.
-// Oracles: the EARS text, WCAG 2.2 AA as tagged in axe-core 4.13 (wcag2a, wcag2aa, wcag21aa, wcag22aa), the 14 routes of the row (`/`, `/cases`, the 12 canonical case ids).
+// Oracles: the EARS text, WCAG 2.2 AA as tagged in axe-core 4.13 (wcag2a, wcag2aa, wcag21aa, wcag22aa), the 14 routes of the row (`/`, `/app`, the 12 canonical case ids).
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -39,7 +39,7 @@ async function blocking(page: Page): Promise<string[]> {
 }
 
 test.describe("axe on every case route (NFR-018-04, NFR-000-02)", () => {
-  test("NFR-018-04 · the route list of the row is the 14 pages: `/`, `/cases`, the 12 case pages", () => {
+  test("NFR-018-04 · the route list of the row is the 14 pages: `/`, `/app`, the 12 case pages", () => {
     expect(ROUTES).toHaveLength(14);
     expect(new Set(ROUTES).size).toBe(14);
   });
@@ -58,7 +58,7 @@ test.describe("axe on every case route (NFR-018-04, NFR-000-02)", () => {
   }
 
   for (const id of CASE_IDS) {
-    test(`NFR-018-04 · /cases/${id}/ every tab (scene, simulate, replay, charts) has no serious or critical finding in dark Spanish`, async ({
+    test(`NFR-018-04 · /app/${id}/ every tab (scene, simulate, replay, charts) has no serious or critical finding in dark Spanish`, async ({
       page,
     }) => {
       for (const tab of ["scene", "simulate", "replay", "charts"]) {
@@ -72,7 +72,7 @@ test.describe("axe on every case route (NFR-018-04, NFR-000-02)", () => {
 test.describe("the canvas has a text alternative (NFR-018-04)", () => {
   const pages: Array<[string, string]> = [
     ["/ with a case", "?case=A1"],
-    ...CASE_IDS.map((id): [string, string] => [`/cases/${id}/ scene`, `cases/${id}/?tab=scene`]),
+    ...CASE_IDS.map((id): [string, string] => [`/app/${id}/ scene`, `cases/${id}/?tab=scene`]),
   ];
   for (const [label, path] of pages) {
     test(`NFR-018-04 · ${label}: the 3D canvas is described by a visible text summary and the KPI table is on the page`, async ({
@@ -122,7 +122,7 @@ test.describe("Lighthouse accessibility configuration (NFR-018-04)", () => {
       ci?: { collect?: { url?: string[] }; assert?: { assertions?: Record<string, unknown> } };
     };
 
-  test("NFR-018-04 · web/lighthouserc.json collects `/`, `/cases/` and `/cases/A1/` on the served base path", () => {
+  test("NFR-018-04 · web/lighthouserc.json collects `/`, `/app/` and `/app/A1/` on the served base path", () => {
     const urls = rc().ci?.collect?.url ?? [];
     expect(urls).toHaveLength(3);
     const base = process.env.BASE_PATH ?? "/";
@@ -130,8 +130,8 @@ test.describe("Lighthouse accessibility configuration (NFR-018-04)", () => {
     for (const p of paths) expect(p.startsWith(base) || base === "/").toBe(true);
     expect(paths.map((p) => p.slice(base.length - 1).replace(/^\/?/, "/"))).toEqual([
       "/",
-      "/cases/",
-      "/cases/A1/",
+      "/app/",
+      "/app/A1/",
     ]);
   });
 

@@ -20,8 +20,8 @@ function studioPaths(): string[] {
       run_ids?: string[];
     };
     return [
-      ...data.tools.map((t) => `/studio/tools/${t.id}`),
-      ...(data.run_ids ?? []).map((id) => `/studio/runs/${id}`),
+      ...data.tools.map((t) => `/knowledge/studio/tools/${t.id}`),
+      ...(data.run_ids ?? []).map((id) => `/knowledge/studio/runs/${id}`),
     ];
   } catch {
     return [];
@@ -32,13 +32,24 @@ export default {
   appDirectory: "src",
   ssr: false,
   // Every static route becomes real HTML, so deep links return 200 on Pages, and so does each of the 12 canonical case
-  // pages (`/cases/<ID>/`, upper case only). The splat route and any other id are served by 404.html, the SPA fallback,
+  // pages (`/app/<ID>/`, upper case only). The splat route and any other id are served by 404.html, the SPA fallback,
   // which renders the app's not-found page.
   prerender: ({ getStaticPaths }) => [
     ...getStaticPaths(),
-    ...CASE_IDS.map((id) => `/cases/${id}`),
+    ...CASE_IDS.map((id) => `/app/${id}`),
     ...studioPaths(),
-    ...METHOD_SLUGS.map((slug) => `/methods/${slug}`),
+    ...METHOD_SLUGS.map((slug) => `/knowledge/methods/${slug}`),
+    // The old addresses are real pages too: a link or bookmark of /cases/A1/ answers 200 and redirects (FR-018-90).
+    ...[
+      "/cases",
+      ...CASE_IDS.map((id) => `/cases/${id}`),
+      "/theory",
+      "/methods",
+      "/results",
+      "/studio",
+      "/studio/runs",
+      "/studio/gpu",
+    ],
   ],
   basename,
 } satisfies Config;

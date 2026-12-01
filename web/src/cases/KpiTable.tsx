@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { studioRunPath } from "~/shell/paths";
 import styles from "./cases.module.css";
 import { type ArtefactRecord, type Kpi, type Lang, pick } from "./types";
 import { unitSymbol } from "./units";
@@ -57,7 +58,7 @@ export function KpiTable({ items }: { items: KpiItem[] }) {
                     </span>{" "}
                     <span className={styles.chip} title={runLabel}>
                       {artefact.producer.tool} ·{" "}
-                      <Link to={`/studio/runs/${artefact.run_id}/`}>{artefact.run_id}</Link> ·{" "}
+                      <Link to={studioRunPath(artefact.run_id)}>{artefact.run_id}</Link> ·{" "}
                       {artefact.git_sha.slice(0, 7)}
                     </span>
                     {partial && <span className={styles.unit}> {t("results.partial")}</span>}

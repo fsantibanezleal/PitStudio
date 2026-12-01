@@ -14,8 +14,8 @@
 //     - every `synthetic_data` entry of the case with its `label[lang]`; every entry whose `validation` is "unvalidated" carries the exact
 //       text "calibrated synthetic — not validated against real data" (FR-000-09, em dash); entries validated against a real reference do
 //       not; no entry of the tab makes a C2ST or TSTR claim unless it is validated against real data;
-//     - links to the method pages `/methods/m01/` ... of the case's methods (`M1` -> `/methods/m01/`, `M12` -> `/methods/m12/`) and at least
-//       one link whose href starts with `/theory`.
+//     - links to the method pages `/knowledge/methods/m01/` ... of the case's methods (`M1` -> `/knowledge/methods/m01/`, `M12` -> `/knowledge/methods/m12/`) and at least
+//       one link whose href starts with `/knowledge/theory`.
 // Oracles: the valid case registry example (DC-018-01) and hand-written source entries; FR-000-09 literal text.
 import { screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
@@ -138,20 +138,22 @@ describe("links (FR-018-17)", () => {
     const hrefs = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
     for (const m of registry.cases.A1?.methods ?? []) {
       const n = Number(m.slice(1));
-      expect(hrefs).toContain(`/methods/m${String(n).padStart(2, "0")}/`);
+      expect(hrefs).toContain(`/knowledge/methods/m${String(n).padStart(2, "0")}/`);
     }
-    expect(hrefs.some((h) => h?.startsWith("/theory"))).toBe(true);
+    expect(hrefs.some((h) => h?.startsWith("/knowledge/theory"))).toBe(true);
   });
 
-  it("FR-018-17 · two-digit method ids link to /methods/m12/ and /methods/m23/", async () => {
+  it("FR-018-17 · two-digit method ids link to /knowledge/methods/m12/ and /knowledge/methods/m23/", async () => {
     await tab("D1");
-    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toContain("/methods/m12/");
+    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toContain(
+      "/knowledge/methods/m12/",
+    );
     const e2 = await tab("E2");
     expect(
       within(e2.container)
         .getAllByRole("link")
         .map((a) => a.getAttribute("href")),
-    ).toContain("/methods/m23/");
+    ).toContain("/knowledge/methods/m23/");
   });
 
   it("FR-018-17 · links each real source to its dataset-card page under /knowledge", async () => {

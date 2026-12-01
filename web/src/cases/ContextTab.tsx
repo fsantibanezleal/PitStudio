@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { knowledgePath } from "~/shell/paths";
 import styles from "./cases.module.css";
 import { type CaseRegistry, caseEntry, type Lang, methodHref, pick, type SourceEntry } from "./types";
 
@@ -99,7 +100,7 @@ export function ContextTab({ caseId, registry, sources }: ContextTabProps) {
       <section aria-labelledby="ctx-links">
         <h3 id="ctx-links">{t("context.links")}</h3>
         <p className={styles.chips}>
-          <Link to="/theory/">{t("context.theory")}</Link>
+          <Link to={knowledgePath("theory")}>{t("context.theory")}</Link>
           {entry.methods.map((m) => {
             const href = methodHref(m);
             return href ? (

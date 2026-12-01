@@ -134,7 +134,7 @@ test.describe("provenance chips (FR-019-15)", () => {
 });
 
 test.describe("Built on NVIDIA Cosmos (FR-019-37)", () => {
-  test("FR-019-37 · /studio/tools/cosmos-reason-2/ shows the attribution and the display-only label on each of its artefacts", async ({
+  test("FR-019-37 · /knowledge/studio/tools/cosmos-reason-2/ shows the attribution and the display-only label on each of its artefacts", async ({
     page,
   }) => {
     await publish(page);

@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
+import { studioGpuPath, studioRunsPath } from "~/shell/paths";
 import shell from "~/shell/shell.module.css";
 import { ConnectSection } from "./ConnectSection";
 import { studioIndex, studioTools } from "./data";
@@ -18,10 +19,10 @@ export function StudioPage() {
       <h1>{t("pages.studio.title")}</h1>
       <p className={shell.lead}>{t("pages.studio.lead")}</p>
       <nav aria-label={ts("nav.label")} className={styles.chips}>
-        <Link to="/studio/runs/" className={styles.chip}>
+        <Link to={studioRunsPath()} className={styles.chip}>
           {ts("nav.runs")}
         </Link>
-        <Link to="/studio/gpu/" className={styles.chip}>
+        <Link to={studioGpuPath()} className={styles.chip}>
           {ts("nav.gpu")}
         </Link>
       </nav>

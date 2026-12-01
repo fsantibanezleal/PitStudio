@@ -1,9 +1,9 @@
-// T-019-012 [red] · FR-019-07: below the map, /studio shows the physical-AI loop (scene, sensors and synthetic data, labels, training, validation, acceleration, encoding, web), each step
+// T-019-012 [red] · FR-019-07: below the map, /knowledge/studio shows the physical-AI loop (scene, sensors and synthetic data, labels, training, validation, acceleration, encoding, web), each step
 // linking to the published runs whose stages realise it (spec section 7.2) or showing "Not yet run". E2E half: web/e2e/t_019_012_loop.spec.ts.
 //
 // Expected API: `~/studio/Loop` (web/src/studio/Loop.tsx): named export Loop({ runs: RunCard[] }) where `RunCard` is the published run manifest (DC-001-01: run_id, created, published,
 // stages[{ key: { id }, status, ... }]). Hooks: `ol[data-testid="loop"]` with eight `li[data-step="<step id>"]` in this order and with these ids: scene, sensors, labels, training,
-// validation, acceleration, encoding, web; each holds its title and either links `a[href="/studio/runs/<run id>/"]` (text: the run id), newest run first, or the text "Not yet run".
+// validation, acceleration, encoding, web; each holds its title and either links `a[href="/knowledge/studio/runs/<run id>/"]` (text: the run id), newest run first, or the text "Not yet run".
 // Oracle: the table of spec section 7.2 (step -> stage ids), hand-built run cards. Assumptions flagged in the report: a stage realises a step only when its status is `succeeded`
 // (a `not_run` or failed stage did not make anything), and unpublished run cards are never linked (FR-019-21).
 import { screen, within } from "@testing-library/react";
@@ -75,7 +75,7 @@ describe("the loop (FR-019-07)", () => {
     for (const stage of REALISED_BY[id]) {
       it(`FR-019-07 · a published run with stage ${stage} links from the step '${id}'`, async () => {
         await renderApp(createElement(Loop, { runs: [run("20261011T080000Z-x11", [stage])] }));
-        expect(links(id)).toEqual(["/studio/runs/20261011T080000Z-x11/"]);
+        expect(links(id)).toEqual(["/knowledge/studio/runs/20261011T080000Z-x11/"]);
         expect(step(id).textContent).not.toContain("Not yet run");
         // every other step that this stage does not realise stays 'Not yet run'
         for (const other of STEPS) {
@@ -88,8 +88,8 @@ describe("the loop (FR-019-07)", () => {
 
   it("FR-019-07 · the stage st55_sdg realises both the sensors and the labels steps", async () => {
     await renderApp(createElement(Loop, { runs: [run("20261012T080000Z-x12", ["st55_sdg"])] }));
-    expect(links("sensors")).toEqual(["/studio/runs/20261012T080000Z-x12/"]);
-    expect(links("labels")).toEqual(["/studio/runs/20261012T080000Z-x12/"]);
+    expect(links("sensors")).toEqual(["/knowledge/studio/runs/20261012T080000Z-x12/"]);
+    expect(links("labels")).toEqual(["/knowledge/studio/runs/20261012T080000Z-x12/"]);
   });
 
   it("FR-019-07 · several runs are all linked, newest first; a run is linked once per step even when it has two realising stages", async () => {
@@ -100,9 +100,9 @@ describe("the loop (FR-019-07)", () => {
     ];
     await renderApp(createElement(Loop, { runs }));
     expect(links("training")).toEqual([
-      "/studio/runs/20261003T080000Z-x03/",
-      "/studio/runs/20261002T080000Z-x02/",
-      "/studio/runs/20261001T080000Z-x01/",
+      "/knowledge/studio/runs/20261003T080000Z-x03/",
+      "/knowledge/studio/runs/20261002T080000Z-x02/",
+      "/knowledge/studio/runs/20261001T080000Z-x01/",
     ]);
     expect(within(step("training")).getAllByRole("link")).toHaveLength(3);
   });
@@ -128,7 +128,7 @@ describe("the loop (FR-019-07)", () => {
     const id = "20261011T080000Z-<b>x</b>&y z";
     await renderApp(createElement(Loop, { runs: [run(id, ["s60_export"])] }));
     expect(document.querySelector("b")).toBeNull();
-    expect(links("web")).toEqual([`/studio/runs/${encodeURIComponent(id)}/`]);
+    expect(links("web")).toEqual([`/knowledge/studio/runs/${encodeURIComponent(id)}/`]);
     expect(step("web").textContent).toContain(id);
   });
 
@@ -136,7 +136,7 @@ describe("the loop (FR-019-07)", () => {
     const all = Object.values(REALISED_BY).flat();
     await renderApp(createElement(Loop, { runs: [run("20261011T080000Z-x11", all)] }));
     for (const id of STEPS) {
-      expect(links(id), id).toEqual(["/studio/runs/20261011T080000Z-x11/"]);
+      expect(links(id), id).toEqual(["/knowledge/studio/runs/20261011T080000Z-x11/"]);
       expect(step(id).textContent, id).not.toContain("Not yet run");
     }
   });

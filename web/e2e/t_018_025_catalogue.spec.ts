@@ -1,4 +1,4 @@
-// T-018-025 [red] · FR-018-09 (E2E half): `/cases/` on the production build.
+// T-018-025 [red] · FR-018-09 (E2E half): `/app/` on the production build.
 // DOM contract: see web/src/routes/t_018_025_catalogue.test.tsx (tables `table[data-table="catalogue" | "coverage" | "tools"]`,
 // rows `tr[data-case-id]`, `tr[data-method]`, `tr[data-tool]`, cells `td[data-case]` with `data-marked` / `data-role`).
 // Oracles: docs/cases/coverage-matrix.md and docs/cases/tool-matrix.md (via ~/test-support/fixtures), docs/cases/README.md catalogue,
@@ -17,8 +17,8 @@ import { open } from "./helpers";
 const registry = loadCaseRegistry();
 const METHODS = Array.from({ length: 23 }, (_, i) => `M${i + 1}`);
 
-test.describe("/cases catalogue and matrices (FR-018-09)", () => {
-  test("FR-018-09 · /cases shows the catalogue of 12 cases with id, title, category, KPIs, real and synthetic data", async ({
+test.describe("/app catalogue and matrices (FR-018-09)", () => {
+  test("FR-018-09 · /app shows the catalogue of 12 cases with id, title, category, KPIs, real and synthetic data", async ({
     page,
   }) => {
     await open(page, "cases/");

@@ -3,7 +3,7 @@
 // Unit half: web/src/studio/connect.test.ts.
 //
 // Stub servers listen on 127.0.0.1 on an ephemeral port inside the test process and answer one of: ok JSON, an HTML page, an 8 MB body, a wrong status, a bad version, nothing at all (hang). Each records every request it gets.
-// Hooks (unit half): input[data-testid="connect-port"], button[data-testid="connect-button"], [data-testid="connect-label"], [data-testid="connect-error"]; the control is on every /studio page.
+// Hooks (unit half): input[data-testid="connect-port"], button[data-testid="connect-button"], [data-testid="connect-label"], [data-testid="connect-error"]; the control is on every /knowledge/studio page.
 // Oracles: the EARS text; request counts at the stub; the 3 s timeout of `console.optin_timeout_s`; HTTP semantics (a request with credentials omitted carries no Cookie header).
 import { createServer, type IncomingMessage, type Server } from "node:http";
 import type { AddressInfo } from "node:net";

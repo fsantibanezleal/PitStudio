@@ -10,7 +10,7 @@
 //     [data-testid="no-match"] "No matching parameters" when the filters leave nothing.
 //   EquationsSection.tsx    EquationsSection({ equations: EquationRow[]; evaluate?: (engine: string, equation: string) => Promise<{ value: number; unit: string }> }); `EquationRow` is a bundle equation plus an optional `html` (the KaTeX HTML and MathML
 //     rendered at BUILD time: the client never renders LaTeX). Rows: article[data-equation="<id>"] with [data-testid="eq-rendered"] (the `html` as given, else the LaTeX in a code element), a table of symbols with units, the source (citation link) and page,
-//     [data-testid="unverified-badge"] when UNVERIFIED, [data-field="function"] (the minephys symbol), a[data-testid="theory-link"][href="/theory/<topic>/#<anchor>"], and, only when the equation has an `engine`, [data-testid="try-it"][data-engine]
+//     [data-testid="unverified-badge"] when UNVERIFIED, [data-field="function"] (the minephys symbol), a[data-testid="theory-link"][href="/knowledge/theory/<topic>/#<anchor>"], and, only when the equation has an `engine`, [data-testid="try-it"][data-engine]
 //     with button "Try it" that calls `evaluate(engine.id, equation.id)` once per press and shows the result "<value> <unit>" in [data-testid="try-result"] or, on a rejection, an inline [role="alert"] message and no thrown error.
 // Oracles: the valid knowledge bundle of DC-020-03 (3 parameters: diesel CO2 verified, Kuz-Ram rock factor range UNVERIFIED, Beverloo exponent UNVERIFIED; 1 equation Bond specific energy with engine comminution), hand variations.
 import { readFileSync } from "node:fs";
@@ -194,7 +194,7 @@ describe("equation explorer (FR-020-34)", () => {
       "minephys.comminution.bond_energy",
     );
     expect(art().querySelector('a[data-testid="theory-link"]')?.getAttribute("href")).toBe(
-      "/theory/comminution/#eq-bond",
+      "/knowledge/theory/comminution/#eq-bond",
     );
   });
 

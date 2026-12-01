@@ -1,6 +1,6 @@
 // T-018-020 [red] · FR-018-01 (the Explore route renders the Bingham Canyon pit from the LOD-0 terrain tileset with its provenance chip), FR-018-07 (three.js WebGPURenderer
 // with automatic WebGL 2 fallback, `?renderer=webgl` forces the WebGL 2 backend, never two renderers on one canvas), NFR-018-01 (first view <= 2 MB encoded bytes) and
-// NFR-018-02 (initial JavaScript <= 200,000 bytes gzip for `/`, `/cases` and each `/cases/<id>/`).
+// NFR-018-02 (initial JavaScript <= 200,000 bytes gzip for `/`, `/app` and each `/app/<id>/`).
 //
 // Hooks: web/e2e/support/tiles.ts (a valid minimal 3D Tiles 1.1 tileset and glTF tile, served as the LOD-0 tileset of the web manifest) and
 //   [data-testid="scene-canvas"][data-renderer="webgpu" | "webgl2"]   the 3D canvas of the scene and the backend its renderer ended up on

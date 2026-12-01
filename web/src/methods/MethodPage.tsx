@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import styles from "~/cases/cases.module.css";
 import { CASE_IDS, pick } from "~/cases/types";
 import { unitSymbol } from "~/cases/units";
+import { casePath } from "~/shell/paths";
 import { type MethodEntry, type MethodStatus, REPO_URL } from "./registry";
 import { statusText } from "./status";
 
@@ -99,7 +100,7 @@ export function MethodPage({
             <ul>
               {caseIds.map((id) => (
                 <li key={id}>
-                  <Link to={`/cases/${id}/?tab=simulate`}>{id}</Link>
+                  <Link to={casePath(id, "simulate")}>{id}</Link>
                 </li>
               ))}
             </ul>

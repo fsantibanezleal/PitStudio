@@ -3,7 +3,7 @@
 // NFR-000-02. The Lighthouse configuration is `web/lighthouserc.site.json` (the other two sets live in lighthouserc.json for the case routes and lighthouserc.studio.json for the studio): its URLs are the six top-level routes, one theory page and one method page,
 // and a package script `lhci:site` runs it in CI after the build.
 //
-// Routes: the six top-level routes (`/cases/`, `/studio/`, `/theory/`, `/methods/`, `/results/`, `/knowledge/` and `/`), the dynamic templates (a theory page, a method page and the tabs of /results and sections of /knowledge); every prerendered instance in
+// Routes: the six top-level routes (`/app/`, `/knowledge/studio/`, `/knowledge/theory/`, `/knowledge/methods/`, `/knowledge/results/`, `/knowledge/` and `/`), the dynamic templates (a theory page, a method page and the tabs of /knowledge/results and sections of /knowledge); every prerendered instance in
 // light/EN (13 theory pages, 23 method pages, 7 results tabs, 6 knowledge sections).
 // Oracles: WCAG 2.2 AA as tagged in axe-core 4.13; the thresholds of the NFR rows.
 import { readFileSync } from "node:fs";
@@ -155,7 +155,14 @@ test.describe("Lighthouse configuration (NFR-020-06)", () => {
   test("NFR-020-06 · web/lighthouserc.site.json collects the six top-level routes, one theory page and one method page", async () => {
     const base = process.env.BASE_PATH ?? "/";
     const urls = (rc().ci?.collect?.url ?? []).map((u) => new URL(u).pathname.slice(base.length - 1));
-    for (const route of ["/cases/", "/studio/", "/theory/", "/methods/", "/results/", "/knowledge/"])
+    for (const route of [
+      "/app/",
+      "/knowledge/studio/",
+      "/knowledge/theory/",
+      "/knowledge/methods/",
+      "/knowledge/results/",
+      "/knowledge/",
+    ])
       expect(urls, route).toContain(route);
     expect(urls.filter((u) => /^\/theory\/[a-z-]+\/$/.test(u))).toHaveLength(1);
     expect(urls.filter((u) => /^\/methods\/m\d\d\/$/.test(u))).toHaveLength(1);

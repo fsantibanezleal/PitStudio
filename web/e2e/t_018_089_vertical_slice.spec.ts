@@ -27,7 +27,7 @@ async function change(page: Page, engine: string): Promise<{ before: number; aft
 }
 
 test.describe("A1 (DES, haulage, LP) on the open lane (SC-018-02)", () => {
-  test("SC-018-02 · /cases/A1/ page: Simulate computes the KPIs in the browser with the LIVE badge and a changed fleet size changes them", async ({
+  test("SC-018-02 · /app/A1/ page: Simulate computes the KPIs in the browser with the LIVE badge and a changed fleet size changes them", async ({
     page,
   }) => {
     const errors: string[] = [];
@@ -61,7 +61,7 @@ test.describe("A1 (DES, haulage, LP) on the open lane (SC-018-02)", () => {
 });
 
 test.describe("C1 (limit equilibrium, inverse velocity) on the open lane (SC-018-02)", () => {
-  test("SC-018-02 · /cases/C1/ page: the factor of safety is computed live by the geotech engine, changes with the section and keeps its LIVE badge", async ({
+  test("SC-018-02 · /app/C1/ page: the factor of safety is computed live by the geotech engine, changes with the section and keeps its LIVE badge", async ({
     page,
   }) => {
     const errors: string[] = [];

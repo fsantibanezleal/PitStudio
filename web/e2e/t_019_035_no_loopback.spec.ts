@@ -1,7 +1,7 @@
 // T-019-035 [red] · FR-000-11 (E2E hostile): the studio pages make no request to a local service (127.0.0.1, localhost on another port, [::1], 0.0.0.0, any 127.x.y.z) unless the visitor presses the opt-in
 // "connect to my local studio" control (FR-019-44, T-019-036). The site itself is served from localhost in these tests, so a loopback request is one whose ORIGIN differs from the page's origin.
 //
-// Pages visited: /studio/, every tool page, /studio/runs/ and the fixture run pages (web/e2e/support/studio-runs.ts), /studio/gpu/, plus `/`, `/cases/` and a case page, with the interactions that open things up
+// Pages visited: /knowledge/studio/, every tool page, /knowledge/studio/runs/ and the fixture run pages (web/e2e/support/studio-runs.ts), /knowledge/studio/gpu/, plus `/`, `/app/` and a case page, with the interactions that open things up
 // (the tool map, the manifest tree, "How measured" popovers) and a wait for the network to settle. Hooks: the connect control is present on the studio pages ([data-testid="connect-port"] and
 // [data-testid="connect-button"]) but not pressed here. Requests, WebSocket and EventSource opens are all observed through the browser's request and websocket events.
 // Oracles: the EARS text; the loopback address families of RFC 1122 / RFC 4291 (127.0.0.0/8, ::1), "localhost" and the unspecified address 0.0.0.0.
@@ -50,7 +50,7 @@ async function watch(page: Page): Promise<{ foreign: () => string[]; sockets: ()
 }
 
 test.describe("studio pages stay on their own origin (FR-000-11)", () => {
-  test("FR-000-11 · /studio/ and the tool map: no loopback request, with the connect control present and not pressed", async ({
+  test("FR-000-11 · /knowledge/studio/ and the tool map: no loopback request, with the connect control present and not pressed", async ({
     page,
   }) => {
     const seen = await watch(page);

@@ -1,4 +1,4 @@
-// T-018-025 [red] · FR-018-09 (unit half): the catalogue, the coverage matrix and the tool matrix of `/cases`.
+// T-018-025 [red] · FR-018-09 (unit half): the catalogue, the coverage matrix and the tool matrix of `/app`.
 //
 // Expected component API:
 //   module  ~/cases/CatalogueView   export  function CatalogueView(props: {

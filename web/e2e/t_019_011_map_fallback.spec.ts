@@ -1,5 +1,5 @@
 // T-019-011 [red] · FR-019-03 (the React Flow chunk is requested only on /studio, after hydration, and belongs to no route's initial JavaScript), FR-019-04 (the prerendered HTML of
-// /studio holds a static SVG of the graph and a data table, both usable with JavaScript disabled) and FR-019-39 (if the React Flow chunk fails to load, /studio keeps the static SVG
+// /knowledge/studio holds a static SVG of the graph and a data table, both usable with JavaScript disabled) and FR-019-39 (if the React Flow chunk fails to load, /knowledge/studio keeps the static SVG
 // and the table, shows "Interactive map unavailable" and raises no uncaught error). Unit half of the encodings: web/src/studio/t_019_010_tool_map.test.tsx.
 //
 // The React Flow chunk is recognised by its content, not by a file name the build may change: it is the JavaScript response whose body contains the class prefix `react-flow__`.
@@ -69,7 +69,7 @@ test.describe("the React Flow chunk is lazy (FR-019-03)", () => {
     });
   }
 
-  test("FR-019-03 · /studio/ requests the React Flow chunk dynamically, once the page is up, and the other routes never do", async ({
+  test("FR-019-03 · /knowledge/studio/ requests the React Flow chunk dynamically, once the page is up, and the other routes never do", async ({
     page,
   }) => {
     const flowUrls: string[] = [];
@@ -108,7 +108,7 @@ test.describe("the React Flow chunk is lazy (FR-019-03)", () => {
 });
 
 test.describe("no JavaScript (FR-019-04)", () => {
-  test("FR-019-04 · the prerendered HTML of /studio/ has the static SVG with 20 tool nodes and the table with 20 rows", async ({
+  test("FR-019-04 · the prerendered HTML of /knowledge/studio/ has the static SVG with 20 tool nodes and the table with 20 rows", async ({
     request,
   }) => {
     const html = await (await request.get("studio/")).text();
