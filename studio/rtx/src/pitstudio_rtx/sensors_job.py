@@ -26,6 +26,7 @@ import subprocess
 import sys
 import tempfile
 from collections.abc import Callable, Mapping, Sequence
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -149,7 +150,7 @@ class Plan:
             )
         elif step == "s3":
             scenario = "S3"
-            scene = sc.build_crusher(node_xy(self.geojson, "n0"), self._crusher_heading(), self.grid)
+            scene = sc.build_crusher(node_xy(self.geojson, "n0"), None, self.grid)
             poses = sc.write_poses(work / "poses.parquet", scene.poses)
             layer.write_text(sc.scene_layer_boxes(root, scene.boxes), encoding="utf-8", newline="\n")
             gt = {"scene": SCENE, "boxes": {k: b.to_dict() for k, b in scene.boxes.items()}, "notes": scene.notes}
@@ -170,14 +171,6 @@ class Plan:
         recipe = sc.sensor_recipe("S4a" if step == "doppler" else scenario, poses=f"traces/{step}.parquet")
         inputs = {recipe["poses"]: poses, "scene/scenario.usda": layer}
         return recipe, inputs, gt
-
-    def _crusher_heading(self) -> np.ndarray:
-        for feature in self.geojson["features"]:
-            p = feature["properties"]
-            if p.get("kind") == "edge" and p.get("from") == "n0":
-                c = np.asarray(feature["geometry"]["coordinates"], dtype=np.float64)
-                return c[min(20, len(c) - 1), :2] - c[0, :2]
-        raise JobError("the road network has no edge leaving the crusher node n0")
 
     def _survey_centre(self) -> np.ndarray:
         i, j = sc.straight_window(self.road[:, :2])
@@ -261,7 +254,7 @@ def run_step(
         inputs=inputs,
         envelope_path=envelope,
         backend=_Ticking(backend, tick),
-        run_id=f"b1-sensors-{step}",
+        run_id=f"{datetime.now(UTC):%Y%m%dT%H%M%SZ}-b1-sensors-{step}",
     )
     if outcome.status == "succeeded":
         (target / "ground-truth.json").write_text(
@@ -271,6 +264,7 @@ def run_step(
             json.dumps(recipe, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
         )
         shutil.copyfile(inputs["scene/scenario.usda"], target / "scenario.usda")
+        shutil.copyfile(inputs[recipe["poses"]], target / "poses.parquet")
     return outcome
 
 

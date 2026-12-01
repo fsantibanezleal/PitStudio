@@ -227,9 +227,9 @@ class CameraScene:
 
 
 CRUSHER_TARGETS = (
-    ("boulder", 20.0, 0.0, (1.0, 1.0, 1.0)),
-    ("light-vehicle", 40.0, 4.0, TARGETS["light-vehicle"]["size_m"]),
-    ("oncoming-truck", 70.0, -4.0, TARGETS["oncoming-truck"]["size_m"]),
+    ("boulder", 30.0, 0.0, (1.0, 1.0, 1.0)),
+    ("light-vehicle", 50.0, 4.0, TARGETS["light-vehicle"]["size_m"]),
+    ("oncoming-truck", 80.0, -4.0, TARGETS["oncoming-truck"]["size_m"]),
 )
 SURVEY_ALTITUDE_M = 100.0
 SURVEY_SPACING_M = (
@@ -238,19 +238,98 @@ SURVEY_SPACING_M = (
 )  # along x and y: a 87 m by 49 m footprint at 100 m with the recipe optics, so a 31 % and 29 % overlap
 
 
-def build_crusher(crusher_xy: Sequence[float], heading_xy: Sequence[float], grid: Mapping[str, Any]) -> CameraScene:
-    """The fixed crusher camera at `crusher_xy` looking along `heading_xy` with a boulder, a light vehicle and a truck ahead."""
-    h = np.asarray(heading_xy, dtype=np.float64)
-    h = h / np.linalg.norm(h)
-    yaw = math.degrees(math.atan2(h[1], h[0]))
+def _corners(box: OrientedBox) -> np.ndarray:
+    half = np.asarray(box.size, dtype=np.float64) / 2.0
+    c, s = math.cos(math.radians(box.yaw_deg)), math.sin(math.radians(box.yaw_deg))
+    out = []
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            for sz in (-1, 1):
+                lx, ly = sx * half[0], sy * half[1]
+                out.append(
+                    [box.centre[0] + c * lx - s * ly, box.centre[1] + s * lx + c * ly, box.centre[2] + sz * half[2]]
+                )
+    return np.asarray(out)
+
+
+def camera_world_pose(
+    platform: Sequence[float], mount_position_m: Sequence[float], mount_rotation_deg: Sequence[float]
+) -> np.ndarray:
+    """World-from-camera (x right, y down, z forward) of a camera at `mount_*` on a platform pose (16 floats, row-major)."""
+    ax, ay, az = (math.radians(v) for v in mount_rotation_deg)
+    rx = np.array([[1, 0, 0], [0, math.cos(ax), -math.sin(ax)], [0, math.sin(ax), math.cos(ax)]])
+    ry = np.array([[math.cos(ay), 0, math.sin(ay)], [0, 1, 0], [-math.sin(ay), 0, math.cos(ay)]])
+    rz = np.array([[math.cos(az), -math.sin(az), 0], [math.sin(az), math.cos(az), 0], [0, 0, 1]])
+    mount = np.eye(4)
+    mount[:3, :3], mount[:3, 3] = rz @ ry @ rx, mount_position_m
+    optical = np.eye(4)
+    optical[:3, :3] = np.array(
+        [[0.0, 0.0, 1.0], [-1.0, 0.0, 0.0], [0.0, -1.0, 0.0]]
+    )  # columns: right, down, forward in the platform frame
+    return np.asarray(platform, dtype=np.float64).reshape(4, 4) @ mount @ optical
+
+
+def _view_margin_px(boxes: Mapping[str, OrientedBox], pose: np.ndarray, cam: Mapping[str, Any]) -> float:
+    """Smallest distance (px) of any box corner to the image border (negative: a corner is outside or behind the camera)."""
+    f = cam["focal_length_m"] / cam["pixel_pitch_m"]
+    cx, cy = cam["principal_point_px"]
+    margin = math.inf
+    for box in boxes.values():
+        cam_pts = (pose[:3, :3].T @ (_corners(box) - pose[:3, 3]).T).T
+        if np.any(cam_pts[:, 2] <= 0.0):
+            return -math.inf
+        u, v = f * cam_pts[:, 0] / cam_pts[:, 2] + cx, f * cam_pts[:, 1] / cam_pts[:, 2] + cy
+        margin = min(
+            margin,
+            float(u.min()),
+            float(v.min()),
+            float(cam["width_px"] - 1 - u.max()),
+            float(cam["height_px"] - 1 - v.max()),
+        )
+    return margin
+
+
+def build_crusher(
+    crusher_xy: Sequence[float], heading_xy: Sequence[float] | None, grid: Mapping[str, Any]
+) -> CameraScene:
+    """The fixed crusher camera at `crusher_xy` with a boulder, a light vehicle and a truck ahead.
+
+    `heading_xy` is the view direction; `None` searches the headings in 5 degree steps for the one that keeps every box
+    corner inside the image with the widest margin (the terrain around the crusher is not flat), and refuses when none does.
+    """
+    cam = sensor_recipe("S3", poses="traces/s3.parquet")["sensors"][0]
+    headings = (
+        [math.radians(a) for a in range(0, 360, 5)]
+        if heading_xy is None
+        else [math.atan2(float(heading_xy[1]), float(heading_xy[0]))]
+    )
     x, y = float(crusher_xy[0]), float(crusher_xy[1])
-    boxes: dict[str, OrientedBox] = {}
-    for name, dist, lateral, size in CRUSHER_TARGETS:
-        xy = np.array([x, y]) + h * dist + np.array([-h[1], h[0]]) * lateral
-        z = sample_dem(grid, float(xy[0]), float(xy[1]))
-        boxes[name] = OrientedBox((float(xy[0]), float(xy[1]), z + size[2] / 2.0), tuple(size), yaw)
-    pose = {"frame": 0, "t_s": 0.0, "world_from_platform": _yaw_pose(x, y, sample_dem(grid, x, y), yaw)}
-    return CameraScene(boxes, [pose], {"distances_m": {n: d for n, d, _, _ in CRUSHER_TARGETS}})
+    best: tuple[float, CameraScene] | None = None
+    for angle in headings:
+        h = np.array([math.cos(angle), math.sin(angle)])
+        yaw = math.degrees(angle)
+        boxes: dict[str, OrientedBox] = {}
+        for name, dist, lateral, size in CRUSHER_TARGETS:
+            xy = np.array([x, y]) + h * dist + np.array([-h[1], h[0]]) * lateral
+            z = sample_dem(grid, float(xy[0]), float(xy[1]))
+            boxes[name] = OrientedBox((float(xy[0]), float(xy[1]), z + size[2] / 2.0), tuple(size), yaw)
+        pose = {"frame": 0, "t_s": 0.0, "world_from_platform": _yaw_pose(x, y, sample_dem(grid, x, y), yaw)}
+        margin = _view_margin_px(
+            boxes,
+            camera_world_pose(pose["world_from_platform"], cam["mount_position_m"], cam["mount_rotation_deg"]),
+            cam,
+        )
+        scene = CameraScene(
+            boxes,
+            [pose],
+            {"distances_m": {n: d for n, d, _, _ in CRUSHER_TARGETS}, "heading_deg": yaw, "view_margin_px": margin},
+        )
+        if best is None or margin > best[0]:
+            best = (margin, scene)
+    assert best is not None
+    if heading_xy is None and best[0] < 0.0:
+        raise ValueError("no heading keeps the three crusher targets inside the camera image")
+    return best[1]
 
 
 def survey_poses(centre_xy: Sequence[float], grid: Mapping[str, Any]) -> list[dict[str, Any]]:
@@ -454,7 +533,7 @@ _S3 = {
     "render_mode": "realtime-pathtracing",
     "outputs": ["HdrColor", "LdrColor", "DistanceToCameraSD"],
     "mount_position_m": [0, 0, 8],
-    "mount_rotation_deg": [0, 8, 0],
+    "mount_rotation_deg": [0, 10, 0],
 }
 _S2 = {
     "kind": "camera",

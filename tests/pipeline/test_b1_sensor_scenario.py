@@ -181,23 +181,48 @@ def _flat_grid(z: float = 5.0) -> dict:
     return {"elevation": np.full((400, 400), z), "x_min_m": -200.0, "y_max_m": 200.0, "cell_size_m": 1.0}
 
 
-def test_the_crusher_scene_has_three_targets_in_front_of_the_camera_at_their_distances() -> None:
+def test_the_crusher_scene_has_three_targets_in_front_of_the_camera_and_inside_the_image() -> None:
     scene = sc.build_crusher((0.0, 0.0), (0.0, -1.0), _flat_grid())
     assert set(scene.boxes) == {"boulder", "light-vehicle", "oncoming-truck"}
     cam = np.asarray(scene.poses[0]["world_from_platform"]).reshape(4, 4)
     assert len(scene.poses) == 1 and cam[2, 3] == pytest.approx(5.0, abs=1e-9)
     fwd = cam[:3, 0]
     np.testing.assert_allclose(fwd, [0.0, -1.0, 0.0], atol=1e-9)
-    for name, dist in (("boulder", 20.0), ("light-vehicle", 40.0), ("oncoming-truck", 70.0)):
+    for name, dist in (("boulder", 30.0), ("light-vehicle", 50.0), ("oncoming-truck", 80.0)):
         c = np.asarray(scene.boxes[name].centre[:2]) - cam[:2, 3]
         assert float(c @ fwd[:2]) == pytest.approx(dist, abs=1e-9)  # the distance along the view axis
-        assert abs(float(c @ np.array([-fwd[1], fwd[0]]))) <= 6.0  # inside the field of view
-    cams = sc.sensor_recipe("S3", poses="traces/x.parquet")["sensors"][0]
-    half_angle = np.degrees(np.arctan(cams["pixel_pitch_m"] * cams["width_px"] / 2 / cams["focal_length_m"]))
+    # every corner of every box projects inside the image (an independent pinhole projection with the lane's own camera pose)
+    recipe = sc.sensor_recipe("S3", poses="traces/x.parquet")["sensors"][0]
+    from pitstudio.sensors import camera as camera_model
+
+    pose = np.asarray(lane._world_from_camera(scene.poses[0]["world_from_platform"], recipe)).reshape(4, 4)
+    k = camera_model.intrinsics(
+        recipe["focal_length_m"],
+        recipe["pixel_pitch_m"],
+        recipe["width_px"],
+        recipe["height_px"],
+        recipe["principal_point_px"],
+    )
     for name, box in scene.boxes.items():
-        c = np.asarray(box.centre[:2]) - cam[:2, 3]
-        along, lateral = float(c @ fwd[:2]), abs(float(c @ np.array([-fwd[1], fwd[0]])))
-        assert np.degrees(np.arctan2(lateral, along)) < half_angle - 2.0, name
+        px, _ = camera_model.project(k, pose, sc._corners(box))
+        assert px[:, 0].min() > 0 and px[:, 0].max() < recipe["width_px"], name
+        assert px[:, 1].min() > 0 and px[:, 1].max() < recipe["height_px"], name
+    assert scene.notes["view_margin_px"] > 0
+
+
+def test_the_crusher_heading_is_searched_when_none_is_given_and_refused_when_no_heading_fits() -> None:
+    scene = sc.build_crusher(
+        (0.0, 0.0), None, _flat_grid()
+    )  # flat ground: every heading fits, the search keeps the first widest one
+    assert scene.notes["view_margin_px"] > 0
+    assert scene.notes["heading_deg"] % 5.0 == 0.0
+    wall = _flat_grid()
+    yy, xx = np.mgrid[0:400, 0:400]
+    wall["elevation"] = 5.0 + 60.0 * (
+        np.hypot(xx - 200, yy - 200) > 12
+    )  # a 60 m high ring around the crusher: no box is in view
+    with pytest.raises(ValueError, match="no heading keeps"):
+        sc.build_crusher((0.0, 0.0), None, wall)
 
 
 def test_the_survey_is_a_nadir_grid_at_one_hundred_metres_with_the_worked_example_gsd() -> None:

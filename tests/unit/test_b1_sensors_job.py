@@ -233,3 +233,21 @@ def test_main_refuses_a_missing_environment_an_unknown_step_and_a_machine_withou
         env={"PITSTUDIO_DATA": str(data), "CUDA_VISIBLE_DEVICES": "-1"},
     )
     assert rc == 1  # no CUDA device: a broken environment, never a reason to run elsewhere
+
+
+def test_what_the_job_writes_is_what_the_post_stage_reads(tmp_path: Path) -> None:
+    """The contract between the lane output of a step and `pitstudio.sensors.b1_post` (fake backend, so the clouds are noise)."""
+    from pitstudio.sensors import b1_post
+
+    plan = job.Plan(_data_root(tmp_path), pilot=True)
+    out, env = tmp_path / "out", _envelope(tmp_path)
+    be = fake.FakeBackend(versions=kit.OVRTX_VERSIONS)
+    for step in ("s1-boulder", "s4a-boulder"):
+        assert job.run_step(step, plan, out, backend=be, envelope=env, work=tmp_path / "w").status == "succeeded"
+    s1 = b1_post.Run(out / "s1-boulder")
+    assert s1.has_sensor("rotary-64") and s1.has_sensor("solid-state-120")
+    assert (out / "s1-boulder" / "poses.parquet").is_file()
+    levels = b1_post.grid_levels()
+    a = b1_post.analyse_target(s1, b1_post.Run(out / "s4a-boulder"), levels)
+    assert set(a["sensors"]) == {"rotary-64", "solid-state-120", "proximity-77"}
+    assert a["sensors"]["rotary-64"]["pd"]["T1"]["n"] > 0
