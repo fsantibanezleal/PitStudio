@@ -39,6 +39,7 @@ from pitstudio_studio.physics.swe import (
     ghost_state,
     released_volume,
     velocity,
+    velocity_ds,
 )
 
 A2 = wp.array2d(dtype=wp.float64)
@@ -127,16 +128,10 @@ def face_flux2(
 @wp.func
 def one_side(uc: wp.float64, u_behind: wp.float64, u_ahead: wp.float64, h_behind: wp.float64, h_ahead: wp.float64,
              h_dry: wp.float64, kind: int) -> wp.float64:  # fmt: skip
-    """Velocity change over a cell: limited when both neighbours are wet, one-sided from the wet neighbour at a
-    front (the
-    other neighbour dry), zero when both are dry. Symmetric under mirroring."""
+    """Limited velocity change over a cell when both neighbours are wet, zero next to a dry cell (first order there)."""
     out = ZERO
     if h_behind > h_dry and h_ahead > h_dry:
         out = limited(uc - u_behind, u_ahead - uc, kind)
-    elif h_behind > h_dry:
-        out = uc - u_behind
-    elif h_ahead > h_dry:
-        out = u_ahead - uc
     return out
 
 
@@ -144,7 +139,7 @@ def one_side(uc: wp.float64, u_behind: wp.float64, u_ahead: wp.float64, h_behind
 def slope_kernel(
     h: A2, qx: A2, qy: A2, z: A2,
     shx: A2, szx: A2, sux: A2, svx: A2, shy: A2, szy: A2, suy: A2, svy: A2,
-    h_dry: wp.float64, kind: int,
+    h_dry: wp.float64, eps: wp.float64, kind: int,
 ):  # fmt: skip
     """Limited changes over the cell of the depth, the bed and the velocity, along x and along y.
 
@@ -178,13 +173,19 @@ def slope_kernel(
             cs = clamp_depth_slope(seta, sz, hc)
             shx[j, i] = cs[0]
             szx[j, i] = cs[1]
-            um = velocity(hm, qx[j, ii], h_dry)
-            vm = velocity(hm, qy[j, ii], h_dry)
-            sux[j, i] = one_side(
-                um, velocity(hw, qx[j, ii - 1], h_dry), velocity(he, qx[j, ii + 1], h_dry), hw, he, h_dry, kind
-            )
+            um = velocity_ds(hm, qx[j, ii], h_dry, eps)
+            vm = velocity_ds(hm, qy[j, ii], h_dry, eps)
+            uw = velocity_ds(hw, qx[j, ii - 1], h_dry, eps)
+            ue = velocity_ds(he, qx[j, ii + 1], h_dry, eps)
+            sux[j, i] = one_side(um, uw, ue, hw, he, h_dry, kind)
             svx[j, i] = one_side(
-                vm, velocity(hw, qy[j, ii - 1], h_dry), velocity(he, qy[j, ii + 1], h_dry), hw, he, h_dry, kind
+                vm,
+                velocity_ds(hw, qy[j, ii - 1], h_dry, eps),
+                velocity_ds(he, qy[j, ii + 1], h_dry, eps),
+                hw,
+                he,
+                h_dry,
+                kind,
             )
             if hm <= h_dry:
                 sux[j, i] = ZERO
@@ -199,13 +200,25 @@ def slope_kernel(
             cs = clamp_depth_slope(seta, sz, hc)
             shy[j, i] = cs[0]
             szy[j, i] = cs[1]
-            um = velocity(hm, qx[jj, i], h_dry)
-            vm = velocity(hm, qy[jj, i], h_dry)
+            um = velocity_ds(hm, qx[jj, i], h_dry, eps)
+            vm = velocity_ds(hm, qy[jj, i], h_dry, eps)
             suy[j, i] = one_side(
-                um, velocity(hs, qx[jj - 1, i], h_dry), velocity(hn, qx[jj + 1, i], h_dry), hs, hn, h_dry, kind
+                um,
+                velocity_ds(hs, qx[jj - 1, i], h_dry, eps),
+                velocity_ds(hn, qx[jj + 1, i], h_dry, eps),
+                hs,
+                hn,
+                h_dry,
+                kind,
             )
             svy[j, i] = one_side(
-                vm, velocity(hs, qy[jj - 1, i], h_dry), velocity(hn, qy[jj + 1, i], h_dry), hs, hn, h_dry, kind
+                vm,
+                velocity_ds(hs, qy[jj - 1, i], h_dry, eps),
+                velocity_ds(hn, qy[jj + 1, i], h_dry, eps),
+                hs,
+                hn,
+                h_dry,
+                kind,
             )
             if hm <= h_dry:
                 suy[j, i] = ZERO
@@ -214,15 +227,16 @@ def slope_kernel(
 
 @wp.func
 def fstate(
-    h: A2, qx: A2, qy: A2, z: A2, sh: A2, sz: A2, su: A2, sv: A2, j: int, i: int, sgn: wp.float64, h_dry: wp.float64,
+    h: A2, qx: A2, qy: A2, z: A2, sh: A2, sz: A2, su: A2, sv: A2, j: int, i: int,
+    sgn: wp.float64, h_dry: wp.float64, eps: wp.float64,
 ) -> wp.vec4d:  # fmt: skip
     """Reconstructed (depth, u, v, bed) of cell (j, i) at its east or north face (sgn = +1) or west or south face
     (-1)."""
     hc = h[j, i]
     return wp.vec4d(
         hc + sgn * HALF * sh[j, i],
-        velocity(hc, qx[j, i], h_dry) + sgn * HALF * su[j, i],
-        velocity(hc, qy[j, i], h_dry) + sgn * HALF * sv[j, i],
+        velocity_ds(hc, qx[j, i], h_dry, eps) + sgn * HALF * su[j, i],
+        velocity_ds(hc, qy[j, i], h_dry, eps) + sgn * HALF * sv[j, i],
         z[j, i] + sgn * HALF * sz[j, i],
     )
 
@@ -255,7 +269,7 @@ def stage_kernel(
     h_out: A2, qx_out: A2, qy_out: A2, out_vol: A2, clipped: A2,
     bc: wp.array(dtype=wp.int32), inflow: wp.array2d(dtype=wp.float64), dt_arr: wp.array(dtype=wp.float64),
     dx: wp.float64, dy: wp.float64, g: wp.float64, h_dry: wp.float64, w: wp.float64,
-    rho: wp.float64, tau_y: wp.float64, mu: wp.float64, flag: wp.array(dtype=wp.int32),
+    rho: wp.float64, tau_y: wp.float64, mu: wp.float64, eps: wp.float64, flag: wp.array(dtype=wp.int32),
 ):  # fmt: skip
     """One forward-Euler stage S + dt L(S) of the flux and bed terms (L is the second-order spatial operator),
     followed by
@@ -269,14 +283,14 @@ def stage_kernel(
     hc = h[j, i]
     qxc = qx[j, i]
     qyc = qy[j, i]
-    cw = fstate(h, qx, qy, z, shx, szx, sux, svx, j, i, -ONE, h_dry)
-    ce = fstate(h, qx, qy, z, shx, szx, sux, svx, j, i, ONE, h_dry)
-    cs = fstate(h, qx, qy, z, shy, szy, suy, svy, j, i, -ONE, h_dry)
-    cn = fstate(h, qx, qy, z, shy, szy, suy, svy, j, i, ONE, h_dry)
+    cw = fstate(h, qx, qy, z, shx, szx, sux, svx, j, i, -ONE, h_dry, eps)
+    ce = fstate(h, qx, qy, z, shx, szx, sux, svx, j, i, ONE, h_dry, eps)
+    cs = fstate(h, qx, qy, z, shy, szy, suy, svy, j, i, -ONE, h_dry, eps)
+    cn = fstate(h, qx, qy, z, shy, szy, suy, svy, j, i, ONE, h_dry, eps)
 
     lw = cw
     if i > 0:
-        lw = fstate(h, qx, qy, z, shx, szx, sux, svx, j, i - 1, ONE, h_dry)
+        lw = fstate(h, qx, qy, z, shx, szx, sux, svx, j, i - 1, ONE, h_dry, eps)
     else:
         gs = ghost_state(
             bc[0],
@@ -292,7 +306,7 @@ def stage_kernel(
 
     re = ce
     if i < nx - 1:
-        re = fstate(h, qx, qy, z, shx, szx, sux, svx, j, i + 1, -ONE, h_dry)
+        re = fstate(h, qx, qy, z, shx, szx, sux, svx, j, i + 1, -ONE, h_dry, eps)
     else:
         gs = ghost_state(
             bc[1],
@@ -308,7 +322,7 @@ def stage_kernel(
 
     ls = cs
     if j > 0:
-        ls = fstate(h, qx, qy, z, shy, szy, suy, svy, j - 1, i, ONE, h_dry)
+        ls = fstate(h, qx, qy, z, shy, szy, suy, svy, j - 1, i, ONE, h_dry, eps)
     else:
         gs = ghost_state(
             bc[2],
@@ -324,7 +338,7 @@ def stage_kernel(
 
     rn = cn
     if j < ny - 1:
-        rn = fstate(h, qx, qy, z, shy, szy, suy, svy, j + 1, i, -ONE, h_dry)
+        rn = fstate(h, qx, qy, z, shy, szy, suy, svy, j + 1, i, -ONE, h_dry, eps)
     else:
         gs = ghost_state(
             bc[3],

@@ -301,32 +301,38 @@ def test_an_unknown_order_or_limiter_is_rejected_before_any_kernel_launch(kw):
 
 # -- desingularised velocity in thin layers (Kurganov and Petrova 2007) ------------------------------------------------
 def desingularised(h, q, eps):
-    """u = sqrt(2) h q / sqrt(h^4 + max(h^4, eps)): the formula as the central-upwind papers quote it (Kurganov and Petrova
-    2007, Commun. Math. Sci. 5(1):133-160; the constant eps is UNVERIFIED against the paper, see the report)."""
+    """u = sqrt(2) h q / sqrt(h^4 + max(h^4, eps)): the formula as the central-upwind papers quote it (Kurganov and
+    Petrova 2007, Commun. Math. Sci. 5(1):133-160; the constant eps is UNVERIFIED against the paper, see the report)."""
     return math.sqrt(2.0) * h * q / math.sqrt(h**4 + max(h**4, eps))
 
 
 def test_the_time_step_of_a_thin_layer_uses_the_desingularised_velocity():
-    """h = 1 mm carrying q = 1 m2/s would have u = 1000 m/s and a step of 0.0125 s on 50 m cells; with eps = dx^4 the
-    velocity is about 1.4e-5 m/s and the step is set by the wave speed sqrt(g h)."""
-    dx, h, q = 50.0, 1.0e-3, 1.0
+    """h = 0.2 mm carrying q = 1 m2/s would have u = 5000 m/s and a step of 0.0025 s on 50 m cells; with eps = (10 h_dry)^4 and
+    h_dry = 0.1 mm the velocity is about 283 m/s and the step is set by that."""
+    dx, h, q, h_dry = 50.0, 2.0e-4, 1.0, 1.0e-4
     s = SweSimulation(
         np.zeros((5, 5)), np.full((5, 5), h), dx=dx, device="cpu", momentum=(np.full((5, 5), q), np.zeros((5, 5))),
-        params=p2(h_dry=1e-8),
+        params=p2(h_dry=h_dry),
     )  # fmt: skip
     s.advance(1.0e-3)
-    u = desingularised(h, q, dx**4)
+    u = desingularised(h, q, (10.0 * h_dry) ** 4)
+    assert u == pytest.approx(283.0, rel=1e-2)
     expected = 0.25 * dx / (u + math.sqrt(G * h))
-    assert s.last_dt == pytest.approx(min(expected, 1.0e-3), rel=1e-12)
-    assert expected > 1.0  # not the 0.0125 s of the plain velocity
+    s2 = SweSimulation(
+        np.zeros((5, 5)), np.full((5, 5), h), dx=dx, device="cpu", momentum=(np.full((5, 5), q), np.zeros((5, 5))),
+        params=p2(h_dry=h_dry, max_dt=1.0),
+    )  # fmt: skip
+    s2.advance(expected)  # one step of exactly the CFL length
+    assert s2.steps == 1
+    assert s2.last_dt == pytest.approx(expected, rel=1e-12)
     first = SweSimulation(
         np.zeros((5, 5)), np.full((5, 5), h), dx=dx, device="cpu", momentum=(np.full((5, 5), q), np.zeros((5, 5))),
-        params=SweParams(h_dry=1e-8),
+        params=SweParams(h_dry=h_dry),
     )  # fmt: skip
     first.advance(1.0e-3)
     assert first.last_dt == pytest.approx(
         1.0e-3, rel=1e-12
-    )  # the first-order step is the plain one: 0.45 dx / 1000 m/s
+    )  # first order: 0.45 dx / 5000 m/s = 0.0045 s, clamped to the end
 
 
 def test_a_deep_cell_keeps_its_plain_velocity_under_the_desingularisation():

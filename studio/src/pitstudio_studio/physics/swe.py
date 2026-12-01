@@ -150,6 +150,23 @@ def velocity(h: wp.float64, q: wp.float64, h_dry: wp.float64) -> wp.float64:
 
 
 @wp.func
+def velocity_ds(h: wp.float64, q: wp.float64, h_dry: wp.float64, eps: wp.float64) -> wp.float64:
+    """Velocity of a thin layer, desingularised as in the central-upwind papers (Kurganov and Petrova 2007,
+    Commun. Math. Sci. 5(1):133-160; Bollermann, Chen, Kurganov and Noelle 2013, J. Sci. Comput. 56:267-290):
+    u = sqrt(2) h q /
+    sqrt(h^4 + max(h^4, eps)), so that q / h cannot blow up where h is tiny; for h^4 >= eps it is q / h. A cell
+    below the dry tolerance h_dry has no velocity. eps = 0 gives the plain q / h."""
+    out = ZERO
+    if h > h_dry:
+        if eps > ZERO:
+            h4 = h * h * h * h
+            out = wp.sqrt(wp.float64(2.0)) * h * q / wp.sqrt(h4 + wp.max(h4, eps))
+        else:
+            out = q / h
+    return out
+
+
+@wp.func
 def face_flux(
     h_l: wp.float64, qn_l: wp.float64, qt_l: wp.float64, z_l: wp.float64,
     h_r: wp.float64, qn_r: wp.float64, qt_r: wp.float64, z_r: wp.float64,
@@ -247,13 +264,14 @@ def bingham_scale(
 @wp.kernel
 def speed_kernel(
     h: wp.array2d(dtype=wp.float64), qx: wp.array2d(dtype=wp.float64), qy: wp.array2d(dtype=wp.float64),
-    g: wp.float64, h_dry: wp.float64, smax: wp.array(dtype=wp.float64),
+    g: wp.float64, h_dry: wp.float64, eps: wp.float64, smax: wp.array(dtype=wp.float64),
 ):  # fmt: skip
     j, i = wp.tid()
     hh = h[j, i]
     if hh > ZERO:
-        s = wp.max(wp.abs(velocity(hh, qx[j, i], h_dry)), wp.abs(velocity(hh, qy[j, i], h_dry))) + wp.sqrt(g * hh)
-        wp.atomic_max(smax, 0, s)
+        u = wp.abs(velocity_ds(hh, qx[j, i], h_dry, eps))
+        v = wp.abs(velocity_ds(hh, qy[j, i], h_dry, eps))
+        wp.atomic_max(smax, 0, wp.max(u, v) + wp.sqrt(g * hh))
 
 
 @wp.kernel
@@ -434,7 +452,7 @@ def step_kernel(
 def advance_kernel(
     clock: wp.array(dtype=wp.float64), dt_arr: wp.array(dtype=wp.float64), smax: wp.array(dtype=wp.float64),
     steps: wp.array(dtype=wp.int64), injected: wp.array(dtype=wp.float64), bparams: wp.array(dtype=wp.float64),
-    t_end: wp.float64,
+    t_end: wp.float64, last_dt: wp.array(dtype=wp.float64),
 ):  # fmt: skip
     dt = dt_arr[0]
     if dt > ZERO:
@@ -445,6 +463,7 @@ def advance_kernel(
             - released_volume(t - bparams[3], bparams[0], bparams[1], bparams[2])
         )
         steps[0] = steps[0] + wp.int64(1)
+        last_dt[0] = dt
         if t + dt >= t_end * (ONE - wp.float64(1.0e-12)):
             clock[0] = t_end
         else:
@@ -552,10 +571,17 @@ class SweSimulation:
         self._inflow = arr(inflow_rows)
         self._clock = arr(np.zeros(1))
         self._dt = arr(np.zeros(1))
+        self._last_dt = arr(np.zeros(1))
         self._smax = arr(np.zeros(1))
         self._steps = arr(np.zeros(1, dtype=np.int64), wp.int64)
         self._injected = arr(np.zeros(1))
         self._flag = arr(np.zeros(1, dtype=np.int32), wp.int32)
+        # second order: eps = (10 h_dry)^4 m^4 desingularises thin-layer velocities (velocity_ds), i.e. below a depth of
+        # ten dry tolerances; first order: plain q / h. eps = (cell size)^4 in metres (the form quoted for the
+        # central-upwind papers, whose depths and cells are of the same order) sets the velocity of a 5 mm layer to 6 %
+        # of its value on 2.5 cm cells and of every C2 depth to about zero on 20 m cells: the Ritter front lost 92 % of
+        # its distance (see the report).
+        self._eps = (10.0 * self.params.h_dry) ** 4 if self.params.order == 2 else 0.0
         if self.params.order == 2:  # slopes (depth, bed, u, v along x and along y) and the two Runge-Kutta stage states
             self._slopes = [arr(np.zeros_like(z)) for _ in range(8)]
             self._stage = [[arr(np.zeros_like(z)) for _ in range(3)] for _ in range(2)]
@@ -564,6 +590,11 @@ class SweSimulation:
     @property
     def time(self) -> float:
         return float(self._clock.numpy()[0])
+
+    @property
+    def last_dt(self) -> float:
+        """The length of the last step taken (s); the idle steps after the end time do not count."""
+        return float(self._last_dt.numpy()[0])
 
     @property
     def steps(self) -> int:
@@ -631,7 +662,7 @@ class SweSimulation:
         dev = self.device
         wp.launch(
             speed_kernel, dim=self.shape, device=dev,
-            inputs=[self._h[k], self._qx[k], self._qy[k], p.gravity, p.h_dry, self._smax],
+            inputs=[self._h[k], self._qx[k], self._qy[k], p.gravity, p.h_dry, self._eps, self._smax],
         )  # fmt: skip
         wp.launch(
             dt_kernel, dim=1, device=dev,
@@ -652,7 +683,7 @@ class SweSimulation:
             )  # fmt: skip
         wp.launch(
             advance_kernel, dim=1, device=dev,
-            inputs=[self._clock, self._dt, self._smax, self._steps, self._injected, self._bp, t_end],
+            inputs=[self._clock, self._dt, self._smax, self._steps, self._injected, self._bp, t_end, self._last_dt],
         )  # fmt: skip
         self._flip = 1 - k
 
@@ -667,13 +698,13 @@ class SweSimulation:
         for state, out in ((src, a), (tuple(a), b)):
             wp.launch(
                 m.slope_kernel, dim=self.shape, device=dev,
-                inputs=[*state, self._z, *self._slopes, p.h_dry, kind],
+                inputs=[*state, self._z, *self._slopes, p.h_dry, self._eps, kind],
             )  # fmt: skip
             wp.launch(
                 m.stage_kernel, dim=self.shape, device=dev,
                 inputs=[
                     *state, self._z, *self._slopes, *out, self._out, self._clipped, self._bc, self._inflow, self._dt,
-                    self.dx, self.dy, p.gravity, p.h_dry, 0.5, p.rho, p.tau_y, p.mu_b, self._flag,
+                    self.dx, self.dy, p.gravity, p.h_dry, 0.5, p.rho, p.tau_y, p.mu_b, self._eps, self._flag,
                 ],
             )  # fmt: skip
         wp.launch(
