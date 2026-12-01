@@ -307,8 +307,8 @@ def desingularised(h, q, eps):
 
 
 def test_the_time_step_of_a_thin_layer_uses_the_desingularised_velocity():
-    """h = 0.2 mm carrying q = 1 m2/s would have u = 5000 m/s and a step of 0.0025 s on 50 m cells; with eps = (10 h_dry)^4 and
-    h_dry = 0.1 mm the velocity is about 283 m/s and the step is set by that."""
+    """h = 0.2 mm carrying q = 1 m2/s would have u = 5000 m/s and a step of 0.0025 s on 50 m cells; with
+    eps = (10 h_dry)^4 and h_dry = 0.1 mm the velocity is about 283 m/s and the step is set by that."""
     dx, h, q, h_dry = 50.0, 2.0e-4, 1.0, 1.0e-4
     s = SweSimulation(
         np.zeros((5, 5)), np.full((5, 5), h), dx=dx, device="cpu", momentum=(np.full((5, 5), q), np.zeros((5, 5))),
