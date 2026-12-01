@@ -353,3 +353,9 @@ class FragmentationEvaluationReport(BaseModel):
     ]
     label: Literal["TRTR only — synthetic arm not run"] | None = None
     d1_statement: Literal["synthetic-only U-Net claim; no measured sim-to-real"] | None = None
+    fixture: Annotated[
+        Literal[True] | None,
+        Field(
+            description="present (true) only on a report produced from a contract fixture, never on a measured report (FR-012-47)"
+        ),
+    ] = None

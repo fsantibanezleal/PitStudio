@@ -211,6 +211,10 @@ cross_group_leaks?: 0
 attribution: "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0."
 label?: "TRTR only — synthetic arm not run"
 d1_statement?: "synthetic-only U-Net claim; no measured sim-to-real"
+/**
+ * present (true) only on a report produced from a contract fixture, never on a measured report (FR-012-47)
+ */
+fixture?: true
 }
 /**
  * This interface was referenced by `undefined`'s JSON-Schema

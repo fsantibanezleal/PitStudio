@@ -1174,6 +1174,10 @@
     },
     "d1_statement": {
       "const": "synthetic-only U-Net claim; no measured sim-to-real"
+    },
+    "fixture": {
+      "const": true,
+      "description": "present (true) only on a report produced from a contract fixture, never on a measured report (FR-012-47)"
     }
   },
   "allOf": [
