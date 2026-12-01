@@ -61,7 +61,8 @@ test.describe("Rapier snapshot hash (FR-018-54)", () => {
         ttc_threshold_s: 3,
       };
       const nudged = structuredClone(base);
-      (nudged.vehicles[0] as { speed_m_per_s: number }).speed_m_per_s = 10.000000000000002;
+      // one unit in the last place of the 32-bit float Rapier stores (2^-20 at 10 m/s); a nudge of one binary64 ulp rounds to the same float
+      (nudged.vehicles[0] as { speed_m_per_s: number }).speed_m_per_s = 10 + 2 ** -20;
       return [await p.trafficHash(base), await p.trafficHash(base), await p.trafficHash(nudged)];
     });
     expect(hashes[0]).toBe(hashes[1]);
