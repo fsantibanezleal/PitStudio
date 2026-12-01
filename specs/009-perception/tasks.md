@@ -70,6 +70,9 @@ and are locked after `[red]` (`python tools/lock_tests.py specs/009-perception/t
 - [ ] T-009-104 (FR-009-58) the fog block on every row, density 0 for no dust — test: tests/unit/test_t_009_104_fog_every_row.py
 - [ ] T-009-105 (FR-009-59) the renderer captures its first row twice and keeps the second capture — test: tests/unit/test_t_009_105_renderer_priming.py
 - [ ] T-009-106 (FR-009-60) the subframe count is the smallest of 8, 16, 32, 64 within the history limit under the physical light — test: tests/unit/test_t_009_106_history_subframes.py
+- [ ] T-009-107 (FR-009-61) split repair: one split per layout, unstructured frames of non-training seeds kept out — test: tests/pipeline/test_t_009_107_split_repair.py
+- [ ] T-009-108 (FR-009-62) near-duplicate pairs of test and train or validation frames: the non-test frame is excluded, verify fails on a remaining pair — test: tests/pipeline/test_t_009_108_phash_exclusion.py
+- [ ] T-009-109 (FR-009-63) the parameter table build refuses splits that do not match its own cameras — test: tests/unit/test_t_009_109_stale_splits.py
 
 ## Phase 8 — Polish and hostile review
 - [ ] T-009-090 mutation run on the corruption, AP-wrapper and bootstrap modules; record the score (≥ 0.80 numerical core)

@@ -8918,6 +8918,44 @@
         "tests/unit/test_t_009_106_history_subframes.py"
       ]
     },
+    "FR-009-61": {
+      "spec": "009-perception",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-009-107"
+      ],
+      "tests": [
+        "tests/pipeline/test_t_009_107_split_repair.py",
+        "tests/unit/test_t_009_109_stale_splits.py"
+      ]
+    },
+    "FR-009-62": {
+      "spec": "009-perception",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-009-108"
+      ],
+      "tests": [
+        "tests/pipeline/test_t_009_108_phash_exclusion.py",
+        "tests/unit/test_t_009_109_stale_splits.py"
+      ]
+    },
+    "FR-009-63": {
+      "spec": "009-perception",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-009-109"
+      ],
+      "tests": [
+        "tests/unit/test_t_009_109_stale_splits.py"
+      ]
+    },
     "P-009-01": {
       "spec": "009-perception",
       "retired": false,
@@ -23754,6 +23792,15 @@
     ],
     "T-009-106": [
       "FR-009-60"
+    ],
+    "T-009-107": [
+      "FR-009-61"
+    ],
+    "T-009-108": [
+      "FR-009-62"
+    ],
+    "T-009-109": [
+      "FR-009-63"
     ],
     "T-009-090": [],
     "T-009-091": [],

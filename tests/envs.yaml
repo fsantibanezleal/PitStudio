@@ -22,6 +22,7 @@ studio:     # Warp, Newton, cma, OpenUSD (studio/pyproject.toml)
   - tests/unit/test_t_004_100_*.py      # procedural machine and person assets of st30_assets (OpenUSD, studio environment)
   - tests/unit/test_t_004_101_*.py      # windrow ridges of st20_pit_design (shapely, scipy, OpenUSD, studio environment)
   - tests/unit/test_t_009_101_*.py      # camera clearance and object visibility with size and occlusion (the SDG table, studio environment)
+  - tests/unit/test_t_009_109_*.py      # the parameter table build refuses stale splits (the SDG table, studio environment)
   - tests/property/test_t_009_013_*.py
   - tests/pipeline/test_t_004_053_*.py
   - tests/property/test_t_006_030_*.py   # the real nvtx package (spec 006, FR-006-17)
