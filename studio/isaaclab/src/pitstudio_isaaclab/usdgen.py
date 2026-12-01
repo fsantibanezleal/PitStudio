@@ -200,3 +200,58 @@ def write_truck_ramp_usd(
     UsdPhysics.ArticulationRootAPI.Apply(stage.GetPrimAtPath("/Robot/chassis"))
     stage.GetRootLayer().Save()
     return path
+
+
+def write_excavator_usd(machine: Mapping[str, Any], out: Path | str) -> Path:
+    """USD of the excavator articulation (``/Robot``): a base fixed to the world, swing about z, boom, stick and bucket about y.
+
+    The planar convention of the twin (``pitstudio.robots.twins``) holds in the task: link angles accumulate counter-clockwise in the
+    x-z plane and the boom pivot sits at ``boom_pivot_m`` above the ground in the machine frame; USD hinges about +y turn the other
+    way, so the task negates the three arm joints. Links are slender rods along their x axis (no collision shape: the soil is the FEE
+    force and the terrain profile). Joint limits, torque limits and masses are those of the parameter file.
+    """
+    from pxr import Gf, Sdf, UsdGeom, UsdPhysics
+
+    p = machine
+    path = Path(out)
+    stage = _stage(path)
+    root = UsdGeom.Xform.Define(stage, "/Robot")
+    stage.SetDefaultPrim(root.GetPrim())
+    j = p["joints"]
+    links = p["links"]
+    px, pz = (float(v) for v in p["boom_pivot_m"])
+    base = _body(stage, "/Robot/base", (0.0, 0.0, 0.8), float(p["base_mass_kg"]), (float(p["base_mass_kg"]) / 12.0 * 16.0,) * 3)
+    del base
+    fixed = UsdPhysics.FixedJoint.Define(stage, "/Robot/joints/base_fixed")
+    fixed.CreateBody1Rel().SetTargets([Sdf.Path("/Robot/base")])
+    fixed.CreateLocalPos0Attr().Set(Gf.Vec3f(0.0, 0.0, 0.8))
+    fixed.CreateLocalPos1Attr().Set(Gf.Vec3f(0.0, 0.0, 0.0))
+    fixed.CreateLocalRot0Attr().Set(Gf.Quatf(1.0))
+    fixed.CreateLocalRot1Attr().Set(Gf.Quatf(1.0))
+    _body(stage, "/Robot/turret", (0.0, 0.0, 0.0), 1.0, (1.0, 1.0, 1.0))
+    _body_com(stage, "/Robot/boom", (px, 0.0, pz), float(links["boom"]["mass_kg"]), float(links["boom"]["length_m"]))
+    _body_com(stage, "/Robot/stick", (px + float(links["boom"]["length_m"]), 0.0, pz), float(links["stick"]["mass_kg"]), float(links["stick"]["length_m"]))
+    _body_com(stage, "/Robot/bucket", (px + float(links["boom"]["length_m"]) + float(links["stick"]["length_m"]), 0.0, pz), float(links["bucket"]["mass_kg"]), float(links["bucket"]["length_m"]))
+    for name, parent, child, anchor, axis, negate in (
+        ("swing", "/Robot/base", "/Robot/turret", (0.0, 0.0, -0.8), "Z", False),
+        ("boom", "/Robot/turret", "/Robot/boom", (px, 0.0, pz), "Y", True),
+        ("stick", "/Robot/boom", "/Robot/stick", (float(links["boom"]["length_m"]), 0.0, 0.0), "Y", True),
+        ("bucket", "/Robot/stick", "/Robot/bucket", (float(links["stick"]["length_m"]), 0.0, 0.0), "Y", True),
+    ):
+        lo, hi = float(j[name]["lower_deg"]), float(j[name]["upper_deg"])
+        limits = (-hi, -lo) if negate else (lo, hi)
+        tau = float(j[name]["torque_max_n_m"])
+        _revolute(stage, f"/Robot/joints/{name}", parent, child, anchor, axis, limits, (tau / 0.2, tau / math.radians(float(j[name]["velocity_max_deg_per_s"])), tau))
+    stage.GetRootLayer().Save()
+    UsdPhysics.ArticulationRootAPI.Apply(stage.GetPrimAtPath("/Robot/base"))
+    stage.GetRootLayer().Save()
+    return path
+
+
+def _body_com(stage: Any, path: str, pos: Sequence[float], mass: float, length: float) -> Any:
+    """A slender rod along its x axis: centre of mass at half length, inertia m L^2 / 12 about y and z."""
+    from pxr import Gf, UsdPhysics
+
+    prim = _body(stage, path, pos, mass, (1.0, mass * length * length / 12.0, mass * length * length / 12.0))
+    UsdPhysics.MassAPI(prim).CreateCenterOfMassAttr().Set(Gf.Vec3f(length / 2.0, 0.0, 0.0))
+    return prim

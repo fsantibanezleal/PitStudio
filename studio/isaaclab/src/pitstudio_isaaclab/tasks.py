@@ -69,3 +69,18 @@ def il1_context(
     usd = usdgen.write_truck_ramp_usd(machine, route.xyz[::2], work / "truck_ramp.usda")
     ctx.extras["usd"] = str(usd)
     return ctx
+
+
+def il2_context(params: dict[str, Any], *, mode: str, work: Path, machine_path: Path | None = None) -> Any:
+    """The IL-2 task context and the USD file of the excavator; ``mode`` is "train" or "eval"."""
+    from pitstudio.robots.scenario import il2_seed_table
+    from pitstudio_isaaclab import il2_env, usdgen
+
+    machine = load_json(machine_path or MACHINES / "excavator-110t-class.json")
+    block = params["seeds"]["eval" if mode == "eval" else "train"]
+    seeds = list(range(int(block["start"]), int(block["start"]) + int(block["count"])))
+    table = il2_seed_table(seeds, params["randomisation"])
+    ctx = il2_env.Il2Context(params=params, machine=machine, table=table, mode=mode, extras={"machine_id": machine["id"]})
+    work.mkdir(parents=True, exist_ok=True)
+    ctx.extras["usd"] = str(usdgen.write_excavator_usd(machine, work / "excavator.usda"))
+    return ctx

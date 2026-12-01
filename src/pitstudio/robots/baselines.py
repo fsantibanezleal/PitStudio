@@ -298,7 +298,7 @@ class ScriptedDig:
                 self.phase = "drag"
                 self._drag_start_x = tip_x
         if self.phase == "drag":
-            cmd[1] = float(np.clip(self.DEPTH_GAIN * (float(p["penetration_m"]) - depth), -1.0, 1.0))
+            cmd[1] = float(np.clip(self.DEPTH_GAIN * (depth - float(p["penetration_m"])), -1.0, 1.0))  # too deep: raise (+), too shallow: lower (-)
             cmd[2] = float(np.clip(float(p["drag_speed_m_s"]) / self.DRAG_REFERENCE_SPEED, 0.0, 1.0))
             start_x = self._drag_start_x if self._drag_start_x is not None else tip_x
             if fill >= self.FILL_DONE or abs(tip_x - start_x) >= self.MAX_DRAG_DISTANCE:
