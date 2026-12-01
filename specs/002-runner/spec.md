@@ -193,6 +193,7 @@ layout, profile, job spec, events, code roots).
 | FR-002-72 | Event | When `studio import-run` imports a spec of kind `cpu`, the runner shall look for no queue script, log, time or GPU-hour fact, shall record no timing, and shall label the run "produced on the CPU, on this machine" with the producer tools of its stages and "outside the runner", never as a GPU-queue job. | unit |
 | FR-002-73 | Event | When a run imported with `supersedes: <run id>` is published, `studio publish` shall remove the published files and index records of the superseded run, so a republished result never appears twice; a superseded run that was never published is not an error, and a run cannot supersede itself. | unit |
 | FR-002-74 | Ubiquitous | `studio import-run` shall record and publish the text outputs it imports (kinds table, figure, text, model-card and chart-series) with LF line ends, so that the published digest equals the digest of the file a clean checkout holds; a binary output is never changed. | unit |
+| FR-002-75 | Ubiquitous | `studio publish` shall publish an imported output of kind `shard` (a replay shard, its header or its replay manifest) of less than 10 x 10^6 bytes as a small static file in the REPLAY lane, and shall not scan it for machine paths (a shard is binary or a header of numbers). | unit |
 
 ## 4. Correctness properties
 

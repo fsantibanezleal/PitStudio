@@ -78,3 +78,4 @@ against the fake GPU backend and fake stages unless it is marked `gpu`.
 
 - [ ] T-002-090 (NFR-002-05) mutation run on the cache-key, seed, guard and telemetry-summary modules; record the score and fail below 0.80 — test: tests/unit/test_t_002_090_mutation_score.py
 - [ ] T-002-091 independent review of the diff against this spec (every FR/P has a locked test naming it; the LOC count; no GPU access outside `gpu` tests); append tasks for gaps
+- [ ] T-002-105 (FR-002-75, FR-016-19) `studio publish` publishes imported replay shards in the REPLAY lane — test: tests/unit/test_t_002_105_publish_shard.py
