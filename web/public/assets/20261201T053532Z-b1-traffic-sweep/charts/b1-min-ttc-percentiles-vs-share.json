@@ -9,24 +9,24 @@
  "kind": "chart-series",
  "kpi": "min_ttc",
  "producer": {
-  "label": "calibrated synthetic \u2014 not validated against real data; rule-based agents with illustrative behaviour inputs, see the run summary",
+  "label": "calibrated synthetic \u2014 not validated against real data; rule-based agents, behaviour inputs sourced or UNVERIFIED as listed in the run summary",
   "method": "seeded DES truck trajectories on the pit road network replayed with lane-based mixed traffic, constant-velocity TTC per encounter, paired seeds",
   "tool": "minehaulsim",
-  "version": "0.12.1+mp0.0.0+g98d5b25"
+  "version": "0.12.1+mp0.0.0+gcabb880"
  },
  "schema_version": "1.0",
  "series": [
   {
    "band_label": {
-    "en": "95 % bootstrap interval over the 30 seeds",
-    "es": "Intervalo bootstrap de 95 % sobre las 30 semillas"
+    "en": "95 % bootstrap interval over the 12 seeds",
+    "es": "Intervalo bootstrap de 95 % sobre las 12 semillas"
    },
    "hi": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
+    0.0658799,
+    0.0816942,
+    0.0810484,
+    0.0930126,
+    0.0494544
    ],
    "id": "p5",
    "label": {
@@ -34,11 +34,11 @@
     "es": "Percentil 5"
    },
    "lo": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
+    0.036383,
+    0.048979,
+    0.0358552,
+    0.0248888,
+    0.0311061
    ],
    "x": [
     0.0,
@@ -48,24 +48,24 @@
     100.0
    ],
    "y": [
-    0.0,
-    0.0,
-    0.0,
-    0.0,
-    0.0
+    0.0488766,
+    0.0639542,
+    0.0627556,
+    0.0587652,
+    0.0389826
    ]
   },
   {
    "band_label": {
-    "en": "95 % bootstrap interval over the 30 seeds",
-    "es": "Intervalo bootstrap de 95 % sobre las 30 semillas"
+    "en": "95 % bootstrap interval over the 12 seeds",
+    "es": "Intervalo bootstrap de 95 % sobre las 12 semillas"
    },
    "hi": [
-    2.26335,
-    2.19656,
-    2.30286,
-    2.35894,
-    2.27765
+    2.22141,
+    2.86351,
+    2.21722,
+    2.92658,
+    1.97752
    ],
    "id": "p25",
    "label": {
@@ -73,11 +73,11 @@
     "es": "Percentil 25"
    },
    "lo": [
-    1.91997,
-    1.87465,
-    1.98063,
-    2.10003,
-    1.97057
+    1.11825,
+    1.73396,
+    1.65166,
+    0.250212,
+    0.173077
    ],
    "x": [
     0.0,
@@ -87,24 +87,24 @@
     100.0
    ],
    "y": [
-    2.07707,
-    2.0269,
-    2.15154,
-    2.23772,
-    2.15689
+    1.74187,
+    2.02717,
+    1.91513,
+    1.85551,
+    1.43694
    ]
   },
   {
    "band_label": {
-    "en": "95 % bootstrap interval over the 30 seeds",
-    "es": "Intervalo bootstrap de 95 % sobre las 30 semillas"
+    "en": "95 % bootstrap interval over the 12 seeds",
+    "es": "Intervalo bootstrap de 95 % sobre las 12 semillas"
    },
    "hi": [
-    9.1359,
-    9.09007,
-    9.05217,
-    9.18925,
-    9.04197
+    5.95534,
+    7.05263,
+    6.54582,
+    5.86528,
+    4.59988
    ],
    "id": "p50",
    "label": {
@@ -112,11 +112,11 @@
     "es": "Mediana"
    },
    "lo": [
-    8.39343,
-    8.29757,
-    8.43691,
-    8.65869,
-    8.26029
+    4.23027,
+    4.29277,
+    4.10262,
+    3.6679,
+    2.29773
    ],
    "x": [
     0.0,
@@ -126,11 +126,11 @@
     100.0
    ],
    "y": [
-    8.81196,
-    8.74328,
-    8.79446,
-    8.92147,
-    8.73448
+    4.65622,
+    5.53823,
+    4.78648,
+    4.58511,
+    4.04713
    ]
   }
  ],

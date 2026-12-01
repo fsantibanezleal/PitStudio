@@ -8,24 +8,24 @@
  "id": "b1-throughput-vs-share",
  "kind": "chart-series",
  "producer": {
-  "label": "calibrated synthetic \u2014 not validated against real data; rule-based agents with illustrative behaviour inputs, see the run summary",
+  "label": "calibrated synthetic \u2014 not validated against real data; rule-based agents, behaviour inputs sourced or UNVERIFIED as listed in the run summary",
   "method": "seeded DES truck trajectories on the pit road network replayed with lane-based mixed traffic, constant-velocity TTC per encounter, paired seeds",
   "tool": "minehaulsim",
-  "version": "0.12.1+mp0.0.0+g98d5b25"
+  "version": "0.12.1+mp0.0.0+gcabb880"
  },
  "schema_version": "1.0",
  "series": [
   {
    "band_label": {
-    "en": "95 % interval over 30 seeds (Student t)",
-    "es": "Intervalo de 95 % sobre 30 semillas (t de Student)"
+    "en": "95 % interval over 12 seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 12 semillas (t de Student)"
    },
    "hi": [
-    8560.16,
-    8560.84,
-    8560.84,
-    8561.24,
-    8556.66
+    2189.19,
+    2321.0,
+    2244.89,
+    2332.28,
+    2235.61
    ],
    "id": "lv4",
    "label": {
@@ -33,13 +33,13 @@
     "es": "4 vehiculos livianos"
    },
    "lo": [
-    8512.3,
-    8513.69,
-    8513.69,
-    8513.4,
-    8511.74
+    1164.29,
+    1106.0,
+    897.746,
+    1193.29,
+    1154.65
    ],
-   "n": 30,
+   "n": 12,
    "x": [
     0.0,
     25.0,
@@ -48,24 +48,24 @@
     100.0
    ],
    "y": [
-    8536.23,
-    8537.27,
-    8537.27,
-    8537.32,
-    8534.2
+    1676.74,
+    1713.5,
+    1571.32,
+    1762.78,
+    1695.13
    ]
   },
   {
    "band_label": {
-    "en": "95 % interval over 30 seeds (Student t)",
-    "es": "Intervalo de 95 % sobre 30 semillas (t de Student)"
+    "en": "95 % interval over 12 seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 12 semillas (t de Student)"
    },
    "hi": [
-    8551.03,
-    8558.08,
-    8557.63,
-    8553.99,
-    8553.98
+    2217.43,
+    2199.1,
+    1993.72,
+    2033.75,
+    2047.91
    ],
    "id": "lv8",
    "label": {
@@ -73,13 +73,13 @@
     "es": "8 vehiculos livianos"
    },
    "lo": [
-    8506.24,
-    8512.0,
-    8510.36,
-    8510.13,
-    8507.77
+    1045.4,
+    1004.37,
+    1026.05,
+    887.74,
+    1087.07
    ],
-   "n": 30,
+   "n": 12,
    "x": [
     0.0,
     25.0,
@@ -88,24 +88,24 @@
     100.0
    ],
    "y": [
-    8528.63,
-    8535.04,
-    8533.99,
-    8532.06,
-    8530.87
+    1631.42,
+    1601.73,
+    1509.89,
+    1460.74,
+    1567.49
    ]
   },
   {
    "band_label": {
-    "en": "95 % interval over 30 seeds (Student t)",
-    "es": "Intervalo de 95 % sobre 30 semillas (t de Student)"
+    "en": "95 % interval over 12 seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 12 semillas (t de Student)"
    },
    "hi": [
-    8545.16,
-    8550.12,
-    8549.0,
-    8543.75,
-    8550.34
+    1971.39,
+    1956.86,
+    1691.86,
+    1956.86,
+    2108.38
    ],
    "id": "lv16",
    "label": {
@@ -113,13 +113,13 @@
     "es": "16 vehiculos livianos"
    },
    "lo": [
-    8503.46,
-    8504.83,
-    8504.19,
-    8502.88,
-    8507.13
+    1123.28,
+    1121.45,
+    714.102,
+    1121.45,
+    1132.21
    ],
-   "n": 30,
+   "n": 12,
    "x": [
     0.0,
     25.0,
@@ -128,11 +128,11 @@
     100.0
    ],
    "y": [
-    8524.31,
-    8527.48,
-    8526.59,
-    8523.31,
-    8528.73
+    1547.33,
+    1539.15,
+    1202.98,
+    1539.15,
+    1620.3
    ]
   },
   {
@@ -149,11 +149,11 @@
     100.0
    ],
    "y": [
-    8540.47,
-    8540.47,
-    8540.47,
-    8540.47,
-    8540.47
+    8536.8,
+    8536.8,
+    8536.8,
+    8536.8,
+    8536.8
    ]
   }
  ],

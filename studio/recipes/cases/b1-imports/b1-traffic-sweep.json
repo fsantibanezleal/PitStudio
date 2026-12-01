@@ -5,7 +5,7 @@
  "recipe": "cases/b1.yaml",
  "slug": "b1-traffic-sweep",
  "seed": 0,
- "label": "calibrated synthetic — not validated against real data; rule-based agents, behaviour inputs sourced or UNVERIFIED as listed: minehaulsim discrete-event truck trajectories on the pit design road network replayed with manned light vehicles with their real footprints that never overlap, constant-velocity time to collision per encounter, collision events counted apart",
+ "label": "calibrated synthetic — not validated against real data; rule-based agents, behaviour inputs sourced or UNVERIFIED as listed: engine truck trajectories replayed with light vehicles as bodies that never overlap, time to collision per encounter, collision events counted apart",
  "producer_paths": [
   "pipeline/src/pitstudio_pipeline/haulage",
   "src/pitstudio/haulage",
@@ -18,7 +18,9 @@
   "The autonomous reaction time, the accelerations, the yielding thresholds and the light-vehicle patrol are UNVERIFIED for any site.",
   "No proximity or incident record exists to calibrate or validate them: the comparison is between model scenarios only.",
   "Vehicles are bodies that never overlap: an overlap is a counted collision event with no TTC. Trucks queued at rest stand one truck length plus an UNVERIFIED standstill gap apart and trucks are evaluated against each other.",
-  "The RTX lidar and radar frames and the Cosmos reasoning of case B1 are not part of this run."
+  "The RTX lidar and radar frames and the Cosmos reasoning of case B1 are not part of this run.",
+  "Throughput falls to about 19 % of the engine schedule: the engine lets trucks stand closer than a truck length, and the bodies rule delays them. Read it as a measure of that, not as site throughput.",
+  "12 paired seeds (a shift costs about 5 CPU-minutes); the intervals are wide and show no effect of the autonomous share."
  ],
  "stages": [
   {

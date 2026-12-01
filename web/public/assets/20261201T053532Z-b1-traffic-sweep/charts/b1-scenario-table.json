@@ -1,17 +1,17 @@
 {
  "caption": {
-  "en": "Mean of 30 paired seeds, 95 % Student-t half-width of the near-miss rate. No verdict: inputs are illustrative; model scenarios only.",
-  "es": "Media de 30 semillas pareadas, semiancho de 95 % (t de Student). Sin veredicto: parametros ilustrativos; solo escenarios del modelo."
+  "en": "Mean of 12 paired seeds, 95 % Student-t half-width of the near-miss rate. No verdict: inputs are illustrative; model scenarios only.",
+  "es": "Media de 12 semillas pareadas, semiancho de 95 % (t de Student). Sin veredicto: parametros ilustrativos; solo escenarios del modelo."
  },
  "case": "B1",
  "chart_type": "table",
  "id": "b1-scenario-table",
  "kind": "chart-series",
  "producer": {
-  "label": "calibrated synthetic \u2014 not validated against real data; rule-based agents with illustrative behaviour inputs, see the run summary",
+  "label": "calibrated synthetic \u2014 not validated against real data; rule-based agents, behaviour inputs sourced or UNVERIFIED as listed in the run summary",
   "method": "seeded DES truck trajectories on the pit road network replayed with lane-based mixed traffic, constant-velocity TTC per encounter, paired seeds",
   "tool": "minehaulsim",
-  "version": "0.12.1+mp0.0.0+g98d5b25"
+  "version": "0.12.1+mp0.0.0+gcabb880"
  },
  "schema_version": "1.0",
  "serves": [
@@ -88,48 +88,48 @@
   "rows": [
    [
     0,
-    3476.0,
-    2220.0,
-    42.9,
-    0.0,
-    8528.6,
-    0.316
+    206.6,
+    161.6,
+    79.2,
+    0.0488766,
+    1631.4,
+    116.0
    ],
    [
     25,
-    3474.0,
-    2254.0,
-    49.4,
-    0.0,
-    8535.0,
-    0.353
+    231.8,
+    186.6,
+    98.9,
+    0.0639542,
+    1601.7,
+    116.0
    ],
    [
     50,
-    3468.0,
-    2205.0,
-    46.5,
-    0.0,
-    8534.0,
-    0.377
+    232.6,
+    178.1,
+    76.6,
+    0.0627556,
+    1509.9,
+    117.0
    ],
    [
     75,
-    3484.0,
-    2204.0,
-    48.4,
-    0.0,
-    8532.1,
-    0.399
+    195.8,
+    153.9,
+    64.2,
+    0.0587652,
+    1460.7,
+    118.0
    ],
    [
     100,
-    3473.0,
-    2191.0,
-    36.1,
-    0.0,
-    8530.9,
-    0.417
+    174.6,
+    148.4,
+    69.8,
+    0.0389826,
+    1567.5,
+    117.0
    ]
   ]
  },

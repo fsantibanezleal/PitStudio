@@ -1,0 +1,160 @@
+{
+ "extra": {
+  "assumptions": [
+   "haul trucks follow the engine trajectories (recorded per segment: request, exit and kinematic times); a truck that brakes lags its schedule and the delay is applied to the engine tonnes after the fact, so queueing at loaders and dumps is not re-simulated",
+   "light vehicles are manned, drive seeded random trips between design nodes along the shortest road path at a share of the segment speed limit and dwell off the road at nodes",
+   "vehicles drive in a lane offset from the road centre line; opposing vehicles pass at twice the offset; trucks queued at rest stand one truck length plus the standstill gap apart (a queue position, not an engine position) and trucks are evaluated against each other like the other vehicles; each vehicle is an oriented rectangle of its asset-specification footprint; two footprints never overlap: a pair about to overlap is a collision event (counted) and the body that would run into the other is stopped, an overlap has no TTC",
+   "the share of autonomous trucks acts only through the reaction time before braking (the autonomous value is UNVERIFIED); the yielding rules and the other inputs are the same for every vehicle",
+   "light vehicles at rest and vehicles on roads that run side by side without a shared node are not evaluated",
+   "constant-velocity TTC ignores braking and steering during the encounter; it is a screening metric",
+   "the behaviour inputs marked UNVERIFIED in the inputs table have no source read; no incident or proximity record exists to calibrate or validate any of them",
+   "the sensors and the Cosmos reasoning of case B1 are not part of this run",
+   "Known DES bias: simulated truck cycle times tend to underestimate short hauls and overestimate long hauls; no real haul telemetry exists to correct it."
+  ],
+  "autonomous_shares": [
+   0.0,
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "dispatcher": "sptf",
+  "engine": "minehaulsim 0.12.1+mp0.0.0+gcabb880",
+  "fleet_size": 20,
+  "light_vehicles": [
+   0,
+   4,
+   8,
+   16
+  ],
+  "mode": "traffic",
+  "negotiated_goes": 27163,
+  "network": {
+   "design_edges": 71,
+   "nodes": 72
+  },
+  "reference": {
+   "light_vehicles": 8,
+   "share": 0.5
+  },
+  "scenario": {
+   "horizon_s": 28800.0,
+   "loader_class": "SHOVEL_45",
+   "rolling_resistance_pct": 2.5,
+   "simplify_epsilon_m": 5.0,
+   "speed_limit_kmh": {
+    "bench-road": 40.0,
+    "ramp": 30.0
+   },
+   "truck_class": "CAT_793F",
+   "warmup_s": 3600.0
+  },
+  "seeds": 12,
+  "traffic": {
+   "accel_mps2": {
+    "haul-truck": 1.0,
+    "light-vehicle": 2.0
+   },
+   "brake_hold_s": 1.0,
+   "brake_ttc_s": 6.0,
+   "collision_gap_s": 5.0,
+   "decel_mps2": {
+    "haul-truck": 2.94,
+    "light-vehicle": 3.4
+   },
+   "dt_s": 0.5,
+   "emergency_ttc_s": 3.5,
+   "encounter_radius_m": 60.0,
+   "follow_half_angle_deg": 20.0,
+   "footprint_m": {
+    "haul-truck": [
+     13.36,
+     8.563
+    ],
+    "light-vehicle": [
+     5.275,
+     1.96
+    ]
+   },
+   "lane_offset_m": 7.493,
+   "light_vehicle": {
+    "dwell_mean_s": 60.0,
+    "speed_factor": 0.9
+   },
+   "look_ahead_m": 100.0,
+   "near_miss_ttc_s": 3.0,
+   "reaction_s": {
+    "autonomous": 0.5,
+    "manned": 1.5
+   },
+   "release_s": 30.0,
+   "standstill_gap_m": 13.36
+  },
+  "variate_profile": "engine"
+ },
+ "headline": [
+  {
+   "kpi": "min_ttc",
+   "name": "5th percentile of the minimum time to collision of truck - light-vehicle encounters",
+   "note": "50 % autonomous trucks, 20 trucks, 8 light vehicles, 12 seeds, 8 h shift, first 1 h discarded; 95 % bootstrap interval 0.0358552 to 0.0810484 s; calibrated synthetic, behaviour inputs sourced or UNVERIFIED as listed",
+   "unit": "s",
+   "value": 0.0627556
+  },
+  {
+   "kpi": "near_misses",
+   "name": "Near-misses per 1,000 vehicle-hours",
+   "note": "50 % autonomous trucks, 20 trucks, 8 light vehicles, 12 seeds, 8 h shift, first 1 h discarded; 95 % half-width 76.6; TTC threshold 3 s; calibrated synthetic, behaviour inputs sourced or UNVERIFIED as listed",
+   "unit": "1/(1000 h)",
+   "value": 178.15
+  }
+ ],
+ "label": "calibrated synthetic \u2014 not validated against real data. Rule-based agents, behaviour inputs sourced or UNVERIFIED as listed; no proximity data exists to calibrate or validate them. Known DES bias: simulated truck cycle times tend to underestimate short hauls and overestimate long hauls; no real haul telemetry exists to correct it.",
+ "methods": [
+  "M2",
+  "M20"
+ ],
+ "rows": [
+  {
+   "autonomous_share": 0.0,
+   "light_vehicles": 8,
+   "near_misses_per_1000_vehicle_h": 161.56,
+   "p5_min_ttc_s": 0.0488766,
+   "seeds": 12,
+   "throughput_tph": 1631.42
+  },
+  {
+   "autonomous_share": 0.25,
+   "light_vehicles": 8,
+   "near_misses_per_1000_vehicle_h": 186.65,
+   "p5_min_ttc_s": 0.0639542,
+   "seeds": 12,
+   "throughput_tph": 1601.73
+  },
+  {
+   "autonomous_share": 0.5,
+   "light_vehicles": 8,
+   "near_misses_per_1000_vehicle_h": 178.15,
+   "p5_min_ttc_s": 0.0627556,
+   "seeds": 12,
+   "throughput_tph": 1509.89
+  },
+  {
+   "autonomous_share": 0.75,
+   "light_vehicles": 8,
+   "near_misses_per_1000_vehicle_h": 153.91,
+   "p5_min_ttc_s": 0.0587652,
+   "seeds": 12,
+   "throughput_tph": 1460.74
+  },
+  {
+   "autonomous_share": 1.0,
+   "light_vehicles": 8,
+   "near_misses_per_1000_vehicle_h": 148.38,
+   "p5_min_ttc_s": 0.0389826,
+   "seeds": 12,
+   "throughput_tph": 1567.49
+  }
+ ],
+ "title": "Autonomous and manned traffic on the Bingham pit road network: time to collision, near-misses and throughput against the autonomous share",
+ "verdict": "ok"
+}

@@ -1,6 +1,6 @@
 {
  "caption": {
-  "en": "Calibrated synthetic, 20 trucks, 8 h shift, first 1 h discarded; behaviour inputs illustrative.",
+  "en": "Calibrated synthetic, 20 trucks, 8 h shift, first 1 h discarded; behaviour inputs sourced or UNVERIFIED as listed.",
   "es": "Sintetico calibrado, 20 camiones, turno de 8 h (primeras 1 h descartadas); parametros de comportamiento ilustrativos."
  },
  "case": "B1",
@@ -8,22 +8,22 @@
  "id": "b1-near-miss-rate-vs-density",
  "kind": "chart-series",
  "producer": {
-  "label": "calibrated synthetic \u2014 not validated against real data; rule-based agents with illustrative behaviour inputs, see the run summary",
+  "label": "calibrated synthetic \u2014 not validated against real data; rule-based agents, behaviour inputs sourced or UNVERIFIED as listed in the run summary",
   "method": "seeded DES truck trajectories on the pit road network replayed with lane-based mixed traffic, constant-velocity TTC per encounter, paired seeds",
   "tool": "minehaulsim",
-  "version": "0.12.1+mp0.0.0+g98d5b25"
+  "version": "0.12.1+mp0.0.0+gcabb880"
  },
  "schema_version": "1.0",
  "series": [
   {
    "band_label": {
-    "en": "95 % interval over 30 seeds (Student t)",
-    "es": "Intervalo de 95 % sobre 30 semillas (t de Student)"
+    "en": "95 % interval over 12 seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 12 semillas (t de Student)"
    },
    "hi": [
-    1233.67,
-    2262.84,
-    4212.51
+    152.269,
+    240.793,
+    259.75
    ],
    "id": "share0",
    "label": {
@@ -31,31 +31,31 @@
     "es": "0 % autonomos"
    },
    "lo": [
-    1169.9,
-    2176.96,
-    4078.23
+    60.033,
+    82.3366,
+    41.1762
    ],
-   "n": 30,
+   "n": 12,
    "x": [
     4.0,
     8.0,
     16.0
    ],
    "y": [
-    1201.79,
-    2219.9,
-    4145.37
+    106.151,
+    161.565,
+    150.463
    ]
   },
   {
    "band_label": {
-    "en": "95 % interval over 30 seeds (Student t)",
-    "es": "Intervalo de 95 % sobre 30 semillas (t de Student)"
+    "en": "95 % interval over 12 seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 12 semillas (t de Student)"
    },
    "hi": [
-    1220.7,
-    2251.82,
-    4142.6
+    211.027,
+    254.777,
+    185.496
    ],
    "id": "share50",
    "label": {
@@ -63,31 +63,31 @@
     "es": "50 % autonomos"
    },
    "lo": [
-    1155.89,
-    2158.73,
-    4039.68
+    52.8623,
+    101.516,
+    47.3086
    ],
-   "n": 30,
+   "n": 12,
    "x": [
     4.0,
     8.0,
     16.0
    ],
    "y": [
-    1188.29,
-    2205.27,
-    4091.14
+    131.944,
+    178.146,
+    116.402
    ]
   },
   {
    "band_label": {
-    "en": "95 % interval over 30 seeds (Student t)",
-    "es": "Intervalo de 95 % sobre 30 semillas (t de Student)"
+    "en": "95 % interval over 12 seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 12 semillas (t de Student)"
    },
    "hi": [
-    1216.83,
-    2226.87,
-    4100.69
+    186.237,
+    218.164,
+    316.772
    ],
    "id": "share100",
    "label": {
@@ -95,20 +95,20 @@
     "es": "100 % autonomos"
    },
    "lo": [
-    1162.93,
-    2154.76,
-    3986.62
+    74.6756,
+    78.6049,
+    30.45
    ],
-   "n": 30,
+   "n": 12,
    "x": [
     4.0,
     8.0,
     16.0
    ],
    "y": [
-    1189.88,
-    2190.82,
-    4043.65
+    130.456,
+    148.384,
+    173.611
    ]
   }
  ],
