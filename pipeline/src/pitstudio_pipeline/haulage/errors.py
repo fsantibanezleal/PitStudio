@@ -12,9 +12,13 @@ __all__ = [
     "HaulError",
     "InvalidHorizon",
     "InvalidScenario",
+    "InvalidEnvConfig",
+    "InvalidPolicyInput",
     "InvalidSeed",
     "InvalidTrace",
     "NoServiceableLoader",
+    "PolicyPinMismatch",
+    "SeedLeak",
     "UnsupportedFeature",
 ]
 
@@ -90,3 +94,23 @@ class InvalidTrace(HaulError):
 class NoServiceableLoader(HaulError, RuntimeError):
     """Every target of a dispatch decision is masked (FR-007-33). A RuntimeError, so the engine parks the truck exactly as it does
     when a classical dispatcher finds no diggable loader."""
+
+
+class InvalidEnvConfig(HaulError):
+    """The vectorised environment was asked for something FR-007-43 forbids: raised before any tensor is allocated."""
+
+
+class SeedLeak(HaulError):
+    """A training or validation seed is in the pre-registered test-seed set (FR-007-28). `leaks` lists (where, seed)."""
+
+    def __init__(self, leaks: list[tuple[str, int]]) -> None:
+        self.leaks = list(leaks)
+        super().__init__("test seeds used for " + ", ".join(f"{where} seed {seed}" for where, seed in self.leaks))
+
+
+class InvalidPolicyInput(HaulError):
+    """A policy input has a shape, dtype or layout version other than DC-007-04, a non-finite feature or a malformed manifest (FR-007-44)."""
+
+
+class PolicyPinMismatch(HaulError):
+    """The SHA-256 of an ONNX file differs from the one in its manifest (FR-007-44)."""
