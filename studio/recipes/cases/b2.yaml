@@ -1,0 +1,38 @@
+# Case B2, synthetic-data perception (spec 009 FR-009-02, FR-009-16, FR-009-17, FR-009-61 to FR-009-65), CPU lane of the dataset run.
+# One stage: the published run of the 20,000-frame dataset that the GPU job 89 rendered with NVIDIA Isaac Sim and Replicator: a
+# gallery of at most 300 annotated thumbnails by arm and class (NFR-009-06), the dataset card, and the counts of the dataset index
+# (frames by arm and split, instances by class and arm, frames by sun elevation). The splits hold one layout each and no near-duplicate
+# pair joins a test frame to a training or validation frame (the frames left out are listed with their reason in the card). Every
+# document says sim_to_real "not measured": the frames are renders of one procedural pit and no real image is in the set. The detector
+# training and evaluation of the same case are the queue jobs 96 to 9b and publish their own run.
+id: b2-perception
+case: B2
+seed: 20261007
+description: B2 synthetic perception dataset, annotated gallery, dataset card and index counts (sim-to-real not measured).
+stages:
+  - id: s05_synthesize
+    variant: dataset-gallery
+    env: pipeline
+    tool: pitstudio
+    entry: pitstudio_pipeline.perception.b2_dataset_run
+    inputs: []  # the index, the frames and the card are named in params; their digests are in the card
+    params:
+      seed: 20261007
+      inputs:
+        index: processed/perception/index.jsonl
+        card: processed/perception/sdg-card.json
+      gallery:
+        per_arm_class: 37   # 37 x 4 classes with instances x 2 arms = 296 thumbnails, at most 300
+        tile_px: [320, 180]
+        columns: 8
+    resources: {gpu: none, disk_gib_est: 0.05, cpu: 1}
+    determinism: bitwise
+    timeout_s: 3600
+    outputs:
+      - {path: results-summary.json, schema: json, publish: true}
+      - {path: dataset-card.json, schema: json, publish: true}
+      - {path: gallery-index.json, schema: json, publish: true}
+      - {path: charts/b2-split-counts.json, schema: contract-chart-series, publish: true}
+      - {path: charts/b2-class-instances.json, schema: contract-chart-series, publish: true}
+      - {path: charts/b2-sun-elevation.json, schema: contract-chart-series, publish: true}
+      - {path: charts/b2-dataset-card.json, schema: contract-chart-series, publish: true}

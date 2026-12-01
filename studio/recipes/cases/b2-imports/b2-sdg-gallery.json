@@ -1,0 +1,213 @@
+{
+ "job": "b2-sdg-gallery",
+ "kind": "cpu",
+ "case": "B2",
+ "recipe": "cases/b2.yaml",
+ "slug": "b2-sdg-gallery",
+ "seed": 20261007,
+ "label": "calibrated synthetic, not validated against real data; sim-to-real not measured: annotated gallery, dataset card and index counts of the rendered B2 perception dataset",
+ "producer_paths": [
+  "pipeline/src/pitstudio_pipeline/perception/gallery.py",
+  "pipeline/src/pitstudio_pipeline/perception/b2_dataset_run.py",
+  "pipeline/src/pitstudio_pipeline/perception/honesty.py",
+  "pipeline/src/pitstudio_pipeline/chartkit.py",
+  "studio/recipes/cases/b2.yaml"
+ ],
+ "notes": [
+  "Produced on the CPU by pitstudio_pipeline.perception.b2_dataset_run from the dataset index of the GPU job 89 (the frames were rendered by that job); no GPU time is used here.",
+  "The index holds the frames left after the split repair and the near-duplicate exclusions of 2026-11-30 (FR-009-61, FR-009-62); the excluded frames and their reasons are in the dataset card.",
+  "The boulder class has no instance in the dataset, so the gallery has four classes in two arms; the crusher family is the spec 013 handoff and is not in this run."
+ ],
+ "stages": [
+  {
+   "id": "s05_synthesize",
+   "tool": "pitstudio",
+   "outputs": [
+    {
+     "name": "results-summary.json",
+     "from": "results-summary.json",
+     "kind": "table",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-sdg-results",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic, sim-to-real not measured.",
+     "required_fields": [
+      "headline",
+      "extra"
+     ]
+    },
+    {
+     "name": "dataset-card.json",
+     "from": "dataset-card.json",
+     "kind": "text",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-sdg-dataset-card",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "gallery-index.json",
+     "from": "gallery-index.json",
+     "kind": "table",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-sdg-gallery-index",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "gallery-structured-haul_truck.webp",
+     "from": "gallery-structured-haul_truck.webp",
+     "kind": "figure",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-sdg-gallery-structured-haul-truck",
+     "media_type": "image/webp",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "gallery-structured-shovel.webp",
+     "from": "gallery-structured-shovel.webp",
+     "kind": "figure",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-sdg-gallery-structured-shovel",
+     "media_type": "image/webp",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "gallery-structured-light_vehicle.webp",
+     "from": "gallery-structured-light_vehicle.webp",
+     "kind": "figure",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-sdg-gallery-structured-light-vehicle",
+     "media_type": "image/webp",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "gallery-structured-person.webp",
+     "from": "gallery-structured-person.webp",
+     "kind": "figure",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-sdg-gallery-structured-person",
+     "media_type": "image/webp",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "gallery-unstructured-haul_truck.webp",
+     "from": "gallery-unstructured-haul_truck.webp",
+     "kind": "figure",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-sdg-gallery-unstructured-haul-truck",
+     "media_type": "image/webp",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "gallery-unstructured-shovel.webp",
+     "from": "gallery-unstructured-shovel.webp",
+     "kind": "figure",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-sdg-gallery-unstructured-shovel",
+     "media_type": "image/webp",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "gallery-unstructured-light_vehicle.webp",
+     "from": "gallery-unstructured-light_vehicle.webp",
+     "kind": "figure",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-sdg-gallery-unstructured-light-vehicle",
+     "media_type": "image/webp",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "gallery-unstructured-person.webp",
+     "from": "gallery-unstructured-person.webp",
+     "kind": "figure",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-sdg-gallery-unstructured-person",
+     "media_type": "image/webp",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "charts/b2-split-counts.json",
+     "from": "charts/b2-split-counts.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-split-counts",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "charts/b2-class-instances.json",
+     "from": "charts/b2-class-instances.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-class-instances",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "charts/b2-sun-elevation.json",
+     "from": "charts/b2-sun-elevation.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-sun-elevation",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "charts/b2-dataset-card.json",
+     "from": "charts/b2-dataset-card.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-dataset-card",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic, sim-to-real not measured."
+    }
+   ]
+  }
+ ]
+}
