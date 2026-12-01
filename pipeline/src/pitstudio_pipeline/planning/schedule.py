@@ -25,7 +25,9 @@ MAX_PERIODS = 50
 MAX_BINARIES = 200_000
 MAX_GAP = 1e-4
 LAMBDA_MAX = 2.0
-SOLVER_TOL = 1e-9  # primal and integer feasibility of HiGHS; the independent checker allows the same relative slack
+CAPACITY_MARGIN = (
+    1e-6  # relative capacity margin of the retry when a solution overshoots a capacity by solver tolerance
+)
 
 
 class PlanConfigError(ValueError):
@@ -204,8 +206,10 @@ class Schedule:
         }
 
 
-def build_problem(units: Sequence[Mapping], arcs: Sequence[tuple[int, int]], config: Mapping) -> MilpProblem:
-    """The time-indexed program, with each capacity row divided by its capacity (a right-hand side of 1)."""
+def build_problem(
+    units: Sequence[Mapping], arcs: Sequence[tuple[int, int]], config: Mapping, *, margin: float = 0.0
+) -> MilpProblem:
+    """The time-indexed program, with each capacity row divided by its capacity (a right-hand side of 1 - margin)."""
     n, periods = len(units), int(config["periods"])
     rate = float(config["discount_rate"])
     mining, processing = config["mining_capacity_t"], config["processing_capacity_t"]
@@ -227,15 +231,27 @@ def build_problem(units: Sequence[Mapping], arcs: Sequence[tuple[int, int]], con
         add([var(u, t) for t in range(periods)], [1.0] * periods, -math.inf, 1.0)
     for u, v in arcs:
         for t in range(periods):
-            add([var(u, t), *[var(v, tau) for tau in range(t + 1)]], [1.0, *[-1.0] * (t + 1)], -math.inf, 0.0)
+            # cumulative form: mined(u) by t implies mined(v) by t; the same integer points as x[u, t] <= sum x[v, tau]
+            # (the per-period rows summed over tau <= t give it) and a tighter relaxation
+            add(
+                [var(u, tau) for tau in range(t + 1)] + [var(v, tau) for tau in range(t + 1)],
+                [1.0] * (t + 1) + [-1.0] * (t + 1),
+                -math.inf,
+                0.0,
+            )
     for t in range(periods):
         add(
             [var(u, t) for u in range(n)],
             [(units[u]["ore_t"] + units[u]["waste_t"]) / mining[t] for u in range(n)],
             -math.inf,
-            1.0,
+            1.0 - margin,
         )
-        add([var(u, t) for u in range(n)], [units[u]["ore_t"] / processing[t] for u in range(n)], -math.inf, 1.0)
+        add(
+            [var(u, t) for u in range(n)],
+            [units[u]["ore_t"] / processing[t] for u in range(n)],
+            -math.inf,
+            1.0 - margin,
+        )
     start = np.zeros(len(rows) + 1, dtype=np.int32)
     index: list[int] = []
     value: list[float] = []
@@ -264,8 +280,6 @@ def highs_backend(problem: MilpProblem, time_limit_s: float, mip_rel_gap: float)
     h.setOptionValue("time_limit", float(time_limit_s))
     h.setOptionValue("mip_rel_gap", float(mip_rel_gap))
     h.setOptionValue("mip_abs_gap", 0.0)
-    h.setOptionValue("mip_feasibility_tolerance", SOLVER_TOL)
-    h.setOptionValue("primal_feasibility_tolerance", SOLVER_TOL)
     n_cols = problem.c.size
     lp = highspy.HighsLp()
     lp.num_col_, lp.num_row_ = n_cols, problem.row_lower.size
@@ -319,6 +333,14 @@ def _periods(units: Sequence[Mapping], x: np.ndarray, periods: int) -> list[dict
     return out
 
 
+def _overshoots(plan: Sequence[Mapping], config: Mapping) -> bool:
+    """A period over its mining or processing capacity by more than float64 summation error."""
+    for p, m_cap, p_cap in zip(plan, config["mining_capacity_t"], config["processing_capacity_t"], strict=True):
+        if p["mined_t"] > m_cap * (1 + 1e-12) or p["ore_t"] > p_cap * (1 + 1e-12):
+            return True
+    return False
+
+
 def solve_schedule(units: object, config: Mapping, *, solver: Backend | None = None) -> Schedule:
     """Validate the configuration, solve the program and return the schedule with its recomputed NPV.
 
@@ -331,9 +353,17 @@ def solve_schedule(units: object, config: Mapping, *, solver: Backend | None = N
     periods = int(config["periods"])
     binaries = len(unit_list) * periods
     limit = float(config["time_limit_s"])
-    outcome = (solver or highs_backend)(build_problem(unit_list, arcs, config), limit, float(config["mip_rel_gap"]))
+    backend = solver or highs_backend
+    outcome = backend(build_problem(unit_list, arcs, config), limit, float(config["mip_rel_gap"]))
     if outcome.x is None:
         return Schedule(outcome.status, None, None, binaries, limit, outcome.solver, [])
     plan = _periods(unit_list, outcome.x, periods)
+    if _overshoots(plan, config):  # a solution within the solver's feasibility tolerance but over a capacity: retry
+        outcome = backend(
+            build_problem(unit_list, arcs, config, margin=CAPACITY_MARGIN), limit, float(config["mip_rel_gap"])
+        )
+        if outcome.x is None:
+            return Schedule(outcome.status, None, None, binaries, limit, outcome.solver, [])
+        plan = _periods(unit_list, outcome.x, periods)
     npv = math.fsum(p["cash_flow_usd"] / (1.0 + float(config["discount_rate"])) ** p["t"] for p in plan)
     return Schedule(outcome.status, npv, outcome.gap, binaries, limit, outcome.solver, plan)

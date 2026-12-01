@@ -12,7 +12,7 @@ import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 
-CAPACITY_RTOL = 1e-9  # relative slack of a capacity test: float64 tonnage sums and the 1e-9 feasibility of the solver
+CAPACITY_RTOL = 1e-12  # relative slack of a capacity test: float64 tonnage summation error only
 
 
 @dataclass(frozen=True)
