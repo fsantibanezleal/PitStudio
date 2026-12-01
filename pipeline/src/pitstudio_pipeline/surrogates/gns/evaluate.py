@@ -20,18 +20,15 @@ from typing import Any
 import numpy as np
 
 from pitstudio.granular.observables import FAMILIES, observables
+from pitstudio.granular.rest import is_at_rest
 from pitstudio_pipeline.surrogates.fixture import is_fixture, stamp
 from pitstudio_pipeline.surrogates.thresholds import model_threshold
 
 N_PACKINGS = 3
 NOT_RUN = "not run (absent)"
-REST_FRACTION = 0.01  # a packing is at rest when its maximum speed is below 0.01 sqrt(g d) (FR-011-10)
-
-
-def at_rest(positions: np.ndarray, *, d: float, dt: float, g: float = 9.81) -> bool:
-    """True iff the maximum particle speed over the last frame interval is below 0.01 sqrt(g d)."""
-    speed = np.linalg.norm(positions[-1].astype(np.float64) - positions[-2].astype(np.float64), axis=1).max() / dt
-    return bool(speed < REST_FRACTION * math.sqrt(g * d))
+# the rest test is the one of the generator and the verification (`pitstudio.granular.rest`, FR-011-10): three frame
+# intervals, 1.05 x 0.01 sqrt(g d)
+at_rest = is_at_rest
 
 
 def _boundary(ref: Mapping[str, Any], n: int) -> np.ndarray:

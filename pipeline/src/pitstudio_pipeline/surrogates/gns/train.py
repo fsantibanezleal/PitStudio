@@ -428,6 +428,9 @@ def validate_config(config: Mapping[str, Any]) -> dict[str, Any]:
         if not isinstance(value, int | np.integer) or isinstance(value, bool) or value < 0:
             raise ValueError(f"{key} must be an integer >= 0, got {value!r}")
         cfg[key] = int(value)
+    cfg.setdefault("enforce_radius_rule", False)
+    if not isinstance(cfg["enforce_radius_rule"], bool):
+        raise ValueError(f"enforce_radius_rule must be true or false, got {cfg['enforce_radius_rule']!r}")
     cfg.setdefault("matmul_precision", "highest")
     if cfg["matmul_precision"] not in ("highest", "high"):
         raise ValueError(

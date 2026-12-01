@@ -25,7 +25,7 @@ import math
 import os
 import sys
 import time
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -233,6 +233,9 @@ def s30_train(
         "split": dataset.split,
     }
     splits = dataset.splits()
+    manifest["radius_rule"] = check_radius_rule(
+        splits.rollouts("train"), radius=cfg["connectivity_radius"], enforce=bool(cfg.get("enforce_radius_rule", False))
+    )
     started = time.perf_counter()
 
     def work() -> Any:
@@ -423,6 +426,67 @@ def s60_export(dataset: Dataset, run: Path, *, ort_provider: str, model_id: str 
     return card
 
 
+RADIUS_MARGIN = 2.0  # the connectivity radius must exceed twice the 99th percentile of the per-frame grain displacement
+_DISPLACEMENT_BINS = np.concatenate([np.arange(0.0, 25.0, 0.005), [np.inf]])  # in particle diameters
+
+
+def radius_rule(
+    rollouts: Iterable[Mapping[str, Any]], *, radius: float, margin: float = RADIUS_MARGIN, quantile: float = 99.0
+) -> dict[str, dict[str, Any]]:
+    """The GNS radius rule per family: the connectivity radius exceeds the distance a grain moves in one frame, with
+    margin (Sanchez-Gonzalez et al. 2020, arXiv:2002.09405; Choi and Kumar 2023, arXiv:2305.05218). Per family: the
+    `quantile` of the per-frame displacement of the grains (boundary particles excluded) over all frames of the given
+    rollouts, in particle diameters (`p99_d`, to the 0.005 d bin), the radius in diameters, and `ok` = margin x p99 <=
+    radius."""
+    hist: dict[str, np.ndarray] = {}
+    diameter: dict[str, float] = {}
+    for rollout in rollouts:
+        pos = np.asarray(rollout["positions"], dtype=np.float64)
+        boundary = rollout.get("boundary")
+        if boundary is not None and np.asarray(boundary).any():
+            pos = pos[:, ~np.asarray(boundary, dtype=bool)]
+        d = float(rollout["d"])
+        move = np.linalg.norm(np.diff(pos, axis=0), axis=2) / d
+        counts, _ = np.histogram(move, bins=_DISPLACEMENT_BINS)
+        family = str(rollout.get("family"))
+        hist[family] = hist.get(family, 0) + counts
+        diameter.setdefault(family, d)
+    out: dict[str, dict[str, Any]] = {}
+    for family, counts in hist.items():
+        total = int(counts.sum())
+        cumulative = np.cumsum(counts) / max(total, 1)
+        p99 = float(_DISPLACEMENT_BINS[int(np.searchsorted(cumulative, quantile / 100.0)) + 1])
+        radius_d = radius / diameter[family]
+        out[family] = {"p99_d": p99, "n": total, "margin": margin, "radius_d": radius_d, "ok": margin * p99 <= radius_d}
+    return out
+
+
+def check_radius_rule(
+    rollouts: Iterable[Mapping[str, Any]], *, radius: float, enforce: bool = False, margin: float = RADIUS_MARGIN
+) -> dict[str, dict[str, Any]]:
+    """`radius_rule`, refused with a `DatasetError` naming the families when `enforce` and a family breaks it."""
+    report = radius_rule(rollouts, radius=radius, margin=margin)
+    broken = {f: v for f, v in report.items() if not v["ok"]}
+    if enforce and broken:
+        detail = ", ".join(
+            f"{f}: 99th percentile {v['p99_d']:.3f} d x {margin:g} > radius {v['radius_d']:.2f} d"
+            for f, v in broken.items()
+        )
+        raise DatasetError(
+            f"the connectivity radius is not above the per-frame grain displacement with margin ({detail})"
+        )
+    return report
+
+
+def solver_wall_per_step(slots: Sequence[Mapping[str, Any]], steps_per_frame: int) -> float:
+    """Median wall time of the reference solver per solver step (s), from the generator's per-rollout records; 1.0 when
+    the state holds none. A frame is `steps_per_frame` solver steps (420 by default, 140 for the gns-stability data)."""
+    seeds = [s for slot in slots for s in slot.get("seeds", [])]
+    if not seeds:
+        return 1.0
+    return float(np.median([s["wall_s"] / max(1, s["frames"] * steps_per_frame) for s in seeds]))
+
+
 def s_speed(dataset: Dataset, run: Path, *, device: str, env: Mapping[str, str], n_steps: int = 100) -> dict[str, Any]:
     """Time `n_steps` single steps of the first held-out geometry on the CPU and on `device` (FR-011-16)."""
     _gpu_guard(device, env)
@@ -457,10 +521,8 @@ def s_speed(dataset: Dataset, run: Path, *, device: str, env: Mapping[str, str],
     state_path = dataset.root / "_state.json"
     wall = 1.0
     if state_path.is_file():
-        slots = json.loads(state_path.read_text(encoding="utf-8"))["slots"]
-        seeds = [s for slot in slots for s in slot.get("seeds", [])]
-        if seeds:
-            wall = float(np.median([s["wall_s"] / max(1, s["frames"] * 420) for s in seeds]))  # s per solver step
+        state = json.loads(state_path.read_text(encoding="utf-8"))
+        wall = solver_wall_per_step(state["slots"], int(state.get("steps_per_frame", 420)))
     gpu_entry: dict[str, Any] = {"reason": "no CUDA device was requested"}
     if device != "cpu":
         gpu_entry = {"hardware": _device_name(device), "step_times_s": time_device(device)}

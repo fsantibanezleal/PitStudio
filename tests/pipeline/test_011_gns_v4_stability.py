@@ -359,3 +359,61 @@ def test_011_the_choose_command_applies_the_pilot_rule_and_writes_the_final_conf
     assert chosen["epochs"] == 48  # 8,000 steps in 2 GPU-hours scaled to 12 GPU-hours
     assert json.loads(capsys.readouterr().out)["winner"] == "pilot-b"
     assert chosen["chosen_from"] == {"pilot": "pilot-b", "reached_rest": 1, "n_geometries": 1}
+
+
+@pytest.mark.req("FR-011-16")
+def test_011_the_solver_step_time_uses_the_frame_interval_of_the_dataset() -> None:
+    slots = [{"seeds": [{"wall_s": 84.0, "frames": 10}, {"wall_s": 84.0, "frames": 10}]}]
+    assert stages.solver_wall_per_step(slots, 420) == pytest.approx(84.0 / 4200)  # 10 frames of 420 solver steps
+    assert stages.solver_wall_per_step(slots, 140) == pytest.approx(84.0 / 1400)  # the same frames are 140 steps each
+    assert stages.solver_wall_per_step([{"seeds": []}], 420) == 1.0  # no evidence: the old default
+
+
+def moving_rollout(per_frame_d: float, *, frames: int = 30, n: int = 12, family: str = "column-collapse") -> dict:
+    """Grains that move `per_frame_d` grain diameters along x in every frame; the last grain is a static boundary."""
+    x = np.arange(frames)[:, None] * per_frame_d * D
+    pos = np.zeros((frames, n + 1, 2), dtype=np.float32)
+    pos[:, :n, 0] = x + np.linspace(0.0, 1.0, n)[None, :]
+    pos[:, :n, 1] = 0.5
+    pos[:, n, :] = (0.3, 0.0)
+    types = np.array([0] * n + [1])
+    return {
+        "positions": pos,
+        "particle_types": types,
+        "boundary": types == 1,
+        "bounds": np.array([-5, -5, 50, 5], dtype=np.float32),
+        "d": D,
+        "dt": DT,
+        "geometry_id": "g",
+        "family": family,
+        "seed": 1,
+    }
+
+
+@pytest.mark.req("FR-011-02")
+def test_011_the_radius_rule_measures_the_99th_percentile_of_the_per_frame_grain_displacement_per_family() -> None:
+    rule = stages.radius_rule(
+        [moving_rollout(1.0), moving_rollout(2.0, family="pile-formation")], radius=2.5 * D, margin=2.0
+    )
+    assert rule["column-collapse"]["p99_d"] == pytest.approx(1.0, abs=0.01)  # the boundary particle never counts
+    assert rule["pile-formation"]["p99_d"] == pytest.approx(2.0, abs=0.01)
+    assert rule["column-collapse"]["ok"] is True  # 1.0 d times the margin 2 is under R = 2.5 d
+    assert rule["pile-formation"]["ok"] is False  # 2.0 d times 2 is over R
+    assert rule["pile-formation"]["radius_d"] == pytest.approx(2.5)
+
+
+@pytest.mark.req("FR-011-02")
+def test_011_the_radius_rule_is_enforced_by_the_config_and_only_by_it() -> None:
+    too_fast = [moving_rollout(2.0)]
+    with pytest.raises(Exception, match="radius"):
+        stages.check_radius_rule(too_fast, radius=2.5 * D, enforce=True)
+    report = stages.check_radius_rule(too_fast, radius=2.5 * D, enforce=False)  # recorded, not refused
+    assert report["column-collapse"]["ok"] is False
+    assert (
+        stages.check_radius_rule([moving_rollout(1.0)], radius=2.5 * D, enforce=True)["column-collapse"]["ok"] is True
+    )
+    base = {"noise_scales": [0.05], "epochs": 1, "batch_size": 1, "lr": 1e-4, "connectivity_radius": 0.1}
+    assert train.validate_config(base)["enforce_radius_rule"] is False
+    assert train.validate_config({**base, "enforce_radius_rule": True})["enforce_radius_rule"] is True
+    with pytest.raises(ValueError, match="enforce_radius_rule"):
+        train.validate_config({**base, "enforce_radius_rule": "yes"})

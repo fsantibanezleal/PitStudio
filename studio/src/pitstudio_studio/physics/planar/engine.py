@@ -25,7 +25,7 @@ from pitstudio_studio.physics.dem.grid import CTL_HALT, CTL_STEP
 from pitstudio_studio.physics.dem.step import DemSimulation, Plane
 
 from . import measure, packing, space
-from .space import BOX_HALF, GAP_D, REST_FRAC, STEPS_PER_FRAME, D, G, SimConfig
+from .space import BOX_HALF, GAP_D, REST_FRAC, D, G, SimConfig
 
 # a feed is at rest only after this fraction of its grains has left the orifice (brief: above 0.75)
 DISCHARGED_MIN = 0.9
@@ -202,9 +202,9 @@ def simulate_collapse(
     ps = PlanarSim(pos, rad, np.zeros(len(pos), dtype=np.int32), collapse_walls(insts, False), cfg, device=device)
     sim = ps.sim
     quiet = np.zeros(len(insts), dtype=int)
-    while sim.time < settle_cap and not (quiet >= 3).all():
+    while sim.time < settle_cap and not (quiet >= cfg.rest_frames).all():
         pacer.check()
-        ps.advance(STEPS_PER_FRAME)
+        ps.advance(cfg.steps_per_frame)
         v = np.linalg.norm(sim.velocities, axis=1)
         for k in range(len(insts)):
             vk = v[sl[k] : sl[k + 1]]
@@ -243,7 +243,7 @@ def simulate_collapse(
     sim = ps.sim
     sl = np.cumsum([0, *counts])
     fr, ft = [[] for _ in insts], [[] for _ in insts]
-    judges = [measure.RestJudge(thr) for _ in insts]
+    judges = [measure.RestJudge(thr, n_rest=cfg.rest_frames) for _ in insts]
     last_v = [0.0] * len(insts)
     cap_t = space.T_CAP["column-collapse"] if t_cap is None else t_cap
     p0 = sim.positions
@@ -256,7 +256,7 @@ def simulate_collapse(
         it["z_top0"] = float((p0[a:b, 2] + rad[a:b]).max())
     while sim.time < cap_t and any(i["status"] == "run" for i in insts):
         pacer.check()
-        ps.advance(STEPS_PER_FRAME)
+        ps.advance(cfg.steps_per_frame)
         p3 = sim.positions
         v = np.linalg.norm(sim.velocities, axis=1)
         if not np.isfinite(p3).all():
@@ -419,7 +419,9 @@ def simulate_feed(
     ps = PlanarSim(pos, rad, frz, feed_walls(family, insts), cfg, device=device)
     sim = ps.sim
     fr, ft = [[] for _ in insts], [[] for _ in insts]
-    judges = [measure.RestJudge(thr, discharged_min=DISCHARGED_MIN, stall_s=STALL_S) for _ in insts]
+    judges = [
+        measure.RestJudge(thr, n_rest=cfg.rest_frames, discharged_min=DISCHARGED_MIN, stall_s=STALL_S) for _ in insts
+    ]
     last_v, frac_now = [0.0] * len(insts), [0.0] * len(insts)
     cap_t = space.T_CAP[family] if t_cap is None else t_cap
 
@@ -433,7 +435,7 @@ def simulate_feed(
         snap(k, p0, 0.0)
     while sim.time < cap_t and any(i["status"] == "run" for i in insts):
         pacer.check()
-        ps.advance(STEPS_PER_FRAME)
+        ps.advance(cfg.steps_per_frame)
         p3 = sim.positions
         v = np.linalg.norm(sim.velocities, axis=1)
         if not np.isfinite(p3).all():

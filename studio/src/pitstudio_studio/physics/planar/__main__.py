@@ -9,7 +9,7 @@ import json
 import sys
 from pathlib import Path
 
-from .space import FAMILIES, SimConfig
+from .space import FAMILIES, STEPS_PER_FRAME, SimConfig
 
 
 def _cells(text: str) -> list[tuple[float, float]]:
@@ -88,6 +88,13 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("--k-collapse", type=int, default=16)
     g.add_argument("--k-feed", type=int, default=12)
     g.add_argument("--limit-batches", type=int, default=0)
+    g.add_argument(
+        "--steps-per-frame",
+        type=int,
+        default=STEPS_PER_FRAME,
+        help="solver steps between two recorded frames (a multiple of 70): 140 puts the frame interval a third of the "
+        "default 420 so the connectivity radius exceeds the per-frame grain displacement",
+    )
     g.add_argument("--families", default=",".join(FAMILIES))
     g.add_argument(
         "--requeue-not-at-rest",
@@ -176,6 +183,7 @@ def main(argv: list[str] | None = None) -> int:
             phase=a.phase,
             limit_batches=a.limit_batches,
             families=tuple(a.families.split(",")),
+            steps_per_frame=a.steps_per_frame,
         )
         return generate.run(args, session=lambda: (guard, lock, pacer))
     finally:

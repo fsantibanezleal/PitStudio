@@ -25,15 +25,19 @@ from typing import Any
 
 import numpy as np
 
+from pitstudio.granular import rest
+
 G = 9.81
 D = 0.01  # nominal (mean) particle diameter, m
 POLY = 0.2  # diameters D * U(1 - POLY, 1 + POLY)
 MASTER_SEED = 20261011
 LABEL = "calibrated synthetic — not validated against real data"
-REST_FRAC = 0.01  # FR-011-10: rest when the maximum speed is below 0.01 sqrt(g d)
-REST_FRAMES = 3  # the rest condition must hold on this many consecutive frames
+REST_FRAC = rest.REST_FRAC  # FR-011-10: rest when the maximum speed is below 0.01 sqrt(g d)
+REST_FRAMES = rest.REST_FRAMES  # the rest condition is read over this many frame intervals (one shared function)
 MIN_HEIGHT_D = 30.0  # FR-011-03: piles at least 30 d high
-STEPS_PER_FRAME = 420  # = 6 graph launches of 70 steps
+STEPS_PER_FRAME = (
+    420  # = 6 graph launches of 70 steps: the default frame; gns-stability takes 140 (R above the per-frame move)
+)
 GRAPH_K = 70
 CELL_AREA = 0.97  # x-z area per particle of a settled polydisperse disc packing, D^2
 PART_AREA = math.pi / 4.0 * 1.013  # nominal solid area per particle, D^2 (E[u^2] of U(0.8, 1.2) is 1.013)
@@ -91,6 +95,14 @@ class SimConfig:
     mu_r: float
     mu_s: float
     poly: float = POLY
+    steps_per_frame: int = STEPS_PER_FRAME
+
+    def __post_init__(self) -> None:
+        n = self.steps_per_frame
+        if not isinstance(n, int) or isinstance(n, bool) or n < 1 or n % GRAPH_K:
+            raise ValueError(
+                f"steps_per_frame must be a positive multiple of {GRAPH_K} (one CUDA graph launch), got {n!r}"
+            )
 
     @property
     def material(self):
@@ -106,7 +118,13 @@ class SimConfig:
 
     @property
     def frame_dt(self) -> float:
-        return STEPS_PER_FRAME * self.dt
+        return self.steps_per_frame * self.dt
+
+    @property
+    def rest_frames(self) -> int:
+        """Static frames the generator's rest judge needs: the physical length of REST_FRAMES default frames (3 of 420
+        solver steps), so closer frames do not shorten the stillness that ends a rollout."""
+        return max(REST_FRAMES, round(REST_FRAMES * STEPS_PER_FRAME / self.steps_per_frame))
 
     def record(self) -> dict[str, Any]:
         """The `material` object of DC-011-01 (a declared recipe, not a knowledge-table row)."""

@@ -51,12 +51,24 @@ def save_state(out: Path, st: dict) -> None:
     os.replace(tmp, state_path(out))
 
 
+def check_frame_interval(st: dict, cfg: SimConfig) -> None:
+    """Refuse to resume a dataset with another frame interval: every frame of a rollout must be `steps_per_frame` solver
+    steps apart. A state without the field holds the default 420-step frames."""
+    have = st.get("steps_per_frame", space.STEPS_PER_FRAME)
+    if have != cfg.steps_per_frame:
+        raise SystemExit(
+            f"the state was generated with steps_per_frame {have}, this run has {cfg.steps_per_frame}; "
+            "start a new output folder"
+        )
+
+
 def new_state(cfg: SimConfig) -> dict:
     return {
         "master_seed": space.MASTER_SEED,
         "d_m": D,
         "geometry": "planar monolayer (y held at 0)",
         "contact": {"friction_rolling": cfg.mu_r, "friction_static": cfg.mu_s, "poly": cfg.poly},
+        "steps_per_frame": cfg.steps_per_frame,
         "slots": space.split_plan(),
         "wall_s": {},
         "gpu_s_total": 0.0,
@@ -545,6 +557,7 @@ class RunArgs:
     limit_batches: int = 0
     families: tuple[str, ...] = FAMILIES
     device: str = "cuda:0"
+    steps_per_frame: int = space.STEPS_PER_FRAME  # solver steps between two recorded frames (a multiple of 70)
 
 
 def run(
@@ -560,7 +573,7 @@ def run(
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "meta").mkdir(exist_ok=True)
-    cfg = SimConfig(args.mu_r, args.mu_s)
+    cfg = SimConfig(args.mu_r, args.mu_s, steps_per_frame=args.steps_per_frame)
     version = solver_version()
     logfile = out / "progress.log"
 
@@ -570,6 +583,7 @@ def run(
 
     log = log or default_log
     st = load_state(out) or new_state(cfg)
+    check_frame_interval(st, cfg)
     if st["contact"] != {"friction_rolling": cfg.mu_r, "friction_static": cfg.mu_s, "poly": cfg.poly}:
         raise SystemExit(
             f"the state in {out} was generated with another contact law {st['contact']}; start a new output folder"
@@ -579,7 +593,7 @@ def run(
         solver_version=version,
         dt_s=cfg.dt,
         frame_interval_s=cfg.frame_dt,
-        steps_per_frame=space.STEPS_PER_FRAME,
+        steps_per_frame=cfg.steps_per_frame,
         n_feed=space.N_FEED,
         feed_ranges=space.FEED_RANGES,
         discharged_min=engine.DISCHARGED_MIN,

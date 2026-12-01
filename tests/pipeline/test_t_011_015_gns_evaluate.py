@@ -82,7 +82,7 @@ DT = 0.01
 L0 = 0.2
 G = 9.81
 REST_SPEED = 0.01 * math.sqrt(G * D)  # 0.0019809 m/s
-FRAMES = 4
+FRAMES = 5
 
 
 def flank(theta_deg: float, x0: float, sign: int, h: float = 40 * D, n: int = 700) -> np.ndarray:
