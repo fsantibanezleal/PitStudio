@@ -198,7 +198,7 @@ def _recipe_artefacts(
     return arts, copies
 
 
-PUBLISHABLE_KINDS = ("image", "figure", "table", "text", "model-card", "usd", "video", "tiles", "chart-series")
+PUBLISHABLE_KINDS = ("image", "figure", "table", "text", "model-card", "usd", "video", "tiles", "chart-series", "shard")
 # kinds scanned for a machine path: media is binary and a scan of it would only misfire
 TEXT_KINDS = ("figure", "table", "text", "model-card", "chart-series")
 
