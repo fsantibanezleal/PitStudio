@@ -117,3 +117,4 @@ Rules:
 - [ ] T-007-090 Mutation run on `pitstudio_pipeline.haulage`, `pitstudio_pipeline.dispatch`, `pitstudio.haulage` and
   `web/src/engines/{random,des,lp,routing,haulage}`; record the scores against `thresholds.yaml` `mutation`
 - [ ] T-007-091 Independent review of the diff against this spec; append tasks for gaps
+- [ ] T-007-094 (FR-007-48, FR-016-19) the A1 run exports the truck positions of one shift as 16-bit replay shards with a replay manifest — test: tests/pipeline/test_t_007_094_replay_shard.py
