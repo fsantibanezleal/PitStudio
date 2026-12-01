@@ -7,9 +7,7 @@
  "seed": 20261007,
  "label": "calibrated synthetic, not validated against real data; sim-to-real not measured: annotated gallery, dataset card and index counts of the rendered B2 perception dataset",
  "producer_paths": [
-  "pipeline/src/pitstudio_pipeline/perception/gallery.py",
-  "pipeline/src/pitstudio_pipeline/perception/b2_dataset_run.py",
-  "pipeline/src/pitstudio_pipeline/perception/honesty.py",
+  "pipeline/src/pitstudio_pipeline/perception",
   "pipeline/src/pitstudio_pipeline/chartkit.py",
   "studio/recipes/cases/b2.yaml"
  ],
