@@ -68,6 +68,8 @@ and are locked after `[red]` (`python tools/lock_tests.py specs/014-robot-learni
 
 - [ ] T-014-067 [US-014-1] (FR-014-12, FR-014-08) drivable IL-1 route: the grid path of the pit design smoothed over its arc length, run-in and run-out pads extended straight where the path ends — test: tests/unit/test_t_014_067_ramp_route_smooth.py
 
+- [ ] T-014-068 [US-014-2] (FR-014-19, FR-014-32) per-seed IL-2 table: soil sample and initial face profile (A3 bench geometry with height noise) — test: tests/unit/test_t_014_068_il2_seed_table.py
+
 ## Phase — availability states (ADR-0040)
 
 - [ ] T-014-092 (FR-014-48) fixture propagation through the IL stages — test: tests/unit/test_t_014_092_fixture_propagation.py
