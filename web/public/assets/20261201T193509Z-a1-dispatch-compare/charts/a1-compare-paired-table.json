@@ -1,0 +1,223 @@
+{
+ "caption": {
+  "en": "Throughput difference, dispatcher minus baseline, on the same 30 test seeds with the paired-t 95 % interval; better only where it excludes 0 (FR-000-05).",
+  "es": "Diferencia de rendimiento, despacho menos base, en las mismas 30 semillas de prueba, intervalo t pareado de 95 %; mejor solo si excluye 0 (FR-000-05)."
+ },
+ "case": "A1",
+ "chart_type": "table",
+ "id": "a1-compare-paired-table",
+ "kind": "chart-series",
+ "producer": {
+  "label": "calibrated synthetic \u2014 not validated against real data; known DES cycle-time bias, see the run summary",
+  "method": "paired comparison of seven dispatchers on the same pre-registered seeds in the reference discrete-event haulage simulation (traffic mode, engine profile)",
+  "tool": "minehaulsim-pytorch",
+  "version": "0.12.1+mp0.0.0+gcabb880+torch2.14.1"
+ },
+ "schema_version": "1.0",
+ "serves": [
+  "FR-018-16",
+  "FR-007-29",
+  "SC-007-01",
+  "SC-007-02"
+ ],
+ "status": "ok",
+ "table": {
+  "columns": [
+   {
+    "id": "fleet",
+    "label": {
+     "en": "Trucks",
+     "es": "Camiones"
+    },
+    "type": "number",
+    "unit": "1"
+   },
+   {
+    "id": "learned",
+    "label": {
+     "en": "Dispatcher",
+     "es": "Despacho"
+    },
+    "type": "text"
+   },
+   {
+    "id": "baseline",
+    "label": {
+     "en": "Against",
+     "es": "Contra"
+    },
+    "type": "text"
+   },
+   {
+    "id": "diff",
+    "label": {
+     "en": "Mean difference",
+     "es": "Diferencia media"
+    },
+    "type": "number",
+    "unit": "t/h"
+   },
+   {
+    "id": "low",
+    "label": {
+     "en": "95 % interval, low",
+     "es": "Intervalo de 95 %, inferior"
+    },
+    "type": "number",
+    "unit": "t/h"
+   },
+   {
+    "id": "high",
+    "label": {
+     "en": "95 % interval, high",
+     "es": "Intervalo de 95 %, superior"
+    },
+    "type": "number",
+    "unit": "t/h"
+   },
+   {
+    "id": "pairs",
+    "label": {
+     "en": "Paired seeds",
+     "es": "Semillas pareadas"
+    },
+    "type": "number",
+    "unit": "1"
+   },
+   {
+    "id": "verdict",
+    "label": {
+     "en": "Verdict",
+     "es": "Veredicto"
+    },
+    "type": "text"
+   }
+  ],
+  "rows": [
+   [
+    8,
+    "Two-stage LP",
+    "SPTF",
+    -16.446,
+    -36.314,
+    3.4229,
+    30,
+    "no significant difference"
+   ],
+   [
+    8,
+    "Nearest",
+    "SPTF",
+    -1453.6,
+    -1476.3,
+    -1430.9,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    8,
+    "Shortest queue",
+    "SPTF",
+    -413.44,
+    -433.25,
+    -393.62,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    8,
+    "Fixed",
+    "SPTF",
+    -388.8,
+    -407.47,
+    -370.12,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    16,
+    "Two-stage LP",
+    "SPTF",
+    128.05,
+    107.52,
+    148.57,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ],
+   [
+    16,
+    "Nearest",
+    "SPTF",
+    -4206.8,
+    -4227.8,
+    -4185.8,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    16,
+    "Shortest queue",
+    "SPTF",
+    -2.0573,
+    -28.735,
+    24.62,
+    30,
+    "no significant difference"
+   ],
+   [
+    16,
+    "Fixed",
+    "SPTF",
+    -299.35,
+    -324.82,
+    -273.88,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    24,
+    "Two-stage LP",
+    "SPTF",
+    16.389,
+    -18.133,
+    50.91,
+    30,
+    "no significant difference"
+   ],
+   [
+    24,
+    "Nearest",
+    "SPTF",
+    -6158.0,
+    -6180.0,
+    -6136.0,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    24,
+    "Shortest queue",
+    "SPTF",
+    -174.51,
+    -195.33,
+    -153.68,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    24,
+    "Fixed",
+    "SPTF",
+    -414.17,
+    -434.04,
+    -394.3,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ]
+  ]
+ },
+ "title": {
+  "en": "Dispatchers against SPTF and learned dispatch against the baselines, paired by seed",
+  "es": "Despachos contra SPTF y despacho aprendido contra las bases, pareado por semilla"
+ }
+}

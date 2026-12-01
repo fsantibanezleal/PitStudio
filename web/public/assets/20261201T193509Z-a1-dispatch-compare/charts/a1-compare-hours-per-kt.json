@@ -1,0 +1,205 @@
+{
+ "caption": {
+  "en": "Calibrated synthetic DES, 8 h shift (first hour discarded), three loader faces on the pit road network, traffic mode, 30 pre-registered test seeds shared by every dispatcher.",
+  "es": "DES sintetico calibrado, turno de 8 h (primera hora descartada), tres frentes en la red del pit, modo trafico, 30 semillas de prueba preinscritas comunes a todos los despachos."
+ },
+ "case": "A1",
+ "chart_type": "line",
+ "id": "a1-compare-hours-per-kt",
+ "kind": "chart-series",
+ "kpi": "cost_per_tonne",
+ "producer": {
+  "label": "calibrated synthetic \u2014 not validated against real data; known DES cycle-time bias, see the run summary",
+  "method": "paired comparison of seven dispatchers on the same pre-registered seeds in the reference discrete-event haulage simulation (traffic mode, engine profile)",
+  "tool": "minehaulsim-pytorch",
+  "version": "0.12.1+mp0.0.0+gcabb880+torch2.14.1"
+ },
+ "schema_version": "1.0",
+ "series": [
+  {
+   "band_label": {
+    "en": "95 % interval over 30 paired seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 30 semillas pareadas (t de Student)"
+   },
+   "hi": [
+    1.8877,
+    2.26604,
+    2.69691
+   ],
+   "id": "fixed",
+   "label": {
+    "en": "Fixed",
+    "es": "Fijo"
+   },
+   "lo": [
+    1.87655,
+    2.25036,
+    2.67901
+   ],
+   "n": 30,
+   "x": [
+    8.0,
+    16.0,
+    24.0
+   ],
+   "y": [
+    1.88212,
+    2.2582,
+    2.68796
+   ]
+  },
+  {
+   "band_label": {
+    "en": "95 % interval over 30 paired seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 30 semillas pareadas (t de Student)"
+   },
+   "hi": [
+    2.53307,
+    5.07635,
+    7.59137
+   ],
+   "id": "nearest",
+   "label": {
+    "en": "Nearest",
+    "es": "Mas cercano"
+   },
+   "lo": [
+    2.49139,
+    4.99594,
+    7.48211
+   ],
+   "n": 30,
+   "x": [
+    8.0,
+    16.0,
+    24.0
+   ],
+   "y": [
+    2.51223,
+    5.03615,
+    7.53674
+   ]
+  },
+  {
+   "band_label": {
+    "en": "95 % interval over 30 paired seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 30 semillas pareadas (t de Student)"
+   },
+   "hi": [
+    1.73207,
+    2.17351,
+    2.57634
+   ],
+   "id": "sptf",
+   "label": {
+    "en": "SPTF",
+    "es": "SPTF"
+   },
+   "lo": [
+    1.71698,
+    2.15977,
+    2.5612
+   ],
+   "n": 30,
+   "x": [
+    8.0,
+    16.0,
+    24.0
+   ],
+   "y": [
+    1.72453,
+    2.16664,
+    2.56877
+   ]
+  },
+  {
+   "band_label": {
+    "en": "95 % interval over 30 paired seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 30 semillas pareadas (t de Student)"
+   },
+   "hi": [
+    1.90064,
+    2.1742,
+    2.627
+   ],
+   "id": "sq",
+   "label": {
+    "en": "Shortest queue",
+    "es": "Cola mas corta"
+   },
+   "lo": [
+    1.88573,
+    2.16029,
+    2.60845
+   ],
+   "n": 30,
+   "x": [
+    8.0,
+    16.0,
+    24.0
+   ],
+   "y": [
+    1.89319,
+    2.16724,
+    2.61773
+   ]
+  },
+  {
+   "band_label": {
+    "en": "95 % interval over 30 paired seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 30 semillas pareadas (t de Student)"
+   },
+   "hi": [
+    1.73863,
+    2.13442,
+    2.57816
+   ],
+   "id": "lp",
+   "label": {
+    "en": "Two-stage LP",
+    "es": "LP de dos etapas"
+   },
+   "lo": [
+    1.72274,
+    2.12486,
+    2.55106
+   ],
+   "n": 30,
+   "x": [
+    8.0,
+    16.0,
+    24.0
+   ],
+   "y": [
+    1.73068,
+    2.12964,
+    2.56461
+   ]
+  }
+ ],
+ "serves": [
+  "FR-018-16",
+  "FR-007-29",
+  "SC-007-01",
+  "SC-007-02"
+ ],
+ "status": "ok",
+ "title": {
+  "en": "Truck-hours per kilotonne of seven dispatchers",
+  "es": "Horas-camion por kilotonelada de siete despachos"
+ },
+ "x_axis": {
+  "label": {
+   "en": "Trucks in the fleet",
+   "es": "Camiones en la flota"
+  },
+  "unit": "1"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Truck-hours per kt",
+   "es": "Horas-camion por kt"
+  },
+  "unit": "h/kt"
+ }
+}
