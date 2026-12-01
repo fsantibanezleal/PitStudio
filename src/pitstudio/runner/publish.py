@@ -16,7 +16,7 @@ from pitstudio.runner.cache import Store, file_sha, sha, write_atomic
 from pitstudio.runner.recipe import RUN_ID, Usage, first_errors, kstr, load_yaml, one_line
 
 LOCAL_ONLY = "measured locally, not published (licence)"
-STILL_KINDS = ("image", "figure", "table", "text", "model-card", "usd")
+STILL_KINDS = ("image", "figure", "table", "text", "model-card", "usd", "shard")
 TAG = re.compile(r"assets-v[0-9]+\.[0-9]{2}\.[0-9]{3}")
 PRIVATE = [
     re.compile(p)

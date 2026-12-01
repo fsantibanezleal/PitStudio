@@ -1846,7 +1846,8 @@
                   "model-card",
                   "usd",
                   "tiles",
-                  "chart-series"
+                  "chart-series",
+                  "shard"
                 ]
               }
             }
@@ -1867,7 +1868,8 @@
                   "table",
                   "text",
                   "model-card",
-                  "usd"
+                  "usd",
+                  "shard"
                 ]
               }
             },
