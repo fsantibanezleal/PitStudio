@@ -57,3 +57,12 @@ class DisconnectedNetwork(HaulError):
     def __init__(self, pairs: list[tuple[int, int]]) -> None:
         self.pairs = list(pairs)
         super().__init__("no feasible route for (loader, dump): " + ", ".join(f"({a}, {b})" for a, b in self.pairs))
+
+
+class HonestyViolation(HaulError):
+    """An artefact breaks the FR-007-41 stamp: its label or bias note is missing or altered, or a key or value names C2ST or TSTR.
+    `path` is the JSON-pointer-like location of the first problem."""
+
+    def __init__(self, path: str, message: str) -> None:
+        self.path = path
+        super().__init__(f"honesty violation at {path}: {message}")
