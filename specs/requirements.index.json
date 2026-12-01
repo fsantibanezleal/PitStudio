@@ -16924,7 +16924,8 @@
         "T-017-049",
         "T-017-050",
         "T-017-105",
-        "T-017-106"
+        "T-017-106",
+        "T-017-107"
       ],
       "tests": []
     },
@@ -17632,11 +17633,13 @@
       "draft": true,
       "phase": "clarified",
       "tasks": [
-        "T-017-105"
+        "T-017-105",
+        "T-017-107"
       ],
       "tests": [
         "tests/pipeline/test_t_017_105_lidar_ground.py",
-        "tests/pipeline/test_t_017_106_lidar_pair.py"
+        "tests/pipeline/test_t_017_106_lidar_pair.py",
+        "tests/pipeline/test_t_017_107_lidar_clip.py"
       ]
     },
     "FR-017-55": {
@@ -25954,6 +25957,10 @@
       "FR-017-30",
       "FR-017-33",
       "FR-017-34"
+    ],
+    "T-017-107": [
+      "US-017-4",
+      "FR-017-54"
     ],
     "T-017-090": [],
     "T-017-091": [],

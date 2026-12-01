@@ -992,7 +992,7 @@
 | FR-017-51 | 017-planning-survey | draft | T-017-070 | tests/contract/test_t_017_070_planning_survey_manifests.py, tests/pipeline/test_t_017_101_e1_run.py, tests/pipeline/test_t_017_102_e2_run.py, tests/pipeline/test_t_017_103_coarse_pair.py, tests/pipeline/test_t_017_106_lidar_pair.py |
 | FR-017-52 | 017-planning-survey | draft | T-017-092 | tests/pipeline/test_t_017_092_fixture_propagation.py |
 | FR-017-53 | 017-planning-survey | draft | T-017-093 | tests/pipeline/test_t_017_093_partial_cells.py |
-| FR-017-54 | 017-planning-survey | draft | T-017-105 | tests/pipeline/test_t_017_105_lidar_ground.py, tests/pipeline/test_t_017_106_lidar_pair.py |
+| FR-017-54 | 017-planning-survey | draft | T-017-105, T-017-107 | tests/pipeline/test_t_017_105_lidar_ground.py, tests/pipeline/test_t_017_106_lidar_pair.py, tests/pipeline/test_t_017_107_lidar_clip.py |
 | FR-017-55 | 017-planning-survey | draft | T-017-106 | tests/pipeline/test_t_017_106_lidar_pair.py |
 | FR-018-01 | 018-web-cases | draft | T-018-020 | web/e2e/t_018_020_explore_pit.spec.ts |
 | FR-018-02 | 018-web-cases | draft | T-018-021, T-018-115 | web/src/cases/t_018_115_app_structure.test.tsx, web/src/routes/t_018_021_case_rail.test.tsx, web/e2e/t_018_021_case_rail.spec.ts |
@@ -1832,7 +1832,7 @@
 | US-017-1 | 017-planning-survey | draft | T-017-010, T-017-011, T-017-012, T-017-013, T-017-014, T-017-015, T-017-016 | - |
 | US-017-2 | 017-planning-survey | draft | T-017-020, T-017-021, T-017-022, T-017-023, T-017-024, T-017-025, T-017-026, T-017-027, T-017-028 | - |
 | US-017-3 | 017-planning-survey | draft | T-017-030, T-017-031, T-017-032, T-017-033, T-017-034 | - |
-| US-017-4 | 017-planning-survey | draft | T-017-040, T-017-041, T-017-042, T-017-043, T-017-044, T-017-045, T-017-046, T-017-047, T-017-048, T-017-049, T-017-050, T-017-105, T-017-106 | - |
+| US-017-4 | 017-planning-survey | draft | T-017-040, T-017-041, T-017-042, T-017-043, T-017-044, T-017-045, T-017-046, T-017-047, T-017-048, T-017-049, T-017-050, T-017-105, T-017-106, T-017-107 | - |
 | US-017-5 | 017-planning-survey | draft | T-017-060 | - |
 | US-018-1 | 018-web-cases | draft | T-018-020, T-018-021, T-018-022, T-018-023, T-018-037 | - |
 | US-018-2 | 018-web-cases | draft | T-018-030, T-018-031, T-018-032, T-018-033, T-018-034, T-018-119, T-018-089 | - |
