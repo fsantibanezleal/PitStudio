@@ -285,7 +285,11 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     params = yaml.safe_load(a.recipe.read_text(encoding="utf-8"))["stages"][0]["params"]
     geo = json.loads((a.data_root / params["inputs"]["road_network"]).read_text(encoding="utf-8"))
-    bundle = a1_run.design_bundle(geo, params["scenario"], a.fleet, a.dispatcher)
+    scenario = dict(params["scenario"])
+    # recipe keys are lower-case with underscores (bench_road); the road classes of the network file are bench-road: both are given
+    limits = scenario["speed_limit_kmh"]
+    scenario["speed_limit_kmh"] = {**limits, **{k.replace("_", "-"): v for k, v in limits.items()}}
+    bundle = a1_run.design_bundle(geo, scenario, a.fleet, a.dispatcher)
     a.work.mkdir(parents=True, exist_ok=True)
     try:
         path = a.work / f"{a.dispatcher}-{a.fleet}.json"
