@@ -21,9 +21,11 @@ from __future__ import annotations
 
 import argparse
 import contextlib
+import datetime
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import zipfile
@@ -44,6 +46,8 @@ REPO = Path(__file__).resolve().parents[4]
 STAGES = ("st59_reason_bench", "st59a_vqa", "st59b_plausibility", "st59c_captions")
 EXIT_PIN, EXIT_BLOCKED, EXIT_NO_CUDA, EXIT_HOT = 2, 3, 4, 5
 SEED = 20261015
+CAPTION_FRAMES = 2000  # FR-015-38 "about 2,000"
+NEWLINE = chr(10)
 MAX_START_C = 80
 COSMOS_WAITING = "weights not available: licence acceptance pending"
 LLAMA_ARCHIVE_DIR = ("hub", "github", "ggml-org", "llama.cpp", "b11381")
@@ -69,7 +73,11 @@ class Paths:
 
     @property
     def frame_states(self) -> Path:
-        return self.data / "processed" / "perception" / "frame_states"
+        return self.data / "processed" / "perception" / "frame_state"
+
+    @property
+    def exclusions(self) -> Path:
+        return self.data / "processed" / "perception" / "exclusions.json"
 
     @property
     def image_root(self) -> Path:
@@ -119,6 +127,13 @@ def missing_inputs(stage: str, p: Paths, pins: Mapping[str, Any]) -> list[str]:
         need(p.archives / name, "llama.cpp archive")
     need(p.archives / "llama.cpp-b11381-source.zip", "llama.cpp source archive (convert_hf_to_gguf.py)")
     needs_cosmos = stage == "st59_reason_bench"
+    if stage in ("st59a_vqa", "st59c_captions", "st59_reason_bench"):
+        need(p.exclusions, "spec 009 exclusions of the verified dataset (exclusions.json)")
+        if p.exclusions.is_file():
+            try:
+                excluded_frame_ids(p)
+            except ValueError as err:
+                missing.append(f"spec 009 exclusions of the verified dataset: {p.exclusions} is unreadable: {err}")
     if stage == "st59a_vqa":
         need(p.frame_states, "spec 009 st55_sdg frame states (DC-015-01)", non_empty_dir=True)
         need(p.snapshot(pins, "qwen") / "model.safetensors", "Qwen3-VL-2B-Instruct snapshot")
@@ -306,8 +321,91 @@ def serving(p: Paths, pins: Mapping[str, Any], rt: runtime.VerifiedRuntime, whic
 
 
 # ------------------------------------------------------------------------------------------------- stage bodies
+def excluded_frame_ids(p: Paths) -> set[str]:
+    """The `record_id` of every frame the dataset left out (FR-015-51); ValueError naming "exclusions" if malformed."""
+    try:
+        doc = json.loads(p.exclusions.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"exclusions file is not readable JSON: {type(exc).__name__}") from None
+    entries = doc.get("excluded") if isinstance(doc, dict) else None
+    if not isinstance(entries, list) or not all(
+        isinstance(e, dict) and isinstance(e.get("record_id"), str) for e in entries
+    ):
+        raise ValueError(
+            "exclusions file must be an object with a list `excluded` of entries holding a string `record_id`"
+        )
+    return {e["record_id"] for e in entries}
+
+
 def load_frames(p: Paths) -> list[dict[str, Any]]:
-    return [load_frame_state(f, root=p.image_root) for f in sorted(p.frame_states.glob("*.json"))]
+    """The validated frame states of the dataset without its excluded frames, ordered by frame id."""
+    excluded = excluded_frame_ids(p)
+    files = [f for f in sorted(p.frame_states.glob("*.json")) if f.stem not in excluded]
+    return [load_frame_state(f, root=p.image_root) for f in files]
+
+
+def caption_record(arm: str, caption: str, frame: Mapping[str, Any], vocab: captions.Vocabulary) -> dict[str, Any]:
+    """The `captions.jsonl` row of one scored caption (FR-015-54)."""
+    mentioned = captions.extract_classes(caption, vocab)
+    visible = captions.visible_classes(frame)
+    return {
+        "frame_id": frame["frame_id"],
+        "arm": arm,
+        "condition": frame["condition"],
+        "caption": caption,
+        "mentioned_classes": sorted(mentioned),
+        "visible_classes": sorted(visible),
+        "hallucinated_classes": sorted(mentioned - visible),
+        "mentioned_conditions": sorted(captions.extract_conditions(caption, vocab)),
+    }
+
+
+def provenance_block(
+    pins: Mapping[str, Any], *, gguf_sha256: str, gpu_name: str, driver: str, date: str
+) -> dict[str, Any]:
+    """The `provenance` object of a Qwen answer on the Q8_0 path (FR-015-55)."""
+    pin = pins["models"]["qwen"]
+    sampling = config.decoding_settings(False)
+    return {
+        "model": pin["repository"],
+        "revision": pin["revision"],
+        "quantisation": "q8_0",
+        "gguf_sha256": gguf_sha256,
+        "llamacpp_build": pins["llamacpp"]["build"],
+        "llamacpp_archive_sha256": pins["llamacpp"]["archives"]["binaries"]["sha256"],
+        "transformers_version": None,
+        "sampling": {k: sampling[k] for k in ("temperature", "top_k", "seed", "max_new_tokens", "reasoning")},
+        "date": date,
+        "gpu": {"name": gpu_name, "driver": driver},
+    }
+
+
+def gpu_driver() -> str:
+    """The NVIDIA driver version of device 0 (nvidia-smi); SystemExit(4) when it cannot be read."""
+    try:
+        out = subprocess.run(
+            ["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader", "-i", "0"],
+            capture_output=True,
+            text=True,
+            check=True,
+            timeout=30,
+        ).stdout.strip()
+    except OSError, subprocess.SubprocessError:
+        raise SystemExit(EXIT_NO_CUDA) from None
+    if not re.fullmatch(r"[0-9]+(\.[0-9]+)+", out):
+        raise SystemExit(EXIT_NO_CUDA)
+    return out
+
+
+def _provenance(p: Paths, pins: Mapping[str, Any], rt: runtime.VerifiedRuntime) -> dict[str, Any]:
+    files = gguf_for(p, pins, rt, "qwen")
+    return provenance_block(
+        pins,
+        gguf_sha256=files.sha256["q8_0"],
+        gpu_name=assert_cuda(),
+        driver=gpu_driver(),
+        date=datetime.date.today().isoformat(),
+    )
 
 
 def body_vqa(p: Paths, pins: Mapping[str, Any], rt: runtime.VerifiedRuntime, guard: Any) -> int:
@@ -330,6 +428,7 @@ def body_vqa(p: Paths, pins: Mapping[str, Any], rt: runtime.VerifiedRuntime, gua
     summary["arms"] = {a: "planned" for a in hub.runnable_arms(states)}
     if states["cosmos"]["status"] != "available":
         summary["cosmos"] = {"status": "not_run", "reason": states["cosmos"].get("reason", COSMOS_WAITING)}
+    summary["provenance"] = _provenance(p, pins, rt)
     errors: list[Any] = []
     with serving(p, pins, rt, "qwen", guard) as qwen:
         res = vqa.run_task_a(
@@ -370,19 +469,29 @@ def body_vqa(p: Paths, pins: Mapping[str, Any], rt: runtime.VerifiedRuntime, gua
 
 
 def body_captions(p: Paths, pins: Mapping[str, Any], rt: runtime.VerifiedRuntime, guard: Any) -> int:
-    """Task C: caption about 2,000 frames with the control, score against the scene graph, template baseline."""
+    """Task C: caption a seeded stratified draw of about 2,000 frames with the control, score against the scene graph
+    (the frame state), template baseline; every scored caption is written to `captions.jsonl` (FR-015-52, FR-015-54)."""
     prompts = config.load_prompts(pins, REPO)
     vocab = captions.Vocabulary.from_file(REPO / "studio" / "reason" / "vocabulary.json")
-    frames = load_frames(p)[:2000]
+    frames = captions.sample_frames(load_frames(p), CAPTION_FRAMES, SEED)
     p.out.mkdir(parents=True, exist_ok=True)
+    summary: dict[str, Any] = {
+        "n_frames": len(frames),
+        "frame_ids_sha256": hashlib.sha256(chr(10).join(f["frame_id"] for f in frames).encode()).hexdigest(),
+        "provenance": _provenance(p, pins, rt),
+    }
     records = []
+    answers: list[Any] = []
     with serving(p, pins, rt, "qwen", guard) as qwen:
         for f in frames:
             req = vqa.build_request(prompts, {"type": 1}, f, image_root=p.image_root)
             req["messages"][1]["content"][1]["text"] = prompts["task_c_caption"]
             res = qwen.ask(req)
+            answers.append(res)
             if res.status == "ok":
                 records.append({"caption": res.text or "", "frame": f})
+    summary["qwen_error_rate"] = error_rate(answers) if answers else None
+    summary["stage_failed"] = stage_failed(answers) if answers else False
     rows = [
         captions.score_captions(records, vocab, arm="qwen-base"),
         captions.score_captions(
@@ -391,8 +500,14 @@ def body_captions(p: Paths, pins: Mapping[str, Any], rt: runtime.VerifiedRuntime
             arm="template-caption",
         ),
     ]
-    (p.out / "task_c_rows.json").write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
-    return 0
+    lines = [caption_record("qwen-base", r["caption"], r["frame"], vocab) for r in records]
+    lines += [caption_record("template-caption", captions.template_caption(f, vocab), f, vocab) for f in frames]
+    (p.out / "task_c_rows.json").write_text(json.dumps(rows, indent=1) + NEWLINE, encoding="utf-8")
+    (p.out / "captions.jsonl").write_text(
+        "".join(json.dumps(r, sort_keys=True) + NEWLINE for r in lines), encoding="utf-8"
+    )
+    (p.out / "summary.json").write_text(json.dumps(summary, indent=1) + NEWLINE, encoding="utf-8")
+    return 6 if summary["stage_failed"] else 0
 
 
 def body_plausibility(p: Paths, pins: Mapping[str, Any], rt: runtime.VerifiedRuntime, guard: Any) -> int:

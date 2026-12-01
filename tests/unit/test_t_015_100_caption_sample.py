@@ -25,7 +25,14 @@ from collections import Counter
 import pytest
 from pitstudio.reason import captions
 
-CELLS = [("day", "haul_road"), ("day", "bench"), ("night", "haul_road"), ("night", "bench"), ("dust", "haul_road"), ("rain", "bench")]
+CELLS = [
+    ("day", "haul_road"),
+    ("day", "bench"),
+    ("night", "haul_road"),
+    ("night", "bench"),
+    ("dust", "haul_road"),
+    ("rain", "bench"),
+]
 SIZES = [400, 300, 200, 100, 50, 25]
 
 

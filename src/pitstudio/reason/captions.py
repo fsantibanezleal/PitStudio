@@ -17,6 +17,7 @@ that gives one synonym to two classes is refused at construction.
 from __future__ import annotations
 
 import json
+import random
 import re
 from collections.abc import Mapping, Sequence
 from pathlib import Path
@@ -186,3 +187,43 @@ def score_captions(records: Sequence[Mapping[str, Any]], vocab: Vocabulary, *, a
         "no_object_rate": no_object / len(records),
         "condition_ba": {c: _balanced_accuracy(truth[c], pred[c]) for c in CONDITION_NAMES},
     }
+
+
+def _is_int(x: Any) -> bool:
+    return isinstance(x, int) and not isinstance(x, bool)
+
+
+def sample_frames(frames: Sequence[Mapping[str, Any]], n: int, seed: int) -> list[dict[str, Any]]:
+    """The frames task C captions (FR-015-52): `min(n, len(frames))` frames, one per (condition, location) cell in turn.
+
+    Cells are taken in sorted order and the frames of a cell in an order fixed by `seed` and the frame id alone, so the
+    draw does not depend on the order of `frames` and never looks at a model output. Cell counts differ by at most one
+    while every cell has frames left. The result is ordered by frame id.
+    """
+    if not _is_int(n) or n < 1:
+        raise ValueError(f"n must be a positive integer, got {n!r}")
+    if not _is_int(seed):
+        raise ValueError(f"seed must be an integer, got {seed!r}")
+    cells: dict[tuple[str, str], list[str]] = {}
+    by_id: dict[str, Mapping[str, Any]] = {}
+    for f in frames:
+        for key in ("frame_id", "condition", "location"):
+            if key not in f:
+                raise ValueError(f"a frame state has no {key!r}")
+        fid = f["frame_id"]
+        if fid in by_id:
+            raise ValueError(f"duplicate frame id {fid!r}")
+        by_id[fid] = f
+        cells.setdefault((f["condition"], f["location"]), []).append(fid)
+    queues = {}
+    for key in sorted(cells):
+        ids = sorted(cells[key])
+        random.Random(f"pitstudio-015-captions|{seed}|{key!r}").shuffle(ids)
+        queues[key] = ids
+    chosen: list[str] = []
+    total = min(n, len(by_id))
+    while len(chosen) < total:
+        for key in sorted(queues):
+            if queues[key] and len(chosen) < total:
+                chosen.append(queues[key].pop())
+    return [dict(by_id[i]) for i in sorted(chosen)]

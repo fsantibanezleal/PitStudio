@@ -1,4 +1,4 @@
-# ruff: noqa: E501
+# ruff: noqa: E501, PERF401
 """T-015-102: the VLM run of case B2, built from the outputs of the stages `st59a_vqa` and `st59c_captions` only.
 
 Requirements: FR-015-53 (and FR-015-40, FR-015-42, FR-015-07 which it serves).
@@ -74,7 +74,13 @@ def _queries(records: list[dict]) -> dict:
     return {
         "schema_version": "1.0",
         "queries": [
-            {"query_id": r["query_id"], "frame_id": r["query_id"].rsplit("-t", 1)[0], "type": r["question_type"], "condition": r["condition"], "truth": r["truth"]}
+            {
+                "query_id": r["query_id"],
+                "frame_id": r["query_id"].rsplit("-t", 1)[0],
+                "type": r["question_type"],
+                "condition": r["condition"],
+                "truth": r["truth"],
+            }
             for r in records
         ],
     }
@@ -93,8 +99,18 @@ def _stage_outputs(tmp_path: Path) -> tuple[Path, Path, list[dict]]:
         recs.append(_record(k, 3, "1", "1" if k < 23 else "2"))
     (vqa_dir / "qwen-base" / "records.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8")
     (vqa_dir / "queries.json").write_text(json.dumps(_queries(recs)), encoding="utf-8")
-    const = [{"truth": r["truth"], "parsed": "1" if r["question_type"] == 3 else "no", "condition": r["condition"], "type": r["question_type"]} for r in recs]
-    rows = [stats.score_row([c for c in const if c["type"] == t], arm="constant", qtype=t, seed=20261015) for t in (1, 3)]
+    const = [
+        {
+            "truth": r["truth"],
+            "parsed": "1" if r["question_type"] == 3 else "no",
+            "condition": r["condition"],
+            "type": r["question_type"],
+        }
+        for r in recs
+    ]
+    rows = [
+        stats.score_row([c for c in const if c["type"] == t], arm="constant", qtype=t, seed=20261015) for t in (1, 3)
+    ]
     (vqa_dir / "constant-rows.json").write_text(json.dumps(rows), encoding="utf-8")
     summary = {
         "n_queries": len(recs),
@@ -108,19 +124,40 @@ def _stage_outputs(tmp_path: Path) -> tuple[Path, Path, list[dict]]:
     }
     (vqa_dir / "summary.json").write_text(json.dumps(summary), encoding="utf-8")
     # captions: 4 qwen captions, 8 class mentions of which 2 are not visible; 4 template captions that mention exactly the visible classes
-    frames = [kit.frame_state([kit.truck(10.0, 0.0)], frame_id=f"pit-s-{i:05d}", condition="dust" if i == 0 else "day") for i in range(4)]
-    said = ["A haul truck and a person.", "A haul truck and a person.", "A haul truck and a shovel in the dust.", "A truck."]
+    frames = [
+        kit.frame_state([kit.truck(10.0, 0.0)], frame_id=f"pit-s-{i:05d}", condition="dust" if i == 0 else "day")
+        for i in range(4)
+    ]
+    said = [
+        "A haul truck and a person.",
+        "A haul truck and a person.",
+        "A haul truck and a shovel in the dust.",
+        "A truck.",
+    ]
     cap_rows = [
-        {"frame_id": f["frame_id"], "arm": "qwen-base", "condition": f["condition"], "caption": c, **_sets(c, f)} for f, c in zip(frames, said, strict=True)
+        {"frame_id": f["frame_id"], "arm": "qwen-base", "condition": f["condition"], "caption": c, **_sets(c, f)}
+        for f, c in zip(frames, said, strict=True)
     ]
     cap_rows += [
-        {"frame_id": f["frame_id"], "arm": "template-caption", "condition": f["condition"], "caption": (t := captions.template_caption(f, VOCAB)), **_sets(t, f)}
+        {
+            "frame_id": f["frame_id"],
+            "arm": "template-caption",
+            "condition": f["condition"],
+            "caption": (t := captions.template_caption(f, VOCAB)),
+            **_sets(t, f),
+        }
         for f in frames
     ]
     (cap_dir / "captions.jsonl").write_text("".join(json.dumps(r) + "\n" for r in cap_rows), encoding="utf-8")
     scored = [
-        captions.score_captions([{"caption": c, "frame": f} for f, c in zip(frames, said, strict=True)], VOCAB, arm="qwen-base"),
-        captions.score_captions([{"caption": captions.template_caption(f, VOCAB), "frame": f} for f in frames], VOCAB, arm="template-caption"),
+        captions.score_captions(
+            [{"caption": c, "frame": f} for f, c in zip(frames, said, strict=True)], VOCAB, arm="qwen-base"
+        ),
+        captions.score_captions(
+            [{"caption": captions.template_caption(f, VOCAB), "frame": f} for f in frames],
+            VOCAB,
+            arm="template-caption",
+        ),
     ]
     (cap_dir / "task_c_rows.json").write_text(json.dumps(scored), encoding="utf-8")
     return vqa_dir, cap_dir, recs
@@ -141,7 +178,13 @@ def _run(tmp_path: Path) -> tuple[Path, list[Path]]:
     vqa_dir, cap_dir, _ = _stage_outputs(tmp_path)
     out = tmp_path / "run"
     written = vlm_run.build_run(
-        vqa_dir=vqa_dir, captions_dir=cap_dir, out=out, repo_root=ROOT, git_sha="e" * 40, generated="2026-12-01", per_cell=2
+        vqa_dir=vqa_dir,
+        captions_dir=cap_dir,
+        out=out,
+        repo_root=ROOT,
+        git_sha="e" * 40,
+        generated="2026-12-01",
+        per_cell=2,
     )
     return out, written
 
@@ -182,10 +225,17 @@ def test_the_task_a_rows_are_recomputed_from_the_records(tmp_path: Path) -> None
     assert qwen1["balanced_accuracy"]["lo"] <= 0.7 <= qwen1["balanced_accuracy"]["hi"]
     const1 = next(r for r in rows if r["arm"] == "constant" and r["type"] == 1)
     assert const1["balanced_accuracy"]["value"] == pytest.approx(0.5)
-    assert {(r["arm"], r["type"]) for r in rows if r["status"] == "measured"} == {("qwen-base", 1), ("qwen-base", 3), ("constant", 1), ("constant", 3)}
+    assert {(r["arm"], r["type"]) for r in rows if r["status"] == "measured"} == {
+        ("qwen-base", 1),
+        ("qwen-base", 3),
+        ("constant", 1),
+        ("constant", 3),
+    }
     chart = _json(out / "charts" / "b2-vlm-task-a.json")
     qwen_series = next(s for s in chart["series"] if s["id"] == "qwen-base")
-    assert qwen_series["y"][chart["categories"].index(next(c for c in chart["categories"] if c["id"] == "type-1"))] == pytest.approx(0.7)
+    assert qwen_series["y"][
+        chart["categories"].index(next(c for c in chart["categories"] if c["id"] == "type-1"))
+    ] == pytest.approx(0.7)
 
 
 @pytest.mark.req("FR-015-53")
@@ -256,7 +306,11 @@ def test_the_records_are_a_stratified_sample_that_ignores_correctness(tmp_path: 
     a = [r for r in recs if r["task"] == "A"]
     # per_cell = 2, cells: (type 1, day), (type 1, night), (type 3, day)
     assert len(a) == 6
-    assert all(r["licence_class"] == "own" and r["provenance"]["model"] == "Qwen/Qwen3-VL-2B-Instruct" for r in a if r["arm"] == "qwen-base")
+    assert all(
+        r["licence_class"] == "own" and r["provenance"]["model"] == "Qwen/Qwen3-VL-2B-Instruct"
+        for r in a
+        if r["arm"] == "qwen-base"
+    )
     assert {r["frames"][0] for r in a} <= {f"pit-s-{i:05d}" for i in range(26)}
 
 
@@ -266,7 +320,14 @@ def test_a_fixture_input_is_refused(tmp_path: Path) -> None:
     recs[0]["fixture"] = True
     (vqa_dir / "qwen-base" / "records.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8")
     with pytest.raises(vlm_run.VlmRunError, match="fixture"):
-        vlm_run.build_run(vqa_dir=vqa_dir, captions_dir=cap_dir, out=tmp_path / "run", repo_root=ROOT, git_sha="e" * 40, generated="2026-12-01")
+        vlm_run.build_run(
+            vqa_dir=vqa_dir,
+            captions_dir=cap_dir,
+            out=tmp_path / "run",
+            repo_root=ROOT,
+            git_sha="e" * 40,
+            generated="2026-12-01",
+        )
 
 
 @pytest.mark.req("FR-015-53")
@@ -275,7 +336,14 @@ def test_a_truth_that_differs_from_the_query_set_is_refused(tmp_path: Path) -> N
     recs[0]["truth"] = "no"  # the query set says "yes"
     (vqa_dir / "qwen-base" / "records.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8")
     with pytest.raises(vlm_run.VlmRunError, match="truth"):
-        vlm_run.build_run(vqa_dir=vqa_dir, captions_dir=cap_dir, out=tmp_path / "run", repo_root=ROOT, git_sha="e" * 40, generated="2026-12-01")
+        vlm_run.build_run(
+            vqa_dir=vqa_dir,
+            captions_dir=cap_dir,
+            out=tmp_path / "run",
+            repo_root=ROOT,
+            git_sha="e" * 40,
+            generated="2026-12-01",
+        )
 
 
 @pytest.mark.req("FR-015-53")
@@ -287,4 +355,11 @@ def test_an_error_rate_above_two_percent_is_refused(tmp_path: Path) -> None:
         r["correct"] = False
     (vqa_dir / "qwen-base" / "records.jsonl").write_text("".join(json.dumps(r) + "\n" for r in recs), encoding="utf-8")
     with pytest.raises(vlm_run.VlmRunError, match="error"):
-        vlm_run.build_run(vqa_dir=vqa_dir, captions_dir=cap_dir, out=tmp_path / "run", repo_root=ROOT, git_sha="e" * 40, generated="2026-12-01")
+        vlm_run.build_run(
+            vqa_dir=vqa_dir,
+            captions_dir=cap_dir,
+            out=tmp_path / "run",
+            repo_root=ROOT,
+            git_sha="e" * 40,
+            generated="2026-12-01",
+        )

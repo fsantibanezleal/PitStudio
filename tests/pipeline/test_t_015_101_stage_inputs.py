@@ -39,7 +39,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "unit"))
 import _p015_kit as kit
 
 VOCAB = captions.Vocabulary.from_file(Path(__file__).resolve().parents[2] / "studio" / "reason" / "vocabulary.json")
-PINS = {"models": {"qwen": {"repository": "Qwen/Qwen3-VL-2B-Instruct", "revision": "a" * 40}, "cosmos": {"repository": "nvidia/Cosmos-Reason2-2B", "revision": "b" * 40}}}
+PINS = {
+    "models": {
+        "qwen": {"repository": "Qwen/Qwen3-VL-2B-Instruct", "revision": "a" * 40},
+        "cosmos": {"repository": "nvidia/Cosmos-Reason2-2B", "revision": "b" * 40},
+    }
+}
 
 
 def _dataset(tmp_path: Path, excluded: list[str] | None = None) -> jobs.Paths:
@@ -54,7 +59,10 @@ def _dataset(tmp_path: Path, excluded: list[str] | None = None) -> jobs.Paths:
         (folder / f"{fid}.json").write_text(json.dumps(doc), encoding="utf-8")
     if excluded is not None:
         (root / "exclusions.json").write_text(
-            json.dumps({"excluded": [{"record_id": r, "reason": "phash-near-duplicate", "partners": []} for r in excluded]}), encoding="utf-8"
+            json.dumps(
+                {"excluded": [{"record_id": r, "reason": "phash-near-duplicate", "partners": []} for r in excluded]}
+            ),
+            encoding="utf-8",
         )
     return jobs.Paths(data, tmp_path / "models", tmp_path / "out")
 
@@ -83,7 +91,7 @@ def test_an_empty_exclusion_list_keeps_every_frame(tmp_path: Path) -> None:
 @pytest.mark.parametrize("stage", ["st59a_vqa", "st59c_captions", "st59_reason_bench"])
 def test_an_absent_exclusions_file_is_a_missing_input(tmp_path: Path, stage: str) -> None:
     p = _dataset(tmp_path, None)
-    lines = [m for m in jobs.missing_inputs(stage, p, PINS) if "exclusions" in m]
+    lines = [m for m in jobs.missing_inputs(stage, p, PINS) if "exclusions.json" in m]
     assert len(lines) == 1
     assert str(p.exclusions) in lines[0]
 
@@ -93,25 +101,35 @@ def test_an_absent_exclusions_file_is_a_missing_input(tmp_path: Path, stage: str
 def test_present_frame_states_and_exclusions_are_not_missing(tmp_path: Path, stage: str) -> None:
     p = _dataset(tmp_path, ["pit-s-00001"])
     lines = jobs.missing_inputs(stage, p, PINS)
-    assert not [m for m in lines if "exclusions" in m or "frame states" in m]
+    assert not [m for m in lines if "exclusions.json" in m or "frame states" in m]
 
 
 @pytest.mark.req("FR-015-51")
 @pytest.mark.parametrize(
     "text",
-    ["not json", "[]", "{}", '{"excluded": {}}', '{"excluded": [1]}', '{"excluded": [{"reason": "x"}]}', '{"excluded": [{"record_id": 3}]}'],
+    [
+        "not json",
+        "[]",
+        "{}",
+        '{"excluded": {}}',
+        '{"excluded": [1]}',
+        '{"excluded": [{"reason": "x"}]}',
+        '{"excluded": [{"record_id": 3}]}',
+    ],
 )
 def test_a_malformed_exclusions_file_is_refused(tmp_path: Path, text: str) -> None:
     p = _dataset(tmp_path, [])
     p.exclusions.write_text(text, encoding="utf-8")
     with pytest.raises(ValueError, match="exclusions"):
         jobs.excluded_frame_ids(p)
-    assert [m for m in jobs.missing_inputs("st59a_vqa", p, PINS) if "exclusions" in m]
+    assert [m for m in jobs.missing_inputs("st59a_vqa", p, PINS) if "exclusions.json" in m]
 
 
 @pytest.mark.req("FR-015-54")
 def test_the_caption_record_holds_the_scored_sets() -> None:
-    frame = kit.frame_state([kit.truck(10.0, 0.0), kit.light_vehicle(30.0, 5.0, visible_px=50)], frame_id="pit-s-00007", condition="dust")
+    frame = kit.frame_state(
+        [kit.truck(10.0, 0.0), kit.light_vehicle(30.0, 5.0, visible_px=50)], frame_id="pit-s-00007", condition="dust"
+    )
     caption = "A haul truck and a person on the road in the dust."
     row = jobs.caption_record("qwen-base", caption, frame, VOCAB)
     assert row == {
@@ -131,7 +149,9 @@ def test_the_caption_record_holds_the_scored_sets() -> None:
 def test_the_provenance_block_follows_the_record_contract_and_the_pins() -> None:
     from pitstudio.reason import _schemas
 
-    pins = json.loads((Path(__file__).resolve().parents[2] / "studio" / "reason" / "pins.json").read_text(encoding="utf-8"))
+    pins = json.loads(
+        (Path(__file__).resolve().parents[2] / "studio" / "reason" / "pins.json").read_text(encoding="utf-8")
+    )
     block = jobs.provenance_block(pins, gguf_sha256="c" * 64, gpu_name="Test GPU", driver="581.15", date="2026-12-01")
     assert _schemas.errors(block, "vlm-record.schema.json", "#/$defs/provenance") == []
     assert block["model"] == "Qwen/Qwen3-VL-2B-Instruct"
