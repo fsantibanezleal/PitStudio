@@ -7,12 +7,17 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any
 
+import math
+
 import numpy as np
 
 from pitstudio.robots.episodes import light_vehicle_scenario
 from pitstudio.robots.randomise import sample_il1
 
-__all__ = ["JITTER_S", "MAX_LV", "Il1SeedTable", "il1_seed_table"]
+__all__ = [
+    "FACE_ANGLE_DEG", "FACE_CREST_M", "FACE_TOE_M", "JITTER_S", "MAX_LV", "NOISE_KNOT_M", "PROFILE_DX", "PROFILE_LENGTH",
+    "Il1SeedTable", "Il2SeedTable", "face_profile", "il1_seed_table", "il2_seed_table",
+]
 
 MAX_LV = 3
 JITTER_S = 3.0
@@ -121,3 +126,63 @@ def il1_seed_table(
         lv_speed=speed,
         lv_start_s=start,
     )
+
+
+# ----------------------------------------------------------------------------------------------------------- IL-2
+FACE_TOE_M = 10.0
+FACE_ANGLE_DEG = 55.0
+FACE_CREST_M = 3.5
+PROFILE_DX = 0.1
+PROFILE_LENGTH = 15.0
+NOISE_KNOT_M = 1.0
+_TAG_FACE = 0x4C46
+
+
+@dataclass(frozen=True)
+class Il2SeedTable:
+    seeds: np.ndarray  # (S,) int64
+    rho: np.ndarray  # kg/m3
+    c: np.ndarray  # Pa
+    c_a: np.ndarray  # Pa
+    phi: np.ndarray  # rad
+    delta: np.ndarray  # rad
+    q: np.ndarray  # Pa
+    heights: np.ndarray  # (S, 151) float64 on x = 0, 0.1 .. 15 m
+
+
+def face_profile(x: np.ndarray) -> np.ndarray:
+    """The noise-free bench face: floor at 0 up to the toe, a rise at FACE_ANGLE_DEG to FACE_CREST_M, a level top beyond."""
+    xa = np.asarray(x, dtype=np.float64)
+    return np.clip((xa - FACE_TOE_M) * math.tan(math.radians(FACE_ANGLE_DEG)), 0.0, FACE_CREST_M)
+
+
+def il2_seed_table(seeds: Sequence[int], randomisation: Mapping[str, Any] | None, *, noise_amplitude_m: float = 0.3) -> Il2SeedTable:
+    """Soil sample and initial face profile of each seed; a pure function of its arguments.
+
+    The spec names the A3 bench geometry (FR-014-19) without giving it; the profile is ``face_profile`` plus a piecewise-linear noise
+    through uniform draws in +-``noise_amplitude_m`` at knots every NOISE_KNOT_M, from the seed.
+    """
+    from pitstudio.robots.randomise import sample_soil
+
+    ids = [int(s) for s in seeds]
+    if not ids:
+        raise ValueError("seeds must hold at least one seed")
+    if len(set(ids)) != len(ids):
+        raise ValueError("seeds must not repeat a seed")
+    amp = float(noise_amplitude_m)
+    if not math.isfinite(amp) or amp < 0.0:
+        raise ValueError(f"noise_amplitude_m must be a finite number >= 0, got {noise_amplitude_m!r}")
+    x = PROFILE_DX * np.arange(int(round(PROFILE_LENGTH / PROFILE_DX)) + 1)
+    knots = np.arange(0.0, PROFILE_LENGTH + NOISE_KNOT_M, NOISE_KNOT_M)
+    base = face_profile(x)
+    soils = [sample_soil(s, 0, randomisation) for s in ids]
+    heights = np.empty((len(ids), len(x)))
+    for i, seed in enumerate(ids):
+        rng = np.random.default_rng(np.random.SeedSequence([seed & 0xFFFFFFFF, _TAG_FACE]))
+        heights[i] = base + np.interp(x, knots, rng.uniform(-amp, amp, len(knots)))
+    return Il2SeedTable(
+        seeds=np.array(ids, dtype=np.int64),
+        rho=np.array([a.rho for a in soils]), c=np.array([a.c for a in soils]), c_a=np.array([a.c_a for a in soils]),
+        phi=np.array([a.phi for a in soils]), delta=np.array([a.delta for a in soils]), q=np.array([a.q for a in soils]),
+        heights=heights,
+    )  # fmt: skip

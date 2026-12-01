@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "kind": "haul-truck",
+  "id": "haul-truck-cat793f-class",
+  "name": "Rigid haul truck, 227 t payload class",
+  "empty_mass_kg": 165000,
+  "rated_payload_kg": 227000,
+  "wheel_mass_kg": 4500,
+  "wheelbase_m": 5.4,
+  "track_width_m": 5.2,
+  "wheel_radius_m": 1.8,
+  "wheel_width_m": 1.05,
+  "chassis_length_m": 12.8,
+  "chassis_width_m": 7.6,
+  "chassis_height_m": 5.6,
+  "cg_to_front_axle_m": 2.7,
+  "cg_height_m": 2.5,
+  "yaw_inertia_kg_m2": 3100000,
+  "cornering_stiffness_front_n_per_rad": 1500000,
+  "cornering_stiffness_rear_n_per_rad": 3000000,
+  "max_steer_deg": 38,
+  "max_steer_rate_deg_per_s": 20,
+  "max_rimpull_n": 1268600,
+  "max_retarder_n": 1268600,
+  "sources": [
+    {
+      "id": "minehaulsim-catalog",
+      "citation": "minehaulsim 0.12.1 equipment catalog, class CAT_793F: payload, empty mass, rimpull and retarder curves (public specification magnitudes, class-representative, not a measured machine); geometry, inertia and tyre stiffness derived by PitStudio from those magnitudes",
+      "url": "https://github.com/fsantibanezleal/minehaulsim",
+      "locator": "equipment/catalog.py TRUCKS['CAT_793F']"
+    }
+  ],
+  "provenance": {
+    "empty_mass_kg": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    },
+    "rated_payload_kg": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    },
+    "wheel_mass_kg": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    },
+    "wheelbase_m": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    },
+    "track_width_m": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    },
+    "wheel_radius_m": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    },
+    "wheel_width_m": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    },
+    "chassis_length_m": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    },
+    "chassis_width_m": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    },
+    "chassis_height_m": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    },
+    "cg_to_front_axle_m": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    },
+    "cg_height_m": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    },
+    "yaw_inertia_kg_m2": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    },
+    "cornering_stiffness_front_n_per_rad": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    },
+    "cornering_stiffness_rear_n_per_rad": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    },
+    "max_steer_deg": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    },
+    "max_steer_rate_deg_per_s": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    },
+    "max_rimpull_n": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    },
+    "max_retarder_n": {
+      "source": "minehaulsim-catalog",
+      "class": "derived"
+    }
+  }
+}

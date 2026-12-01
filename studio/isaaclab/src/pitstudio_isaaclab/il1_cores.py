@@ -268,6 +268,8 @@ def il1_observation(
 # ---------------------------------------------------------------------------------------------------------- speed limit
 def _covering(speeds: torch.Tensor, forces: torch.Tensor, needed: torch.Tensor) -> torch.Tensor:
     """Largest speed at which the interpolated force is >= needed (0 when even the first sample is below)."""
+    shape = needed.shape
+    needed = needed.reshape(-1)
     below = forces[None, :] < needed[:, None]  # (B, K)
     first = below.float().argmax(dim=1)
     any_below = below.any(dim=1)
@@ -276,7 +278,7 @@ def _covering(speeds: torch.Tensor, forces: torch.Tensor, needed: torch.Tensor) 
     s0, s1 = speeds[i1 - 1], speeds[i1]
     interp = s0 + (s1 - s0) * (f0 - needed) / (f0 - f1)
     out = torch.where(any_below, interp, speeds[-1].expand_as(needed))
-    return torch.where(forces[0] < needed, torch.zeros_like(out), out)
+    return torch.where(forces[0] < needed, torch.zeros_like(out), out).reshape(shape)
 
 
 def speed_limit(

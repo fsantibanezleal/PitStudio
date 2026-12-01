@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "kind": "excavator",
+  "id": "excavator-110t-class",
+  "name": "Hydraulic mining excavator, 110 t class",
+  "operating_mass_kg": 110000,
+  "base_mass_kg": 82000,
+  "boom_pivot_m": [
+    0.6,
+    2.4
+  ],
+  "links": {
+    "boom": {
+      "length_m": 7.0,
+      "mass_kg": 6500
+    },
+    "stick": {
+      "length_m": 3.4,
+      "mass_kg": 3200
+    },
+    "bucket": {
+      "length_m": 2.0,
+      "mass_kg": 3600
+    }
+  },
+  "joints": {
+    "swing": {
+      "lower_deg": -180,
+      "upper_deg": 180,
+      "torque_max_n_m": 1000000,
+      "velocity_max_deg_per_s": 40
+    },
+    "boom": {
+      "lower_deg": -40,
+      "upper_deg": 60,
+      "torque_max_n_m": 3000000,
+      "velocity_max_deg_per_s": 25
+    },
+    "stick": {
+      "lower_deg": -150,
+      "upper_deg": -30,
+      "torque_max_n_m": 2000000,
+      "velocity_max_deg_per_s": 30
+    },
+    "bucket": {
+      "lower_deg": -170,
+      "upper_deg": 40,
+      "torque_max_n_m": 1000000,
+      "velocity_max_deg_per_s": 45
+    }
+  },
+  "bucket_width_m": 3.0,
+  "heaped_volume_m3": 6.0,
+  "sources": [
+    {
+      "id": "egli-hutter-2022",
+      "citation": "Egli and Hutter 2022, Soil-adaptive excavation using reinforcement learning, IEEE Robotics and Automation Letters (12 t excavator precedent); the machine below is a class-representative 110 t hydraulic mining excavator scaled by PitStudio, not a measured machine",
+      "doi": "10.1109/LRA.2022.3189834",
+      "locator": "excavator precedent"
+    }
+  ],
+  "provenance": {
+    "operating_mass_kg": {
+      "source": "egli-hutter-2022",
+      "class": "derived"
+    },
+    "base_mass_kg": {
+      "source": "egli-hutter-2022",
+      "class": "derived"
+    },
+    "boom_pivot_m": {
+      "source": "egli-hutter-2022",
+      "class": "derived"
+    },
+    "links": {
+      "source": "egli-hutter-2022",
+      "class": "derived"
+    },
+    "joints": {
+      "source": "egli-hutter-2022",
+      "class": "derived"
+    },
+    "bucket_width_m": {
+      "source": "egli-hutter-2022",
+      "class": "derived"
+    },
+    "heaped_volume_m3": {
+      "source": "egli-hutter-2022",
+      "class": "derived"
+    }
+  }
+}

@@ -22,6 +22,8 @@ WHEELS_REAR = ("wheel_rear_left_inner", "wheel_rear_left_outer", "wheel_rear_rig
 RAMP_WIDTH_M = 30.0
 RAMP_THICKNESS_M = 2.0
 RAMP_OVERLAP_M = 1.0
+ROAD_FRICTION = 0.05
+WHEEL_COLLIDER_FRACTION = 0.9
 
 
 def _stage(path: Path) -> Any:
@@ -154,6 +156,7 @@ def write_truck_ramp_usd(
     wi_a = 0.5 * wheel_m * r * r
     steer = float(p["max_steer_deg"])
     mat = _material(stage, "/Robot/materials/tyre", friction)
+    road_mat = _material(stage, "/Robot/materials/road", ROAD_FRICTION)  # contact friction is the larger of the two: the tyre governs
     chassis = _body(stage, "/Robot/chassis", (0.0, 0.0, cg_h), chassis_m, (ixx, iyy, izz))
     del chassis  # the chassis box is visual only: the evaluation reads contacts with light vehicles kinematically
     box = UsdGeom.Cube.Define(stage, "/Robot/chassis/shape")
@@ -168,7 +171,7 @@ def write_truck_ramp_usd(
         _body(stage, f"/Robot/{name}", pos, wheel_m, (wi_t, wi_a, wi_t))
         cyl = UsdGeom.Cylinder.Define(stage, f"/Robot/{name}/shape")
         cyl.CreateRadiusAttr().Set(r)
-        cyl.CreateHeightAttr().Set(ww)
+        cyl.CreateHeightAttr().Set(WHEEL_COLLIDER_FRACTION * ww)  # dual rear tyres never touch each other
         cyl.CreateAxisAttr().Set("Y")
         _collider(cyl.GetPrim(), mat)
         anchor = (0.0, y, 0.0) if axle == "front_axle" else (axle_xy[0], y, anchor_z)
@@ -190,7 +193,7 @@ def write_truck_ramp_usd(
         xf.AddTranslateOp().Set(Gf.Vec3d(*bx["centre"]))
         xf.AddOrientOp(UsdGeom.XformOp.PrecisionDouble).Set(Gf.Quatd(*bx["quat"]))
         xf.AddScaleOp().Set(Gf.Vec3d(*bx["size"]))
-        _collider(cube.GetPrim(), mat)
+        _collider(cube.GetPrim(), road_mat)
     stage.GetRootLayer().Save()
     from pxr import UsdPhysics
 
