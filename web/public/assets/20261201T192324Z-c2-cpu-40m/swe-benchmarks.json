@@ -1,14 +1,15 @@
 {
  "kind": "swe-benchmarks",
- "version": "swe-benchmarks-1.0",
+ "version": "swe-benchmarks-2.0",
  "solver": "pitstudio_studio.physics.swe (Warp, Rusanov, hydrostatic reconstruction, implicit Bingham stress)",
  "device": "cpu",
- "wall_s": 35.1,
+ "order": 2,
+ "wall_s": 200.02,
  "rows": [
   {
    "id": "ritter-l1-400",
    "name": "Ritter dry-bed dam break, relative L1 depth error, 400 cells",
-   "value": 0.012751585548280589,
+   "value": 0.0020183588929486166,
    "unit": "1",
    "tolerance": 0.05,
    "status": "pass",
@@ -18,7 +19,7 @@
   {
    "id": "ritter-l1-800",
    "name": "Ritter dry-bed dam break, relative L1 depth error, 800 cells",
-   "value": 0.007819929728488524,
+   "value": 0.001002807678107676,
    "unit": "1",
    "tolerance": null,
    "status": "reported",
@@ -28,7 +29,7 @@
   {
    "id": "ritter-l1-1600",
    "name": "Ritter dry-bed dam break, relative L1 depth error, 1600 cells",
-   "value": 0.00465406417885708,
+   "value": 0.0004994858115933724,
    "unit": "1",
    "tolerance": null,
    "status": "reported",
@@ -38,7 +39,7 @@
   {
    "id": "ritter-order",
    "name": "Ritter observed L1 convergence order, 400 to 1600 cells (minimum of the two)",
-   "value": 0.7054490964178741,
+   "value": 1.0055293450001324,
    "unit": "1",
    "tolerance": null,
    "status": "pass",
@@ -48,7 +49,7 @@
   {
    "id": "ritter-front-tenth-400",
    "name": "Ritter wet front at 0.1 h_l, relative error, 400 cells",
-   "value": 0.02897194333132945,
+   "value": -0.00681838513236884,
    "unit": "1",
    "tolerance": 0.05,
    "status": "pass",
@@ -58,7 +59,7 @@
   {
    "id": "ritter-front-spec-400",
    "name": "Ritter wet front at the specified 1e-3 h_l, relative error, 400 cells",
-   "value": -0.20504940970755509,
+   "value": -0.10629778358427001,
    "unit": "1",
    "tolerance": 0.05,
    "status": "fail",
@@ -68,7 +69,7 @@
   {
    "id": "ritter-front-tenth-800",
    "name": "Ritter wet front at 0.1 h_l, relative error, 800 cells",
-   "value": 0.0244981522733674,
+   "value": -0.002344594074406156,
    "unit": "1",
    "tolerance": 0.05,
    "status": "pass",
@@ -78,7 +79,7 @@
   {
    "id": "ritter-front-spec-800",
    "name": "Ritter wet front at the specified 1e-3 h_l, relative error, 800 cells",
-   "value": -0.1729551312174875,
+   "value": -0.05939076117570947,
    "unit": "1",
    "tolerance": 0.05,
    "status": "fail",
@@ -88,7 +89,7 @@
   {
    "id": "ritter-front-tenth-1600",
    "name": "Ritter wet front at 0.1 h_l, relative error, 1600 cells",
-   "value": 0.013313674628461647,
+   "value": -0.00010769854542513191,
    "unit": "1",
    "tolerance": 0.05,
    "status": "pass",
@@ -98,17 +99,17 @@
   {
    "id": "ritter-front-spec-1600",
    "name": "Ritter wet front at the specified 1e-3 h_l, relative error, 1600 cells",
-   "value": -0.1396264574008786,
+   "value": -0.026062087359100896,
    "unit": "1",
    "tolerance": 0.05,
-   "status": "fail",
+   "status": "pass",
    "note": "FR-005-24 asks 5 %; a first-order Rusanov scheme lags at this threshold (reported, not hidden)",
    "known_limit": true
   },
   {
    "id": "stoker-l1-400",
    "name": "Stoker wet-bed dam break, relative L1 depth error, 400 cells",
-   "value": 0.00838851726775068,
+   "value": 0.001770731418968121,
    "unit": "1",
    "tolerance": 0.05,
    "status": "pass",
@@ -118,7 +119,7 @@
   {
    "id": "stoker-hm-400",
    "name": "Stoker middle-state depth, relative error, 400 cells",
-   "value": 0.0003443123154787936,
+   "value": -0.00011921123382585547,
    "unit": "1",
    "tolerance": 0.02,
    "status": "pass",
@@ -128,7 +129,7 @@
   {
    "id": "stoker-bore-400",
    "name": "Stoker bore position, relative error of the travel distance, 400 cells",
-   "value": -0.0050002197630730294,
+   "value": -0.00024856823754010966,
    "unit": "1",
    "tolerance": 0.02,
    "status": "pass",
@@ -138,7 +139,7 @@
   {
    "id": "stoker-l1-800",
    "name": "Stoker wet-bed dam break, relative L1 depth error, 800 cells",
-   "value": 0.005059292277825853,
+   "value": 0.0008269896611490428,
    "unit": "1",
    "tolerance": null,
    "status": "reported",
@@ -148,7 +149,7 @@
   {
    "id": "stoker-hm-800",
    "name": "Stoker middle-state depth, relative error, 800 cells",
-   "value": -0.00047493826124154836,
+   "value": 1.9569224638969927e-05,
    "unit": "1",
    "tolerance": 0.02,
    "status": "pass",
@@ -158,7 +159,7 @@
   {
    "id": "stoker-bore-800",
    "name": "Stoker bore position, relative error of the travel distance, 800 cells",
-   "value": -0.0044572092746497215,
+   "value": 0.00035744942700802147,
    "unit": "1",
    "tolerance": 0.02,
    "status": "pass",
@@ -168,7 +169,7 @@
   {
    "id": "stoker-l1-1600",
    "name": "Stoker wet-bed dam break, relative L1 depth error, 1600 cells",
-   "value": 0.0030211898549635306,
+   "value": 0.0004380563991957387,
    "unit": "1",
    "tolerance": null,
    "status": "reported",
@@ -178,7 +179,7 @@
   {
    "id": "stoker-hm-1600",
    "name": "Stoker middle-state depth, relative error, 1600 cells",
-   "value": -0.0005649395021689559,
+   "value": 1.9629486137707734e-08,
    "unit": "1",
    "tolerance": 0.02,
    "status": "pass",
@@ -188,7 +189,7 @@
   {
    "id": "stoker-bore-1600",
    "name": "Stoker bore position, relative error of the travel distance, 1600 cells",
-   "value": -0.003401706674480508,
+   "value": 0.00016912006685872112,
    "unit": "1",
    "tolerance": 0.02,
    "status": "pass",
@@ -198,7 +199,7 @@
   {
    "id": "radial-l1",
    "name": "Radial dam break against the axisymmetric reference, relative L1 depth error",
-   "value": 0.011644730583820439,
+   "value": 0.004454217382410413,
    "unit": "1",
    "tolerance": 0.03,
    "status": "pass",
@@ -208,7 +209,7 @@
   {
    "id": "radial-symmetry",
    "name": "Radial dam break, largest asymmetry of the depth under transposition",
-   "value": 1.1102230246251565e-16,
+   "value": 2.220446049250313e-16,
    "unit": "m",
    "tolerance": 1e-12,
    "status": "pass",
@@ -218,7 +219,7 @@
   {
    "id": "lake-speed",
    "name": "Lake at rest over benched terrain 128 x 128, largest speed after 1100 steps",
-   "value": 6.377229766325297e-15,
+   "value": 3.2232001964984135e-14,
    "unit": "m/s",
    "tolerance": 0.001,
    "status": "pass",
@@ -228,7 +229,7 @@
   {
    "id": "lake-depth",
    "name": "Lake at rest, largest change of depth",
-   "value": 9.992007221626409e-16,
+   "value": 2.220446049250313e-15,
    "unit": "m",
    "tolerance": 1e-09,
    "status": "pass",
@@ -237,8 +238,8 @@
   },
   {
    "id": "balance-closed",
-   "name": "Closed domain, relative volume change after 10003 steps",
-   "value": 6.684426156773385e-16,
+   "name": "Closed domain, relative volume change after 10009 steps",
+   "value": 3.3422130783866927e-16,
    "unit": "1",
    "tolerance": 1e-05,
    "status": "pass",
@@ -248,7 +249,7 @@
   {
    "id": "balance-residual",
    "name": "Closed domain, volume balance residual (injected, boundary and clipped terms)",
-   "value": 6.684426156773385e-16,
+   "value": 3.3422130783866927e-16,
    "unit": "1",
    "tolerance": 1e-12,
    "status": "pass",
@@ -268,7 +269,7 @@
   {
    "id": "bingham-velocity",
    "name": "Bingham sheet flow, largest relative error of the velocity against Buckingham-Reiner",
-   "value": 0.010892210930177448,
+   "value": 9.70212798989678e-10,
    "unit": "1",
    "tolerance": 0.02,
    "status": "pass",
@@ -278,7 +279,7 @@
   {
    "id": "bingham-depth",
    "name": "Bingham sheet flow, largest relative error of the depth",
-   "value": 0.0022992920471283096,
+   "value": 1.9749923918510603e-10,
    "unit": "1",
    "tolerance": 0.02,
    "status": "pass",
@@ -287,7 +288,7 @@
   }
  ],
  "failed": [],
- "n_pass": 21,
+ "n_pass": 22,
  "n_fail": 0,
- "n_known_limit": 3
+ "n_known_limit": 2
 }

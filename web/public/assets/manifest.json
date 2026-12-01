@@ -90,11 +90,6 @@
    "sha256": "351947c5649f1954c42a5e6b8cdf78ae87ad093f2a8c94ff886f0778929d2dce"
   },
   {
-   "run_id": "20261125T035023Z-c2-cpu-40m",
-   "manifest": "20261125T035023Z-c2-cpu-40m/manifest.json",
-   "sha256": "521ffaa4f48a9b3589004b07546bd913320d5bc0efe7f24da44a4db31885f8e1"
-  },
-  {
    "run_id": "20261201T020651Z-a2-route-energy",
    "manifest": "20261201T020651Z-a2-route-energy/manifest.json",
    "sha256": "b8f62105d9e36d910ab838187eca7be6c8f5da2b3118ebd34500a7a975ff2b57"
@@ -128,6 +123,16 @@
    "run_id": "20261201T155919Z-a1-fleet-replay",
    "manifest": "20261201T155919Z-a1-fleet-replay/manifest.json",
    "sha256": "085dffcea539048d223ab0e2afa6bf5c43769a754948239a5173dfc64ff4dec2"
+  },
+  {
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "manifest": "20261201T192324Z-c2-cpu-40m/manifest.json",
+   "sha256": "9038f2f1738bc197ca091d4f2aff1c66d312226b0ba3ba855779b6ed268a1562"
+  },
+  {
+   "run_id": "20261201T193509Z-a1-dispatch-compare",
+   "manifest": "20261201T193509Z-a1-dispatch-compare/manifest.json",
+   "sha256": "9c8598cec40fe1183081aae70ee6465ad1cc814fdf9d27783878be5460cda3c1"
   }
  ],
  "artefacts": [
@@ -5343,438 +5348,6 @@
    "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys."
   },
   {
-   "id": "c2cpu-run-summary",
-   "run_id": "20261125T035023Z-c2-cpu-40m",
-   "git_sha": "8eda7b1f2c1083e86bca72db4a87fcdb12478b3a",
-   "path": "assets/20261125T035023Z-c2-cpu-40m/c2-run.json",
-   "bytes": 5633,
-   "sha256": "35d6bbd35f329aa7d57a5e2f4dffea7846336ce57ed3b46eee6aab378be646c9",
-   "kind": "table",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-solver-benchmarks",
-   "run_id": "20261125T035023Z-c2-cpu-40m",
-   "git_sha": "8eda7b1f2c1083e86bca72db4a87fcdb12478b3a",
-   "path": "assets/20261125T035023Z-c2-cpu-40m/swe-benchmarks.json",
-   "bytes": 7522,
-   "sha256": "1f3c438f2d6a6ce2d71ed57dead97dada98db8906db276c3cbeff89fb5eee5a7",
-   "kind": "table",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-depth-map-s1-reference",
-   "run_id": "20261125T035023Z-c2-cpu-40m",
-   "git_sha": "8eda7b1f2c1083e86bca72db4a87fcdb12478b3a",
-   "path": "assets/20261125T035023Z-c2-cpu-40m/c2-depth-map-s1-reference.json",
-   "bytes": 217616,
-   "sha256": "01a45b03fcfa14733d42e1e2d61655ca479c0025cca60056f6b0e84282a596e9",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-arrival-map-s1-reference",
-   "run_id": "20261125T035023Z-c2-cpu-40m",
-   "git_sha": "8eda7b1f2c1083e86bca72db4a87fcdb12478b3a",
-   "path": "assets/20261125T035023Z-c2-cpu-40m/c2-arrival-map-s1-reference.json",
-   "bytes": 217904,
-   "sha256": "c1158f9183e3f42ab54a0c819e185a42b136b54468b0010ab60f84a15029604b",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-depth-map-s2-fluid",
-   "run_id": "20261125T035023Z-c2-cpu-40m",
-   "git_sha": "8eda7b1f2c1083e86bca72db4a87fcdb12478b3a",
-   "path": "assets/20261125T035023Z-c2-cpu-40m/c2-depth-map-s2-fluid.json",
-   "bytes": 217596,
-   "sha256": "bc1aaf9ed916ba32c2d28342b0ab52fe8085cf9e4134b793c30ceee51b99fdef",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-arrival-map-s2-fluid",
-   "run_id": "20261125T035023Z-c2-cpu-40m",
-   "git_sha": "8eda7b1f2c1083e86bca72db4a87fcdb12478b3a",
-   "path": "assets/20261125T035023Z-c2-cpu-40m/c2-arrival-map-s2-fluid.json",
-   "bytes": 217895,
-   "sha256": "34a382c427f9a76b6df81b4c9cfd969daa5d4eda8d6d6327868541e6ac82f2e1",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-depth-map-s3-large",
-   "run_id": "20261125T035023Z-c2-cpu-40m",
-   "git_sha": "8eda7b1f2c1083e86bca72db4a87fcdb12478b3a",
-   "path": "assets/20261125T035023Z-c2-cpu-40m/c2-depth-map-s3-large.json",
-   "bytes": 217740,
-   "sha256": "e7f590de72e32a38804578a88c7d215451b5804583c49c32710b8ea06c480b21",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-arrival-map-s3-large",
-   "run_id": "20261125T035023Z-c2-cpu-40m",
-   "git_sha": "8eda7b1f2c1083e86bca72db4a87fcdb12478b3a",
-   "path": "assets/20261125T035023Z-c2-cpu-40m/c2-arrival-map-s3-large.json",
-   "bytes": 218317,
-   "sha256": "340866aae942b34d8a8dcb19383274ed091018c3773d96c54ff90526fc7091af",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-arrival-distance",
-   "run_id": "20261125T035023Z-c2-cpu-40m",
-   "git_sha": "8eda7b1f2c1083e86bca72db4a87fcdb12478b3a",
-   "path": "assets/20261125T035023Z-c2-cpu-40m/c2-arrival-distance.json",
-   "bytes": 2900,
-   "sha256": "78852cb38266f51233da7232fa72032a0f1c4831a836062b70b3e292999242c3",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-front-time",
-   "run_id": "20261125T035023Z-c2-cpu-40m",
-   "git_sha": "8eda7b1f2c1083e86bca72db4a87fcdb12478b3a",
-   "path": "assets/20261125T035023Z-c2-cpu-40m/c2-front-time.json",
-   "bytes": 3978,
-   "sha256": "6460926934f371cb57cf62101699c548d84da1a2523afe402a89b9283be4722a",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-area-time",
-   "run_id": "20261125T035023Z-c2-cpu-40m",
-   "git_sha": "8eda7b1f2c1083e86bca72db4a87fcdb12478b3a",
-   "path": "assets/20261125T035023Z-c2-cpu-40m/c2-area-time.json",
-   "bytes": 3918,
-   "sha256": "6ff3a44254acef4f5366be9b79e28ab734478c83d74ee3f1fd792604e54b0bd9",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-pit-volume",
-   "run_id": "20261125T035023Z-c2-cpu-40m",
-   "git_sha": "8eda7b1f2c1083e86bca72db4a87fcdb12478b3a",
-   "path": "assets/20261125T035023Z-c2-cpu-40m/c2-pit-volume.json",
-   "bytes": 4032,
-   "sha256": "697214a8c00ad9a4b6daa71d6531bd4605f05df8703ffb97816f5712d071f3b2",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-area-bars",
-   "run_id": "20261125T035023Z-c2-cpu-40m",
-   "git_sha": "8eda7b1f2c1083e86bca72db4a87fcdb12478b3a",
-   "path": "assets/20261125T035023Z-c2-cpu-40m/c2-area-bars.json",
-   "bytes": 1448,
-   "sha256": "ce87b38fb77291b6f6081febd4335698dd904914756da6416fa85fe28a7359fc",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-depth-bars",
-   "run_id": "20261125T035023Z-c2-cpu-40m",
-   "git_sha": "8eda7b1f2c1083e86bca72db4a87fcdb12478b3a",
-   "path": "assets/20261125T035023Z-c2-cpu-40m/c2-depth-bars.json",
-   "bytes": 1561,
-   "sha256": "28652701618fd542023e01f977b8683eba9e53536cd65e30e6c734ddfea40f64",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-kpi-table",
-   "run_id": "20261125T035023Z-c2-cpu-40m",
-   "git_sha": "8eda7b1f2c1083e86bca72db4a87fcdb12478b3a",
-   "path": "assets/20261125T035023Z-c2-cpu-40m/c2-kpi-table.json",
-   "bytes": 3289,
-   "sha256": "98bde7a334ad81b43f74f9eb4ec94059ade8d116eb7661dc1473f9e7fb9993df",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-solver-verification",
-   "run_id": "20261125T035023Z-c2-cpu-40m",
-   "git_sha": "8eda7b1f2c1083e86bca72db4a87fcdb12478b3a",
-   "path": "assets/20261125T035023Z-c2-cpu-40m/c2-solver-verification.json",
-   "bytes": 4744,
-   "sha256": "15cb897205d281a0932f4d8901ca27be4aecea79126b9ff5dd3c6d4da6635ff5",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
    "id": "a2-route-energy-results",
    "run_id": "20261201T020651Z-a2-route-energy",
    "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
@@ -7800,6 +7373,702 @@
    ],
    "media_type": "application/octet-stream",
    "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys. Replay: the positions are the recorded cycle log of the shift interpolated at uniform speed along the road segments."
+  },
+  {
+   "id": "c2cpu-run-summary",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-run.json",
+   "bytes": 8652,
+   "sha256": "e326f625805cef91c10d192dabd176319623cee5a67a90ef55e5690c17697f0a",
+   "kind": "table",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-solver-benchmarks",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/swe-benchmarks.json",
+   "bytes": 7558,
+   "sha256": "64e85aaf18fdcda59d16e04879f1b73a5ea678ad3b8b680c5bae48874791d464",
+   "kind": "table",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-depth-map-s1-reference",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-depth-map-s1-reference.json",
+   "bytes": 217585,
+   "sha256": "7852c24e9fa97c3c1907fdc063ecff13dd684daab708f3e4ef8b0a53ae2c2ed3",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-arrival-map-s1-reference",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-arrival-map-s1-reference.json",
+   "bytes": 217810,
+   "sha256": "7078048b1d07d49874e49dd0deec13a98df8c2772da42923751fb875c1e0dd70",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-depth-map-s2-fluid",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-depth-map-s2-fluid.json",
+   "bytes": 217570,
+   "sha256": "bdc2555065c5dc7d04b0a6e6800421fd421d4c4dd8ea216c3af3e92d9cd5e004",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-arrival-map-s2-fluid",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-arrival-map-s2-fluid.json",
+   "bytes": 217859,
+   "sha256": "9918bd1988881866d3f562201569a73868631224aaf9868b4c840377050a9e5f",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-depth-map-s3-large",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-depth-map-s3-large.json",
+   "bytes": 217593,
+   "sha256": "665ec1c422ee3227488b618768367b500306dc94a120e383c86f590cc06b1a69",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-arrival-map-s3-large",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-arrival-map-s3-large.json",
+   "bytes": 217922,
+   "sha256": "c275a4e27a951ff6dfbf1c5e046bdfe411056dedc61ad0d5b739e21792ad245c",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-depth-map-s1-ntd-low",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-depth-map-s1-ntd-low.json",
+   "bytes": 217535,
+   "sha256": "a959fbe070b3c0124ee44ce8a5a14f856c7b6814fcdd833c2b827cd5bb00d06c",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-arrival-map-s1-ntd-low",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-arrival-map-s1-ntd-low.json",
+   "bytes": 217740,
+   "sha256": "6519b6705dda79856d981b84ce703100f22e41586e9deb8360ef4849b05b0251",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-depth-map-s1-ntd-high",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-depth-map-s1-ntd-high.json",
+   "bytes": 217548,
+   "sha256": "a1f8cfb71406fd2a89cf212db2a5d269ee4df8bfbba071429540af4c91388eba",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-arrival-map-s1-ntd-high",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-arrival-map-s1-ntd-high.json",
+   "bytes": 217770,
+   "sha256": "07fd5f331b2936f618c3d75ef8358a410ed5a291e81d00b22e1c48a3d7cc26ae",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-arrival-distance",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-arrival-distance.json",
+   "bytes": 3037,
+   "sha256": "838910f1562db4fddbc29209c8103b84a9647c54da1d25bb58b7496edf36f7ad",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-front-time",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-front-time.json",
+   "bytes": 5903,
+   "sha256": "6c96dd4a31cda4474155d5ada24e44c97d9480eeb676c8f6b33d88e208f8709a",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-area-time",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-area-time.json",
+   "bytes": 5873,
+   "sha256": "f921afe9cfa34de51670c514a4b0cebc87f925bad4339a2205ce40e454104020",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-pit-volume",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-pit-volume.json",
+   "bytes": 5521,
+   "sha256": "1c1cf03acfbdfa1d70c5fc0e58cd5e4006da93b120a55b7fbd3e4e0869d27160",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-area-bars",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-area-bars.json",
+   "bytes": 1733,
+   "sha256": "55ff647a05461fbd0d19d96304331f27fa56cef0350eb21f5b973f79669758a9",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-depth-bars",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-depth-bars.json",
+   "bytes": 1845,
+   "sha256": "ea168fc23ed5ccdec16032ad26c99d99ec447aafb25ed06f85257626890d7106",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-kpi-table",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-kpi-table.json",
+   "bytes": 4065,
+   "sha256": "7f77df861174e6ce4f848d1a805328493c08c38f71426621eb5508832cfb5e0b",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-solver-verification",
+   "run_id": "20261201T192324Z-c2-cpu-40m",
+   "git_sha": "704ebe0d0641a9a337f9559ab302880b69042191",
+   "path": "assets/20261201T192324Z-c2-cpu-40m/c2-solver-verification.json",
+   "bytes": 4770,
+   "sha256": "4204750ff9d925f484deca5ad3c6f0fd63743eed0f0b507780c74a6759cd4a1f",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "a1-dispatch-compare-results",
+   "run_id": "20261201T193509Z-a1-dispatch-compare",
+   "git_sha": "6b752890e8036179d337031cfe2e6c7a3c689f87",
+   "path": "assets/20261201T193509Z-a1-dispatch-compare/results-summary.json",
+   "bytes": 5491,
+   "sha256": "6641b1c3e1609d4db6e0171ddf75564ccb34daf1b9bb8d422dfbb1a81c2691ac",
+   "kind": "table",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
+  },
+  {
+   "id": "a1-compare-throughput",
+   "run_id": "20261201T193509Z-a1-dispatch-compare",
+   "git_sha": "6b752890e8036179d337031cfe2e6c7a3c689f87",
+   "path": "assets/20261201T193509Z-a1-dispatch-compare/charts/a1-compare-throughput.json",
+   "bytes": 3731,
+   "sha256": "15cb73a10a9eecbc6577105a90a8faa36e618cf2a3199edcef7830601dc517b9",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
+  },
+  {
+   "id": "a1-compare-queue",
+   "run_id": "20261201T193509Z-a1-dispatch-compare",
+   "git_sha": "6b752890e8036179d337031cfe2e6c7a3c689f87",
+   "path": "assets/20261201T193509Z-a1-dispatch-compare/charts/a1-compare-queue.json",
+   "bytes": 3761,
+   "sha256": "2c9febd792768ef9398805440008e97a7301b6b58cc4751a3aca29c03f4d17a6",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
+  },
+  {
+   "id": "a1-compare-hours-per-kt",
+   "run_id": "20261201T193509Z-a1-dispatch-compare",
+   "git_sha": "6b752890e8036179d337031cfe2e6c7a3c689f87",
+   "path": "assets/20261201T193509Z-a1-dispatch-compare/charts/a1-compare-hours-per-kt.json",
+   "bytes": 3736,
+   "sha256": "8836c3b980f1d0283533c6def0611c6c4413290785416e2b3438cb03d0dd6f12",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
+  },
+  {
+   "id": "a1-compare-paired-table",
+   "run_id": "20261201T193509Z-a1-dispatch-compare",
+   "git_sha": "6b752890e8036179d337031cfe2e6c7a3c689f87",
+   "path": "assets/20261201T193509Z-a1-dispatch-compare/charts/a1-compare-paired-table.json",
+   "bytes": 4004,
+   "sha256": "de05cee396810c5dd13dfc5316967e1727e69f6a7e1d456d1cdfec50e8584e59",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
+  },
+  {
+   "id": "a1-env-fidelity",
+   "run_id": "20261201T193509Z-a1-dispatch-compare",
+   "git_sha": "6b752890e8036179d337031cfe2e6c7a3c689f87",
+   "path": "assets/20261201T193509Z-a1-dispatch-compare/charts/a1-env-fidelity.json",
+   "bytes": 4478,
+   "sha256": "97d03a09d76c5022c6e924f0b8c5c7a45ea22949964aaad5c060bcf52add19d0",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
   }
  ]
 }

@@ -11,8 +11,8 @@
  },
  "producer": {
   "tool": "warp",
-  "method": "depth-averaged shallow water, Rusanov flux with hydrostatic reconstruction, Bingham bed stress",
-  "version": "warp-1.17.0-swe-1.0",
+  "method": "depth-averaged shallow water, MUSCL and SSP-RK2 with hydrostatic reconstruction, Bingham bed stress",
+  "version": "warp-1.17.0-swe-2.0",
   "label": "synthetic breach scenario of a hypothetical facility on real terrain, not validated against real data"
  },
  "serves": [
@@ -63,151 +63,151 @@
   "rows": [
    [
     "Ritter dry-bed dam break, relative L1 depth error, 400 cells",
-    0.01275,
+    0.002018,
     0.05,
     "pass"
    ],
    [
     "Ritter dry-bed dam break, relative L1 depth error, 800 cells",
-    0.00782,
+    0.001003,
     null,
     "reported"
    ],
    [
     "Ritter dry-bed dam break, relative L1 depth error, 1600 cells",
-    0.004654,
+    0.0004995,
     null,
     "reported"
    ],
    [
     "Ritter observed L1 convergence order, 400 to 1600 cells (minimum of the two)",
-    0.7054,
+    1.006,
     null,
     "pass"
    ],
    [
     "Ritter wet front at 0.1 h_l, relative error, 400 cells",
-    0.02897,
+    -0.006818,
     0.05,
     "pass"
    ],
    [
     "Ritter wet front at the specified 1e-3 h_l, relative error, 400 cells",
-    -0.205,
+    -0.1063,
     0.05,
     "fail (known limit)"
    ],
    [
     "Ritter wet front at 0.1 h_l, relative error, 800 cells",
-    0.0245,
+    -0.002345,
     0.05,
     "pass"
    ],
    [
     "Ritter wet front at the specified 1e-3 h_l, relative error, 800 cells",
-    -0.173,
+    -0.05939,
     0.05,
     "fail (known limit)"
    ],
    [
     "Ritter wet front at 0.1 h_l, relative error, 1600 cells",
-    0.01331,
+    -0.0001077,
     0.05,
     "pass"
    ],
    [
     "Ritter wet front at the specified 1e-3 h_l, relative error, 1600 cells",
-    -0.1396,
+    -0.02606,
     0.05,
-    "fail (known limit)"
+    "pass (known limit)"
    ],
    [
     "Stoker wet-bed dam break, relative L1 depth error, 400 cells",
-    0.008389,
+    0.001771,
     0.05,
     "pass"
    ],
    [
     "Stoker middle-state depth, relative error, 400 cells",
-    0.0003443,
+    -0.0001192,
     0.02,
     "pass"
    ],
    [
     "Stoker bore position, relative error of the travel distance, 400 cells",
-    -0.005,
+    -0.0002486,
     0.02,
     "pass"
    ],
    [
     "Stoker wet-bed dam break, relative L1 depth error, 800 cells",
-    0.005059,
+    0.000827,
     null,
     "reported"
    ],
    [
     "Stoker middle-state depth, relative error, 800 cells",
-    -0.0004749,
+    1.957e-05,
     0.02,
     "pass"
    ],
    [
     "Stoker bore position, relative error of the travel distance, 800 cells",
-    -0.004457,
+    0.0003574,
     0.02,
     "pass"
    ],
    [
     "Stoker wet-bed dam break, relative L1 depth error, 1600 cells",
-    0.003021,
+    0.0004381,
     null,
     "reported"
    ],
    [
     "Stoker middle-state depth, relative error, 1600 cells",
-    -0.0005649,
+    1.963e-08,
     0.02,
     "pass"
    ],
    [
     "Stoker bore position, relative error of the travel distance, 1600 cells",
-    -0.003402,
+    0.0001691,
     0.02,
     "pass"
    ],
    [
     "Radial dam break against the axisymmetric reference, relative L1 depth error",
-    0.01164,
+    0.004454,
     0.03,
     "pass"
    ],
    [
     "Radial dam break, largest asymmetry of the depth under transposition",
-    1.11e-16,
+    2.22e-16,
     1e-12,
     "pass"
    ],
    [
     "Lake at rest over benched terrain 128 x 128, largest speed after 1100 steps",
-    6.377e-15,
+    3.223e-14,
     0.001,
     "pass"
    ],
    [
     "Lake at rest, largest change of depth",
-    9.992e-16,
+    2.22e-15,
     1e-09,
     "pass"
    ],
    [
-    "Closed domain, relative volume change after 10003 steps",
-    6.684e-16,
+    "Closed domain, relative volume change after 10009 steps",
+    3.342e-16,
     1e-05,
     "pass"
    ],
    [
     "Closed domain, volume balance residual (injected, boundary and clipped terms)",
-    6.684e-16,
+    3.342e-16,
     1e-12,
     "pass"
    ],
@@ -219,13 +219,13 @@
    ],
    [
     "Bingham sheet flow, largest relative error of the velocity against Buckingham-Reiner",
-    0.01089,
+    9.702e-10,
     0.02,
     "pass"
    ],
    [
     "Bingham sheet flow, largest relative error of the depth",
-    0.002299,
+    1.975e-10,
     0.02,
     "pass"
    ]

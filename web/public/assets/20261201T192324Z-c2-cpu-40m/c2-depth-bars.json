@@ -11,8 +11,8 @@
  },
  "producer": {
   "tool": "warp",
-  "method": "depth-averaged shallow water, Rusanov flux with hydrostatic reconstruction, Bingham bed stress",
-  "version": "warp-1.17.0-swe-1.0",
+  "method": "depth-averaged shallow water, MUSCL and SSP-RK2 with hydrostatic reconstruction, Bingham bed stress",
+  "version": "warp-1.17.0-swe-2.0",
   "label": "synthetic breach scenario of a hypothetical facility on real terrain, not validated against real data"
  },
  "serves": [
@@ -52,6 +52,20 @@
     "en": "Large: 200,000 m3, 100 Pa",
     "es": "Grande: 200.000 m3, 100 Pa"
    }
+  },
+  {
+   "id": "s1-ntd-low",
+   "label": {
+    "en": "Reference, low n_td 0.03",
+    "es": "Referencia, n_td bajo 0.03"
+   }
+  },
+  {
+   "id": "s1-ntd-high",
+   "label": {
+    "en": "Reference, high n_td 0.15",
+    "es": "Referencia, n_td alto 0.15"
+   }
   }
  ],
  "series": [
@@ -62,9 +76,11 @@
     "es": "Profundidad m\u00e1xima"
    },
    "y": [
-    4.423,
-    4.495,
-    7.409
+    3.695,
+    5.999,
+    7.708,
+    8.84,
+    4.712
    ]
   }
  ]
