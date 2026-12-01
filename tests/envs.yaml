@@ -50,6 +50,8 @@ studio:     # Warp, Newton, cma, OpenUSD (studio/pyproject.toml)
   - tests/pipeline/test_t_017_042_*.py   # rasterio GeoTIFFs of the DEM grid preparation (studio environment)
   - tests/pipeline/test_t_017_102_*.py
   - tests/pipeline/test_t_017_103_*.py   # the coarse E2 pair: rasterio, pyproj, pitstudio_studio.survey
+  - tests/pipeline/test_t_017_105_*.py   # the PDAL SMRF ground surface of unclassified lidar (laspy, rasterio, PDAL in its own environment)
+  - tests/pipeline/test_t_017_106_*.py   # the E2 pair from 2006 lidar tiles against the 2018 DEM at 4 m (laspy, rasterio, shapely)
 pipeline:   # torch, onnx, onnxruntime, polars, scipy ... (pipeline/pyproject.toml)
   - tests/pipeline/**
   - tests/unit/test_t_012_*.py
@@ -57,6 +59,7 @@ pipeline:   # torch, onnx, onnxruntime, polars, scipy ... (pipeline/pyproject.to
   - tests/unit/test_t_017_063_*.py   # the D2 run imports pitstudio_pipeline (chart kit, sweeps, Sobol indices)
   - tests/property/test_t_012_*.py
   - tests/metamorphic/test_t_012_*.py
+  - tests/contract/test_t_012_042_*.py   # the metrics-only guard imports pitstudio_pipeline (FR-012-38)
   - tests/property/test_t_011_050_*.py
   - tests/unit/test_t_009_017_*.py
   # imports proven by the root run of 2026-11-22 (pitstudio_pipeline, onnx, pycocotools, imagehash: absent from the root environment)
