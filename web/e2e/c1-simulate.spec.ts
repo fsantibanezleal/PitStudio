@@ -142,7 +142,7 @@ test.describe("hostile controls (FR-010-10)", () => {
     });
   }
 
-  for (const [param, bad] of [
+  for (const [param, bad] of <ReadonlyArray<readonly [string, string]>>[
     ["c", "-5"],
     ["phi", "61"],
     ["gamma", "41"],
