@@ -62,6 +62,7 @@ pipeline:   # torch, onnx, onnxruntime, polars, scipy ... (pipeline/pyproject.to
   - tests/property/test_t_012_*.py
   - tests/metamorphic/test_t_012_*.py
   - tests/contract/test_t_012_042_*.py   # the metrics-only guard imports pitstudio_pipeline (FR-012-38)
+  - tests/contract/test_t_012_050_*.py   # the int8 export: torch, onnx, onnxruntime (FR-012-42)
   - tests/property/test_t_011_050_*.py
   - tests/unit/test_t_009_017_*.py
   # imports proven by the root run of 2026-11-22 (pitstudio_pipeline, onnx, pycocotools, imagehash: absent from the root environment)
