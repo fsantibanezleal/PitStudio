@@ -265,6 +265,7 @@ def _plausibility_chart(out_dir: Path, recipe: Mapping[str, Any], summary: Mappi
         {"id": "source", "label": _en_es("Source document", "Documento fuente"), "type": "text"},
     ]
     rows = [[r["item"], r["value"], r["unit"], r["basis"], r["source"]] for r in result["rows"]]
+    rows += [[f"Why they differ: {t}"[:200], None, "", "reason", ""] for t in result["reasons"]["en"]]
     period = recipe.get("period", "")
     chart = _chart(
         "e2-plausibility",
@@ -276,7 +277,10 @@ def _plausibility_chart(out_dir: Path, recipe: Mapping[str, Any], summary: Mappi
         SERVES,
         producer,
         table={"columns": cols, "rows": rows},
-        caption=_en_es(" ".join(result["reasons"]["en"]), " ".join(result["reasons"]["es"])),
+        caption=_en_es(
+            "The last rows list why the measured cut and the reported rock mined differ.",
+            "Las últimas filas indican por qué difieren el corte medido y la roca extraída informada.",
+        ),
     )
     _write(out_dir, "charts/e2-plausibility.json", chart)
     return {"pairs": result["pairs"], "density_t_m3": result["density_t_m3"], "reasons": result["reasons"]}
