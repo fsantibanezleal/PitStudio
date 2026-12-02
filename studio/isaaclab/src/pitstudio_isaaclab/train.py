@@ -190,7 +190,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     versions = runtime.lock_versions()
     versions["cuda"] = torch.version.cuda or "none"
     manifest: dict[str, Any] = {
-        "stage": "st60_il_train", "task": args.task, "policy": params["policy"], "versions": versions, "performance": "public", "fixture": False,
+        "stage": "st60_il_train", "task": args.task, "policy": params["policy"], "versions": versions, "performance": runtime.performance_marker(), "fixture": False,
         "task_config_sha256": digest, "num_envs": num_envs, "oom_fallback": None, "stopped_by_budget": False, "failed": None, "device": device,
         "ppo": {"hidden_units": t_cfg["hidden_units"], "gamma": t_cfg["gamma"], "gae_lambda": t_cfg["gae_lambda"], "clip_ratio": t_cfg["clip_ratio"], "steps_per_env": t_cfg["steps_per_env"]},
         "approximations": [

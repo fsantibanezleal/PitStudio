@@ -1,0 +1,52 @@
+# Case A2, IL-1 haul-truck driving policy (spec 014, method M21; plan A2-U6): rsl_rl PPO on Isaac Lab / Newton against pure pursuit + PID.
+# GPU work runs only through the queue jobs a1-il-1-il1-train and a1-il-3-il1-eval; the run is imported and published afterwards with a2-imports/a2-il1-run.json.
+# Machine: class-representative magnitudes of a 227 t rigid truck (provenance class derived), not a measured machine. Simulation only, no field claim.
+id: a2-il1
+case: A2
+seed: 1000000
+description: A2 IL-1 haul-truck driving policy (Isaac Lab on Newton) against pure
+  pursuit + PID on one window of the Bingham ramp, 100 paired seeds.
+stages:
+- id: st60_il_train
+  variant: pit-haultruck-ramp
+  env: isaaclab
+  tool: isaac-lab
+  entry: pitstudio_isaaclab.train
+  inputs: []
+  params:
+    task_file: studio/isaaclab/tasks/il1.json
+    machine_file: studio/isaaclab/machines/haul-truck-cat793f-class.json
+    queue_jobs:
+    - a1-il-1-il1-train
+    - a1-il-3-il1-eval
+  resources:
+    gpu: gpu0.compute
+    disk_gib_est: 0.5
+    cpu: 4
+  determinism: statistical
+  timeout_s: 86400
+  outputs:
+  - path: results-summary.json
+    schema: json
+    publish: true
+  - path: charts/a2-il1-success.json
+    schema: contract-chart-series
+    publish: true
+  - path: charts/a2-il1-rms-lateral.json
+    schema: contract-chart-series
+    publish: true
+  - path: charts/a2-il1-min-ttc.json
+    schema: contract-chart-series
+    publish: true
+  - path: charts/a2-il1-energy.json
+    schema: contract-chart-series
+    publish: true
+  - path: charts/a2-il1-verdicts.json
+    schema: contract-chart-series
+    publish: true
+  - path: charts/a2-il1-acceptance.json
+    schema: contract-chart-series
+    publish: true
+  - path: charts/a2-il1-sim-to-sim.json
+    schema: contract-chart-series
+    publish: true

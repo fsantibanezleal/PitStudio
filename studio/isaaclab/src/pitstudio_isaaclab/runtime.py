@@ -62,6 +62,13 @@ def lock_versions() -> dict[str, str]:
     return {key: packages[dist] for key, dist in VERSION_DISTS.items()}
 
 
+def performance_marker() -> str:
+    """FR-014-04: ``public`` unless the lock holds a package covered by NVIDIA SLA 8.9 (isaacsim*, omni*, ovrtx, ovstage, ovphysx), then ``local-only``."""
+    names = [entry["name"].lower() for entry in tomllib.loads(LOCK_FILE.read_text(encoding="utf-8"))["package"]]
+    restricted = [n for n in names if n.startswith(("isaacsim", "omni", "ovrtx", "ovstage", "ovphysx"))]
+    return "local-only" if restricted else "public"
+
+
 def kit_modules(names: Any = None) -> list[str]:
     """Sorted Isaac Sim and Kit modules among ``names`` (default: the imported modules)."""
     return sorted(m for m in (sys.modules if names is None else names) if m.split(".")[0] in KIT_PREFIXES)

@@ -332,7 +332,7 @@ def compute(args: argparse.Namespace) -> dict[str, Any]:
         "title": ("IL-1 haul-truck driving policy on a ramp of the Bingham pit design against pure pursuit + PID" if il1 else "IL-2 excavator dig policy in an FEE soil against a scripted dig"),
         "label": LABEL, "methods": ["M21"], "verdict": "ok", "headline": [], "rows": acc["rows"],
         "extra": {
-            "report": report, "acceptance": acc, "training": {k: train.get(k) for k in ("num_envs", "gpu_hours", "state", "telemetry", "oom_fallback", "stopped_by_budget", "versions", "task_config_sha256", "approximations")},
+            "report": report, "acceptance": acc, "training": {k: train.get(k) for k in ("num_envs", "gpu_hours", "state", "telemetry", "oom_fallback", "stopped_by_budget", "versions", "task_config_sha256", "approximations", "performance")},
             "evaluation": {"episodes": 100, "paired_seeds": True, "deterministic_actions": True, "checkpoint": meta["checkpoint"], "checkpoint_sha256": meta["checkpoint_sha256"], "baseline_sha256": base_sha, "rollout_gpu_hours": meta["gpu_hours"]},
             "export": export, "machine": machine["id"], "machine_note": "class-representative magnitudes, not a measured machine (provenance class derived)",
             "not_run": ["sim-to-sim gap against the twin (SC-014-05)"] if il1 else ["FEE to MPM gap (SC-014-08, FR-014-23)"],
