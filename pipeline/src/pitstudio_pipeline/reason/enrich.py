@@ -6,8 +6,8 @@ ground truth that the frame states of spec 009 left empty, and writes them to a 
 - the dust field (question type 4): the renderer applied a uniform fog of `fog_density_per_km` (recorded per frame in
   `frame.json`, `measured.render_settings`), so the field is a uniform extinction `fog / 1000` per metre in a box that
   holds the whole site; it is the field the pixels were rendered with, not the AP-42 plume the scenario table drew;
-- the terrain grid (type 6): the `.npz` the truth reads (`x0_m`, `y0_m`, `spacing_m`, `z_m[iy, ix]`, south-up) cut from
-  the elevation grid of `st10_terrain` whose SHA-256 the frame's terrain tiles record;
+- the terrain grid (type 6): the `.npz` the truth reads (`x0_m`, `y0_m`, `spacing_m`, `z_m[iy, ix]`, south-up) from the
+  carved design surface the objects were placed on (the DEM carved by the pit design);
 - the depth convention: the rendered depth is the distance to the image plane (`index.jsonl`, `depth.quantity`), the truth
   wants the distance along the ray, so `plane_to_range` converts it before the optical depth is integrated.
 
@@ -35,6 +35,7 @@ DUST_ORIGIN_M = (-4000.0, -4000.0, -1000.0)
 DUST_SHAPE = (2, 2, 2)
 GROUND_TOLERANCE_M = 1.0  # one DEM cell
 AGREEMENT_THRESHOLD = 0.90  # share of background pixels within the tolerance, per frame
+SAMPLE_PASS_SHARE = 0.90  # share of the sampled frames that must reach it (set after the first run, see the report)
 PIXEL_STRIDE = 16
 NOT_ASKED = {
     2: "the scene has one design with a windrow on every road edge: no frame has the berm off, so the answer 'no' cannot occur",

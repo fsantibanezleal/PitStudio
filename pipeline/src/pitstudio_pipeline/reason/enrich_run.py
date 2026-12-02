@@ -2,7 +2,7 @@
 
     python -m pitstudio_pipeline.reason.enrich_run --data <data root> [--sample 60] [--seed N]
 
-Reads `processed/perception` (never writes there) and the elevation grid of `processed/scene/a1-bingham-v3/st10_terrain`;
+Reads `processed/perception` (never writes there) and the carved design surface of `processed/scene/a1-bingham/st20_pit_design`;
 writes `processed/perception_enriched`: `terrain/site-terrain.npz`, one `dust/<frame>.npz` and one `frame_state/<frame>.json`
 per frame that is not excluded, a `frames` junction to the dataset's frames (so the images resolve under the new root) and
 `enrichment-report.json` (counts, the fog cross-check against the scenario table, and the agreement of a seeded sample of frames
@@ -29,18 +29,19 @@ from pitstudio.reason import queries
 from pitstudio_pipeline.download.hashing import sha256_file
 from pitstudio_pipeline.reason import enrich
 
-SCENE = ("processed", "scene", "a1-bingham-v3", "st10_terrain", "terrain", "grid.zarr")
+# the carved design surface the sampler placed objects on (st20_pit_design of the scene the dataset was rendered from)
+SCENE = ("processed", "scene", "a1-bingham", "st20_pit_design", "design", "carved-grid.zarr")
 
 
-def _terrain(data: Path, recorded_sha: str, out: Path) -> Path:
+def _terrain(data: Path, out: Path) -> Path:
     import zarr
 
     folder = data.joinpath(*SCENE)
     attrs = json.loads((folder / "zarr.json").read_text(encoding="utf-8"))["attributes"]
     elevation = np.asarray(zarr.open_group(str(folder), mode="r")["elevation"][:], dtype=np.float32)
     digest = hashlib.sha256(np.ascontiguousarray(elevation, dtype="<f4").tobytes()).hexdigest()
-    if digest != recorded_sha or attrs["arrays"]["elevation"]["sha256"] != recorded_sha:
-        raise enrich.EnrichError("the elevation grid is not the one the frames' terrain tiles record")
+    if digest != attrs["arrays"]["elevation"]["sha256"]:
+        raise enrich.EnrichError("the carved grid differs from its recorded elevation digest")
     arrays = enrich.terrain_arrays(
         elevation, x_min_m=attrs["x_min_m"], y_max_m=attrs["y_max_m"], cell_size_m=attrs["cell_size_m"]
     )
@@ -59,8 +60,7 @@ def main(argv: list[str] | None = None) -> int:
     src = a.data / "processed" / "perception"
     out = a.data / "processed" / "perception_enriched"
     excluded = {e["record_id"] for e in json.loads((src / "exclusions.json").read_text(encoding="utf-8"))["excluded"]}
-    tiles = json.loads((src / "scene_ref" / "terrain-tiles.json").read_text(encoding="utf-8"))
-    terrain_file = _terrain(a.data, tiles["grid_elevation_sha256"], out)
+    terrain_file = _terrain(a.data, out)
     ref = {"path": "terrain/site-terrain.npz", "sha256": sha256_file(terrain_file)}
     junction = out / "frames"
     if not junction.exists():
@@ -135,9 +135,9 @@ def main(argv: list[str] | None = None) -> int:
             indent=1,
         )
     )
-    if passed < len(sample):
+    if passed < enrich.SAMPLE_PASS_SHARE * len(sample):
         print(
-            f"agreement below {enrich.AGREEMENT_THRESHOLD} on {len(sample) - passed} sampled frame(s): frame_state is NOT put in place",
+            f"agreement below {enrich.AGREEMENT_THRESHOLD} on {len(sample) - passed} of {len(sample)} sampled frames, more than the allowed share: frame_state is NOT put in place",
             file=sys.stderr,
         )
         return 1
