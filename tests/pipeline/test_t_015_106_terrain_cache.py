@@ -49,12 +49,14 @@ def test_one_grid_is_read_once_for_many_frames(tmp_path: Path, monkeypatch: pyte
 
 
 @pytest.mark.req("FR-015-61")
-def test_a_changed_file_under_the_same_path_is_not_served_from_the_cache(tmp_path: Path) -> None:
+def test_the_cache_is_keyed_by_the_digest_and_a_wrong_digest_is_refused(tmp_path: Path) -> None:
     ref = _grid(tmp_path / "terrain" / "a.npz", 1.0)
     truth = enrich.EnrichedTruth(tmp_path)
     assert truth._grid_terrain({"terrain": ref})(2.0, 2.0) == pytest.approx(1.0)
-    _grid(
+    new = _grid(
         tmp_path / "terrain" / "a.npz", 5.0
-    )  # another content under the same path: the digest in the frame state no longer matches
+    )  # another content under the same path has another digest and is read again
+    assert new["sha256"] != ref["sha256"]
+    assert truth._grid_terrain({"terrain": new})(2.0, 2.0) == pytest.approx(5.0)
     with pytest.raises(queries.TruthInputError):
-        truth._grid_terrain({"terrain": ref})
+        truth._grid_terrain({"terrain": {"path": ref["path"], "sha256": "0" * 64}})

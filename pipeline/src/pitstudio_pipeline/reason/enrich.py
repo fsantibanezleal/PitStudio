@@ -140,6 +140,15 @@ def terrain_agreement(
 class EnrichedTruth(queries.SceneTruth):
     """The truth of the enriched frame states: the depth is converted to a ray distance, types 2 and 5 are not asked."""
 
+    def _grid_terrain(self, frame: Mapping[str, Any]) -> Callable[[float, float], float] | None:
+        """The terrain of the frame, read and verified once per path and digest (FR-015-61)."""
+        ref = frame["terrain"]
+        key = (ref["path"], ref["sha256"])
+        cache = self.__dict__.setdefault("_terrain_cache", {})
+        if key not in cache:
+            cache[key] = super()._grid_terrain(frame)
+        return cache[key]
+
     def _type4(self, frame: Mapping[str, Any]) -> str | None:
         depth = np.load(queries._to_buffer(queries._read_verified(self.root, frame["depth"])), allow_pickle=False)
         ranges = plane_to_range(depth, frame["camera"]["intrinsics"])

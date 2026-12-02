@@ -25,6 +25,7 @@ from typing import Any
 from pitstudio.reason import _schemas, bench, config, gate, records, stats
 from pitstudio_pipeline import chartkit
 from pitstudio_pipeline.reason import runtime
+from pitstudio_pipeline.reason.enrich import NOT_ASKED
 from pitstudio_pipeline.reason.jobs import COSMOS_WAITING, SEED
 
 CASE = "B2"
@@ -140,7 +141,7 @@ def _task_a_rows(
     rows = [*qwen, *constant]
     for t in range(1, 7):
         if t not in types:
-            reason = "type not asked: its ground-truth inputs are absent from the frame states"
+            reason = "type not asked: " + NOT_ASKED.get(t, "no frame gives an unambiguous label of this type")
             rows += [_not_run_row("qwen-base", t, reason), _not_run_row("constant", t, reason)]
     for t in range(1, 7):
         rows += [_not_run_row(arm, t, COSMOS_REASON, reasoning=r) for arm, r in ARMS_NOT_RUN_A]
@@ -384,7 +385,7 @@ def _charts(
             [
                 f"Question type {t}: {TYPE_NAMES[int(t)][0]}",
                 "not asked",
-                f"{n} queries short: the truth inputs of this type are absent from the frame states",
+                f"{n} queries short: " + NOT_ASKED.get(int(t), "too few frames give an unambiguous label of this type"),
             ]
             for t, n in sorted(shortfall.items(), key=lambda kv: int(kv[0]))
             if int(t) not in types
