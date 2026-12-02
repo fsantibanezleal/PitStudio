@@ -741,6 +741,47 @@ def cloud_shards(run: post.Run, out: Path, *, near_range_m: float = 40.0) -> lis
     return [*files, out / "clouds" / "b1-lidar-dust-slider.json", out / "clouds" / "b1-lidar-dust-slider.bin"]
 
 
+def survey_image(folder: Path, path: Path, *, image: int = 4) -> Path:
+    """The centre frame of the S2 survey grid after the exposure post-model (FR-013-18) on the rendered HDR luminance.
+
+    The HDR unit of the renderer is not mapped to physical radiance (UNVERIFIED), so the digital numbers show the post-model
+    at the recipe settings, not a calibrated exposure; the pose, intrinsics and the 4.5 cm ground sample distance are exact.
+    """
+    import zarr
+
+    recipe = json.loads((folder / "recipe.json").read_text(encoding="utf-8"))
+    cam, exp = recipe["sensors"][0], recipe["exposure"]
+    arr = np.asarray(
+        zarr.open_array(str(next((folder / "sensors" / "s2" / cam["id"]).glob(f"hdr-{image:05d}.zarr"))), mode="r")[
+            ...
+        ],
+        dtype=np.float64,
+    )
+    luma = arr @ np.array([0.2126, 0.7152, 0.0722])
+    k = camera.intrinsics(
+        cam["focal_length_m"], cam["pixel_pitch_m"], cam["width_px"], cam["height_px"], cam["principal_point_px"]
+    )
+    dn = camera.expose(
+        luma,
+        exposure_time_s=exp["exposure_time_s"],
+        f_number=exp["f_number"],
+        kappa=exp["kappa_e_m2_sr_per_w_s"],
+        gain=exp["gain_dn_per_e"],
+        read_noise_e=exp["read_noise_e"],
+        dn_max=exp["dn_max"],
+        vignetting=exp["vignetting"],
+        intrinsics={"fx_px": k[0, 0], "fy_px": k[1, 1], "cx_px": k[0, 2], "cy_px": k[1, 2]},
+        seed=post.SEED,
+        image_index=image,
+    )
+    grey = 255.0 * _srgb(dn.astype(np.float64) / exp["dn_max"])
+    if float(grey.std()) < 1.0:
+        raise post.PostError(
+            "the survey frame is blank after the exposure post-model: the HDR unit does not map to the recipe exposure"
+        )
+    return _save_webp(np.repeat(grey[..., None], 3, axis=2), path)
+
+
 # ------------------------------------------------------------------------------------------------------------ bundle
 def _version(root: Path) -> str:
     env = root / "probe" / "lidar-envelope.json"
@@ -834,6 +875,13 @@ def build_bundle(
         )
     if s3 is not None:
         images.append(crusher_image(s3, out / "frames" / "b1-crusher-haze.webp"))
+    if (root / "s2" / "shard-index.json").is_file():
+        try:
+            images.append(survey_image(root / "s2", out / "frames" / "b1-survey-frame.webp"))
+        except post.PostError:
+            not_run.append("s2 (blank after the exposure post-model)")
+    else:
+        not_run.append("s2")
     clouds = cloud_shards(post.Run(root / "s1-light-vehicle"), out) if "light-vehicle" in analyses else []
     summary = _summary(analyses, validation, not_run, version, c3)
     summary_path = out / "results-summary.json"
@@ -871,7 +919,14 @@ def _validation(root: Path) -> dict[str, Any]:
         }
     else:
         out["radar Doppler sweep"] = {"status": "not yet run", "detail": "no Doppler result"}
-    rr = root / "rerun" / "rerun-check.json"
+    rr = next(
+        (
+            c
+            for c in (root / "rerun" / "rerun-check.json", root / "pilot" / "rerun" / "rerun-check.json")
+            if c.is_file()
+        ),
+        root / "rerun" / "rerun-check.json",
+    )
     out["statistical re-run"] = (
         {"status": "not yet run", "detail": "no re-run result"}
         if not rr.is_file()
@@ -998,7 +1053,7 @@ def import_spec(bundle: dict[str, Any], out: Path, *, notes: list[str]) -> Path:
         )
     spec = {
         "job": JOB,
-        "kind": "gpu",
+        "kind": "cpu",
         "case": CASE,
         "recipe": "cases/b1-sensors.yaml",
         "slug": JOB,
@@ -1011,7 +1066,7 @@ def import_spec(bundle: dict[str, Any], out: Path, *, notes: list[str]) -> Path:
             "studio/recipes/cases/b1-sensors.yaml",
         ],
         "notes": notes,
-        "stages": [{"id": "st53_sensors", "tool": "ovrtx", "outputs": outputs}],
+        "stages": [{"id": "s05_synthesize", "tool": "pitstudio", "outputs": outputs}],
     }
     path = out / "import-spec.json"
     path.write_text(json.dumps(spec, indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -1020,3 +1075,45 @@ def import_spec(bundle: dict[str, Any], out: Path, *, notes: list[str]) -> Path:
 
 def digest(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+NOTES = [
+    "The clean lidar and radar returns and the camera images are rendered by NVIDIA Omniverse RTX (ovrtx) on the pit scene in GPU queue jobs a1-b1-sensors-*; this run is the CPU post stage (pitstudio.sensors.b1_publish) on those shards: no GPU time is used here.",
+    "Dust and haze are not rendered: they are PitStudio's open Beer-Lambert post-model on the clean returns, calibrated to the thresholds of Phillips, Guenther and McAree 2017 (abstract read; full text not readable).",
+    "The radar output does not depend on dust (assumed, UNVERIFIED); the lidar-versus-radar verdict is the decision rule on paired frames.",
+    "Ground truth is exact: every target is a box of known size and pose; the retroreflective class is assigned from the label of the person target.",
+    "The PM10 levels are those of the published C3 plume run; the mass extinction coefficient that turns them into extinction is ASSUMED (UNVERIFIED).",
+    "The rain arm (Isaac Sim) is published as not yet run with its reason; rendering performance is not published (licence).",
+]
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """`python -m pitstudio.sensors.b1_publish --root <renders> --out <bundle> [--assets web/public/assets]`."""
+    import argparse
+    import sys
+
+    parser = argparse.ArgumentParser(prog="python -m pitstudio.sensors.b1_publish", description=__doc__)
+    parser.add_argument(
+        "--root", type=Path, required=True, help="folder the sensor render job wrote (probe, s1-*, s4a-*, s3, s2)"
+    )
+    parser.add_argument("--out", type=Path, required=True, help="bundle folder for `studio import-run --from`")
+    parser.add_argument(
+        "--assets", type=Path, default=Path("web/public/assets"), help="published assets (the C3 run is read from here)"
+    )
+    args = parser.parse_args(argv)
+    try:
+        bundle = build_bundle(args.root, args.out, c3=c3_concentrations(args.assets))
+        spec = import_spec(bundle, args.out, notes=NOTES)
+    except (post.PostError, OSError, KeyError, ValueError) as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+    print(
+        f"bundle: {len(bundle['charts'])} charts, {len(bundle['images'])} images, {len(bundle['clouds'])} cloud files; not run: {bundle['not_run'] or 'none'}; spec: {spec}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    import sys
+
+    sys.exit(main())

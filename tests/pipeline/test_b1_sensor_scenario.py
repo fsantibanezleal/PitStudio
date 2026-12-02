@@ -238,3 +238,15 @@ def test_the_survey_is_a_nadir_grid_at_one_hundred_metres_with_the_worked_exampl
     assert gsd == pytest.approx(0.0454545, abs=1e-6)  # spec 013 worked example: 4.5 cm
     xs = sorted({round(p["world_from_platform"][3], 3) for p in poses})
     assert xs == [-60.0, 0.0, 60.0]
+
+
+def test_the_committed_recipes_are_the_generated_ones_and_valid(tmp_path: Path) -> None:
+    folder = ROOT / "studio" / "recipes" / "sensors"
+    written = sc.write_recipes(tmp_path)
+    assert [p.name for p in written] == list(sc.RECIPE_FILES.values())
+    for path in written:
+        committed = folder / path.name
+        assert committed.is_file(), f"{committed} is not committed: run sc.write_recipes"
+        assert json.loads(committed.read_text(encoding="utf-8")) == json.loads(path.read_text(encoding="utf-8"))
+        recipe = json.loads(committed.read_text(encoding="utf-8"))
+        lane.validate_recipe("st53_sensors", recipe, [recipe["poses"]])

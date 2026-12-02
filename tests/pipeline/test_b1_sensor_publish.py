@@ -97,6 +97,32 @@ def _s3(folder: Path) -> None:
     (folder / "recipe.json").write_text(json.dumps(recipe), encoding="utf-8")
 
 
+def _s2(folder: Path, hdr_high: float = 50.0, hdr_low: float = 10.0) -> None:
+    from pitstudio_rtx import lane, shards
+
+    grid = {"elevation": np.zeros((400, 600)), "x_min_m": -300.0, "y_max_m": 200.0, "cell_size_m": 1.0}
+    poses = sc.survey_poses((0.0, 0.0), grid)
+    recipe = sc.sensor_recipe("S2", poses="traces/s2.parquet")
+    cam = recipe["sensors"][0]
+    writer = shards.ShardWriter(
+        folder, run_id="20261201T000000Z-b1-sensors-s2", stage="st53_sensors", scenario="S2", backend="ovrtx"
+    )
+    h, w = cam["height_px"], cam["width_px"]
+    rec = shards.image_record(
+        cam, image=4, file="-", world_from_camera=lane._world_from_camera(poses[4]["world_from_platform"], cam)
+    )
+    for key in ("image", "sensor", "file"):
+        del rec[key]
+    hdr = np.full((h, w, 3), hdr_low, np.float16)
+    hdr[: h // 2] = hdr_high
+    writer.add_image(cam["id"], 4, {"hdr": hdr, "distance": np.full((h, w), 100.0, np.float32)}, rec)
+    writer.finish()
+    (folder / "recipe.json").write_text(json.dumps(recipe), encoding="utf-8")
+    (folder / "ground-truth.json").write_text(
+        json.dumps({"scene": "x", "poses": poses, "altitude_m": 100.0}), encoding="utf-8"
+    )
+
+
 @pytest.fixture(scope="module")
 def runs(tmp_path_factory: pytest.TempPathFactory) -> Path:
     root = tmp_path_factory.mktemp("b1runs")
@@ -106,6 +132,7 @@ def runs(tmp_path_factory: pytest.TempPathFactory) -> Path:
         kit.write_s1(root / f"s1-{target}", enc)
         kit.write_s4a(root / f"s4a-{target}", enc)
     _s3(root / "s3")
+    _s2(root / "s2")
     return root
 
 
@@ -177,7 +204,11 @@ def test_the_published_values_are_the_hand_values_of_the_synthetic_geometry(bund
 
 def test_the_frames_and_the_cloud_shards_are_written_within_their_contracts(bundle: tuple[dict, Path]) -> None:
     result, out = bundle
-    assert {p.name for p in result["images"]} == {"b1-lidar-plan-light-vehicle.webp", "b1-crusher-haze.webp"}
+    assert {p.name for p in result["images"]} == {
+        "b1-lidar-plan-light-vehicle.webp",
+        "b1-crusher-haze.webp",
+        "b1-survey-frame.webp",
+    }
     assert all(p.stat().st_size > 2000 for p in result["images"])
     web = json.loads((out / "clouds" / "b1-lidar-clean-000.json").read_text(encoding="utf-8"))
     assert skit.schema_errors("web-cloud-shard.schema.json", web) == []
@@ -237,3 +268,24 @@ def test_the_haze_contrast_never_rises_with_the_concentration(bundle: tuple[dict
         assert all(b <= a + 1e-9 for a, b in zip(y, y[1:], strict=False)), s[
             "id"
         ]  # I = J t + A (1 - t) never raises contrast
+
+
+def test_the_survey_frame_is_exposed_by_the_post_model_and_a_blank_one_is_not_published(
+    runs: Path, tmp_path: Path
+) -> None:
+    from PIL import Image
+
+    out = pub.survey_image(runs / "s2", tmp_path / "survey.webp")
+    img = np.asarray(Image.open(out).convert("L"), dtype=np.float64)
+    assert img.shape == (1080, 1920)
+    assert img[:270].mean() > img[810:].mean() + 5  # the brighter half stays brighter after exposure and tone curve
+    dark = tmp_path / "dark"
+    _s2(
+        dark / "s2", hdr_high=0.02, hdr_low=0.004
+    )  # at the recipe exposure these HDR values give digital numbers of 0 or 1
+    with pytest.raises(post.PostError, match="blank"):
+        pub.survey_image(dark / "s2", tmp_path / "dark.webp")
+    shutil.copytree(runs / "s1-boulder", dark / "s1-boulder")
+    _envelope(dark)
+    result = pub.build_bundle(dark, tmp_path / "b", c3=C3)
+    assert "s2 (blank after the exposure post-model)" in result["not_run"]

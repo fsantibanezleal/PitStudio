@@ -580,3 +580,18 @@ def sensor_recipe(scenario: str, *, poses: str) -> dict[str, Any]:
     else:
         raise ValueError(f"unknown scenario {scenario!r}")
     return base
+
+
+RECIPE_FILES = {"S1": "b1-s1-lidar.json", "S4a": "b1-s4a-radar.json", "S3": "b1-s3-crusher-camera.json", "S2": "b1-s2-survey-camera.json"}
+
+
+def write_recipes(folder: str | Path) -> list[Path]:
+    """The committed B1 sensor recipes (`studio/recipes/sensors/`); the pose trace is named by the job that runs them."""
+    out = []
+    for scenario, name in RECIPE_FILES.items():
+        path = Path(folder) / name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        text = json.dumps(sensor_recipe(scenario, poses=f"traces/b1-{scenario.lower()}.parquet"), indent=2) + chr(10)
+        path.write_text(text, encoding="utf-8", newline=chr(10))
+        out.append(path)
+    return out

@@ -294,12 +294,58 @@ def doppler_check(step_dir: Path) -> dict[str, Any]:
     }
 
 
+def _clouds(step_dir: Path, sensor_id: str) -> list[dict[str, Any]]:
+    import pyarrow.parquet as pq
+
+    frames: dict[int, list[np.ndarray]] = {}
+    for path in sorted((step_dir / "sensors").rglob(f"{sensor_id}/returns-*.parquet")):
+        t = pq.read_table(path).to_pydict()
+        pts = np.column_stack([t["x_m"], t["y_m"], t["z_m"]])
+        ids = np.asarray(t["frame"])
+        for f in np.unique(ids):
+            frames.setdefault(int(f), []).append(pts[ids == f])
+    return [{"points": np.vstack(v)} for _, v in sorted(frames.items())]
+
+
+def rerun_step(
+    step: str,
+    plan: Plan,
+    out: Path,
+    *,
+    backend: SensorBackend,
+    envelope: Path | None,
+    work: Path,
+    tick: Callable[[], None] = lambda: None,
+) -> dict[str, Any]:
+    """FR-013-34, T-013-073: render `step` again into `out/rerun` and compare it with `out/<step>` (counts, Chamfer)."""
+    from pitstudio_rtx import rerun
+
+    again = out / "rerun"
+    outcome = run_step(step, plan, again, backend=backend, envelope=envelope, work=work / "rerun", tick=tick)
+    if outcome.status != "succeeded":
+        raise JobError(f"re-run of {step}: {outcome.status} {outcome.error_class or ''} {outcome.message or ''}")
+    recipe = json.loads((out / step / "recipe.json").read_text(encoding="utf-8"))
+    results = []
+    for sensor in recipe["sensors"]:
+        if sensor["kind"] != "lidar":
+            continue
+        a, b = _clouds(out / step, sensor["id"]), _clouds(again / step, sensor["id"])
+        verdict = rerun.rerun_check({"lidar": a}, {"lidar": b}, range_accuracy_m=float(sensor["range_accuracy_m"]))
+        results.append({"sensor": sensor["id"], "frames": len(a), **verdict})
+    status = "pass" if results and all(r["rerun_check"] == "pass" for r in results) else "fail"
+    doc = {"rerun_check": status, "class": "statistical", "step": step, "sensors": results}
+    again.mkdir(parents=True, exist_ok=True)
+    (again / "rerun-check.json").write_text(json.dumps(doc, indent=1) + chr(10), encoding="utf-8", newline=chr(10))
+    return doc
+
+
 # ------------------------------------------------------------------------------------------------------------ main
 def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="python -m pitstudio_rtx.sensors_job", description=__doc__)
     p.add_argument("--step", action="append", help="a step (repeat for several); default all of the render job")
     p.add_argument("--out", type=Path, required=True, help="output folder; one folder per step inside")
     p.add_argument("--envelope", type=Path, help="lidar envelope (default: <out>/probe/lidar-envelope.json)")
+    p.add_argument("--rerun", metavar="STEP", help="after the steps, render this lidar step again and compare (FR-013-34)")
     p.add_argument("--pilot", action="store_true", help="the reduced sweep: 5 m steps, no lateral repeats")
     p.add_argument(
         "--dry-run", action="store_true", help="check every prerequisite and plan; never starts the renderer"
@@ -391,6 +437,10 @@ def main(argv: Sequence[str] | None = None, *, env: Mapping[str, str] | None = N
                         )
                         print("doppler:", check["status"], check["median_m_per_s"])
                     print(f"step {step}: done")
+                if args.rerun:
+                    envelope = args.envelope or (args.out / "probe" / "lidar-envelope.json")
+                    doc = rerun_step(args.rerun, plan, args.out, backend=backend, envelope=envelope, work=work, tick=session.tick)
+                    print("rerun:", doc["rerun_check"], [(r["sensor"], r["rerun_check"]) for r in doc["sensors"]])
         except guard_stop as stop:
             print(f"guard stop: {stop}; rerun the job to resume", file=sys.stderr)
             return 3
