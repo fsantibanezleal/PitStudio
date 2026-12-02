@@ -1,4 +1,4 @@
-# Traceability matrix — generated 2026-12-01 by tools/trace.py (do not edit)
+# Traceability matrix — generated 2026-12-02 by tools/trace.py (do not edit)
 
 | Req ID | Spec | Status | Tasks | Tests |
 |---|---|---|---|---|
@@ -711,7 +711,7 @@
 | FR-012-10 | 012-fragmentation | draft | T-012-020 | tests/unit/test_t_012_020_pile_generator.py |
 | FR-012-11 | 012-fragmentation | draft | T-012-020 | tests/unit/test_t_012_020_pile_generator.py |
 | FR-012-12 | 012-fragmentation | draft | T-012-021 | tests/unit/test_t_012_021_mesh_volume.py |
-| FR-012-13 | 012-fragmentation | draft | T-012-022 | - |
+| FR-012-13 | 012-fragmentation | draft | T-012-022 | tests/unit/test_d1_pileset.py |
 | FR-012-14 | 012-fragmentation | draft | T-012-023 | tests/unit/test_t_012_023_synthetic_truth.py |
 | FR-012-15 | 012-fragmentation | draft | T-012-023 | tests/unit/test_t_012_020_pile_generator.py, tests/unit/test_t_012_023_synthetic_truth.py |
 | FR-012-16 | 012-fragmentation | draft | T-012-023 | tests/unit/test_t_012_023_synthetic_truth.py |
@@ -720,7 +720,7 @@
 | FR-012-19 | 012-fragmentation | draft | T-012-014 | tests/unit/test_t_012_014_label_scheme.py |
 | FR-012-20 | 012-fragmentation | draft | T-012-015 | tests/unit/test_t_012_015_unet_loss.py |
 | FR-012-21 | 012-fragmentation | draft | T-012-015 | tests/unit/test_t_012_015_unet_loss.py |
-| FR-012-22 | 012-fragmentation | draft | T-012-016 | tests/unit/test_t_012_016_training_arms.py |
+| FR-012-22 | 012-fragmentation | draft | T-012-016 | tests/unit/test_d1_train_arm.py, tests/unit/test_t_012_016_training_arms.py |
 | FR-012-23 | 012-fragmentation | draft | T-012-016, T-012-031 | tests/unit/test_t_012_016_training_arms.py, tests/unit/test_t_012_031_watershed.py |
 | FR-012-24 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_030_psd_fit.py, tests/unit/test_t_012_061_fold_psd.py, tests/unit/test_t_012_062_fold_report.py |
 | FR-012-25 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_030_psd_fit.py, tests/unit/test_t_012_061_fold_psd.py, tests/unit/test_t_012_062_fold_report.py |
@@ -730,7 +730,7 @@
 | FR-012-29 | 012-fragmentation | draft | T-012-017 | tests/unit/test_t_012_017_iou_ratio.py, tests/unit/test_t_012_062_fold_report.py, tests/unit/test_t_012_063_d1_run.py |
 | FR-012-30 | 012-fragmentation | draft | T-012-017 | tests/unit/test_t_012_017_iou_ratio.py |
 | FR-012-31 | 012-fragmentation | draft | T-012-032 | tests/unit/test_t_012_032_x50_comparison.py, tests/unit/test_t_012_062_fold_report.py |
-| FR-012-32 | 012-fragmentation | draft | T-012-032 | tests/unit/test_t_012_032_x50_comparison.py |
+| FR-012-32 | 012-fragmentation | draft | T-012-032 | tests/unit/test_d1_report.py, tests/unit/test_t_012_032_x50_comparison.py |
 | FR-012-33 | 012-fragmentation | draft | T-012-040 | tests/unit/test_t_012_040_c2st.py |
 | FR-012-34 | 012-fragmentation | draft | T-012-040 | tests/property/test_t_012_040_c2st_gaussian.py |
 | FR-012-35 | 012-fragmentation | draft | T-012-040 | tests/property/test_t_012_040_c2st_gaussian.py |
@@ -740,8 +740,8 @@
 | FR-012-39 | 012-fragmentation | draft | T-012-024 | tests/unit/test_t_012_024_synthetic_not_run.py |
 | FR-012-40 | 012-fragmentation | draft | T-012-019 | tests/unit/test_t_012_024_synthetic_not_run.py |
 | FR-012-41 | 012-fragmentation | draft | T-012-060 | tests/unit/test_t_012_060_d1_design_grid.py, tests/unit/test_t_012_063_d1_run.py |
-| FR-012-42 | 012-fragmentation | draft | T-012-050 | - |
-| FR-012-43 | 012-fragmentation | draft | T-012-050 | - |
+| FR-012-42 | 012-fragmentation | draft | T-012-050 | tests/contract/test_t_012_050_unet_export.py |
+| FR-012-43 | 012-fragmentation | draft | T-012-050 | tests/pipeline/test_t_012_050_int8_acceptance.py |
 | FR-012-44 | 012-fragmentation | draft | T-012-012 | tests/unit/test_t_012_012_groups_folds.py |
 | FR-012-45 | 012-fragmentation | draft | T-012-017 | tests/unit/test_t_012_017_iou_ratio.py |
 | FR-012-46 | 012-fragmentation | draft | T-012-060 | tests/unit/test_t_012_060_d1_design_grid.py |
@@ -899,6 +899,7 @@
 | FR-015-58 | 015-vlm | draft | T-015-104 | tests/pipeline/test_t_015_104_enrichment.py |
 | FR-015-59 | 015-vlm | draft | T-015-104 | tests/pipeline/test_t_015_104_enrichment.py |
 | FR-015-60 | 015-vlm | draft | T-015-105 | tests/pipeline/test_t_015_105_enriched_paths.py |
+| FR-015-61 | 015-vlm | draft | T-015-106 | tests/pipeline/test_t_015_106_terrain_cache.py |
 | FR-016-01 | 016-export-acceleration | draft | T-016-010 | tests/unit/test_t_016_010_onnx_export.py |
 | FR-016-02 | 016-export-acceleration | draft | T-016-010 | tests/unit/test_t_016_010_onnx_export.py |
 | FR-016-03 | 016-export-acceleration | draft | T-016-011 | tests/unit/test_t_016_011_onnx_file_guards.py, tests/unit/test_t_016_040_engine_builds.py |
@@ -1251,9 +1252,9 @@
 | NFR-011-02 | 011-surrogates | draft | T-011-020 | web/e2e/a3-gns-live.spec.ts |
 | NFR-011-03 | 011-surrogates | draft | T-011-054 | tests/pipeline/test_t_011_054_fno_export.py |
 | NFR-011-04 | 011-surrogates | draft | T-011-062 | tests/unit/test_t_011_062_budget_record.py |
-| NFR-012-01 | 012-fragmentation | draft | T-012-050 | - |
+| NFR-012-01 | 012-fragmentation | draft | T-012-050 | tests/contract/test_t_012_050_unet_export.py, tests/pipeline/test_t_012_050_int8_acceptance.py |
 | NFR-012-02 | 012-fragmentation | draft | T-012-050 | - |
-| NFR-012-03 | 012-fragmentation | draft | T-012-016 | tests/unit/test_t_012_016_training_arms.py |
+| NFR-012-03 | 012-fragmentation | draft | T-012-016 | tests/unit/test_d1_train_arm.py, tests/unit/test_t_012_016_training_arms.py |
 | NFR-012-04 | 012-fragmentation | draft | T-012-012 | tests/unit/test_t_012_012_groups_folds.py |
 | NFR-013-01 | 013-sensors | draft | T-013-033 | web/e2e/sensors-dust-slider.spec.ts |
 | NFR-013-02 | 013-sensors | draft | T-013-033 | web/e2e/sensors-dust-slider.spec.ts |
@@ -1700,10 +1701,10 @@
 | SC-011-05 | 011-surrogates | draft | T-011-035 | tests/pipeline/test_t_011_035_coverage_study.py |
 | SC-011-06 | 011-surrogates | draft | T-011-036 | tests/contract/test_t_011_036_calibration_result.py |
 | SC-012-01 | 012-fragmentation | draft | T-012-033 | tests/pipeline/test_t_012_033_x50_acceptance.py |
-| SC-012-02 | 012-fragmentation | draft | T-012-018 | tests/pipeline/test_t_012_018_tstr_acceptance.py |
-| SC-012-03 | 012-fragmentation | draft | T-012-033 | tests/pipeline/test_t_012_033_x50_acceptance.py |
+| SC-012-02 | 012-fragmentation | draft | T-012-018 | tests/pipeline/test_t_012_018_tstr_acceptance.py, tests/unit/test_d1_report.py |
+| SC-012-03 | 012-fragmentation | draft | T-012-033 | tests/pipeline/test_t_012_033_x50_acceptance.py, tests/unit/test_d1_report.py |
 | SC-012-04 | 012-fragmentation | draft | T-012-043 | tests/pipeline/test_t_012_043_realism_acceptance.py |
-| SC-012-05 | 012-fragmentation | draft | T-012-050 | - |
+| SC-012-05 | 012-fragmentation | draft | T-012-050 | tests/pipeline/test_t_012_050_int8_acceptance.py |
 | SC-013-01 | 013-sensors | draft | T-013-021 | - |
 | SC-013-02 | 013-sensors | draft | T-013-017 | tests/contract/test_t_013_017_manifest_local_only.py |
 | SC-013-03 | 013-sensors | draft | T-013-030 | - |
@@ -1818,7 +1819,7 @@
 | US-014-3 | 014-robot-learning | draft | T-014-002, T-014-010, T-014-011, T-014-012, T-014-040, T-014-049, T-014-060 | - |
 | US-014-4 | 014-robot-learning | draft | T-014-050, T-014-051, T-014-052, T-014-053, T-014-054 | - |
 | US-014-5 | 014-robot-learning | draft | T-014-048 | - |
-| US-015-1 | 015-vlm | draft | T-015-030, T-015-031, T-015-032, T-015-033, T-015-034, T-015-035, T-015-036, T-015-037, T-015-060, T-015-062, T-015-063, T-015-101, T-015-102, T-015-104, T-015-105 | - |
+| US-015-1 | 015-vlm | draft | T-015-030, T-015-031, T-015-032, T-015-033, T-015-034, T-015-035, T-015-036, T-015-037, T-015-060, T-015-062, T-015-063, T-015-101, T-015-102, T-015-104, T-015-105, T-015-106 | - |
 | US-015-2 | 015-vlm | draft | T-015-020, T-015-021, T-015-070, T-015-071 | - |
 | US-015-3 | 015-vlm | draft | T-015-010, T-015-011, T-015-012, T-015-013, T-015-014, T-015-015, T-015-016, T-015-017, T-015-061, T-015-103 | - |
 | US-015-4 | 015-vlm | draft | T-015-040, T-015-041 | - |

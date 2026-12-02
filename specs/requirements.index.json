@@ -11839,7 +11839,9 @@
       "tasks": [
         "T-012-022"
       ],
-      "tests": []
+      "tests": [
+        "tests/unit/test_d1_pileset.py"
+      ]
     },
     "FR-012-14": {
       "spec": "012-fragmentation",
@@ -11947,6 +11949,7 @@
         "T-012-016"
       ],
       "tests": [
+        "tests/unit/test_d1_train_arm.py",
         "tests/unit/test_t_012_016_training_arms.py"
       ]
     },
@@ -12077,6 +12080,7 @@
         "T-012-032"
       ],
       "tests": [
+        "tests/unit/test_d1_report.py",
         "tests/unit/test_t_012_032_x50_comparison.py"
       ]
     },
@@ -12199,7 +12203,9 @@
       "tasks": [
         "T-012-050"
       ],
-      "tests": []
+      "tests": [
+        "tests/contract/test_t_012_050_unet_export.py"
+      ]
     },
     "FR-012-43": {
       "spec": "012-fragmentation",
@@ -12209,7 +12215,9 @@
       "tasks": [
         "T-012-050"
       ],
-      "tests": []
+      "tests": [
+        "tests/pipeline/test_t_012_050_int8_acceptance.py"
+      ]
     },
     "FR-012-44": {
       "spec": "012-fragmentation",
@@ -12501,7 +12509,10 @@
       "tasks": [
         "T-012-050"
       ],
-      "tests": []
+      "tests": [
+        "tests/contract/test_t_012_050_unet_export.py",
+        "tests/pipeline/test_t_012_050_int8_acceptance.py"
+      ]
     },
     "NFR-012-02": {
       "spec": "012-fragmentation",
@@ -12522,6 +12533,7 @@
         "T-012-016"
       ],
       "tests": [
+        "tests/unit/test_d1_train_arm.py",
         "tests/unit/test_t_012_016_training_arms.py"
       ]
     },
@@ -12558,7 +12570,8 @@
         "T-012-018"
       ],
       "tests": [
-        "tests/pipeline/test_t_012_018_tstr_acceptance.py"
+        "tests/pipeline/test_t_012_018_tstr_acceptance.py",
+        "tests/unit/test_d1_report.py"
       ]
     },
     "SC-012-03": {
@@ -12570,7 +12583,8 @@
         "T-012-033"
       ],
       "tests": [
-        "tests/pipeline/test_t_012_033_x50_acceptance.py"
+        "tests/pipeline/test_t_012_033_x50_acceptance.py",
+        "tests/unit/test_d1_report.py"
       ]
     },
     "SC-012-04": {
@@ -12593,7 +12607,9 @@
       "tasks": [
         "T-012-050"
       ],
-      "tests": []
+      "tests": [
+        "tests/pipeline/test_t_012_050_int8_acceptance.py"
+      ]
     },
     "DC-012-01": {
       "spec": "012-fragmentation",
@@ -14826,7 +14842,8 @@
         "T-015-101",
         "T-015-102",
         "T-015-104",
-        "T-015-105"
+        "T-015-105",
+        "T-015-106"
       ],
       "tests": []
     },
@@ -15621,6 +15638,18 @@
       ],
       "tests": [
         "tests/pipeline/test_t_015_105_enriched_paths.py"
+      ]
+    },
+    "FR-015-61": {
+      "spec": "015-vlm",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-015-106"
+      ],
+      "tests": [
+        "tests/pipeline/test_t_015_106_terrain_cache.py"
       ]
     },
     "P-015-01": {
@@ -25616,6 +25645,10 @@
     "T-015-105": [
       "US-015-1",
       "FR-015-60"
+    ],
+    "T-015-106": [
+      "US-015-1",
+      "FR-015-61"
     ],
     "T-015-090": [],
     "T-015-091": [],

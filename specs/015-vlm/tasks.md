@@ -66,6 +66,7 @@ only on the reference machine under the GPU lock, never in CI; nothing in CI nee
 - [ ] T-015-103 [US-015-3] (FR-015-56) the converter tree of the pinned source archive holds gguf-py and conversion; hostile members refused — test: tests/pipeline/test_t_015_103_converter_tree.py
 - [ ] T-015-104 [US-015-1] (FR-015-57, FR-015-58, FR-015-59) frame-state enrichment: uniform dust field, terrain grid, ray distance, agreement with the rendered depth — test: tests/pipeline/test_t_015_104_enrichment.py
 - [ ] T-015-105 [US-015-1] (FR-015-60) the stages read the enriched frame states and truth when the enrichment folder exists — test: tests/pipeline/test_t_015_105_enriched_paths.py
+- [ ] T-015-106 [US-015-1] (FR-015-61) the enriched truth reads a shared terrain grid once — test: tests/pipeline/test_t_015_106_terrain_cache.py
 
 ## Phase 9 — Polish and review
 - [ ] T-015-090 mutation run on `src/pitstudio/reason/`; record the score (numerical core ≥ 0.80)
