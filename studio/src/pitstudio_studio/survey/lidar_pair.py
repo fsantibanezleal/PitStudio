@@ -25,9 +25,10 @@ from typing import Any
 import numpy as np
 
 from pitstudio.survey.real_volume import LABEL
-from pitstudio_studio.survey.coarse_pair import _grid, _stable_stats, _write_tif, aggregate_dem
+from pitstudio_studio.survey.coarse_pair import _grid, _write_tif, aggregate_dem
 from pitstudio_studio.survey.dem_prepare import EM_DASH
 from pitstudio_studio.survey.lidar_ground import GroundFilterError, ground_grid
+from pitstudio_studio.survey.plausibility import build_plausibility
 from pitstudio_studio.survey.real_run import (
     METHOD,
     SERVES,
@@ -43,8 +44,9 @@ COVERAGE_TOLERANCE_M = (
     1.0  # LAS bounds are the extreme point coordinates, so neighbouring tiles meet within centimetres
 )
 OFFSET_SOURCE = (
-    "median of the newer minus older elevation on stable ground (cells at least {d:g} m from the area of interest), "
-    "an empirical co-registration: the vertical datum of the older survey is not recorded"
+    "median of the newer minus older elevation on stable ground (cells at least {d:g} m from the area of interest, "
+    "after 3-sigma clipping of real change), an empirical co-registration: the vertical datum of the older survey is "
+    "not recorded"
 )
 NO_OFFSET_SOURCE = "no offset applied (sensitivity row): the vertical datum of the older survey is not recorded"
 
@@ -157,17 +159,73 @@ def _merge(base: Mapping[str, Any], row: Mapping[str, Any]) -> dict[str, Any]:
     return out
 
 
+CLIP_SIGMA = 3.0
+CLIP_MAX_ITERATIONS = 20
+
+
+def _stable_values(before: np.ndarray, after: np.ndarray, transform: tuple, footprint: np.ndarray, distance: float):
+    """Newer minus older on the valid cells whose centre is farther than `distance` from the footprint."""
+    import shapely
+    from shapely.geometry import Polygon
+
+    a, _, c, _, e, f = transform
+    ny, nx = after.shape
+    gx, gy = np.meshgrid(c + (np.arange(nx) + 0.5) * a, f + (np.arange(ny) + 0.5) * e)
+    near = shapely.contains_xy(Polygon(footprint).buffer(distance), gx.ravel(), gy.ravel()).reshape(after.shape)
+    d = (after - before)[~near & np.isfinite(after) & np.isfinite(before)]
+    if d.size < 2:
+        raise ValueError("no stable-ground cell farther than the minimum distance from the area of interest")
+    return d
+
+
+def _clipped(d: np.ndarray) -> dict:
+    """Iterative 3-sigma clipping from the median and the normalised median absolute deviation: the stable cells that
+    remain once real change (waste dumps, pit walls outside the outline, a slide) is rejected."""
+    med = float(np.median(d))
+    sd = 1.4826 * float(np.median(np.abs(d - med)))
+    keep = np.abs(d - med) <= CLIP_SIGMA * sd
+    iterations = 0
+    while iterations < CLIP_MAX_ITERATIONS and keep.sum() > 2:
+        iterations += 1
+        kept = d[keep]
+        med, sd = float(np.median(kept)), float(np.std(kept, ddof=1))
+        again = np.abs(d - med) <= CLIP_SIGMA * sd
+        if np.array_equal(again, keep):
+            break
+        keep = again
+    kept = d[keep]
+    return {
+        "n_cells": int(kept.size),
+        "median_m": float(np.median(kept)),
+        "mean_m": float(np.mean(kept)),
+        "sd_m": float(np.std(kept, ddof=1)),
+        "k_sigma": CLIP_SIGMA,
+        "iterations": iterations,
+    }
+
+
 def _stable(
     before: np.ndarray, after: np.ndarray, transform: tuple, recipe: Mapping[str, Any], data_root: Path | None
 ) -> dict:
     sg = recipe["stable_ground"]
     areas = {a["id"]: a for a in recipe["areas"]}
     footprint, _ = _footprint(areas[sg["area"]], data_root)
-    stats = _stable_stats(before, after, transform, footprint, float(sg["min_distance_m"]))
-    n = stats["n_cells"]
-    var_pop = stats["sd_m"] ** 2 * (n - 1) / n
-    stats["rmse_after_offset_m"] = float(np.sqrt(var_pop + (stats["mean_m"] - stats["median_m"]) ** 2))
-    return stats
+    d = _stable_values(before, after, transform, footprint, float(sg["min_distance_m"]))
+    n = int(d.size)
+    med = float(np.median(d))
+    var_pop = float(np.var(d))
+    return {
+        "mean_m": float(np.mean(d)),
+        "sd_m": float(np.std(d, ddof=1)),
+        "median_m": med,
+        "nmad_m": 1.4826 * float(np.median(np.abs(d - med))),
+        "p05_m": float(np.percentile(d, 5)),
+        "p95_m": float(np.percentile(d, 95)),
+        "n_cells": n,
+        "min_distance_m": float(sg["min_distance_m"]),
+        "rmse_after_offset_m": float(np.sqrt(var_pop + (float(np.mean(d)) - med) ** 2)),
+        "clipped": _clipped(d),
+    }
 
 
 def _prepare_recipe(recipe: Mapping[str, Any], sigma: float, transform: dict) -> dict:
@@ -180,6 +238,48 @@ def _volume_row(out: Path) -> dict:
     doc = json.loads((out / "survey-volume.json").read_text(encoding="utf-8"))
     area = doc["volumes"][0]
     return area
+
+
+def _plausibility_chart(out_dir: Path, recipe: Mapping[str, Any], summary: Mapping[str, Any], producer: dict) -> dict:
+    """The plausibility table against the operator's reported rock mined, as a chart-series table with its sources."""
+    spec = recipe["plausibility"]
+    cuts = {v["id"]: v for v in json.loads((out_dir / "survey-volume.json").read_text(encoding="utf-8"))["volumes"]}
+    measured: dict[str, dict[str, Any]] = {}
+    for pair in spec["pairs"]:
+        m = pair["measured"]
+        if m == "this-run":
+            outline = cuts[f"{recipe['id']}-{spec['outline_area']}"]
+            entry: dict[str, Any] = {"cut_m3": outline["v_cut_m3"], "source": f"this run, area {spec['outline_area']}"}
+            wide = cuts.get(f"{recipe['id']}-{spec['wide_area']}") if spec.get("wide_area") else None
+            if wide is not None and wide.get("status") == "ok":
+                entry["cut_all_m3"] = wide["v_cut_m3"]
+            measured[pair["id"]] = entry
+        else:
+            measured[pair["id"]] = dict(m)
+    result = build_plausibility(spec, measured)
+    cols = [
+        {"id": "item", "label": _en_es("Quantity", "Magnitud"), "type": "text"},
+        {"id": "value", "label": _en_es("Value", "Valor"), "type": "number", "unit": "1"},
+        {"id": "unit", "label": _en_es("Unit", "Unidad"), "type": "text"},
+        {"id": "basis", "label": _en_es("Basis", "Base"), "type": "text"},
+        {"id": "source", "label": _en_es("Source document", "Documento fuente"), "type": "text"},
+    ]
+    rows = [[r["item"], r["value"], r["unit"], r["basis"], r["source"]] for r in result["rows"]]
+    period = recipe.get("period", "")
+    chart = _chart(
+        "e2-plausibility",
+        "table",
+        _en_es(
+            f"Measured cut against the reported rock mined, {period}",
+            f"Corte medido frente a la roca extraída informada, {period.replace(' to ', ' a ')}",
+        ),
+        SERVES,
+        producer,
+        table={"columns": cols, "rows": rows},
+        caption=_en_es(" ".join(result["reasons"]["en"]), " ".join(result["reasons"]["es"])),
+    )
+    _write(out_dir, "charts/e2-plausibility.json", chart)
+    return {"pairs": result["pairs"], "density_t_m3": result["density_t_m3"], "reasons": result["reasons"]}
 
 
 def run_lidar(
@@ -220,13 +320,13 @@ def run_lidar(
 
     def run_variant(offset: float | None, target: Path, ground_path: Path, ground: Any):
         stable = _stable(ground.z, after, t6, recipe, data_root)
-        applied = stable["median_m"] if offset is None else offset
+        applied = stable["clipped"]["median_m"] if offset is None else offset
         source = (
             OFFSET_SOURCE.format(d=float(recipe["stable_ground"]["min_distance_m"]))
             if offset is None
             else NO_OFFSET_SOURCE
         )
-        sigma = max(float(recipe.get("rmse_nominal_m", 0.0)), stable["sd_m"])
+        sigma = max(float(recipe.get("rmse_nominal_m", 0.0)), stable["clipped"]["sd_m"])
         vt = {"kind": "constant", "offset_m": float(applied), "source": source}
         summary = run_e2(
             target,
@@ -261,9 +361,9 @@ def run_lidar(
             "v_net_m3": vol["v_net_m3"],
             "cells_valid": vol["cells"]["valid"],
             "nodata_fraction": vol["cells"]["nodata_fraction"],
-            "stable_mean_m": stable_stats["mean_m"],
-            "stable_median_m": stable_stats["median_m"],
-            "stable_sd_m": stable_stats["sd_m"],
+            "stable_median_m": stable_stats["clipped"]["median_m"],
+            "stable_sd_m": stable_stats["clipped"]["sd_m"],
+            "stable_cells": stable_stats["clipped"]["n_cells"],
             "points_ground": ground.report["points_ground"],
         }
 
@@ -298,7 +398,12 @@ def run_lidar(
         {"id": "fill", "label": _en_es("Fill", "Relleno"), "type": "number", "unit": "m3"},
         {"id": "net", "label": _en_es("Net", "Neto"), "type": "number", "unit": "m3"},
         {"id": "offset", "label": _en_es("Offset applied", "Desfase aplicado"), "type": "number", "unit": "m"},
-        {"id": "sd", "label": _en_es("Stable-ground sd", "Desv. est. terreno estable"), "type": "number", "unit": "m"},
+        {
+            "id": "sd",
+            "label": _en_es("Stable-ground sd, clipped", "Desv. est. terreno estable, recortada"),
+            "type": "number",
+            "unit": "m",
+        },
         {"id": "ground", "label": _en_es("Ground points", "Puntos de suelo"), "type": "number", "unit": "1"},
         {"id": "cells", "label": _en_es("Valid cells", "Celdas válidas"), "type": "number", "unit": "1"},
     ]
@@ -332,6 +437,9 @@ def run_lidar(
     _write(out_dir, "charts/e2-ground-sensitivity.json", chart)
 
     summary["charts"] = [*summary.get("charts", []), "e2-ground-sensitivity"]
+    if "plausibility" in recipe:
+        summary["plausibility"] = _plausibility_chart(out_dir, recipe, summary, producer)
+        summary["charts"].append("e2-plausibility")
     summary.update(
         {
             "ground": base_ground.report,
