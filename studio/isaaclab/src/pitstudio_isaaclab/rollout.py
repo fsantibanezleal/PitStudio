@@ -263,7 +263,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
     out.mkdir(parents=True, exist_ok=True)
     device = args.device
     os.environ["PITSTUDIO_TMP"] = str(out / "work")
-    os.environ["ISAACSIM_ASSET_ROOT"] = str(runtime.local_asset_root(out / "work"))
+    os.environ["ISAACSIM_ASSET_ROOT"] = str(runtime.empty_asset_root(out / "work"))
     t0 = time.perf_counter()
     session = runtime.gpu_session() if device != "cpu" else None
     if session is not None:

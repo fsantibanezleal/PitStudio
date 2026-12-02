@@ -39,11 +39,6 @@ VERSION_DISTS = {
     "mujoco_warp": "mujoco-warp",
     "rsl_rl_lib": "rsl-rl-lib",
 }
-CARTPOLE_ASSETS = (
-    "Isaac/IsaacLab/Robots/Classic/Cartpole/cartpole.usd",
-    "Isaac/IsaacLab/Robots/Classic/Cartpole/Props/instanceable_meshes.usd",
-    "Isaac/IsaacLab/Environments/Grid/default_ground_plane_checker_v1/default_ground_plane.usda",
-)
 
 
 def ensure_repo_src() -> Path:
@@ -124,22 +119,67 @@ def gpu_session(wait_cool_s: float = 1800.0) -> Iterator[Any]:
         lock.release()
 
 
-def local_asset_root(work: Path) -> Path:
-    """Mirror the stock Cartpole USD files locally and return the asset root (ISAACSIM_ASSET_ROOT).
-
-    Isaac Lab's remote-asset check imports a Kit module, so a kit-less run must find its assets as local files. The remote
-    root is the one the environment's ``apps/isaaclab.python.kit`` configures (written by ``fetch_kit_app.py``).
-    """
+def _asset_root_of_kit() -> str:
     kit = Path(sys.prefix) / "apps" / "isaaclab.python.kit"
     m = re.search(r'persistent\.isaac\.asset_root\.default\s*=\s*"([^"]+)"', kit.read_text(encoding="utf-8"))
     if not m:
         raise RuntimeError("no persistent.isaac.asset_root.default in isaaclab.python.kit (run fetch_kit_app.py)")
-    remote = m.group(1).rstrip("/")
+    return m.group(1).rstrip("/")
+
+
+def _fetch(remote: str, rel: str, root: Path) -> Path:
+    dest = root / rel
+    if not dest.is_file():
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        with urllib.request.urlopen(f"{remote}/{rel}", timeout=120) as resp:
+            dest.write_bytes(resp.read())
+    return dest
+
+
+def local_asset_root(work: Path, task: str = "Isaac-Cartpole-Direct") -> Path:
+    """Mirror the files of the stock Cartpole smoke locally and return the asset root (ISAACSIM_ASSET_ROOT).
+
+    Isaac Lab's remote-asset check imports a Kit module, so a kit-less run must find its assets as local files. The remote root is the
+    one the environment's ``apps/isaaclab.python.kit`` configures (written by ``fetch_kit_app.py``). The file names are never written
+    in this package (NFR-014-05): they are read at run time from the Isaac Lab task configuration (the spawn path of the stock task's
+    articulation and of the ground plane) and from the dependencies of the downloaded USD files. The files are fetched into ``work``
+    and never committed or published.
+    """
+    import gymnasium
+
+    import isaaclab_tasks  # noqa: F401  (registers the stock tasks)
+
+    from isaaclab.sim.spawners.from_files import GroundPlaneCfg
+    from isaaclab.utils.string import string_to_callable
+
+    remote = _asset_root_of_kit()
     root = work / "assets"
-    for rel in CARTPOLE_ASSETS:
-        dest = root / rel
-        if not dest.is_file():
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            with urllib.request.urlopen(f"{remote}/{rel}", timeout=120) as resp:
-                dest.write_bytes(resp.read())
+    task_cfg = string_to_callable(gymnasium.spec(task).kwargs["env_cfg_entry_point"])()
+    urls = [str(task_cfg.robot_cfg.spawn.usd_path), str(GroundPlaneCfg().usd_path)]
+    pending = [u.removeprefix(remote + "/") for u in urls if u.startswith(remote + "/")]
+    if len(pending) != len(urls):
+        raise RuntimeError(f"a stock task asset is not under the configured asset root {remote}: {urls}")
+    seen: set[str] = set()
+    while pending:
+        rel = pending.pop()
+        if rel in seen:
+            continue
+        seen.add(rel)
+        local = _fetch(remote, rel, root)
+        if local.suffix in (".usd", ".usda", ".usdc"):
+            from pxr import UsdUtils
+
+            _layers, _assets, unresolved = UsdUtils.ComputeAllDependencies(str(local))
+            for dep in unresolved:
+                if Path(dep).suffix not in (".usd", ".usda", ".usdc"):
+                    continue  # materials and textures are not needed by the kit-less run
+                dep_path = Path(dep)
+                pending.append((dep_path.relative_to(root) if dep_path.is_absolute() else Path(rel).parent / dep_path).as_posix())
+    return root
+
+
+def empty_asset_root(work: Path) -> Path:
+    """A local asset root without files: the IL tasks spawn only their own procedural USD files (no network, no stock asset)."""
+    root = work / "assets"
+    root.mkdir(parents=True, exist_ok=True)
     return root

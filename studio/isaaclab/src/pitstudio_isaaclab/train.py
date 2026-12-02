@@ -186,7 +186,7 @@ def run(args: argparse.Namespace) -> dict[str, Any]:
         start = int(meta["iteration"])
     work = out / "work"
     os.environ["PITSTUDIO_TMP"] = str(work)
-    os.environ["ISAACSIM_ASSET_ROOT"] = str(runtime.local_asset_root(work))
+    os.environ["ISAACSIM_ASSET_ROOT"] = str(runtime.empty_asset_root(work))
     versions = runtime.lock_versions()
     versions["cuda"] = torch.version.cuda or "none"
     manifest: dict[str, Any] = {
