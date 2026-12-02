@@ -47,6 +47,51 @@ sources:
     card: data/cards/usgs-3dep-bingham.md
     account:
       needed: false
+  - id: usgs-3dep-lpc-bingham-2006
+    kind: real
+    title: "USGS 3DEP legacy lidar point clouds of 2006, Salt Lake County, Utah: six LAZ tiles (UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006) that cover the Bingham Canyon pit"
+    landing_url: "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/"
+    access: direct                   # USGS rockyweb staged-products server, anonymous HTTPS, rate limited (HTTP 429 answers need back-off)
+    files:
+      - url: "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/UT_SALTLAKE_2X0M_2006/LAZ/USGS_LPC_UT_SALTLAKE_2X0M_2006_000054.laz"
+        sha256: "d5687ad8f7ec8f0e31a20fadf67da3f9b1654eda2575423d542d805108f58a92"
+        bytes: 4780830
+        kind: point-cloud
+        name: "USGS_LPC_UT_SALTLAKE_2X0M_2006_000054.laz"
+      - url: "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/UT_SALTLAKE_2X0M_2006/LAZ/USGS_LPC_UT_SALTLAKE_2X0M_2006_000055.laz"
+        sha256: "9f65b821d1c5d6d665705a9ca308b81c66c39167f84ee2366c23bfbb0217470a"
+        bytes: 3659650
+        kind: point-cloud
+        name: "USGS_LPC_UT_SALTLAKE_2X0M_2006_000055.laz"
+      - url: "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/UT_SALTLAKE_2X0M_2006/LAZ/USGS_LPC_UT_SALTLAKE_2X0M_2006_000065.laz"
+        sha256: "cf3c5a52518710231d51d926fa4199b7aa87805c8fb80f339dbd1783e8d597ed"
+        bytes: 2918454
+        kind: point-cloud
+        name: "USGS_LPC_UT_SALTLAKE_2X0M_2006_000065.laz"
+      - url: "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/UT_SALTLAKE_2X0M_2006/LAZ/USGS_LPC_UT_SALTLAKE_2X0M_2006_000066.laz"
+        sha256: "eecbf0beb59a658d1c1b2553103acbb4bc14f2c0b82329e407d3741a7fa6c577"
+        bytes: 2433053
+        kind: point-cloud
+        name: "USGS_LPC_UT_SALTLAKE_2X0M_2006_000066.laz"
+      - url: "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/UT_SALTLAKE_1X4M_2006/LAZ/USGS_LPC_UT_SALTLAKE_1X4M_2006_000025.laz"
+        sha256: "fb5833be2fd532c1b55c02de1233090cca76749ba63ba3fe577335bac990f53b"
+        bytes: 2537183
+        kind: point-cloud
+        name: "USGS_LPC_UT_SALTLAKE_1X4M_2006_000025.laz"
+      - url: "https://rockyweb.usgs.gov/vdelivery/Datasets/Staged/Elevation/LPC/Projects/legacy/UT_SALTLAKE_1X4M_2006/LAZ/USGS_LPC_UT_SALTLAKE_1X4M_2006_000026.laz"
+        sha256: "b1bb6ad4ca8bbc014f0c81028323ef0c3cb0a325969007c28de7489d1c710ad6"
+        bytes: 2187295
+        kind: point-cloud
+        name: "USGS_LPC_UT_SALTLAKE_1X4M_2006_000026.laz"
+    spdx: LicenseRef-USGov-PD
+    licence_url: "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits"
+    licence_class: public-domain
+    redistribution: redistributable
+    attribution: "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    citation: "U.S. Geological Survey, 3D Elevation Program, legacy lidar point cloud projects UT_SALTLAKE_2X0M_2006 (tiles 000054, 000055, 000065, 000066) and UT_SALTLAKE_1X4M_2006 (tiles 000025, 000026), LAZ. Retrieved from the USGS staged-products server, tile 000054 on 2026-11-24 and the other five on 2026-12-01."
+    card: data/cards/usgs-3dep-lpc-bingham-2006.md
+    account:
+      needed: false
   - id: srtm-gl1-bingham
     kind: real
     title: "SRTM GL1 one-arc-second elevation tile N40W113 (NASA, February 2000, EGM96 heights) over the Bingham Canyon area, Utah"
