@@ -179,7 +179,7 @@ def test_bounds_follow_the_formulas_with_the_recorded_sigma(run):
     v = _vol(out)
     n = v["cells"]["valid"]
     s0, s1 = summary["sigma_before_m"], 0.1
-    assert s0 == pytest.approx(max(0.15, summary["stable_ground"]["sd_m"]))
+    assert s0 == pytest.approx(max(0.15, summary["stable_ground"]["clipped"]["sd_m"]))
     root = math.sqrt(s0**2 + s1**2)
     assert v["uncertainty_m3"]["uncorrelated"] == pytest.approx(16.0 * math.sqrt(n) * root, rel=1e-6)
     assert v["uncertainty_m3"]["correlated"] == pytest.approx(16.0 * n * root, rel=1e-6)

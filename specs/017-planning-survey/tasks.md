@@ -62,6 +62,7 @@ reconstruction work.
 - [ ] T-017-105 [US-017-4] (FR-017-54, FR-017-31) PDAL SMRF ground surface of unclassified lidar, gridded with the no-data rule — test: tests/pipeline/test_t_017_105_lidar_ground.py
 - [ ] T-017-106 [US-017-4] (FR-017-55, FR-017-30, FR-017-33, FR-017-34) E2 survey pair from 2006 lidar tiles against 2018 at 4 m: stable-ground offset, bounds, sensitivity, coverage rule — test: tests/pipeline/test_t_017_106_lidar_pair.py
 - [ ] T-017-107 [US-017-4] (FR-017-54) a clip window on one lidar tile reads the overlap of two tiles once — test: tests/pipeline/test_t_017_107_lidar_clip.py
+- [ ] T-017-108 [US-017-4] (FR-017-55, FR-017-33) the stable-ground offset and sigma of the lidar pair survive real change on the stable ground (3-sigma clipping); the plausibility table combines only cited figures — test: tests/pipeline/test_t_017_108_stable_clip_plausibility.py
 
 ## Phase 8 — Polish and independent review
 - [ ] T-017-090 mutation run on `src/pitstudio/planning/`, `src/pitstudio/survey/` and `src/pitstudio/cases/d2/`; record the scores

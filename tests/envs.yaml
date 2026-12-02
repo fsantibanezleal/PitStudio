@@ -53,6 +53,7 @@ studio:     # Warp, Newton, cma, OpenUSD (studio/pyproject.toml)
   - tests/pipeline/test_t_017_105_*.py   # the PDAL SMRF ground surface of unclassified lidar (laspy, rasterio, PDAL in its own environment)
   - tests/pipeline/test_t_017_106_*.py   # the E2 pair from 2006 lidar tiles against the 2018 DEM at 4 m (laspy, rasterio, shapely)
   - tests/pipeline/test_t_017_107_*.py   # the clip window of a lidar tile in the PDAL ground filter (laspy, PDAL)
+  - tests/pipeline/test_t_017_108_*.py   # the clipped stable-ground offset of the lidar pair and the plausibility table (laspy, rasterio, shapely, PDAL)
 pipeline:   # torch, onnx, onnxruntime, polars, scipy ... (pipeline/pyproject.toml)
   - tests/pipeline/**
   - tests/unit/test_t_012_*.py

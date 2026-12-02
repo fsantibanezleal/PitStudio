@@ -12810,6 +12810,7 @@
         "T-013-070"
       ],
       "tests": [
+        "tests/gpu/test_t_013_070_ovrtx_smoke.py",
         "tests/unit/test_t_013_013_lidar_envelope.py"
       ]
     },
@@ -12823,6 +12824,7 @@
         "T-013-070"
       ],
       "tests": [
+        "tests/gpu/test_t_013_070_ovrtx_smoke.py",
         "tests/unit/test_t_013_014_point_count_guard.py"
       ]
     },
@@ -12971,6 +12973,7 @@
         "T-013-070"
       ],
       "tests": [
+        "tests/gpu/test_t_013_070_ovrtx_smoke.py",
         "tests/metamorphic/test_t_013_043_pinhole.py"
       ]
     },
@@ -13018,7 +13021,9 @@
       "tasks": [
         "T-013-071"
       ],
-      "tests": []
+      "tests": [
+        "tests/gpu/test_t_013_071_radar_doppler.py"
+      ]
     },
     "FR-013-24": {
       "spec": "013-sensors",
@@ -13076,6 +13081,7 @@
         "T-013-072"
       ],
       "tests": [
+        "tests/gpu/test_t_013_072_rain_render.py",
         "tests/unit/test_t_013_060_rain_arm.py"
       ]
     },
@@ -13137,6 +13143,7 @@
         "T-013-073"
       ],
       "tests": [
+        "tests/gpu/test_t_013_073_rerun_real.py",
         "tests/unit/test_t_013_019_rerun_check.py"
       ]
     },
@@ -16925,7 +16932,8 @@
         "T-017-050",
         "T-017-105",
         "T-017-106",
-        "T-017-107"
+        "T-017-107",
+        "T-017-108"
       ],
       "tests": []
     },
@@ -17361,12 +17369,14 @@
       "phase": "clarified",
       "tasks": [
         "T-017-041",
-        "T-017-106"
+        "T-017-106",
+        "T-017-108"
       ],
       "tests": [
         "tests/pipeline/test_t_017_102_e2_run.py",
         "tests/pipeline/test_t_017_103_coarse_pair.py",
         "tests/pipeline/test_t_017_106_lidar_pair.py",
+        "tests/pipeline/test_t_017_108_stable_clip_plausibility.py",
         "tests/unit/test_t_017_041_volume_uncertainty.py",
         "web/src/engines/volume/t_018_072_volume.test.ts"
       ]
@@ -17648,10 +17658,12 @@
       "draft": true,
       "phase": "clarified",
       "tasks": [
-        "T-017-106"
+        "T-017-106",
+        "T-017-108"
       ],
       "tests": [
-        "tests/pipeline/test_t_017_106_lidar_pair.py"
+        "tests/pipeline/test_t_017_106_lidar_pair.py",
+        "tests/pipeline/test_t_017_108_stable_clip_plausibility.py"
       ]
     },
     "P-017-01": {
@@ -25961,6 +25973,11 @@
     "T-017-107": [
       "US-017-4",
       "FR-017-54"
+    ],
+    "T-017-108": [
+      "US-017-4",
+      "FR-017-55",
+      "FR-017-33"
     ],
     "T-017-090": [],
     "T-017-091": [],
