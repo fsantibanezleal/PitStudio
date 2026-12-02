@@ -9,7 +9,6 @@ tests/contract/test_t_003_020_jobs_hostile.py
 tests/contract/test_t_003_022_request_hygiene.py
 tests/contract/test_t_003_024_schemathesis.py
 tests/contract/test_t_009_071_live_lane.py
-tests/contract/test_t_012_050_unet_export.py
 tests/contract/test_t_017_045_survey_flights.py
 tests/contract/test_t_017_070_planning_survey_manifests.py
 tests/contract/test_t_018_090_web_quality_scores.py
@@ -41,7 +40,6 @@ tests/pipeline/test_t_009_034_acceptance.py
 tests/pipeline/test_t_012_018_tstr_acceptance.py
 tests/pipeline/test_t_012_033_x50_acceptance.py
 tests/pipeline/test_t_012_043_realism_acceptance.py
-tests/pipeline/test_t_012_050_int8_acceptance.py
 tests/pipeline/test_t_016_021_layer2_acceptance.py
 tests/pipeline/test_t_017_012_meta_model_selection.py
 tests/pipeline/test_t_017_013_meta_model_evaluate.py
