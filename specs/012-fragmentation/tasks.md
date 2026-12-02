@@ -37,9 +37,9 @@ and are locked after `[red]` (`python tools/lock_tests.py specs/012-fragmentatio
 - [x] T-012-033 [US-012-2] (SC-012-01, SC-012-03) synthetic x50 and comparison acceptance on the evaluation report — test: tests/pipeline/test_t_012_033_x50_acceptance.py
 
 ## Phase 5 — US-012-4 (P1) Realism checks and licence-clean publishing
-- [ ] T-012-040 [US-012-4] (FR-012-33, FR-012-34, FR-012-35, FR-012-37, P-012-14, P-012-15) DINOv2 C2ST, real-versus-real baseline, injected shift, train-versus-test, hostile inputs — test: tests/unit/test_t_012_040_c2st.py, tests/property/test_t_012_040_c2st_gaussian.py
-- [ ] T-012-041 [US-012-4] (FR-012-36) duplicate scans — test: tests/unit/test_t_012_041_duplicates.py
-- [ ] T-012-042 [US-012-4] (FR-012-38) metrics-only guard and verbatim attribution — test: tests/contract/test_t_012_042_metrics_only_guard.py
+- [x] T-012-040 [US-012-4] (FR-012-33, FR-012-34, FR-012-35, FR-012-37, P-012-14, P-012-15) DINOv2 C2ST, real-versus-real baseline, injected shift, train-versus-test, hostile inputs — test: tests/unit/test_t_012_040_c2st.py, tests/property/test_t_012_040_c2st_gaussian.py
+- [x] T-012-041 [US-012-4] (FR-012-36) duplicate scans — test: tests/unit/test_t_012_041_duplicates.py
+- [x] T-012-042 [US-012-4] (FR-012-38) metrics-only guard and verbatim attribution — test: tests/contract/test_t_012_042_metrics_only_guard.py
 - [x] T-012-043 [US-012-4] (SC-012-04) realism acceptance on the evaluation report — test: tests/pipeline/test_t_012_043_realism_acceptance.py
 
 ## Phase 6 — US-012-5 (P2) A live segmenter in the browser
