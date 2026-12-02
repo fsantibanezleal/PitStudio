@@ -38,7 +38,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "pipeline" / "src"))
 
-from pitstudio_pipeline.fragmentation import pile, pileset, synthetic  # noqa: E402
+from pitstudio_pipeline.fragmentation import pile, pileio, pileset, synthetic  # noqa: E402
 
 SCHEMA = json.loads((ROOT / "contracts" / "muck-pile-render.schema.json").read_text(encoding="utf-8"))
 
@@ -134,7 +134,7 @@ def test_the_view_record_is_schema_valid_and_every_hash_is_the_files(tmp_path: P
     side = pile.write_pile(table, tmp_path, "piles/7")
     cam = pileset.camera(7, 0, extent=(1.0, 0.8))
     rgb, ids, depth = pileset.render_reference(table, placed, cam)
-    rec = pileset.write_view(tmp_path, 7, 0, side, rgb, ids, depth, cam)
+    rec = pileio.write_view(tmp_path, 7, 0, side, rgb, ids, depth, cam)
     jsonschema.Draft202012Validator(SCHEMA).validate(rec)
     assert rec["pile_seed"] == 7 and rec["view"] == 0 and len(rec["tiles"]) == 4
     assert rec["instance_mask"]["dtype"] == "uint16" and rec["intrinsics"]["focal_length_px"] == pileset.FOCAL_PX
@@ -159,7 +159,7 @@ def test_tiles_are_the_four_non_overlapping_quadrants(tmp_path: Path, small_pile
     side = pile.write_pile(table, tmp_path, "piles/7")
     cam = pileset.camera(7, 1, extent=(1.0, 0.8))
     rgb, ids, depth = pileset.render_reference(table, placed, cam)
-    rec = pileset.write_view(tmp_path, 7, 1, side, rgb, ids, depth, cam)
+    rec = pileio.write_view(tmp_path, 7, 1, side, rgb, ids, depth, cam)
     for t in rec["tiles"]:
         x0, y0 = t["x0_px"], t["y0_px"]
         assert t["size_px"] == 512 and (x0, y0) in {(0, 0), (512, 0), (0, 512), (512, 512)}
@@ -168,3 +168,33 @@ def test_tiles_are_the_four_non_overlapping_quadrants(tmp_path: Path, small_pile
         mask = np.asarray(Image.open(tmp_path / t["instance_mask"]["path"]))
         assert np.array_equal(mask, ids[y0 : y0 + 512, x0 : x0 + 512].astype(np.uint16))
         assert np.array_equal(np.load(tmp_path / t["depth"]["path"]), depth[y0 : y0 + 512, x0 : x0 + 512])
+
+
+@pytest.mark.req("FR-012-13")
+def test_prepare_render_finalize_chain_gives_a_verified_index(tmp_path: Path) -> None:
+    """The three stages of the queue job on one pile: CPU prepare, a renderer writing the full-size files, CPU finalize."""
+    import pyarrow.parquet as pq
+
+    from pitstudio_pipeline.fragmentation import pilecam
+
+    info = pileio.prepare_pile(tmp_path, 3)
+    assert info["fragments"] >= 5000 and (tmp_path / "piles/3/fragments.npz").is_file()
+    z = np.load(tmp_path / "piles/3/fragments.npz")
+    placed = np.load(tmp_path / "piles/3/placements.npy")
+    cams = json.loads((tmp_path / "piles/3/cameras.json").read_text(encoding="utf-8"))
+    assert len(cams) == 4
+    for k, cam in enumerate(cams):  # the renderer: here the CPU reference, in the job Isaac Sim
+        rgb, ids, depth = pilecam.render_spheres(z["size_m"], z["fragment_id"], 3, placed, cam)
+        pileio.write_full(tmp_path, 3, k, rgb, ids, depth)
+    records = pileio.finalize_pile(tmp_path, 3)
+    assert [r["view"] for r in records] == [0, 1, 2, 3]
+    for r in records:
+        jsonschema.Draft202012Validator(SCHEMA).validate(r)
+    synthetic.verify_index(records, tmp_path)
+    table = pq.read_table(tmp_path / "piles/3/fragments.parquet")
+    visible = table.column("visible_px").to_pylist()
+    assert len(visible) == info["fragments"] and all(len(v) == 4 for v in visible)
+    _, ids0, _ = pileio.read_full(tmp_path, 3, 0)
+    assert sum(v[0] for v in visible) == int((ids0 > 0).sum())  # the table's visible pixels are the mask's
+    side = json.loads((tmp_path / "piles/3/fragments.json").read_text(encoding="utf-8"))
+    assert side["view_count"] == 4 and side["table"]["sha256"] == records[0]["fragment_table"]["sha256"]
