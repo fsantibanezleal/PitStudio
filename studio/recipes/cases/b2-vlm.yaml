@@ -3,7 +3,7 @@
 # and a2-vlm-2-captions-qwen produced with Qwen3-VL-2B-Instruct (Q8_0, llama.cpp b11381) on the verified B2 frame states, scored against the ground truth
 # of those frame states. Every row is recomputed from the answer records; Cosmos Reason 2 (no weights for this account: the licence is not accepted),
 # the detector rule (no detections yet) and task B (the plausibility pairs have no producer yet) are rows that say "not run" with their reason. The
-# question types whose truth inputs the frame states do not carry (berm, dust field, blind zone, ramp terrain) are listed as not asked.
+# frame states are the enriched ones (spec 015 FR-015-57 to FR-015-61); question types 2 (berm) and 5 (blind zone) are listed as not asked with their reason.
 id: b2-vlm
 case: B2
 seed: 20261015

@@ -16,7 +16,8 @@
   "Built on the CPU by pitstudio_pipeline.reason.vlm_run from the outputs of the GPU queue jobs a2-vlm-1-vqa-qwen and a2-vlm-2-captions-qwen (answers and captions of the Qwen3-VL control); no GPU time is used here.",
   "The frames are the 19,828 frame states of the verified B2 dataset without its 172 excluded frames; task C captions a seeded stratified draw of 2,000 of them; the truth of every answer is computed from the frame states.",
   "Cosmos Reason 2 is not run (the model hub answers 403 for this account), the detector rule has no detections and task B has no pair producer: each is a not-run row with its reason in the metrics and the status table.",
-  "Question types 2, 4, 5 and 6 are not asked: the frame states carry no bench edges, no dust field, no blind-zone polygons and a terrain in tile format; nothing is filled in."
+  "Frame states are the enriched ones (processed/perception_enriched): the uniform dust field of the recorded fog, the carved design surface as terrain grid, depth converted to ray distance; types 2 (no berm-off variant) and 5 (no blind-zone geometry) are not asked.",
+  "Enrichment agreement with the rendered depth: 55 of 60 sampled frames reach 0.90 of background pixels within 1.0 m of the terrain grid (median 0.969, minimum 0.768)."
  ],
  "stages": [
   {
