@@ -79,14 +79,14 @@ def test_the_int8_model_is_static_qdq_with_per_channel_weights(models: tuple[Pat
     info = export_int8.inspect_qdq(int8)
     assert info["opset"] == 17
     assert info["quantize_linear"] >= 1 and info["dequantize_linear"] >= 2
-    assert info["per_channel_weight_nodes"] == 2  # one weight tensor per convolution, per-channel
+    assert info["per_channel_weight_nodes"] == 4  # per convolution one int8 weight and one int32 bias, both per-channel
     assert info["per_tensor_activation_nodes"] >= 1
     m = onnx.load(str(int8))
     ops = {n.op_type for n in m.graph.node}
     assert "QuantizeLinear" in ops and "DequantizeLinear" in ops and "QLinearConv" not in ops  # QDQ, not QOperator
     inits = {i.name: i for i in m.graph.initializer}
     for node in m.graph.node:
-        if node.op_type == "DequantizeLinear" and node.input[0] in inits and inits[node.input[0]].data_type == onnx.TensorProto.INT8:
+        if node.op_type == "DequantizeLinear" and node.input[0] in inits and inits[node.input[0]].data_type in (onnx.TensorProto.INT8, onnx.TensorProto.INT32):
             axis = next((a.i for a in node.attribute if a.name == "axis"), None)
             scale = onnx.numpy_helper.to_array(inits[node.input[1]])
             assert axis == 0 and scale.shape[0] in (8, 3)  # the output channels of the two convolutions
