@@ -108,6 +108,10 @@ def verify(root: Path, seeds: Sequence[int]) -> dict[str, Any]:
             if not np.isfinite(np.load(root / r["depth"]["path"])[ids > 0]).all():
                 raise ValueError(f"pile {seed} view {k}: a labelled pixel has no finite depth")
         records.extend(recs)
+    renderers = set()
+    for seed in seeds:
+        marker = root / "renders" / str(seed) / "render.done"
+        renderers.add(json.loads(marker.read_text(encoding="utf-8")).get("renderer", "unknown") if marker.is_file() else "unknown")
     split = synthetic.split_piles(list(seeds))
     views = len(records) // max(1, len(seeds))
     report = {
@@ -118,6 +122,7 @@ def verify(root: Path, seeds: Sequence[int]) -> dict[str, Any]:
         "size": synthetic.dataset_size_ok(split, views_per_pile=views),
         "disk_bytes": _size_on_disk(root),
         "records_verified": True,
+        "renderer": renderers.pop() if len(renderers) == 1 else "mixed",
     }
     (root / "index.jsonl").write_text("\n".join(json.dumps(r, sort_keys=True) for r in records) + "\n", encoding="utf-8")
     (root / "dataset-report.json").write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")

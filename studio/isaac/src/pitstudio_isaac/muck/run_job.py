@@ -53,7 +53,7 @@ def is_prepared(root: Path, seed: int) -> bool:
     return all((folder / n).is_file() for n in ("fragments.npz", "placements.npy", "cameras.json"))
 
 
-def write_views(root: Path, seed: int, views: list[tuple[np.ndarray, np.ndarray, np.ndarray]]) -> None:
+def write_views(root: Path, seed: int, views: list[tuple[np.ndarray, np.ndarray, np.ndarray]], renderer: str) -> None:
     """The three full-size files of every view (the layout of `pitstudio_pipeline.fragmentation.pileio`), then the marker."""
     from PIL import Image
 
@@ -66,7 +66,7 @@ def write_views(root: Path, seed: int, views: list[tuple[np.ndarray, np.ndarray,
         np.save(folder / "depth.npy", np.asarray(depth, dtype=np.float32))
     marker = base / "render.done"
     tmp = marker.with_name("render.done.tmp")
-    tmp.write_text(json.dumps({"views": len(views), "finished_utc": datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")}), encoding="utf-8")
+    tmp.write_text(json.dumps({"views": len(views), "renderer": renderer, "finished_utc": datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")}), encoding="utf-8")
     os.replace(tmp, marker)
 
 
@@ -94,6 +94,7 @@ def run(
     session: Callable[[], Any],
     *,
     limit: int | None = None,
+    renderer_name: str = "isaac-sim",
     log: Callable[[str], None] = print,
 ) -> tuple[str, int, int]:
     """Render the pending piles; returns (status, rendered, remaining) with status complete, partial or failed."""
@@ -113,7 +114,7 @@ def run(
             for seed in list(pending):
                 t0 = time.perf_counter()
                 views = renderer.render_pile(root / "piles" / str(seed))
-                write_views(root, seed, views)
+                write_views(root, seed, views, renderer_name)
                 pending.remove(seed)
                 rendered += 1
                 log(f"[muck] pile {seed} rendered in {time.perf_counter() - t0:.1f} s ({rendered} this run, {len(pending)} left)")
@@ -152,7 +153,7 @@ def main(argv: list[str] | None = None) -> int:
         return 3
     print("[muck] CUDA available")
     if args.dry_run:
-        status, rendered, remaining = run(args.root, args.seeds, ReferenceRenderer, driver.no_gpu_session, limit=args.limit)
+        status, rendered, remaining = run(args.root, args.seeds, ReferenceRenderer, driver.no_gpu_session, limit=args.limit, renderer_name="reference")
     else:
         if not args.lock:
             print("PITSTUDIO_GPU_LOCK or --lock is required for the GPU render", file=sys.stderr)
