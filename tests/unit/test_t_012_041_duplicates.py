@@ -71,10 +71,10 @@ def test_phash_is_imagehash_64_bit_and_a_reencoded_copy_is_within_four_bits() ->
 def test_equal_sha_close_hash_and_close_embedding_each_flag_a_pair() -> None:
     recs = [
         _rec("s0", "a" * 64, 0b0, "synthetic", "train", 1),
-        _rec("r0", "a" * 64, 2**40, "real", "train", 10),  # equal SHA-256 only
+        _rec("r0", "a" * 64, 31 << 41, "real", "train", 10),  # equal SHA-256 only (5 bits from s0, 8 from r1)
         _rec("s1", "b" * 64, 0b1111, "synthetic", "train", 2),  # 4 bits from s0
-        _rec("s2", "c" * 64, 2**63 + 2**20, "synthetic", "held_out", 3),
-        _rec("r1", "d" * 64, 2**60 + 2**30 + 2**10, "real", "test", 11),
+        _rec("s2", "c" * 64, 2**63 + (31 << 22), "synthetic", "held_out", 3),  # 6 or more bits from every other hash
+        _rec("r1", "d" * 64, 31 << 52, "real", "test", 11),  # 5 or more bits from every other hash
     ]
     emb = np.vstack([UNIT[0], UNIT[1], UNIT[2], UNIT[3], UNIT[3] * 0.96 + UNIT[4] * 0.1])  # s2 and r1: cosine ~0.99
     out = duplicates.scan_duplicates(recs, embeddings=emb)
@@ -88,7 +88,7 @@ def test_equal_sha_close_hash_and_close_embedding_each_flag_a_pair() -> None:
 
 @pytest.mark.req("FR-012-36")
 def test_identical_embeddings_have_cosine_one_and_dissimilar_ones_are_not_flagged() -> None:
-    recs = [_rec(f"s{i}", f"{i:064x}", i * 2**9, "synthetic", "train", i) for i in range(3)]
+    recs = [_rec(f"s{i}", f"{i:064x}", (2**10 - 1) << (10 * i), "synthetic", "train", i) for i in range(3)]  # 10+ bits apart
     out = duplicates.scan_duplicates(recs, embeddings=np.vstack([UNIT[0], UNIT[0], UNIT[1]]))
     assert [(p["a"], p["b"]) for p in out["pairs"]] == [("s0", "s1")] and out["pairs"][0]["reasons"] == ["cosine"]
     clean = duplicates.scan_duplicates(recs, embeddings=np.vstack([UNIT[0], UNIT[1], UNIT[2]]))
