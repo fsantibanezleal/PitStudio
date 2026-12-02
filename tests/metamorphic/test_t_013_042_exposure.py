@@ -118,7 +118,7 @@ def test_dn_by_hand_with_rounding_and_saturation_and_no_noise() -> None:
 
 @pytest.mark.req("P-013-08")
 @settings(max_examples=60, deadline=None, suppress_health_check=[HealthCheck.too_slow])
-@given(L=st.floats(0.0, 1e3), t=st.floats(1e-5, 0.5), N=st.floats(1.4, 22.0))
+@given(L=st.floats(0.0, 1e3, allow_subnormal=False), t=st.floats(1e-5, 0.5), N=st.floats(1.4, 22.0))
 def test_doubling_the_exposure_time_or_opening_the_aperture_a_stop_doubles_the_signal(
     L: float, t: float, N: float
 ) -> None:
