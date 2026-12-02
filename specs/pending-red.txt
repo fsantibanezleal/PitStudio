@@ -19,13 +19,16 @@ tests/contract/test_t_020_014_theory_content.py
 tests/contract/test_t_020_090_web_quality_scores.py
 tests/gpu/test_t_006_016_nvenc_encode.py
 tests/gpu/test_t_007_053_train_gpu.py
+tests/gpu/test_t_013_070_ovrtx_smoke.py
+tests/gpu/test_t_013_071_radar_doppler.py
+tests/gpu/test_t_013_072_rain_render.py
+tests/gpu/test_t_013_073_rerun_real.py
 tests/gpu/test_t_014_062_training_smoke.py
 tests/gpu/test_t_014_063_mpm_smoke.py
 tests/gpu/test_t_015_070_reason_local.py
 tests/gpu/test_t_015_071_agreement_real.py
 tests/gpu/test_t_017_046_reconstruction_smoke.py
 tests/metamorphic/test_t_012_020_pile_metamorphic.py
-tests/metamorphic/test_t_013_043_pinhole.py
 tests/pipeline/test_t_004_054_bingham_scene.py
 tests/pipeline/test_t_006_040_media_acceptance.py
 tests/pipeline/test_t_007_014_scenario_hostile.py
@@ -34,6 +37,9 @@ tests/pipeline/test_t_007_022_adapter_limits.py
 tests/pipeline/test_t_007_053_train_stage.py
 tests/pipeline/test_t_008_018_mendeley_memory.py
 tests/pipeline/test_t_009_034_acceptance.py
+tests/pipeline/test_t_012_018_tstr_acceptance.py
+tests/pipeline/test_t_012_033_x50_acceptance.py
+tests/pipeline/test_t_012_043_realism_acceptance.py
 tests/pipeline/test_t_016_021_layer2_acceptance.py
 tests/pipeline/test_t_017_012_meta_model_selection.py
 tests/pipeline/test_t_017_013_meta_model_evaluate.py
@@ -46,6 +52,8 @@ tests/pipeline/test_t_017_047_survey_report.py
 tests/pipeline/test_t_017_049_splat_package.py
 tests/pipeline/test_t_017_092_fixture_propagation.py
 tests/pipeline/test_t_017_093_partial_cells.py
+tests/pipeline/test_t_017_105_lidar_ground.py
+tests/pipeline/test_t_017_106_lidar_pair.py
 tests/property/test_t_002_011_plan_independence.py
 tests/property/test_t_002_020_cache_key.py
 tests/property/test_t_002_022_propagation.py
