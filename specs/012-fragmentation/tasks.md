@@ -43,7 +43,7 @@ and are locked after `[red]` (`python tools/lock_tests.py specs/012-fragmentatio
 - [x] T-012-043 [US-012-4] (SC-012-04) realism acceptance on the evaluation report — test: tests/pipeline/test_t_012_043_realism_acceptance.py
 
 ## Phase 6 — US-012-5 (P2) A live segmenter in the browser
-- [ ] T-012-050 [US-012-5] (FR-012-42, FR-012-43, NFR-012-01, NFR-012-02, SC-012-05) TSTR-only export, int8 QDQ, int8 acceptance, size and lane — test: tests/contract/test_t_012_050_unet_export.py, tests/pipeline/test_t_012_050_int8_acceptance.py
+- [x] T-012-050 [US-012-5] (FR-012-42, FR-012-43, NFR-012-01, NFR-012-02, SC-012-05) TSTR-only export, int8 QDQ, int8 acceptance, size and lane — test: tests/contract/test_t_012_050_unet_export.py, tests/pipeline/test_t_012_050_int8_acceptance.py
 
 ## Phase 7 — US-012-6 (P2) Design outputs from cited models
 - [ ] T-012-060 [US-012-6] (FR-012-41, FR-012-46) D1 design grid from `minephys.blasting`; hostile design inputs — test: tests/unit/test_t_012_060_d1_design_grid.py
