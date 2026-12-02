@@ -256,8 +256,25 @@ def test_what_the_job_writes_is_what_the_post_stage_reads(tmp_path: Path) -> Non
 def test_the_rerun_check_passes_on_an_identical_render_and_fails_on_a_different_one(tmp_path: Path) -> None:
     plan = job.Plan(_data_root(tmp_path), pilot=True)
     out, env = tmp_path / "out", _envelope(tmp_path)
-    assert job.run_step("s1-boulder", plan, out, backend=fake.FakeBackend(versions=kit.OVRTX_VERSIONS), envelope=env, work=tmp_path / "w").status == "succeeded"
-    same = job.rerun_step("s1-boulder", plan, out, backend=fake.FakeBackend(versions=kit.OVRTX_VERSIONS), envelope=env, work=tmp_path / "w2")
+    assert (
+        job.run_step(
+            "s1-boulder",
+            plan,
+            out,
+            backend=fake.FakeBackend(versions=kit.OVRTX_VERSIONS),
+            envelope=env,
+            work=tmp_path / "w",
+        ).status
+        == "succeeded"
+    )
+    same = job.rerun_step(
+        "s1-boulder",
+        plan,
+        out,
+        backend=fake.FakeBackend(versions=kit.OVRTX_VERSIONS),
+        envelope=env,
+        work=tmp_path / "w2",
+    )
     assert same["rerun_check"] == "pass"
     assert {r["sensor"] for r in same["sensors"]} == {"rotary-64", "solid-state-120"}
     assert json.loads((out / "rerun" / "rerun-check.json").read_text(encoding="utf-8"))["rerun_check"] == "pass"
@@ -268,7 +285,21 @@ def test_the_rerun_check_passes_on_an_identical_render_and_fails_on_a_different_
         return frame
 
     other = tmp_path / "out2"
-    job.run_step("s1-boulder", plan, other, backend=fake.FakeBackend(versions=kit.OVRTX_VERSIONS), envelope=env, work=tmp_path / "w3")
-    bad = job.rerun_step("s1-boulder", plan, other, backend=fake.FakeBackend(shifted, versions=kit.OVRTX_VERSIONS), envelope=env, work=tmp_path / "w4")
+    job.run_step(
+        "s1-boulder",
+        plan,
+        other,
+        backend=fake.FakeBackend(versions=kit.OVRTX_VERSIONS),
+        envelope=env,
+        work=tmp_path / "w3",
+    )
+    bad = job.rerun_step(
+        "s1-boulder",
+        plan,
+        other,
+        backend=fake.FakeBackend(shifted, versions=kit.OVRTX_VERSIONS),
+        envelope=env,
+        work=tmp_path / "w4",
+    )
     assert bad["rerun_check"] == "fail"
     assert all(r["failing"]["measure"] == "chamfer" for r in bad["sensors"])

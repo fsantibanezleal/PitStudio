@@ -582,7 +582,12 @@ def sensor_recipe(scenario: str, *, poses: str) -> dict[str, Any]:
     return base
 
 
-RECIPE_FILES = {"S1": "b1-s1-lidar.json", "S4a": "b1-s4a-radar.json", "S3": "b1-s3-crusher-camera.json", "S2": "b1-s2-survey-camera.json"}
+RECIPE_FILES = {
+    "S1": "b1-s1-lidar.json",
+    "S4a": "b1-s4a-radar.json",
+    "S3": "b1-s3-crusher-camera.json",
+    "S2": "b1-s2-survey-camera.json",
+}
 
 
 def write_recipes(folder: str | Path) -> list[Path]:

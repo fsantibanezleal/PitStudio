@@ -345,7 +345,9 @@ def _parser() -> argparse.ArgumentParser:
     p.add_argument("--step", action="append", help="a step (repeat for several); default all of the render job")
     p.add_argument("--out", type=Path, required=True, help="output folder; one folder per step inside")
     p.add_argument("--envelope", type=Path, help="lidar envelope (default: <out>/probe/lidar-envelope.json)")
-    p.add_argument("--rerun", metavar="STEP", help="after the steps, render this lidar step again and compare (FR-013-34)")
+    p.add_argument(
+        "--rerun", metavar="STEP", help="after the steps, render this lidar step again and compare (FR-013-34)"
+    )
     p.add_argument("--pilot", action="store_true", help="the reduced sweep: 5 m steps, no lateral repeats")
     p.add_argument(
         "--dry-run", action="store_true", help="check every prerequisite and plan; never starts the renderer"
@@ -439,7 +441,9 @@ def main(argv: Sequence[str] | None = None, *, env: Mapping[str, str] | None = N
                     print(f"step {step}: done")
                 if args.rerun:
                     envelope = args.envelope or (args.out / "probe" / "lidar-envelope.json")
-                    doc = rerun_step(args.rerun, plan, args.out, backend=backend, envelope=envelope, work=work, tick=session.tick)
+                    doc = rerun_step(
+                        args.rerun, plan, args.out, backend=backend, envelope=envelope, work=work, tick=session.tick
+                    )
                     print("rerun:", doc["rerun_check"], [(r["sensor"], r["rerun_check"]) for r in doc["sensors"]])
         except guard_stop as stop:
             print(f"guard stop: {stop}; rerun the job to resume", file=sys.stderr)
