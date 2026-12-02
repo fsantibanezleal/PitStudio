@@ -101,37 +101,50 @@ def _fit_error(inst: np.ndarray, ref_x50: float) -> tuple[float, bool]:
 # ---------------------------------------------------------------- baseline on the real originals (CPU)
 
 
-def stage_baseline_real(run: Path, *, profile: str = "full", workers: int = 1) -> dict[str, Any]:
-    """Watershed + Swebrec per fold: parameters tuned on the fold's training originals, scored on its test originals."""
+def _baseline_fold(args: tuple[str, int, str]) -> dict[str, Any]:
+    """One fold of the baseline (resumable: its result is kept in `baseline-real.fold<f>.json`)."""
+    run_s, f, profile = args
+    run = Path(run_s)
+    cached = read_stage(run, f"baseline-real.fold{f}.json")
+    if cached is not None and cached.get("profile") == profile:
+        return cached
     roots = Roots()
     real = load_real(roots)
     split_doc, fold_doc = _fold_inputs(run)
     dry = profile == "dry"
     grid = classical.GRID[:2] if dry else classical.GRID
-    folds_out = []
-    for f in range(N_FOLDS):
-        files = foldsmod.fold_files(split_doc, fold_doc, f)
-        train_o = sorted({(k - 1) % 240 + 1 for k in files["train"]})[: 6 if dry else None]
-        started = time.monotonic()
-        params, scores = classical.choose_parameters(
-            [np.asarray(real["images"][k - 1]) for k in train_o], [np.asarray(real["labels"][k - 1]) for k in train_o], grid=grid
-        )
-        tests = files["test"][: 6 if dry else None]
-        rows = []
-        for k in tests:
-            img, truth = np.asarray(real["images"][k - 1]), np.asarray(real["labels"][k - 1]).astype(np.int32)
-            inst = classical.watershed_instances(img, sigma_g=params["sigma_g_px"], min_distance=params["min_distance_px"], offset=params["offset"])
-            ref_x50, ref_status = x50_px(truth)
-            err, no_fit = (None, False) if ref_x50 is None else _fit_error(inst, ref_x50)
-            rows.append(
-                {"file": k, "iou": classical.foreground_iou(inst > 0, truth > 0), "reference_x50_px": ref_x50, "reference_status": ref_status,
-                 "error": err, "no_fit": no_fit, "x50_px": x50_px(inst)[0]}
-            )  # fmt: skip
-        folds_out.append(
-            {"fold": f, "parameters": params, "train_originals": len(train_o), "best_train_iou": max(scores), "test": rows,
-             "fold_iou": float(np.mean([r["iou"] for r in rows])), "seconds": round(time.monotonic() - started, 1)}
-        )  # fmt: skip
-    doc = {"profile": profile, "grid_size": len(grid), "folds": folds_out, "split_membership_sha256": split_doc["membership_sha256"]}
+    files = foldsmod.fold_files(split_doc, fold_doc, f)
+    train_o = sorted({(k - 1) % 240 + 1 for k in files["train"]})[: 6 if dry else None]
+    started = time.monotonic()
+    params, scores = classical.choose_parameters(
+        [np.asarray(real["images"][k - 1]) for k in train_o], [np.asarray(real["labels"][k - 1]) for k in train_o], grid=grid
+    )
+    rows = []
+    for k in files["test"][: 6 if dry else None]:
+        img, truth = np.asarray(real["images"][k - 1]), np.asarray(real["labels"][k - 1]).astype(np.int32)
+        inst = classical.watershed_instances(img, sigma_g=params["sigma_g_px"], min_distance=params["min_distance_px"], offset=params["offset"])
+        ref_x50, ref_status = x50_px(truth)
+        err, no_fit = (None, False) if ref_x50 is None else _fit_error(inst, ref_x50)
+        rows.append({"file": k, "iou": classical.foreground_iou(inst > 0, truth > 0), "reference_x50_px": ref_x50, "reference_status": ref_status,
+                     "error": err, "no_fit": no_fit, "x50_px": x50_px(inst)[0]})  # fmt: skip
+    out = {"profile": profile, "fold": f, "parameters": params, "train_originals": len(train_o), "best_train_iou": max(scores), "test": rows,
+           "fold_iou": float(np.mean([r["iou"] for r in rows])), "seconds": round(time.monotonic() - started, 1)}  # fmt: skip
+    _write(run, f"baseline-real.fold{f}.json", out)
+    return out
+
+
+def stage_baseline_real(run: Path, *, profile: str = "full", workers: int = 1) -> dict[str, Any]:
+    """Watershed + Swebrec per fold: parameters tuned on the fold's training originals, scored on its test originals."""
+    from concurrent.futures import ProcessPoolExecutor
+
+    split_doc, _ = _fold_inputs(run)
+    jobs = [(str(run), f, profile) for f in range(N_FOLDS)]
+    if workers <= 1:
+        folds = [_baseline_fold(j) for j in jobs]
+    else:
+        with ProcessPoolExecutor(max_workers=workers) as pool:
+            folds = list(pool.map(_baseline_fold, jobs))
+    doc = {"profile": profile, "grid_size": len(classical.GRID[:2] if profile == "dry" else classical.GRID), "folds": folds, "split_membership_sha256": split_doc["membership_sha256"]}
     _write(run, "baseline-real.json", doc)
     return doc
 
@@ -318,11 +331,12 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--synthetic-root", type=Path)
     parser.add_argument("--seeds")
+    parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args(argv)
     if args.stage == "folds":
         print(json.dumps(stage_folds(args.run), sort_keys=True))
     elif args.stage == "baseline-real":
-        stage_baseline_real(args.run, profile=args.profile)
+        stage_baseline_real(args.run, profile=args.profile, workers=args.workers)
     elif args.stage == "unet-real":
         stage_unet_real(args.run, device=args.device, profile=args.profile)
     else:
