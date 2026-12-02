@@ -29,6 +29,7 @@ ATTRIBUTION = "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combin
 TSTR_LABEL = "real images (Mendeley Data 78ht3pjsr4, CC BY 4.0), metrics only; synthetic piles of the pile generator of spec 012"
 METHOD = "D1 evaluation of spec 012: U-Net arms, scikit-image watershed with a Swebrec fit, paired cluster bootstrap"
 QUEUE_REASON = "its queue job has not run yet"
+CC_NOTE = "Mendeley Data 78ht3pjsr4, CC BY 4.0."  # chart captions hold 200 characters; the artefact record carries the full text
 
 
 def _pitstudio_version() -> str:
@@ -145,8 +146,8 @@ def charts(doc: Mapping[str, Any], raw: Mapping[str, Any]) -> list[dict[str, Any
             "d1-pile-passing", "D1", "line",
             bi("Synthetic piles: realised passing against the target curve", "Pilas sinteticas: pasante realizado contra la curva objetivo"), prod,
             ["FR-012-09", "FR-012-10"],
-            caption=bi("Volume-passing fraction at the 20 class boundaries of three generated piles; the realised curve stays within v_max / V_real of the truncated Swebrec target (FR-012-10).",
-                       "Fraccion pasante en volumen en los 20 limites de clase de tres pilas generadas; la curva realizada queda dentro de v_max / V_real del objetivo Swebrec truncado (FR-012-10)."),  # fmt: skip
+            caption=bi("Volume passing at the 20 class boundaries of three generated piles; the realised curve stays within v_max / V_real of the target (FR-012-10).",
+                       "Pasante en volumen en los 20 limites de clase de tres pilas generadas; la curva realizada queda dentro de v_max / V_real del objetivo (FR-012-10)."),  # fmt: skip
             x_axis=chartkit.axis("Sieve size", "Tamano de tamiz", "m", "log"), y_axis=chartkit.axis("Passing, by volume", "Pasante, por volumen", "1"),
             series=_pile_curves([200000, 200001, 200002]),
         )
@@ -161,7 +162,7 @@ def charts(doc: Mapping[str, Any], raw: Mapping[str, Any]) -> list[dict[str, Any
         out.append(
             chartkit.chart(
                 "d1-fold-iou-spec008", "D1", "bar", bi("Foreground IoU per fold of the spec 008 split", "IoU de primer plano por particion de la division de la spec 008"), prod,
-                ["FR-012-29", "FR-012-28"], caption=bi(f"Mean over the 48 test originals of each fold. {ATTRIBUTION}", f"Media sobre los 48 originales de prueba de cada particion. {ATTRIBUTION}"),
+                ["FR-012-29", "FR-012-28"], caption=bi(f"Mean over the 48 test originals of each fold. {CC_NOTE}", f"Media sobre los 48 originales de prueba de cada particion. {CC_NOTE}"),
                 y_axis=chartkit.axis("Foreground IoU", "IoU de primer plano", "1"), categories=cats, series=series,
             )
         )  # fmt: skip
@@ -171,8 +172,8 @@ def charts(doc: Mapping[str, Any], raw: Mapping[str, Any]) -> list[dict[str, Any
         out.append(
             chartkit.chart(
                 "d1-watershed-x50-error", "D1", "bar", bi("Watershed + Swebrec: x50 error on the real test originals", "Watershed + Swebrec: error de x50 en los originales de prueba"), prod,
-                ["FR-012-31", "FR-012-25"], caption=bi(f"Median relative error of the fitted x50 against the x50 of the labelled instances, in pixels (no scale is recorded); no-fit images per fold {nofit} count with error 1.0. {ATTRIBUTION}",
-                                                       f"Mediana del error relativo del x50 ajustado frente al x50 de las instancias etiquetadas, en pixeles (no hay escala); imagenes sin ajuste por particion {nofit} cuentan con error 1.0. {ATTRIBUTION}"),  # fmt: skip
+                ["FR-012-31", "FR-012-25"], caption=bi(f"Median relative error of x50 against the labelled instances, in px; no-fit images per fold {nofit} count as 1.0. {CC_NOTE}",
+                                                       f"Mediana del error relativo de x50 frente a las instancias etiquetadas, en px; imagenes sin ajuste por particion {nofit} cuentan 1.0. {CC_NOTE}"),  # fmt: skip
                 y_axis=chartkit.axis("Relative error of x50", "Error relativo de x50", "1"), categories=cats,
                 series=[chartkit.series("median-error", bi("Median over test originals", "Mediana de los originales de prueba"), None, med)],
             )
@@ -181,7 +182,7 @@ def charts(doc: Mapping[str, Any], raw: Mapping[str, Any]) -> list[dict[str, Any
         out.append(
             chartkit.chart(
                 "d1-tstr-rho", "D1", "bar", bi("Synthetic-to-real ratio per fold", "Razon sintetico a real por particion"), prod, ["FR-012-30", "SC-012-02"],
-                caption=bi(f"rho_f = IoU of the TSTR U-Net over IoU of the TRTR U-Net on the same test originals; threshold 0.90 on the mean. {ATTRIBUTION}", f"rho_f = IoU del U-Net TSTR sobre IoU del U-Net TRTR en los mismos originales de prueba; umbral 0.90 sobre la media. {ATTRIBUTION}"),  # fmt: skip
+                caption=bi(f"rho_f = IoU of TSTR over IoU of TRTR on the same test originals; threshold 0.90 on the mean. {CC_NOTE}", f"rho_f = IoU de TSTR sobre IoU de TRTR en los mismos originales de prueba; umbral 0.90 sobre la media. {CC_NOTE}"),  # fmt: skip
                 y_axis=chartkit.axis("Ratio", "Razon", "1"), categories=[{"id": f"fold-{i}", "label": bi(f"Fold {i}", f"Particion {i}")} for i in range(5)],
                 series=[chartkit.series("rho", bi("rho per fold", "rho por particion"), None, doc["tstr"]["rho"])],
             )

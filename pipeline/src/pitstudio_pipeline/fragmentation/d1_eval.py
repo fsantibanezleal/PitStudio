@@ -257,6 +257,10 @@ def _stitch(probs: np.ndarray) -> np.ndarray:
 
 
 def view_error(instances: np.ndarray, depth: np.ndarray, focal_px: float, x50_ref: float) -> tuple[float, bool]:
+    # a predicted instance can cover pixels with no surface (infinite depth, sky or ground outside the pile): those pixels take
+    # the median depth of the view's surfaces, so the metric size of the instance is its own, not an error of the depth map
+    surface = np.isfinite(depth) & (depth > 0)
+    depth = np.where(surface, depth, float(np.median(depth[surface])) if surface.any() else 1.0)
     sizes, areas = psd.metric_instances(instances, depth, focal_px)
     _, fit = psd.fit_weighted(sizes, areas)
     return compare.x50_error(fit, x50_ref), fit.status != "ok"
