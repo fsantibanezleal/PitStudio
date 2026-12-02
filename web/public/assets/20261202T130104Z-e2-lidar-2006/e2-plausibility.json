@@ -1,0 +1,311 @@
+{
+ "schema_version": "1.0",
+ "kind": "chart-series",
+ "id": "e2-plausibility",
+ "case": "E2",
+ "chart_type": "table",
+ "status": "ok",
+ "title": {
+  "en": "Measured cut against the reported rock mined, 2006 to 2018",
+  "es": "Corte medido frente a la roca extra\u00edda informada, 2006 a 2018"
+ },
+ "producer": {
+  "tool": "pitstudio",
+  "method": "DEM differencing with exactly rounded sums (pitstudio.survey)",
+  "version": "pitstudio-survey-1.0",
+  "label": "measurement, not validation; survey 4 m, 2006 to 2018"
+ },
+ "serves": [
+  "FR-018-16",
+  "FR-017-34"
+ ],
+ "table": {
+  "columns": [
+   {
+    "id": "item",
+    "label": {
+     "en": "Quantity",
+     "es": "Magnitud"
+    },
+    "type": "text"
+   },
+   {
+    "id": "value",
+    "label": {
+     "en": "Value",
+     "es": "Valor"
+    },
+    "type": "number",
+    "unit": "1"
+   },
+   {
+    "id": "unit",
+    "label": {
+     "en": "Unit",
+     "es": "Unidad"
+    },
+    "type": "text"
+   },
+   {
+    "id": "basis",
+    "label": {
+     "en": "Basis",
+     "es": "Base"
+    },
+    "type": "text"
+   },
+   {
+    "id": "source",
+    "label": {
+     "en": "Source document",
+     "es": "Documento fuente"
+    },
+    "type": "text"
+   }
+  ],
+  "rows": [
+   [
+    "Rock mined 2000",
+    154.052,
+    "Mt",
+    "cited",
+    "Rio Tinto Form 20-F 2002, Item 4, KUC operating statistics, rock mined, page about 41; sec.gov/Archives/edgar/data/863064/000102123103000488"
+   ],
+   [
+    "Rock mined 2001",
+    159.908,
+    "Mt",
+    "cited",
+    "Rio Tinto Form 20-F 2002, Item 4, KUC operating statistics, rock mined, page about 41; sec.gov/Archives/edgar/data/863064/000102123103000488"
+   ],
+   [
+    "Rock mined 2002",
+    150.331,
+    "Mt",
+    "cited",
+    "Rio Tinto Form 20-F 2002, Item 4, KUC operating statistics, rock mined, page about 41; sec.gov/Archives/edgar/data/863064/000102123103000488"
+   ],
+   [
+    "Rock mined 2003",
+    135.204,
+    "Mt",
+    "cited",
+    "Rio Tinto Form 20-F 2003, Item 4, KUC operating statistics, rock mined, page about 46; sec.gov/Archives/edgar/data/863064/000102123104000209"
+   ],
+   [
+    "Rock mined 2004",
+    129.196,
+    "Mt",
+    "cited",
+    "Rio Tinto Form 20-F 2005, Item 4, KUC operating statistics, rock mined, page about 68; sec.gov/Archives/edgar/data/863064/000102123106000393"
+   ],
+   [
+    "Rock mined 2005",
+    140.906,
+    "Mt",
+    "cited",
+    "Rio Tinto Form 20-F 2005, Item 4, KUC operating statistics, rock mined, page about 68; sec.gov/Archives/edgar/data/863064/000102123106000393"
+   ],
+   [
+    "Rock mined 2006",
+    145.343,
+    "Mt",
+    "cited",
+    "Rio Tinto Form 20-F 2006, Item 4, KUC operating statistics, rock mined, page about 59; sec.gov/Archives/edgar/data/863064/000115697307001047"
+   ],
+   [
+    "Rock mined 2007",
+    142.297,
+    "Mt",
+    "cited",
+    "Rio Tinto Form 20-F 2007, Item 4, KUC operating statistics, rock mined, page about 69; sec.gov/Archives/edgar/data/863064/000115697308000384"
+   ],
+   [
+    "Rock mined 2008",
+    153.761,
+    "Mt",
+    "cited",
+    "Rio Tinto Form 20-F 2008, Item 4, KUC operating statistics, rock mined, page about 82; sec.gov/Archives/edgar/data/863064/000115697309000194"
+   ],
+   [
+    "Rock density",
+    2.78,
+    "t/m3",
+    "cited",
+    "Schofield et al. 2021, Bingham Canyon waste rock study (bc-mlard.ca): specific gravity 2.78 g/cm3; read via a search summary only, UNVERIFIED; grain density"
+   ],
+   [
+    "2000 to 2018 (coarse run): years between the epochs",
+    18.0,
+    "1",
+    "stated",
+    "calendar years 2000 to 2017: the SRTM acquisition is February 2000, the 2018 survey date is not stated by the product text read"
+   ],
+   [
+    "2000 to 2018 (coarse run): years with a cited figure",
+    9.0,
+    "1",
+    "cited",
+    "the rock mined rows above"
+   ],
+   [
+    "2000 to 2018 (coarse run): cited rock mined",
+    1310.998,
+    "Mt",
+    "cited",
+    "sum of the cited years"
+   ],
+   [
+    "2000 to 2018 (coarse run): implied volume of the cited years",
+    471.58201438848926,
+    "Mm3",
+    "derived",
+    "cited rock mined over the density"
+   ],
+   [
+    "2000 to 2018 (coarse run): rock mined if every year equals the mean of the cited years",
+    2621.996,
+    "Mt",
+    "assumption",
+    "mean of the cited years times the years of the pair"
+   ],
+   [
+    "2000 to 2018 (coarse run): implied volume under that assumption",
+    943.1640287769785,
+    "Mm3",
+    "assumption",
+    "assumed rock mined over the density"
+   ],
+   [
+    "2000 to 2018 (coarse run): measured cut over the outline",
+    546.843327,
+    "Mm3",
+    "measured",
+    "published run 20261124T121159Z-e2-coarse, area pit outline, 30 m grid (SRTM GL1 against 3DEP 2018)"
+   ],
+   [
+    "2000 to 2018 (coarse run): measured cut over implied volume of the cited years",
+    1.1595932633459394,
+    "1",
+    "derived",
+    "ratio"
+   ],
+   [
+    "2000 to 2018 (coarse run): measured cut over implied volume under the assumption",
+    0.5797966316729697,
+    "1",
+    "assumption",
+    "ratio"
+   ],
+   [
+    "2006 to 2018 (this run): years between the epochs",
+    12.0,
+    "1",
+    "stated",
+    "calendar years 2006 to 2017: the 2006 flight dates and the 2018 survey date are not stated by the product text read"
+   ],
+   [
+    "2006 to 2018 (this run): years with a cited figure",
+    3.0,
+    "1",
+    "cited",
+    "the rock mined rows above"
+   ],
+   [
+    "2006 to 2018 (this run): cited rock mined",
+    441.401,
+    "Mt",
+    "cited",
+    "sum of the cited years"
+   ],
+   [
+    "2006 to 2018 (this run): implied volume of the cited years",
+    158.77733812949643,
+    "Mm3",
+    "derived",
+    "cited rock mined over the density"
+   ],
+   [
+    "2006 to 2018 (this run): rock mined if every year equals the mean of the cited years",
+    1765.604,
+    "Mt",
+    "assumption",
+    "mean of the cited years times the years of the pair"
+   ],
+   [
+    "2006 to 2018 (this run): implied volume under that assumption",
+    635.1093525179857,
+    "Mm3",
+    "assumption",
+    "assumed rock mined over the density"
+   ],
+   [
+    "2006 to 2018 (this run): measured cut over the outline",
+    310.2301341295323,
+    "Mm3",
+    "measured",
+    "this run, area pit-outline"
+   ],
+   [
+    "2006 to 2018 (this run): measured cut over implied volume of the cited years",
+    1.9538690960829261,
+    "1",
+    "derived",
+    "ratio"
+   ],
+   [
+    "2006 to 2018 (this run): measured cut over implied volume under the assumption",
+    0.48846727402073153,
+    "1",
+    "assumption",
+    "ratio"
+   ],
+   [
+    "Why they differ: The cut is the surface lowered inside the A1 outline, which comes from the 2018 DEM; the second area shows change outside it, so some of what was mined lies outside the outline.",
+    null,
+    "",
+    "reason",
+    ""
+   ],
+   [
+    "Why they differ: Rock mined is ore plus waste at the operator's definition; the cut is the net surface change, after backfill, the April 2013 slide debris and dump growth inside the outline.",
+    null,
+    "",
+    "reason",
+    ""
+   ],
+   [
+    "Why they differ: Waste hauled out of the pit is dumped outside the outline, where it shows as fill, not as cut.",
+    null,
+    "",
+    "reason",
+    ""
+   ],
+   [
+    "Why they differ: Grid resolution (4 m here, 30 m in the coarse run) and the ground filter smooth benches and walls; the sensitivity table bounds the filter effect.",
+    null,
+    "",
+    "reason",
+    ""
+   ],
+   [
+    "Why they differ: Mass over grain density is the volume of solid rock, a lower bound of the in-situ volume; the density is UNVERIFIED.",
+    null,
+    "",
+    "reason",
+    ""
+   ],
+   [
+    "Why they differ: Years without a cited tonnage (2009 to 2017) enter only the labelled assumption rows.",
+    null,
+    "",
+    "reason",
+    ""
+   ]
+  ]
+ },
+ "caption": {
+  "en": "The last rows list why the measured cut and the reported rock mined differ.",
+  "es": "Las \u00faltimas filas indican por qu\u00e9 difieren el corte medido y la roca extra\u00edda informada."
+ }
+}

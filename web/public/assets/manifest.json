@@ -133,6 +133,11 @@
    "run_id": "20261201T193509Z-a1-dispatch-compare",
    "manifest": "20261201T193509Z-a1-dispatch-compare/manifest.json",
    "sha256": "9c8598cec40fe1183081aae70ee6465ad1cc814fdf9d27783878be5460cda3c1"
+  },
+  {
+   "run_id": "20261202T130104Z-e2-lidar-2006",
+   "manifest": "20261202T130104Z-e2-lidar-2006/manifest.json",
+   "sha256": "ef0b8ebb8790ca1902a38852f880dfc211a00ae0029b6aeed1a48ed5a4c03098"
   }
  ],
  "artefacts": [
@@ -8069,6 +8074,195 @@
    ],
    "media_type": "application/json",
    "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
+  },
+  {
+   "id": "e2l-survey-volume",
+   "run_id": "20261202T130104Z-e2-lidar-2006",
+   "git_sha": "855dc697537ba94b5d57e579aed6491ca6b8e5c6",
+   "path": "assets/20261202T130104Z-e2-lidar-2006/survey-volume.json",
+   "bytes": 7958,
+   "sha256": "eed30683e87e428a23b6b1d5b820b82fe7b3684d5e6f82f4e391e98ed113fb31",
+   "kind": "table",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+  },
+  {
+   "id": "e2l-run-summary",
+   "run_id": "20261202T130104Z-e2-lidar-2006",
+   "git_sha": "855dc697537ba94b5d57e579aed6491ca6b8e5c6",
+   "path": "assets/20261202T130104Z-e2-lidar-2006/e2-run.json",
+   "bytes": 16469,
+   "sha256": "0476205bb530de94cf7708b56d7d3c85d31c59c486dcf7dab91baab4ac94b277",
+   "kind": "table",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+  },
+  {
+   "id": "e2l-e2-volume-bars",
+   "run_id": "20261202T130104Z-e2-lidar-2006",
+   "git_sha": "855dc697537ba94b5d57e579aed6491ca6b8e5c6",
+   "path": "assets/20261202T130104Z-e2-lidar-2006/e2-volume-bars.json",
+   "bytes": 2457,
+   "sha256": "9ad190fe477be3fdac184a6044678e456f5b8de8ba7c642b923fb6ddfebd717e",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+  },
+  {
+   "id": "e2l-e2-difference-map",
+   "run_id": "20261202T130104Z-e2-lidar-2006",
+   "git_sha": "855dc697537ba94b5d57e579aed6491ca6b8e5c6",
+   "path": "assets/20261202T130104Z-e2-lidar-2006/e2-difference-map.json",
+   "bytes": 236964,
+   "sha256": "cdeb160aacc897659396f0f8dca8513040f32ed492a9a76b97ce1cb2e228f818",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+  },
+  {
+   "id": "e2l-e2-volume-table",
+   "run_id": "20261202T130104Z-e2-lidar-2006",
+   "git_sha": "855dc697537ba94b5d57e579aed6491ca6b8e5c6",
+   "path": "assets/20261202T130104Z-e2-lidar-2006/e2-volume-table.json",
+   "bytes": 2199,
+   "sha256": "8a9b9bc11c1ef581152c102e386c3ca505e91b764a36ff1942b7f1e19fbe9e4e",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+  },
+  {
+   "id": "e2l-e2-ground-sensitivity",
+   "run_id": "20261202T130104Z-e2-lidar-2006",
+   "git_sha": "855dc697537ba94b5d57e579aed6491ca6b8e5c6",
+   "path": "assets/20261202T130104Z-e2-lidar-2006/e2-ground-sensitivity.json",
+   "bytes": 3422,
+   "sha256": "7f08577d2041ffc545a931fe10146ecf328e7748c1f6de0841ab13d6e3054a86",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+  },
+  {
+   "id": "e2l-e2-plausibility",
+   "run_id": "20261202T130104Z-e2-lidar-2006",
+   "git_sha": "855dc697537ba94b5d57e579aed6491ca6b8e5c6",
+   "path": "assets/20261202T130104Z-e2-lidar-2006/e2-plausibility.json",
+   "bytes": 7941,
+   "sha256": "1177f295f23976e6c3139da7a49596c5443f4c550232ba8f394dd506b1eabd7e",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
   }
  ]
 }

@@ -1,0 +1,193 @@
+{
+ "schema_version": "1.0",
+ "kind": "chart-series",
+ "id": "e2-ground-sensitivity",
+ "case": "E2",
+ "chart_type": "table",
+ "status": "ok",
+ "title": {
+  "en": "Ground-filter sensitivity 2006 to 2018",
+  "es": "Sensibilidad del filtro de suelo 2006 a 2018"
+ },
+ "producer": {
+  "tool": "pitstudio",
+  "method": "DEM differencing with exactly rounded sums (pitstudio.survey)",
+  "version": "pitstudio-survey-1.0",
+  "label": "measurement, not validation; survey 4 m, 2006 to 2018"
+ },
+ "serves": [
+  "FR-018-16",
+  "FR-017-34"
+ ],
+ "table": {
+  "columns": [
+   {
+    "id": "variant",
+    "label": {
+     "en": "Variant",
+     "es": "Variante"
+    },
+    "type": "text"
+   },
+   {
+    "id": "slope",
+    "label": {
+     "en": "SMRF slope",
+     "es": "Pendiente SMRF"
+    },
+    "type": "number",
+    "unit": "1"
+   },
+   {
+    "id": "window",
+    "label": {
+     "en": "SMRF window",
+     "es": "Ventana SMRF"
+    },
+    "type": "number",
+    "unit": "m"
+   },
+   {
+    "id": "cut",
+    "label": {
+     "en": "Cut",
+     "es": "Corte"
+    },
+    "type": "number",
+    "unit": "m3"
+   },
+   {
+    "id": "fill",
+    "label": {
+     "en": "Fill",
+     "es": "Relleno"
+    },
+    "type": "number",
+    "unit": "m3"
+   },
+   {
+    "id": "net",
+    "label": {
+     "en": "Net",
+     "es": "Neto"
+    },
+    "type": "number",
+    "unit": "m3"
+   },
+   {
+    "id": "offset",
+    "label": {
+     "en": "Offset applied",
+     "es": "Desfase aplicado"
+    },
+    "type": "number",
+    "unit": "m"
+   },
+   {
+    "id": "sd",
+    "label": {
+     "en": "Stable-ground sd, clipped",
+     "es": "Desv. est. terreno estable, recortada"
+    },
+    "type": "number",
+    "unit": "m"
+   },
+   {
+    "id": "ground",
+    "label": {
+     "en": "Ground points",
+     "es": "Puntos de suelo"
+    },
+    "type": "number",
+    "unit": "1"
+   },
+   {
+    "id": "cells",
+    "label": {
+     "en": "Valid cells",
+     "es": "Celdas v\u00e1lidas"
+    },
+    "type": "number",
+    "unit": "1"
+   }
+  ],
+  "rows": [
+   [
+    "base parameters",
+    1.0,
+    32.0,
+    310230134.1295323,
+    1380860.663906084,
+    -308849273.4656262,
+    -0.021152343749690772,
+    0.31125711562484754,
+    8307091,
+    244170
+   ],
+   [
+    "SMRF slope 0.5",
+    0.5,
+    32.0,
+    309774962.82613945,
+    1379592.1682658135,
+    -308395370.65787363,
+    -0.013633789062851065,
+    0.3028646216181164,
+    8208514,
+    243836
+   ],
+   [
+    "SMRF slope 1.5",
+    1.5,
+    32.0,
+    310363026.34247464,
+    1382339.2486978124,
+    -308980687.0937768,
+    -0.025345052083139308,
+    0.3173036585325675,
+    8342451,
+    244267
+   ],
+   [
+    "SMRF window 16 m",
+    1.0,
+    16.0,
+    310230134.1295323,
+    1380860.663906084,
+    -308849273.4656262,
+    -0.021152343749690772,
+    0.31125711562484754,
+    8307091,
+    244170
+   ],
+   [
+    "SMRF window 64 m",
+    1.0,
+    64.0,
+    310230134.1295323,
+    1380860.663906084,
+    -308849273.4656262,
+    -0.021152343749690772,
+    0.31125711562484754,
+    8307091,
+    244170
+   ],
+   [
+    "no offset applied",
+    1.0,
+    32.0,
+    310301427.1816406,
+    1369517.431640625,
+    -308931909.75,
+    0.0,
+    0.31125711562484754,
+    8307091,
+    244170
+   ]
+  ]
+ },
+ "caption": {
+  "en": "Volume over the area of interest for the SMRF slope and window variants, and with no vertical offset.",
+  "es": "Volumen sobre el \u00e1rea de inter\u00e9s para las variantes de pendiente y ventana SMRF y sin desfase vertical."
+ }
+}
