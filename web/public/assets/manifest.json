@@ -138,6 +138,11 @@
    "run_id": "20261202T130104Z-e2-lidar-2006",
    "manifest": "20261202T130104Z-e2-lidar-2006/manifest.json",
    "sha256": "ef0b8ebb8790ca1902a38852f880dfc211a00ae0029b6aeed1a48ed5a4c03098"
+  },
+  {
+   "run_id": "20261202T171255Z-d1-tstr-evaluation",
+   "manifest": "20261202T171255Z-d1-tstr-evaluation/manifest.json",
+   "sha256": "16f840cc5459a6ed586fab1d7fdddbced90b01dba10f654e66ef535c37370de2"
   }
  ],
  "artefacts": [
@@ -8263,6 +8268,127 @@
    ],
    "media_type": "application/json",
    "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+  },
+  {
+   "id": "d1-tstr-evaluation-results",
+   "run_id": "20261202T171255Z-d1-tstr-evaluation",
+   "git_sha": "f83ee9049457d3e7adacf7333d4ed36f8d7a4b90",
+   "path": "assets/20261202T171255Z-d1-tstr-evaluation/results-summary.json",
+   "bytes": 3239,
+   "sha256": "833a07102af6e0f7f1202736440a4c2457b2b85c1134007dfbaf7d8bc47b1a78",
+   "kind": "table",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [
+    {
+     "id": "mendeley-78ht3pjsr4",
+     "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+     "kind": "source"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "attribution",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "D1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Metrics computed on Mendeley Data set 78ht3pjsr4, CC BY 4.0; no image is redistributed."
+  },
+  {
+   "id": "d1-pile-passing",
+   "run_id": "20261202T171255Z-d1-tstr-evaluation",
+   "git_sha": "f83ee9049457d3e7adacf7333d4ed36f8d7a4b90",
+   "path": "assets/20261202T171255Z-d1-tstr-evaluation/charts/d1-pile-passing.json",
+   "bytes": 8113,
+   "sha256": "8c3d99ced95a7ea4ca98a74f8ea1838bf7be95040f933f9ebd5ea06cc886b08d",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "D1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "d1-fold-iou-spec008",
+   "run_id": "20261202T171255Z-d1-tstr-evaluation",
+   "git_sha": "f83ee9049457d3e7adacf7333d4ed36f8d7a4b90",
+   "path": "assets/20261202T171255Z-d1-tstr-evaluation/charts/d1-fold-iou-spec008.json",
+   "bytes": 1752,
+   "sha256": "0637bdc3cb69fcb3a5a599e78b6dbfb874cb8c8530052bf8d5b7c2bf9ab54c43",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [
+    {
+     "id": "mendeley-78ht3pjsr4",
+     "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+     "kind": "source"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "attribution",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "D1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Metrics computed on Mendeley Data set 78ht3pjsr4, CC BY 4.0; no image is redistributed."
+  },
+  {
+   "id": "d1-watershed-x50-error",
+   "run_id": "20261202T171255Z-d1-tstr-evaluation",
+   "git_sha": "f83ee9049457d3e7adacf7333d4ed36f8d7a4b90",
+   "path": "assets/20261202T171255Z-d1-tstr-evaluation/charts/d1-watershed-x50-error.json",
+   "bytes": 1920,
+   "sha256": "1510fa7d94c8e73b364d865710e3b0b72a106916a01a5503bdfd3b9c0bca3495",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [
+    {
+     "id": "mendeley-78ht3pjsr4",
+     "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+     "kind": "source"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "attribution",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "D1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Metrics computed on Mendeley Data set 78ht3pjsr4, CC BY 4.0; no image is redistributed."
   }
  ]
 }

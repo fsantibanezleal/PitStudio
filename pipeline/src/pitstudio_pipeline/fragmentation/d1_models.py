@@ -112,7 +112,7 @@ def stage_export(run: Path, *, synthetic_root: Path, seeds: Sequence[int], devic
     ids = export_int8.choose_calibration([(r["pile"], r["view"], r["tile"]) for r in train_rows], eval_ids, n=8 if dry else export_int8.CALIBRATION_TILES, seed=c2st.SEED)
     by_id = {(r["pile"], r["view"], r["tile"]): r for r in train_rows}
     mean, std = np.array((0.485, 0.456, 0.406))[:, None, None], np.array((0.229, 0.224, 0.225))[:, None, None]
-    calib = ((np.transpose(_tile_image(synthetic_root, by_id[i]), (2, 0, 1)) / 255.0 - mean) / std).astype(np.float32) for i in ids
+    calib = (((np.transpose(_tile_image(synthetic_root, by_id[i]), (2, 0, 1)) / 255.0 - mean) / std).astype(np.float32) for i in ids)
     int8 = export_int8.quantize_qdq(fp32, out_dir / "d1-unet-tstr-int8.onnx", calib)
     sessions = {n: ort.InferenceSession(str(p), providers=["CPUExecutionProvider"]) for n, p in (("fp32", fp32), ("int8", int8))}
 

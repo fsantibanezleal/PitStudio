@@ -1,0 +1,86 @@
+{
+ "caption": {
+  "en": "Median relative error of x50 against the labelled instances, in px; no-fit images per fold [0, 0, 0, 0, 0] count as 1.0. Mendeley Data 78ht3pjsr4, CC BY 4.0.",
+  "es": "Mediana del error relativo de x50 frente a las instancias etiquetadas, en px; imagenes sin ajuste por particion [0, 0, 0, 0, 0] cuentan 1.0. Mendeley Data 78ht3pjsr4, CC BY 4.0."
+ },
+ "case": "D1",
+ "categories": [
+  {
+   "id": "fold-0",
+   "label": {
+    "en": "Fold 0",
+    "es": "Particion 0"
+   }
+  },
+  {
+   "id": "fold-1",
+   "label": {
+    "en": "Fold 1",
+    "es": "Particion 1"
+   }
+  },
+  {
+   "id": "fold-2",
+   "label": {
+    "en": "Fold 2",
+    "es": "Particion 2"
+   }
+  },
+  {
+   "id": "fold-3",
+   "label": {
+    "en": "Fold 3",
+    "es": "Particion 3"
+   }
+  },
+  {
+   "id": "fold-4",
+   "label": {
+    "en": "Fold 4",
+    "es": "Particion 4"
+   }
+  }
+ ],
+ "chart_type": "bar",
+ "id": "d1-watershed-x50-error",
+ "kind": "chart-series",
+ "producer": {
+  "label": "real images (Mendeley Data 78ht3pjsr4, CC BY 4.0), metrics only; synthetic piles of the pile generator of spec 012",
+  "method": "D1 evaluation of spec 012: U-Net arms, scikit-image watershed with a Swebrec fit, paired cluster bootstrap",
+  "tool": "pitstudio",
+  "version": "0.0.0"
+ },
+ "schema_version": "1.0",
+ "series": [
+  {
+   "id": "median-error",
+   "label": {
+    "en": "Median over test originals",
+    "es": "Mediana de los originales de prueba"
+   },
+   "y": [
+    0.49182264479212223,
+    0.48075835863999494,
+    0.23261655023995773,
+    0.26925077591581914,
+    0.3752909982073519
+   ]
+  }
+ ],
+ "serves": [
+  "FR-012-31",
+  "FR-012-25"
+ ],
+ "status": "ok",
+ "title": {
+  "en": "Watershed + Swebrec: x50 error on the real test originals",
+  "es": "Watershed + Swebrec: error de x50 en los originales de prueba"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Relative error of x50",
+   "es": "Error relativo de x50"
+  },
+  "unit": "1"
+ }
+}

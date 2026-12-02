@@ -1,0 +1,126 @@
+{
+ "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0.",
+ "criteria": {
+  "SC-012-01": {
+   "consistent": true,
+   "id": "SC-012-01",
+   "interval": null,
+   "status": "not run",
+   "threshold": 0.15,
+   "value": null
+  },
+  "SC-012-02": {
+   "consistent": true,
+   "id": "SC-012-02",
+   "rho": null,
+   "rho_mean": null,
+   "rho_min": null,
+   "rho_std": null,
+   "status": "not run",
+   "threshold": 0.9
+  },
+  "SC-012-03": {
+   "id": "SC-012-03",
+   "real": {
+    "consistent": true,
+    "interval": null,
+    "statement": "not run"
+   },
+   "synthetic": {
+    "consistent": true,
+    "interval": null,
+    "statement": "not run"
+   }
+  },
+  "SC-012-04": {
+   "consistent": true,
+   "criteria": null,
+   "id": "SC-012-04",
+   "status": "not run"
+  }
+ },
+ "interval_method": null,
+ "label": "real images (Mendeley Data 78ht3pjsr4, CC BY 4.0), metrics only; synthetic piles of the pile generator of spec 012",
+ "not_run": [
+  "trtr",
+  "tstr",
+  "synthetic_x50",
+  "real_comparison",
+  "synthetic_comparison",
+  "c2st",
+  "duplicates"
+ ],
+ "report": {
+  "archive_status": "verified",
+  "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0.",
+  "c2st": {
+   "reason": "Isaac Sim not passing in the capability report (no synthetic renders)",
+   "status": "not_run"
+  },
+  "duplicates": {
+   "reason": "the duplicate scan needs the synthetic tiles: its queue job has not run yet",
+   "status": "not_run"
+  },
+  "isaac_sim": "not-passing",
+  "label": "TRTR only \u2014 synthetic arm not run",
+  "real_comparison": {
+   "reason": "involves the TSTR model; Isaac Sim not passing in the capability report (no synthetic renders)",
+   "status": "not_run"
+  },
+  "run_id": "20261202T171031Z-d1-fragmentation",
+  "synthetic_comparison": {
+   "reason": "Isaac Sim not passing in the capability report (no synthetic renders)",
+   "status": "not_run"
+  },
+  "synthetic_x50": {
+   "reason": "Isaac Sim not passing in the capability report (no synthetic renders)",
+   "status": "not_run"
+  },
+  "trtr": {
+   "reason": "the TRTR models of the spec 008 folds are not trained: the queue job a0-d1-5-train-trtr has not run",
+   "status": "not_run"
+  },
+  "tstr": {
+   "reason": "Isaac Sim not passing in the capability report (no synthetic renders)",
+   "status": "not_run"
+  },
+  "watershed": {
+   "fold_iou": [
+    0.5700020368180345,
+    0.6903331864295353,
+    0.716399952847978,
+    0.6654468019615024,
+    0.6426769841453859
+   ],
+   "parameters": [
+    {
+     "min_distance_px": 3,
+     "offset": -0.05,
+     "sigma_g_px": 2.0
+    },
+    {
+     "min_distance_px": 5,
+     "offset": -0.05,
+     "sigma_g_px": 2.0
+    },
+    {
+     "min_distance_px": 3,
+     "offset": -0.05,
+     "sigma_g_px": 2.0
+    },
+    {
+     "min_distance_px": 5,
+     "offset": -0.05,
+     "sigma_g_px": 2.0
+    },
+    {
+     "min_distance_px": 5,
+     "offset": -0.05,
+     "sigma_g_px": 2.0
+    }
+   ],
+   "status": "succeeded"
+  }
+ },
+ "run_id": "20261202T171031Z-d1-fragmentation"
+}
