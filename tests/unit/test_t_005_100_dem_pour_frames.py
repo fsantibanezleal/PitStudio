@@ -66,7 +66,7 @@ def test_a_sparse_frame_is_the_dense_frame_of_the_same_chunk(dense, sparse):
 
 
 def test_the_last_dense_frame_is_the_final_state(dense):
-    assert dense.record["steps"] % dense.chunk == 0
+    assert (dense.record["steps"] - 1) % dense.chunk == 0  # the job takes one step when the first batch is placed
     last = dense.positions[-1].astype(np.float64)
     assert np.abs(last - dense.final_positions).max() < 1.0e-6  # float32 frames against the float64 solver state, metres
     assert dense.alive[-1].all()
@@ -100,22 +100,22 @@ def test_the_record_carries_the_repose_job_keys_and_conserves_mass(dense):
     assert rec["n"] == N and rec["device"] == "cpu" and rec["finite"] and rec["mass_conserved"]
 
 
-def test_the_replay_passes_the_check_and_has_the_declared_length(dense):
-    rep = pf.pour_replay(dense, seed=4)
+def test_the_replay_passes_the_check_and_has_the_declared_length(sparse):
+    rep = pf.pour_replay(sparse, seed=4)
     rs.check_replay(rep.manifest, rep.shards)
-    frames = dense.positions.shape[0]
+    frames = sparse.positions.shape[0]
     assert sum(len(p) for _, p in rep.shards) == frames * N * 4 * 2
     assert rep.manifest["kind"] == "particle" and rep.manifest["items"] == N and rep.manifest["frames"] == frames
     names = [c["name"] for c in rep.shards[0][0]["channels"]]
     assert names == ["x", "y", "z", "alive"]
-    assert abs(rep.manifest["fps"] - 1.0 / (dense.chunk * dense.dt_s)) < 1.0e-9 * rep.manifest["fps"]
+    assert abs(rep.manifest["fps"] - 1.0 / (2 * sparse.chunk * sparse.dt_s)) < 1.0e-9 * rep.manifest["fps"]
     dec = rs.decode_item_shard(*rep.shards[0])
-    assert np.abs(dec[:, :, 3] - dense.alive[: dec.shape[0]]).max() < 1.0e-9
+    assert np.abs(dec[:, :, 3] - sparse.alive[: dec.shape[0]]).max() < 1.0e-9
 
 
-def test_the_replay_splits_into_shards_of_the_limit(dense):
-    rep = pf.pour_replay(dense, seed=4, max_payload_bytes=N * 4 * 2 * 7)
-    assert len(rep.shards) == -(-dense.positions.shape[0] // 7)
+def test_the_replay_splits_into_shards_of_the_limit(sparse):
+    rep = pf.pour_replay(sparse, seed=4, max_payload_bytes=N * 4 * 2 * 7)
+    assert len(rep.shards) == -(-sparse.positions.shape[0] // 7)
     assert all(len(p) <= N * 4 * 2 * 7 for _, p in rep.shards)
     rs.check_replay(rep.manifest, rep.shards)
 

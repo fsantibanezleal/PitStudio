@@ -70,7 +70,7 @@ test runs in the studio CPU job (T-004-002) on Warp's CPU device with CUDA hidde
 - [ ] T-005-094 (FR-005-57) stale scene inputs fail `input-stale` before the solver starts — test: tests/unit/test_t_005_094_input_stale.py
 
 ## Phase — frames for the replay shards (showcase redefinition of 2026-12-02, track P1)
-- [ ] T-005-100 (FR-005-58) the DEM funnel pour records particle frames without changing the trajectory — test: tests/unit/test_t_005_100_dem_pour_frames.py
+- [x] T-005-100 (FR-005-58) the DEM funnel pour records particle frames without changing the trajectory — test: tests/unit/test_t_005_100_dem_pour_frames.py
 - [ ] T-005-101 (FR-005-59) the C2 breach run records depth frames equal to the solver state and its volume — test: tests/unit/test_t_005_101_c2_depth_frames.py
 
 ## Phase 8 — Polish and review
