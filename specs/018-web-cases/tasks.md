@@ -97,6 +97,7 @@ start with the requirement ID followed by " · " (for example `it("FR-018-39 · 
 - [ ] T-018-117 [US-018-7] (FR-018-93) tables scroll inside their card — test: web/src/cases/t_018_117_table_scroll.test.ts
 - [ ] T-018-118 [US-018-7] (FR-018-94, FR-018-11, FR-018-12, FR-018-72) a case view leads with the question, the Scene and the Charts tab; Built with and the results cards follow — test: web/src/cases/t_018_118_case_lead.test.tsx
 - [ ] T-018-119 [US-018-2] (FR-018-95, FR-018-96, FR-018-22) the clock exists only where something is time-driven, has a playback speed, and drives the replay shards of the published runs on the 3D pit — test: web/src/sim/t_018_119_replay_clock.test.tsx
+- [ ] T-018-120 [US-018-7] (FR-018-97) the site builds: every route of FR-018-90 and FR-018-91 prerenders, and a prerender request that failed before the server answered is retried by the build wrapper — test: web/src/routes/t_018_120_prerender_routes.test.tsx
 
 ## Phase 9 — Gates, polish and independent review
 - [ ] T-018-088 [US-018-3] (SC-018-01, FR-018-67) parity-report completeness: every engine of §7.1 passes or is shown in T0; invalid report or measurement files fail the build — test: web/src/engines/t_018_088_parity_report.test.ts
