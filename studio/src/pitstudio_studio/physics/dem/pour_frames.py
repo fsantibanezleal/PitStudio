@@ -125,9 +125,7 @@ def run_pour(
     steps, step_s, rebuild_s, status = 0, 0.0, 0.0, "ok"
     sim = None
     chunk_i, t_sim, pouring, next_batch = 0, 0.0, True, 0
-    per_batch = int(
-        round(LAYERS_PER_BATCH * math.pi * funnel_r**2 / (math.sqrt(3) / 2 * ((1.15 + 1.5 * POLY) * D) ** 2))
-    )
+    per_batch = round(LAYERS_PER_BATCH * math.pi * funnel_r**2 / (math.sqrt(3) / 2 * ((1.15 + 1.5 * POLY) * D) ** 2))
     try:
         while True:
             if pouring and chunk_i >= next_batch:
