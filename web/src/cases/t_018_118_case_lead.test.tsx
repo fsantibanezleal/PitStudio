@@ -5,11 +5,11 @@
 // footer (Reproduce).
 import { screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { KNOWLEDGE_TAB_IDS } from "~/knowledge/CaseKnowledge";
 import { parseTabParam } from "~/shell/tabParam";
 import { loadCaseRegistry } from "~/test-support/fixtures";
 import { props, renderApp } from "~/test-support/render";
 import { CaseStory } from "./BuiltWithView";
-import { CASE_TAB_IDS } from "./CasePage";
 import { caseEntry } from "./types";
 
 const RUN = "20261125T012717Z-a1-fleet-sweep";
@@ -75,14 +75,15 @@ describe("FR-018-94 · the order of a case view", () => {
   });
 });
 
-describe("FR-018-11, FR-018-12 · the tabs", () => {
-  it("FR-018-11 · the tabs are Charts, Simulate, Replay and Context; the Scene is above them, not a tab", () => {
-    expect([...CASE_TAB_IDS]).toEqual(["charts", "simulate", "replay", "context"]);
+describe("FR-018-11, FR-018-12 · the tabs (moved to the Knowledge page of a case, FR-018-102)", () => {
+  it("FR-018-11 · the tabs are Simulate, Replay and Context; the charts and the scene are in the App, not tabs", () => {
+    expect([...KNOWLEDGE_TAB_IDS]).toEqual(["simulate", "replay", "context"]);
   });
-  it("FR-018-12 · the Charts tab opens by default, an unknown tab value falls back to it, and ?tab=scene too", () => {
-    expect(parseTabParam("", CASE_TAB_IDS)).toBe("charts");
-    expect(parseTabParam("?tab=nope", CASE_TAB_IDS)).toBe("charts");
-    expect(parseTabParam("?tab=scene", CASE_TAB_IDS)).toBe("charts");
-    expect(parseTabParam("?tab=replay", CASE_TAB_IDS)).toBe("replay");
+  it("FR-018-12 · the first tab opens by default, an unknown tab value falls back to it, and ?tab=scene or ?tab=charts too", () => {
+    expect(parseTabParam("", KNOWLEDGE_TAB_IDS)).toBe("simulate");
+    expect(parseTabParam("?tab=nope", KNOWLEDGE_TAB_IDS)).toBe("simulate");
+    expect(parseTabParam("?tab=scene", KNOWLEDGE_TAB_IDS)).toBe("simulate");
+    expect(parseTabParam("?tab=charts", KNOWLEDGE_TAB_IDS)).toBe("simulate");
+    expect(parseTabParam("?tab=replay", KNOWLEDGE_TAB_IDS)).toBe("replay");
   });
 });

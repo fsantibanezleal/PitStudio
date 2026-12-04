@@ -168,7 +168,8 @@ describe("FR-018-103 · the viewer", () => {
     fireEvent.click(screen.getByRole("button", { name: /run in your browser/i }));
     await waitFor(() => expect(container.querySelector('[data-kind="live"]')).not.toBeNull());
     expect(live).toHaveBeenCalledTimes(1);
-    expect((live.mock.calls[0]?.[0] as { id: number }).id).toBe(1);
+    const frame = live.mock.calls[0]?.[0] as { id: number } | undefined;
+    expect(frame?.id).toBe(1);
     expect(container.querySelector('[data-kind="live"]')?.getAttribute("stroke-dasharray")).toBeTruthy();
   });
 

@@ -39,6 +39,7 @@ export default {
     ...CASE_IDS.map((id) => `/app/${id}`),
     ...studioPaths(),
     ...METHOD_SLUGS.map((slug) => `/knowledge/methods/${slug}`),
+    ...CASE_IDS.map((id) => `/knowledge/cases/${id}`),
     // The old addresses are real pages too: a link or bookmark of /cases/A1/ answers 200 and redirects (FR-018-90).
     ...[
       "/cases",

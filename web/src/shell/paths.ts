@@ -12,6 +12,9 @@ export function knowledgePath(page?: KnowledgePage): string {
   return page ? `/knowledge/${page}/` : "/knowledge/";
 }
 
+/** The Knowledge page of one case, "How this was computed" (FR-018-102). */
+export const knowledgeCasePath = (id: string): string => `/knowledge/cases/${encodeURIComponent(id)}/`;
+
 export const methodPath = (slug: string): string => `/knowledge/methods/${encodeURIComponent(slug)}/`;
 export const studioToolPath = (id: string): string => `/knowledge/studio/tools/${encodeURIComponent(id)}/`;
 export const studioRunPath = (id: string): string => `/knowledge/studio/runs/${encodeURIComponent(id)}/`;

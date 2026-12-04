@@ -11,6 +11,8 @@ export default [
     route("theory", "routes/theory.tsx"),
     route("methods", "routes/methods.tsx"),
     route("methods/:slug", "routes/method.tsx"),
+    // How each case was computed: what the App leaves out (FR-018-102).
+    route("cases/:id", "routes/knowledge-case.tsx"),
     route("results", "routes/results.tsx"),
     route("studio", "routes/studio.tsx"),
     route("studio/tools/:toolId", "routes/studio-tool.tsx"),

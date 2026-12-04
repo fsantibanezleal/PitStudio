@@ -70,6 +70,8 @@ function serve() {
 }
 
 vi.setConfig({ testTimeout: 60000 });
+// the recipe files are read by a build-time glob outside the web folder, which the unit-test server refuses; a recipe summary is all the page needs
+vi.mock("~/cases/recipes", () => ({ recipeOf: () => ({ stages: [{ resources: { gpu: "none" } }] }) }));
 afterEach(() => vi.unstubAllGlobals());
 
 describe("FR-018-102 · the moved parts are on the Knowledge page of a case", () => {
@@ -83,9 +85,7 @@ describe("FR-018-102 · the moved parts are on the Knowledge page of a case", ()
     expect(screen.getByTestId("layers")).toBeTruthy();
     expect(screen.getByTestId("kpi-panel").textContent).toContain(i18n.t("cases:notYetRun", { lng: "en" }));
     expect(screen.getByTestId("tier-badge")).toBeTruthy();
-    expect(screen.getByTestId("built-with").textContent).toContain(
-      i18n.t("builtWith.plannedSentence", { ns: "cases", lng: "en" }).slice(0, 6),
-    );
+    expect(screen.getByTestId("built-with").textContent).toMatch(/\d+ used, \d+ planned/);
   });
 
   it("FR-018-102 · the tabs hold the engines with their lane, the replay artefacts and the context; the Reproduce block follows", async () => {

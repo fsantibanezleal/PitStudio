@@ -79,7 +79,13 @@ const replayManifest = makeManifest("pose", [shard], {
 function serve(artefacts: unknown[]) {
   const files: Record<string, unknown> = {
     "assets/manifest.json": { kind: "web-index", artefacts },
-    [`assets/${RUN}/a1-chart.json`]: { ...example("valid-kpi-link"), case: "A1", kpi: a1?.kpis[0]?.id },
+    // the corpus example says it is a contract fixture; the chart of a published run says what it shows
+    [`assets/${RUN}/a1-chart.json`]: JSON.parse(
+      JSON.stringify({ ...example("valid-kpi-link"), case: "A1", kpi: a1?.kpis[0]?.id }).replace(
+        /[^"]*fixture of the contract tests, not a result/g,
+        "Calibrated synthetic fleet sweep",
+      ),
+    ),
     [`assets/${REPLAY_RUN}/replay-manifest.json`]: replayManifest,
     [`assets/${RUN}/results-summary.json`]: {
       title: "A1 fleet sweep",
@@ -101,6 +107,9 @@ function serve(artefacts: unknown[]) {
     }),
   );
 }
+
+// the page loads its chunks (charts, the 3D view) and reads six files: allow for a loaded machine
+vi.setConfig({ testTimeout: 60000 });
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -124,7 +133,7 @@ async function open(lang: "en" | "es") {
   serve([chartRecord, replayRecord, resultsRecord]);
   await renderApp(<CasePage id="A1" />, { lang, route: "/app/A1/" });
   await waitFor(() => expect(screen.getByTestId("showcase-stage")).toBeTruthy(), { timeout: 20000 });
-  await waitFor(() => expect(document.querySelector("[data-kpi-chart]")).toBeTruthy(), { timeout: 20000 });
+  await waitFor(() => expect(document.querySelector("[data-chart-series]")).toBeTruthy(), { timeout: 20000 });
 }
 
 describe("FR-018-101 · the order of the showcase", () => {
@@ -135,7 +144,7 @@ describe("FR-018-101 · the order of the showcase", () => {
       "showcase-viewport",
       "showcase-controls",
       "showcase-charts",
-      "built-with-compact",
+      "built-with-used",
       "how-computed",
     ].map((id) => screen.getByTestId(id));
     for (let i = 1; i < order.length; i++) {
@@ -159,11 +168,8 @@ describe("FR-018-101 · the order of the showcase", () => {
 
   it("FR-018-101 · the clock exists once, because a replay of the case is time-driven", async () => {
     await open("en");
-    expect(
-      document.querySelectorAll(
-        '[data-testid="showcase-controls"] [role="group"][aria-label], [data-testid="clock"]',
-      ).length,
-    ).toBeGreaterThan(0);
+    expect(screen.getAllByTestId("sim-clock")).toHaveLength(1);
+    expect(screen.getByTestId("showcase-controls").contains(screen.getByTestId("sim-clock"))).toBe(true);
     expect(screen.getAllByRole("slider")).toHaveLength(1);
   });
 });

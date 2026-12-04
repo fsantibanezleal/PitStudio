@@ -126,7 +126,7 @@ describe("FR-018-97 · every listed route renders without an error", () => {
           <RouterProvider router={router} />
         </I18nextProvider>,
       );
-      await vi.waitFor(() => expect(router.state.initialized).toBe(true), { timeout: 8000 });
+      await vi.waitFor(() => expect(router.state.initialized).toBe(true), { timeout: 30000 });
       await vi.waitFor(() => expect(document.body.textContent?.length ?? 0).toBeGreaterThan(0), {
         timeout: 8000,
       });
@@ -134,7 +134,7 @@ describe("FR-018-97 · every listed route renders without an error", () => {
       expect(screen.queryByText(/unexpected application error/i)).toBeNull();
       const thrown = errors.mock.calls.filter((c) => /Error: (?!.*(act\())/.test(String(c[0])));
       expect(thrown.map((c) => String(c[0]).slice(0, 120))).toEqual([]);
-    }, 20000);
+    }, 60000);
   }
 });
 

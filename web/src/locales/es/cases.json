@@ -249,7 +249,8 @@
     "simulate": "Calculado en vivo con",
     "chart": "Graficado desde resultados de",
     "kpi": "Medido con",
-    "result": "Calculado con"
+    "result": "Calculado con",
+    "detection": "Detectado con"
   },
   "results": {
     "title": "Resultados publicados",
@@ -355,5 +356,42 @@
     "arm": "brazo {{arm}}",
     "alt": "{{count}} miniaturas anotadas de la clase {{class}}, brazo {{arm}}: el cuadro renderizado con sus cajas etiquetadas",
     "caption": "{{class}}: {{count}} miniaturas"
+  },
+  "overlay": {
+    "frame": "Cuadro {{n}} de {{count}}",
+    "previous": "Cuadro anterior",
+    "next": "Cuadro siguiente",
+    "masks": "Máscaras",
+    "truth": "Verdad de terreno",
+    "score": "Puntaje desde {{value}}",
+    "scoreLabel": "Umbral de puntaje",
+    "run": "Ejecutar en su navegador",
+    "running": "Ejecutando en su navegador",
+    "counts": "{{predictions}} predicciones mostradas, {{truth}} objetos de verdad de terreno en este cuadro.",
+    "drawn": "{{count}} cajas predichas dibujadas en el cuadro {{n}}",
+    "engineFailed": "El modelo no pudo ejecutarse aquí: {{detail}}",
+    "failed": "el modelo no pudo ejecutarse",
+    "agreement": "Concordancia de las cajas en vivo con las registradas: {{percent}} %."
+  },
+  "showcase": {
+    "models": "Resultados de modelos",
+    "controls": "Controles",
+    "layers": "Capas",
+    "layer": {
+      "fleet": "Vehículos",
+      "particles": "Partículas",
+      "field": "Campo",
+      "points": "Puntos"
+    },
+    "viewport": "Vista 3D",
+    "render": "Render",
+    "charts": "Gráficos",
+    "live": "Modelo en vivo",
+    "howComputed": "Cómo se calculó"
+  },
+  "knowledgeCase": {
+    "title": "Cómo se calculó",
+    "lead": "Todo lo que la App deja fuera de este caso: las corridas publicadas y sus números, las capas que aún faltan, los motores con su carril y su paridad, los artefactos con su procedencia, las fuentes y los comandos que lo reproducen.",
+    "openApp": "Abrir este caso en la App"
   }
 }

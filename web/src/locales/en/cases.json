@@ -249,7 +249,8 @@
     "simulate": "Calculated live with",
     "chart": "Charted from results of",
     "kpi": "Measured with",
-    "result": "Computed with"
+    "result": "Computed with",
+    "detection": "Detected with"
   },
   "results": {
     "title": "Published results",
@@ -355,5 +356,42 @@
     "arm": "{{arm}} arm",
     "alt": "{{count}} annotated thumbnails of the class {{class}}, {{arm}} arm: the rendered frame with its labelled boxes",
     "caption": "{{class}}: {{count}} thumbnails"
+  },
+  "overlay": {
+    "frame": "Frame {{n}} of {{count}}",
+    "previous": "Previous frame",
+    "next": "Next frame",
+    "masks": "Masks",
+    "truth": "Ground truth",
+    "score": "Score at least {{value}}",
+    "scoreLabel": "Score threshold",
+    "run": "Run in your browser",
+    "running": "Running in your browser",
+    "counts": "{{predictions}} predictions shown, {{truth}} ground-truth objects on this frame.",
+    "drawn": "{{count}} predicted boxes drawn on frame {{n}}",
+    "engineFailed": "The model could not run here: {{detail}}",
+    "failed": "the model could not run",
+    "agreement": "Agreement of the live boxes with the recorded ones: {{percent}} %."
+  },
+  "showcase": {
+    "models": "Model results",
+    "controls": "Controls",
+    "layers": "Layers",
+    "layer": {
+      "fleet": "Vehicles",
+      "particles": "Particles",
+      "field": "Field",
+      "points": "Points"
+    },
+    "viewport": "3D view",
+    "render": "Render",
+    "charts": "Charts",
+    "live": "Live model",
+    "howComputed": "How this was computed"
+  },
+  "knowledgeCase": {
+    "title": "How this was computed",
+    "lead": "Everything the App leaves out for this case: the published runs and their numbers, the layers still missing, the engines with their lane and parity, the artefacts with their provenance, the sources and the commands that reproduce it.",
+    "openApp": "Open this case in the App"
   }
 }
