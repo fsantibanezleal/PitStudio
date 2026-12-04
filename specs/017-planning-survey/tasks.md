@@ -64,6 +64,10 @@ reconstruction work.
 - [ ] T-017-107 [US-017-4] (FR-017-54) a clip window on one lidar tile reads the overlap of two tiles once — test: tests/pipeline/test_t_017_107_lidar_clip.py
 - [ ] T-017-108 [US-017-4] (FR-017-55, FR-017-33) the stable-ground offset and sigma of the lidar pair survive real change on the stable ground (3-sigma clipping); the plausibility table combines only cited figures — test: tests/pipeline/test_t_017_108_stable_clip_plausibility.py
 
+## Phase — replay shards of the E1 and E2 results (showcase redefinition of 2026-12-02, track P1)
+- [ ] T-017-109 [US-017-3] (FR-017-56, FR-016-41) the E1 block shard: the ultimate pit by period of the schedule as one point shard — test: tests/pipeline/test_t_017_109_e1_block_shard.py
+- [ ] T-017-110 [US-017-4] (FR-017-57, FR-016-41, FR-016-42) the E2 dz field and the 2006 ground point sample as shards — test: tests/pipeline/test_t_017_110_e2_shards.py
+
 ## Phase 8 — Polish and independent review
 - [ ] T-017-090 mutation run on `src/pitstudio/planning/`, `src/pitstudio/survey/` and `src/pitstudio/cases/d2/`; record the scores
 - [ ] T-017-091 independent review of the diff against this spec; append tasks for gaps
