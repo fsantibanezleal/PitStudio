@@ -31,6 +31,7 @@ from typing import Any
 import numpy as np
 import warp as wp
 
+from pitstudio.export.replay_shards import Replay, build_field_replay, check_shard, write_replay
 from pitstudio_studio.physics.swe import Breach, SweParams, SweSimulation
 
 MAX_CHART_BYTES = 524_288
@@ -119,6 +120,7 @@ def run_scenario(
     pit: np.ndarray,
     device: str,
     guard: Any = None,
+    frames: bool = False,
 ) -> dict[str, Any]:
     z = terrain["z"]
     ny, nx = z.shape
@@ -164,10 +166,15 @@ def run_scenario(
 
     wall0 = time.perf_counter()
     k = 0
+    frame_t: list[float] = [sim.time]  # the dry initial state, then the solver state at every snapshot (FR-005-59)
+    frame_h: list[np.ndarray] = [sim.h.astype(np.float32)] if frames else []
     while sim.time < t_end - 1e-9:
         k += 1
         sim.advance(min(k * snap, t_end), between=between)
         h = sim.h
+        if frames:
+            frame_t.append(sim.time)
+            frame_h.append(h.astype(np.float32))
         wet = h > params.h_thr
         series.append(
             {
@@ -194,7 +201,7 @@ def run_scenario(
     inside = float(pit_arrival.min()) / 60.0 if pit_arrival.size else None
     far_depth = hmax[~near]
     out_vol = sim.boundary_outflow()
-    return {
+    result = {
         "id": sc["id"],
         "sim_time_s": sim.time,
         "steps": sim.steps,
@@ -222,6 +229,36 @@ def run_scenario(
         "breach_cells": len(cells),
         "breach_bed_m": float(z[row, col]),
     }
+    if frames:
+        result["frames"] = {"t_s": np.asarray(frame_t, dtype=float), "depth_m": np.stack(frame_h)}
+    return result
+
+
+def field_replay(
+    result: Mapping[str, Any], terrain: Mapping[str, Any], *, site_origin_m: Sequence[float], z0_m: float, stem: str
+) -> Replay:
+    """The depth frames of a scenario as a Float32 field replay in the site frame (FR-005-59, FR-016-42).
+
+    x and y are UTM metres minus `site_origin_m` (the origin of the scene's site frame), z of `bbox_m` the bed elevation
+    minus `z0_m`; rows ascend in y from the south edge. Frames are the snapshots, uniform at the snapshot interval, so
+    fps is 1 / interval."""
+    fr = result.get("frames")
+    if fr is None:
+        raise ValueError("the scenario was run without frames")
+    t = np.asarray(fr["t_s"], dtype=float)
+    gap = np.diff(t)
+    if len(t) < 2 or not np.allclose(gap, gap[0], rtol=1e-9):
+        raise ValueError("the frame times are not uniform")
+    ny, nx = terrain["shape"]
+    c = terrain["cell_m"]
+    ox, oy = float(site_origin_m[0]), float(site_origin_m[1])
+    z = terrain["z"]
+    bbox = {
+        "min": [terrain["x0"] - ox, terrain["y0"] - oy, float(z.min()) - z0_m],
+        "max": [terrain["x0"] + nx * c - ox, terrain["y0"] + ny * c - oy, float(z.max()) - z0_m],
+    }
+    block = np.asarray(fr["depth_m"], dtype=np.float32)[..., None]
+    return build_field_replay("field", block, [("depth", "m")], fps=1.0 / float(gap[0]), bbox_m=bbox)
 
 
 # -- chart-series files ------------------------------------------
@@ -586,6 +623,64 @@ def build_charts(
     return charts
 
 
+def _replay_ids(recipe: Mapping[str, Any], scenarios: Sequence[Mapping[str, Any]]) -> list[str]:
+    spec = recipe.get("replay")
+    if not spec:
+        return []
+    if "site_origin_m" not in spec or "z0_m" not in spec:
+        raise ValueError("replay needs site_origin_m and z0_m (the origin of the site frame of the scene)")
+    known = {sc["id"] for sc in scenarios}
+    ids = list(spec["scenarios"])
+    for i in ids:
+        if i not in known:
+            raise ValueError(f"replay names the scenario {i}, which the recipe does not have")
+    return ids
+
+
+def _write_replays(
+    out_dir: Path,
+    recipe: Mapping[str, Any],
+    run: Mapping[str, Any],
+    scenarios: Sequence[Mapping[str, Any]],
+    results: Sequence[Mapping[str, Any]],
+    terrain: Mapping[str, Any],
+) -> list[dict[str, Any]]:
+    """Field shards of the listed scenarios under out_dir/shards (FR-005-59); the summary rows say what was written."""
+    rows = []
+    for sid in _replay_ids(recipe, scenarios):
+        res = next(r for r in results if r["id"] == sid)
+        rep = field_replay(
+            res,
+            terrain,
+            site_origin_m=recipe["replay"]["site_origin_m"],
+            z0_m=float(recipe["replay"]["z0_m"]),
+            stem=f"c2-{sid}",
+        )
+        for header, payload in rep.shards:
+            check_shard(header, payload)
+        write_replay(rep, out_dir, stem=f"c2-{sid}")
+        rows.append(
+            {
+                "id": sid,
+                "frames": int(res["frames"]["depth_m"].shape[0]),
+                "fps": rep.shards[0][0]["fps"],
+                "depth_threshold_m": float(run.get("h_thr_m", 0.05)),
+                "grid": rep.shards[0][0]["grid"],
+                "bbox_m": rep.shards[0][0]["bbox_m"],
+                "shards": [
+                    {
+                        "header": f"shards/c2-{sid}-{n:03d}.json",
+                        "payload": f"shards/c2-{sid}-{n:03d}.bin",
+                        "bytes": len(p),
+                        "frames": h["frames"],
+                    }
+                    for n, (h, p) in enumerate(rep.shards)
+                ],
+            }
+        )
+    return rows
+
+
 def write_outputs(out_dir: Path, charts: Mapping[str, dict], summary: Mapping[str, Any]) -> None:
     (out_dir / "charts").mkdir(parents=True, exist_ok=True)
     for cid, doc in charts.items():
@@ -609,12 +704,20 @@ def run_c2(
     )
     pit = pit_mask(data_root / recipe["pit_outline"], recipe["pit_outline_origin_m"], terrain)
     scenarios = list(recipe["scenarios"])
+    replay_ids = _replay_ids(recipe, scenarios)  # refused before any solver time is spent
     work = Path(out_dir) / "work"  # one pickle per finished scenario: a killed job resumes from the finished ones
     work.mkdir(parents=True, exist_ok=True)
     results = []
     for sc in scenarios:
         key = json.dumps(
-            {"scenario": sc, "run": run, "cell_m": terrain["cell_m"], "solver": producer()}, sort_keys=True
+            {
+                "scenario": sc,
+                "run": run,
+                "cell_m": terrain["cell_m"],
+                "solver": producer(),
+                "frames": sc["id"] in replay_ids,
+            },
+            sort_keys=True,
         )
         ckpt = work / f"scenario-{sc['id']}.pkl"
         done = None
@@ -625,11 +728,14 @@ def run_c2(
                 done = saved["result"]
                 print(f"[c2] {sc['id']}: resumed from its checkpoint", flush=True)
         if done is None:
-            done = run_scenario(terrain, sc, run, pit, device, guard)
+            done = run_scenario(
+                terrain, sc, run, pit, device, guard, **({"frames": True} if sc["id"] in replay_ids else {})
+            )
             with ckpt.open("wb") as fh:
                 pickle.dump({"key": key, "result": done}, fh)
         results.append(done)
     charts = build_charts(run, scenarios, results, terrain, benchmarks)
+    replay_summary = _write_replays(out_dir, recipe, run, scenarios, results, terrain)
     total_wall = sum(r["wall_s"] for r in results)
     summary = {
         "kind": "c2-run",
@@ -673,6 +779,8 @@ def run_c2(
         else {k: benchmarks[k] for k in ("device", "n_pass", "n_fail", "n_known_limit", "wall_s", "version")},
         "limits": recipe.get("limits", []),
     }
+    if replay_summary:
+        summary["replay"] = replay_summary
     write_outputs(out_dir, charts, summary)
     shutil.rmtree(work, ignore_errors=True)
     return summary

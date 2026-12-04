@@ -280,21 +280,31 @@ def check_replay(manifest: dict[str, Any], shards: list[tuple[dict[str, Any], by
         raise ShardError(f"the frames are not contiguous: the shards cover {at} of {manifest['frames']}")
 
 
-def write_replay(replay: Replay, out_dir: Path) -> list[str]:
-    """Writes `replay-manifest.json` (when there is one) and `shards/shard-<n>.json|bin`; returns the relative paths."""
+def write_replay(replay: Replay, out_dir: Path, stem: str = "shard") -> list[str]:
+    """Writes `replay-manifest.json` (when there is one) and `shards/<stem>-<n>.json|bin`; returns the relative paths.
+
+    A stem other than `shard` renames the files (several replays can share one folder); the payload path of each header follows."""
     out_dir = Path(out_dir)
     (out_dir / "shards").mkdir(parents=True, exist_ok=True)
     written: list[str] = []
     for n, (header, payload) in enumerate(replay.shards):
-        header_path, payload_path = f"shards/shard-{n:03d}.json", f"shards/shard-{n:03d}.bin"
+        header_path, payload_path = f"shards/{stem}-{n:03d}.json", f"shards/{stem}-{n:03d}.bin"
+        header = {**header, "payload": {**header["payload"], "path": f"{stem}-{n:03d}.bin"}}
         (out_dir / payload_path).write_bytes(payload)
         (out_dir / header_path).write_text(
             json.dumps(header, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
         )
         written += [header_path, payload_path]
     if replay.manifest is not None:
+        manifest = {
+            **replay.manifest,
+            "shards": [
+                {**e, "header": f"shards/{stem}-{n:03d}.json", "payload": f"shards/{stem}-{n:03d}.bin"}
+                for n, e in enumerate(replay.manifest["shards"])
+            ],
+        }
         (out_dir / "replay-manifest.json").write_text(
-            json.dumps(replay.manifest, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
+            json.dumps(manifest, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
         )
         written.insert(0, "replay-manifest.json")
     return written
