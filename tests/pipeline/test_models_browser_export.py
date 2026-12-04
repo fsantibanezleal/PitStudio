@@ -152,16 +152,12 @@ def test_unet_export_matches_pytorch_and_declares_the_scores_signature(tmp_path:
     assert np.allclose(got.sum(axis=1), 1.0, atol=1e-5)
 
 
-def test_fp16_weight_storage_keeps_the_outputs_and_shrinks_the_file(tmp_path: Path) -> None:
-    src = _tiny_conv_onnx(tmp_path / "tiny.onnx")
-    out = bm.store_weights_fp16(src, tmp_path / "tiny-fp16.onnx")
+def test_fp16_variant_keeps_float32_io_shrinks_the_file_and_stays_close(tmp_path: Path) -> None:
+    src = _tiny_conv_onnx(tmp_path / "tiny.onnx", channels=16)  # 2,304 weights: the Cast nodes cost less than the halved weights save
+    out = bm.make_fp16(src, tmp_path / "tiny-fp16.onnx")
     assert out.stat().st_size < src.stat().st_size
-    import onnx
-
-    ops = [n.op_type for n in onnx.load(str(out)).graph.node]
-    assert "Cast" in ops
-    x = np.random.default_rng(2).normal(size=(1, 3, 16, 16)).astype(np.float32)
+    x = np.random.default_rng(2).normal(size=(1, 16, 16, 16)).astype(np.float32)
     a = bm.ort_run(src, {"image": x})["scores"]
     b = bm.ort_run(out, {"image": x})["scores"]
-    assert b.dtype == np.float32
+    assert b.dtype == np.float32  # the graph keeps its float32 inputs and outputs (spec 016, keep_io_types)
     assert np.max(np.abs(a - b)) <= 5e-2  # the weights are rounded to fp16 (relative 2^-11 per weight)
