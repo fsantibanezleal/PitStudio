@@ -265,7 +265,7 @@ describe("the unet engine through the host (FR-018-57)", () => {
     expect(res.kind).toBe("output");
     const feed = (probe.feeds[0] as Record<string, TensorLike>).image as TensorLike;
     expect(Array.from(feed.dims)).toEqual([1, 3, UNET_TILE, UNET_TILE]);
-    expect((feed.data as Float32Array)[0]).toBeCloseTo(0.2051822, 6); // channel 0 at byte 128 (numpy)
+    expect((feed.data as Float32Array)[0]).toBeCloseTo((128 / 255 - 0.485) / 0.229, 6); // channel 0 at byte 128, by hand
     const result = (res as { result: { instance_count: number; scores: { byte_length: number }; class_map: { byte_length: number } } }).result;
     expect(result.instance_count).toBe(1);
     expect(result.scores.byte_length).toBe(3 * UNET_TILE * UNET_TILE * 4);
