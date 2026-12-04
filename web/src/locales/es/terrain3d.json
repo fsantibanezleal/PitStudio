@@ -31,6 +31,14 @@
     "producer": "Repetición de {{tool}} {{version}}, semilla {{seed}}: {{count}} vehículos, posiciones interpoladas a velocidad uniforme entre los eventos de ciclo registrados; marcadores ampliados; los datos de equipos y caminos son ilustrativos y NO VERIFICADOS.",
     "idle": "Pulse Reproducir, avance un paso o mueva el control de tiempo para cargarla.",
     "loading": "Cargando los fragmentos de la repetición.",
-    "failed": "No se pudo mostrar la repetición: {{detail}}."
-  }
+    "failed": "No se pudo mostrar la repetición: {{detail}}.",
+    "producer_particle": "Repetición de {{tool}} {{version}}, semilla {{seed}}: {{count}} partículas, cuadros registrados por el solver.",
+    "producer_field": "Repetición de {{tool}} {{version}}, semilla {{seed}}: {{count}} celdas por cuadro, valores registrados por el solver.",
+    "producer_point": "Repetición de {{tool}} {{version}}, semilla {{seed}}: {{count}} puntos."
+  },
+  "legend": {
+    "below": "Transparente bajo {{threshold}} {{unit}}",
+    "band": "Transparente a menos de {{threshold}} {{unit}} de cero"
+  },
+  "ownFrame": "Dibujado en su propio sistema de coordenadas ({{frame}}), no sobre el terreno de Bingham."
 }

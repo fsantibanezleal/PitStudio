@@ -12,7 +12,7 @@ export interface ReplayShardEntry {
 }
 
 export interface ReplayManifest {
-  kind: "pose" | "particle" | "point";
+  kind: "pose" | "particle" | "point" | "field";
   fps: number;
   frames: number;
   items: number;
@@ -58,7 +58,9 @@ export function readReplayManifest(raw: unknown): ReplayManifest | null {
   if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return null;
   const r = raw as Record<string, unknown>;
   if (r.document !== "replay-manifest" || r.units !== "m") return null;
-  if (r.kind !== "pose" && r.kind !== "particle" && r.kind !== "point") return null;
+  // DC-018-03 lists three manifest kinds; a manifest of `field` shards is read too (the header of each shard is `kind: field`): the contract
+  // has no manifest kind for a field replay, see the report of web-showcase-2026-12-03 (open question).
+  if (r.kind !== "pose" && r.kind !== "particle" && r.kind !== "point" && r.kind !== "field") return null;
   if (!isNum(r.fps) || r.fps <= 0 || r.fps > 240) return null;
   if (
     !isInt(r.frames, 1, 10_000_000) ||

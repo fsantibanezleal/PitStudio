@@ -94,7 +94,9 @@ export function makeShard(o: FixtureShardOptions): FixtureShard {
   if (encoding === "float32") {
     const buf = new ArrayBuffer(n * 4);
     const dv = new DataView(buf);
-    o.values.forEach((v, i) => dv.setFloat32(i * 4, v, true));
+    o.values.forEach((v, i) => {
+      dv.setFloat32(i * 4, v, true);
+    });
     payload = new Uint8Array(buf);
   } else {
     const codes = new Uint16Array(n);
@@ -102,14 +104,17 @@ export function makeShard(o: FixtureShardOptions): FixtureShard {
       const ch = o.channels[i % o.channels.length] as FixtureChannel;
       codes[i] = Math.round(((v - ch.min) / (ch.max - ch.min)) * 65535);
     });
-    codeRange = { min: Math.min(...codes), max: Math.max(...codes) };
+    // the decoder spreads [min, max] of a channel over the declared code range: the full range, so a code means what the writer meant
+    codeRange = { min: 0, max: 65535 };
     if (encoding === "png16") {
       const grid = o.grid as { width: number; height: number };
       payload = png16(grid.width, grid.height, codes);
     } else {
       const buf = new ArrayBuffer(n * 2);
       const dv = new DataView(buf);
-      codes.forEach((c, i) => dv.setUint16(i * 2, c, true));
+      codes.forEach((c, i) => {
+        dv.setUint16(i * 2, c, true);
+      });
       payload = new Uint8Array(buf);
     }
   }

@@ -13,6 +13,8 @@ import { type Camera, type Object3D, Sphere, Vector3, type WebGLRenderer } from 
 import { WebGPURenderer } from "three/webgpu";
 import ReplayLayer, { type ReplayLayerProps } from "./ReplayLayer";
 
+export type { ReplayLayerProps } from "./ReplayLayer";
+
 export type RendererKind = "webgpu" | "webgl2";
 
 export interface TileProgress {
@@ -23,7 +25,8 @@ export interface TileProgress {
 }
 
 export interface TerrainCanvasProps {
-  lod0Url: string;
+  /** The tileset of the pit; null for a case whose replays are drawn in a frame of their own, without terrain (FR-018-99). */
+  lod0Url: string | null;
   /** Set after the visitor asked for more detail; cleared again to stop and unload it. */
   detailUrl: string | null;
   summaryId: string;
@@ -34,8 +37,10 @@ export interface TerrainCanvasProps {
   onRenderer: (kind: RendererKind) => void;
   onProgress: (which: "lod0" | "detail", progress: TileProgress) => void;
   onError: (which: "lod0" | "detail") => void;
-  /** A published replay drawn on the terrain at the clock time (FR-018-96); null for none. */
-  replay?: ReplayLayerProps | null;
+  /** The published replays drawn at the clock time (FR-018-96, FR-018-99), each in the frame of its own manifest. */
+  replays?: readonly ReplayLayerProps[];
+  /** The box the camera frames when there is no terrain: the bounding box of the replays, in their frame (x, y, z up). */
+  frameBox?: { min: number[]; max: number[] } | null;
 }
 
 interface RendererRecord {
@@ -223,9 +228,19 @@ function Controls({
   );
 }
 
+/** The camera target of a box given in the site frame (z up): the site frame turned to three.js Y-up, x stays, y becomes -z, z becomes y. */
+function framingOf(box: { min: number[]; max: number[] } | null): Framing | null {
+  if (!box) return null;
+  const [x0, y0, z0] = box.min as [number, number, number];
+  const [x1, y1, z1] = box.max as [number, number, number];
+  const center = new Vector3((x0 + x1) / 2, (z0 + z1) / 2, -(y0 + y1) / 2);
+  const radius = Math.max(Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2, 1);
+  return { center, radius };
+}
+
 export default function TerrainCanvas(props: TerrainCanvasProps) {
   const forceWebGL = typeof location !== "undefined" && wantsWebGL(location.search);
-  const [target, setTarget] = useState<Framing | null>(null);
+  const [target, setTarget] = useState<Framing | null>(() => framingOf(props.frameBox ?? null));
   const [detailShown, setDetailShown] = useState(false);
   const { detailUrl, onProgress } = props;
 
@@ -259,15 +274,17 @@ export default function TerrainCanvas(props: TerrainCanvasProps) {
       <color attach="background" args={["#cfd8dc"]} />
       <hemisphereLight args={["#e6eef5", "#6d5f52", 1.1]} />
       <directionalLight position={[1500, 2500, 1200]} intensity={2.2} />
-      <Tiles
-        url={props.lod0Url}
-        which="lod0"
-        errorTarget={16}
-        hidden={detailShown}
-        onFrame={setTarget}
-        onProgress={progress}
-        onError={props.onError}
-      />
+      {props.lod0Url && (
+        <Tiles
+          url={props.lod0Url}
+          which="lod0"
+          errorTarget={16}
+          hidden={detailShown}
+          onFrame={setTarget}
+          onProgress={progress}
+          onError={props.onError}
+        />
+      )}
       {detailUrl && (
         <Tiles
           url={detailUrl}
@@ -278,7 +295,9 @@ export default function TerrainCanvas(props: TerrainCanvasProps) {
           onError={props.onError}
         />
       )}
-      {props.replay && <ReplayLayer {...props.replay} />}
+      {props.replays?.map((r) => (
+        <ReplayLayer key={r.id} {...r} />
+      ))}
       <Controls motion={props.motion} resetKey={props.resetKey} target={target} />
     </Canvas>
   );

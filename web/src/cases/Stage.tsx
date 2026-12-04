@@ -64,7 +64,7 @@ export function Stage({
             artefacts={manifest.artefacts}
             ready={manifest.status === "ready"}
             threeD={threeD}
-            replay={replays[0] ?? null}
+            replays={replays}
             clock={clock}
           />
           {threeD === false && <p>{t("scene.noThreeD")}</p>}

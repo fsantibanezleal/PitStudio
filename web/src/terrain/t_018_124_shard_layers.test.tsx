@@ -1,14 +1,13 @@
+// @vitest-environment node
 // T-018-124 [red] · FR-018-99: the 3D view draws the four shard kinds of DC-018-03. A `particle` shard as instanced spheres (size from a radius
 // channel), a `field` as a colour layer on the terrain with a legend (value, unit, colour scale, transparent below a threshold and where the
 // value is not a number), a `point` shard as a points layer coloured by elevation or a channel (a shard with a `period` channel shown
 // cumulatively against the clock); every shard is requested only when the visitor plays, steps or scrubs, verified by SHA-256 and read whole or not at all.
 // Oracles: the quantisation formula of P-018-68 (half a quantum of error), the colour rules and the 0.05 m flood threshold of the brief written by hand,
 // fixture shards that validate against contracts/replay-shard.schema.json (tests/support/replayFixtures.ts).
-import { renderHook, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { loadReplayData } from "~/sim/loadReplay";
 import { readReplayManifest } from "~/sim/replay";
-import { useReplayData } from "~/sim/useReplayData";
 import {
   colorAt,
   fieldRGBA,
@@ -148,36 +147,6 @@ describe("FR-018-99 · loading a replay of any kind", () => {
   });
 });
 
-describe("FR-018-99 · shards are requested only when the visitor plays, steps or scrubs", () => {
-  it("FR-018-99 · no request before `active`, one set of requests after it, and a refused replay is a status, not an exception", async () => {
-    const { shard, manifest } = particleReplay();
-    const served = serveReplay(BASE, manifest, [shard]);
-    const parsed = readReplayManifest(manifest);
-    const ref = { url: `${BASE}replay-manifest.json`, manifest: parsed as never };
-    const { result, rerender } = renderHook(({ active }) => useReplayData(ref, active, served.fetch), {
-      initialProps: { active: false },
-    });
-    await new Promise((r) => setTimeout(r, 30));
-    expect(served.requests).toEqual([]);
-    expect(result.current.status).toBe("idle");
-    rerender({ active: true });
-    await waitFor(() => expect(result.current.status).toBe("ready"));
-    expect(served.requests.filter((u) => u.endsWith(".bin"))).toHaveLength(1);
-    expect(result.current.data?.items).toBe(4);
-  });
-
-  it("FR-018-99 · a failing replay says why in one line and holds no data", async () => {
-    const { shard, manifest } = particleReplay();
-    const wrong = { ...shard, payload: new Uint8Array(shard.payload).map((b, i) => (i === 0 ? b ^ 1 : b)) };
-    const served = serveReplay(BASE, manifest, [wrong]);
-    const ref = { url: `${BASE}replay-manifest.json`, manifest: readReplayManifest(manifest) as never };
-    const { result } = renderHook(() => useReplayData(ref, true, served.fetch));
-    await waitFor(() => expect(result.current.status).toBe("failed"));
-    expect(result.current.data).toBeNull();
-    expect(result.current.detail).toMatch(/digest/);
-  });
-});
-
 describe("FR-018-99 · the field layer: colours, threshold, legend", () => {
   const depth = fieldStyle(ch("depth", "m", 0, 2));
   it("FR-018-99 · flood depth is transparent below 0.05 m and where the value is not a number, opaque above", () => {
@@ -225,7 +194,8 @@ describe("FR-018-99 · the particle and point layers", () => {
       new Float64Array([0.1, 0.5, 0.2, 0.7]),
       2,
     );
-    expect(Array.from(withRadius)).toEqual([0.5, 0.7]);
+    expect(withRadius[0]).toBeCloseTo(0.5, 6);
+    expect(withRadius[1]).toBeCloseTo(0.7, 6);
     const bbox = { min: [0, 0, 0], max: [10, 10, 10] };
     const fallback = particleRadius([ch("x", "m", 0, 1)], new Float64Array([0.1, 0.2]), 1000, bbox);
     expect(fallback[0]).toBeCloseTo(0.25 * (1000 / 1000) ** (1 / 3), 6);

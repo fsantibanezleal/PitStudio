@@ -31,6 +31,14 @@
     "producer": "Replay of {{tool}} {{version}}, seed {{seed}}: {{count}} vehicles, positions interpolated at uniform speed between the recorded cycle events; markers enlarged; the equipment and road inputs are illustrative and UNVERIFIED.",
     "idle": "Press Play, step or move the time slider to load it.",
     "loading": "Loading the replay shards.",
-    "failed": "The replay could not be shown: {{detail}}."
-  }
+    "failed": "The replay could not be shown: {{detail}}.",
+    "producer_particle": "Replay of {{tool}} {{version}}, seed {{seed}}: {{count}} particles, frames recorded by the solver.",
+    "producer_field": "Replay of {{tool}} {{version}}, seed {{seed}}: {{count}} cells per frame, values recorded by the solver.",
+    "producer_point": "Replay of {{tool}} {{version}}, seed {{seed}}: {{count}} points."
+  },
+  "legend": {
+    "below": "Transparent below {{threshold}} {{unit}}",
+    "band": "Transparent within {{threshold}} {{unit}} of zero"
+  },
+  "ownFrame": "Drawn in its own coordinate frame ({{frame}}), not on the Bingham terrain."
 }

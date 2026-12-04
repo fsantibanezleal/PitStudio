@@ -57,3 +57,28 @@
   letter-spacing: 0.04em;
   color: var(--primary-soft-fg);
 }
+
+.canvasBox .legend {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  display: grid;
+  gap: 0.2rem;
+  max-width: 14rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 0.4rem;
+  background: var(--surface, #fff);
+  color: var(--fg);
+  font-size: 0.8rem;
+}
+
+.legendBar {
+  height: 0.6rem;
+  border-radius: 0.2rem;
+}
+
+.legendRange {
+  display: flex;
+  justify-content: space-between;
+}
