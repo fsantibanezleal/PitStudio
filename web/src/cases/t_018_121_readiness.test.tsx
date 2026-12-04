@@ -174,7 +174,9 @@ function mountRoute(path: string, artefacts: ArtefactRecord[]) {
 
 function Guard() {
   const { id } = useParams();
-  return <AppCaseRoute {...({ params: { id } } as never)} />;
+  // framework mode passes `params`; the memory router does not
+  const Route = AppCaseRoute as unknown as (p: { params: { id?: string } }) => React.JSX.Element;
+  return <Route params={{ id }} />;
 }
 
 afterEach(() => vi.unstubAllGlobals());
