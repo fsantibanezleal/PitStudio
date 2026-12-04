@@ -24,7 +24,7 @@ import {
   usePublishedResults,
 } from "./publishedResults";
 import { RunGallery } from "./RunGallery";
-import { useRenderSummary } from "./renderSummary";
+import { type RenderState, useRenderSummary } from "./renderSummary";
 import type { ArtefactRecord, CaseEntry, Lang } from "./types";
 import { pick } from "./types";
 import { usedForVisual } from "./visualUsed";
@@ -70,7 +70,7 @@ export function Attribution({ kind, ran }: { kind: string; ran?: boolean }) {
   );
 }
 
-function Chip({ item }: { item: BuiltItem }) {
+function Chip({ item, showStatus = true }: { item: BuiltItem; showStatus?: boolean }) {
   const { t } = useTranslation("cases");
   return (
     <li
@@ -85,9 +85,11 @@ function Chip({ item }: { item: BuiltItem }) {
       </Link>
       {item.licence && <span className={styles.chipMeta}>{item.licence}</span>}
       {item.nvidia && <span className={styles.nvidiaMark}>{t("builtWith.nvidia")}</span>}
-      <span className={styles.chipStatus} data-used={String(item.status === "used")}>
-        {t(`builtWith.${item.status}`)}
-      </span>
+      {showStatus && (
+        <span className={styles.chipStatus} data-used={String(item.status === "used")}>
+          {t(`builtWith.${item.status}`)}
+        </span>
+      )}
     </li>
   );
 }
@@ -189,27 +191,50 @@ function ResultCard({
   );
 }
 
+/** What a case page knows about the case's published runs, shared by its parts (the results, the render, the Built with groups). */
+export interface CaseView {
+  published: PublishedCase;
+  render: RenderState;
+  groups: BuiltGroups;
+}
+const CaseViewContext = createContext<CaseView | null>(null);
+
+export function useCaseView(): CaseView {
+  const v = useContext(CaseViewContext);
+  if (!v) throw new Error("useCaseView is used inside a CaseProvider");
+  return v;
+}
+
+/** The producers a case's published artefacts name, for the visual of that kind: chart series for charts, replay manifests for the scene. */
+function producersOf(artefacts: readonly ArtefactRecord[], caseId: string, kind: string): string[] {
+  const own = artefacts.filter((a) => a.cases?.includes(caseId));
+  const picked =
+    kind === "chart"
+      ? own.filter((a) => a.kind === "chart-series")
+      : kind === "scene"
+        ? own.filter((a) => a.kind === "shard" || a.kind === "field")
+        : own;
+  return [...new Set(picked.map((a) => a.producer.tool))];
+}
+
 /**
- * The case story (FR-018-94): the question, the visuals (lead, rendered scene, tabs), then the published results, the Built with section and
- * the footer; its context gives every visual a readable producer attribution.
+ * The published results, the render summary, the Built with groups and the attribution lines of a case (FR-018-72): every visual below it gets a
+ * readable producer line. The `showcase` mode (FR-018-101) names only what produced the visual (the tools and methods of its published runs, else
+ * the producers of its artefacts), never a planned part.
  */
-export function CaseStory({
+export function CaseProvider({
   caseId,
   entry,
   artefacts,
   ready,
-  lead,
-  footer,
+  mode = "full",
   children,
 }: {
   caseId: string;
   entry: CaseEntry;
   artefacts: readonly ArtefactRecord[];
   ready: boolean;
-  /** The case's visual first: the Scene, drawn right after the question (FR-018-94). */
-  lead?: ReactNode;
-  /** Drawn last, after Built with (the Reproduce block). */
-  footer?: ReactNode;
+  mode?: "full" | "showcase";
   children: ReactNode;
 }) {
   const { t, i18n } = useTranslation("cases");
@@ -240,42 +265,139 @@ export function CaseStory({
     };
     return {
       groups,
-      text: (kind, ran) =>
-        visualAttributionText(
-          kind,
-          t(`attribution.${kind}`, { defaultValue: t("attribution.result") }),
-          groups,
-          usedForVisual(kind, published.results, entry, ran),
-          words,
-        ),
+      text: (kind, ran) => {
+        const verb = t(`attribution.${kind}`, { defaultValue: t("attribution.result") });
+        const used = usedForVisual(kind, published.results, entry, ran);
+        if (mode === "full") return visualAttributionText(kind, verb, groups, used, words);
+        const isMethod = (i: BuiltItem) => groups.methods.some((m) => m.id === i.id);
+        const parts = [...groups.omniverse, ...groups.frameworks, ...groups.methods].filter(
+          (i) => used.tools.has(i.id) || used.methods.has(i.id),
+        );
+        if (parts.length > 0) {
+          const names = (list: BuiltItem[]) =>
+            list.map((i) => `${i.nvidia ? vendorName(i.name) : i.name}${i.version ? ` ${i.version}` : ""}`);
+          return `${verb} ${[
+            names(parts.filter((i) => !isMethod(i))).join(" + "),
+            ...names(parts.filter(isMethod)),
+          ]
+            .filter((x) => x.length > 0)
+            .join(", ")}.`;
+        }
+        const producers = producersOf(artefacts, caseId, kind);
+        return producers.length > 0 ? `${verb} ${producers.join(", ")}.` : "";
+      },
     };
-  }, [groups, t, published.results, entry]);
+  }, [groups, t, published.results, entry, mode, artefacts, caseId]);
+  const view = useMemo<CaseView>(() => ({ published, render, groups }), [published, render, groups]);
   return (
     <PublishedCaseContext.Provider value={published}>
       <AttributionContext.Provider value={value}>
-        <p className={styles.question} data-testid="case-question">
-          {pick(entry.question, lang)}
-        </p>
-        {lead}
-        {/* drawn once the results are known, so its stills are not taken for visible while the page above is still short */}
-        {published.status === "ready" && (
-          <Suspense fallback={null}>
-            <SceneRender state={render} tools={toolInfos} />
-          </Suspense>
-        )}
-        <div data-testid="case-main">{children}</div>
-        {published.results.length > 0 && (
-          <section aria-labelledby="results-title" data-testid="published-results">
-            <h2 id="results-title">{t("results.title")}</h2>
-            {published.results.map((r) => (
-              <ResultCard key={r.runId} result={r} groups={groups} caseId={caseId} />
-            ))}
-          </section>
-        )}
-        <BuiltWithSection groups={groups} />
-        {footer}
+        <CaseViewContext.Provider value={view}>{children}</CaseViewContext.Provider>
       </AttributionContext.Provider>
     </PublishedCaseContext.Provider>
+  );
+}
+
+/**
+ * The case story (FR-018-94): the question, the visuals (lead, rendered scene, tabs), then the published results, the Built with section and
+ * the footer; its context gives every visual a readable producer attribution.
+ */
+export function CaseStory({
+  caseId,
+  entry,
+  artefacts,
+  ready,
+  lead,
+  footer,
+  children,
+}: {
+  caseId: string;
+  entry: CaseEntry;
+  artefacts: readonly ArtefactRecord[];
+  ready: boolean;
+  /** The case's visual first: the Scene, drawn right after the question (FR-018-94). */
+  lead?: ReactNode;
+  /** Drawn last, after Built with (the Reproduce block). */
+  footer?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <CaseProvider caseId={caseId} entry={entry} artefacts={artefacts} ready={ready}>
+      <CaseStoryBody caseId={caseId} entry={entry} lead={lead} footer={footer}>
+        {children}
+      </CaseStoryBody>
+    </CaseProvider>
+  );
+}
+
+function CaseStoryBody({
+  caseId,
+  entry,
+  lead,
+  footer,
+  children,
+}: {
+  caseId: string;
+  entry: CaseEntry;
+  lead?: ReactNode;
+  footer?: ReactNode;
+  children: ReactNode;
+}) {
+  const { t, i18n } = useTranslation("cases");
+  const lang: Lang = i18n.resolvedLanguage === "es" ? "es" : "en";
+  const { published, render, groups } = useCaseView();
+  return (
+    <>
+      <p className={styles.question} data-testid="case-question">
+        {pick(entry.question, lang)}
+      </p>
+      {lead}
+      {/* drawn once the results are known, so its stills are not taken for visible while the page above is still short */}
+      {published.status === "ready" && (
+        <Suspense fallback={null}>
+          <SceneRender state={render} tools={toolInfos} />
+        </Suspense>
+      )}
+      <div data-testid="case-main">{children}</div>
+      {published.results.length > 0 && (
+        <section aria-labelledby="results-title" data-testid="published-results">
+          <h2 id="results-title">{t("results.title")}</h2>
+          {published.results.map((r) => (
+            <ResultCard key={r.runId} result={r} groups={groups} caseId={caseId} />
+          ))}
+        </section>
+      )}
+      <BuiltWithSection groups={groups} />
+      {footer}
+    </>
+  );
+}
+
+/** The parts that produced the published results, as one compact list (FR-018-101): tools with version and licence, the NVIDIA mark, methods. Planned parts are Knowledge's. */
+export function BuiltWithUsed({ groups }: { groups: BuiltGroups }) {
+  const { t } = useTranslation("cases");
+  const used = GROUP_IDS.map((g) => ({ g, items: groups[g].filter((i) => i.status === "used") })).filter(
+    (x) => x.items.length > 0,
+  );
+  if (used.length === 0) return null;
+  return (
+    <section
+      className={styles.builtWith}
+      data-testid="built-with-used"
+      aria-labelledby="built-with-used-title"
+    >
+      <h2 id="built-with-used-title">{t("builtWith.title")}</h2>
+      {used.map(({ g, items }) => (
+        <div key={g} data-group={g}>
+          <h3>{t(`builtWith.group.${g}`)}</h3>
+          <ul className={styles.chips}>
+            {items.map((item) => (
+              <Chip key={`${g}-${item.id}`} item={item} showStatus={false} />
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
   );
 }
 

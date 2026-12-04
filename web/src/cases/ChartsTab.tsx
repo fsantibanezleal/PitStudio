@@ -211,10 +211,13 @@ export function ChartsTab({
   caseId,
   registry,
   rows,
+  placeholders = true,
 }: {
   caseId: string;
   registry: CaseRegistry;
   rows: readonly ComparisonRow[];
+  /** `false` on the case view of the App (FR-018-101): a KPI with no result row gets no empty chart, no "Not yet run" line and no list of them. */
+  placeholders?: boolean;
 }) {
   const { t, i18n } = useTranslation("cases");
   const lang: Lang = i18n.resolvedLanguage === "es" ? "es" : "en";
@@ -222,10 +225,11 @@ export function ChartsTab({
   const entry = Object.hasOwn(registry.cases, caseId) ? registry.cases[caseId] : undefined;
   if (!entry) return null;
   // FR-018-87: beside published chart series a KPI without a result row gets no empty chart, only a line in one list
-  const covered = published.status === "ready" && published.charts.length > 0;
+  const covered = !placeholders || (published.status === "ready" && published.charts.length > 0);
   const linked = new Set(published.charts.map((c) => c.doc.kpi));
   const rowsOf = (id: string) => rows.filter((r) => r.metric?.id === id);
-  const notRun = covered ? entry.kpis.filter((k) => rowsOf(k.id).length === 0 && !linked.has(k.id)) : [];
+  const notRun =
+    covered && placeholders ? entry.kpis.filter((k) => rowsOf(k.id).length === 0 && !linked.has(k.id)) : [];
   return (
     <>
       {entry.kpis

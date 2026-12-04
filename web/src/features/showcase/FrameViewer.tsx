@@ -29,7 +29,6 @@ function LiveMask({ run }: { run: LiveRun }) {
       width={run.width}
       height={run.height}
       data-kind="live-mask"
-      aria-hidden="true"
       style={{
         position: "absolute",
         inset: 0,
