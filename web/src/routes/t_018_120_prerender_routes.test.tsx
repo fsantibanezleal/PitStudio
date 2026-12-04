@@ -7,10 +7,10 @@ import { render, screen } from "@testing-library/react";
 import { I18nextProvider } from "react-i18next";
 import { createMemoryRouter, type RouteObject, RouterProvider, useParams } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import config from "../../react-router.config";
-import { isTransientPrerenderFailure } from "../../scripts/build-retry.mjs";
 import { CASE_IDS } from "~/cases/types";
 import { i18n } from "~/shell/i18n";
+import config from "../../react-router.config";
+import { isTransientPrerenderFailure } from "../../scripts/build-retry.mjs";
 
 const STATIC = [
   "/",
@@ -48,7 +48,9 @@ const TARGETS = [
 ];
 
 function listed(): Promise<string[]> {
-  const prerender = config.prerender as (a: { getStaticPaths: () => string[] }) => string[] | Promise<string[]>;
+  const prerender = config.prerender as (a: {
+    getStaticPaths: () => string[];
+  }) => string[] | Promise<string[]>;
   return Promise.resolve(prerender({ getStaticPaths: () => STATIC }));
 }
 
@@ -65,9 +67,11 @@ describe("FR-018-97 · the prerender list", () => {
 const modules = import.meta.glob("./*.tsx");
 function tree(): RouteObject[] {
   const lazyOf = (file: string) => async () => {
-    const mod = await (modules[`./${file}.tsx`] as () => Promise<{
-      default: React.ComponentType<{ params: Record<string, string | undefined> }>;
-    }>)();
+    const mod = await (
+      modules[`./${file}.tsx`] as () => Promise<{
+        default: React.ComponentType<{ params: Record<string, string | undefined> }>;
+      }>
+    )();
     // framework mode passes `params` to a route component; the memory router does not
     const Page = mod.default;
     return {
@@ -123,7 +127,9 @@ describe("FR-018-97 · every listed route renders without an error", () => {
         </I18nextProvider>,
       );
       await vi.waitFor(() => expect(router.state.initialized).toBe(true), { timeout: 8000 });
-      await vi.waitFor(() => expect(document.body.textContent?.length ?? 0).toBeGreaterThan(0), { timeout: 8000 });
+      await vi.waitFor(() => expect(document.body.textContent?.length ?? 0).toBeGreaterThan(0), {
+        timeout: 8000,
+      });
       expect(router.state.errors ?? null, "the route threw").toBeNull();
       expect(screen.queryByText(/unexpected application error/i)).toBeNull();
       const thrown = errors.mock.calls.filter((c) => /Error: (?!.*(act\())/.test(String(c[0])));
@@ -134,15 +140,35 @@ describe("FR-018-97 · every listed route renders without an error", () => {
 
 describe("FR-018-97 · the build wrapper tells a transport failure from a render failure", () => {
   it("FR-018-97 · the failures of the saturated builds (an empty message after the path, a timeout) are transient", () => {
-    expect(isTransientPrerenderFailure("Error: Prerender: Request failed for /knowledge/theory/: \n    at defaultHandleError")).toBe(true);
-    expect(isTransientPrerenderFailure("Error: Prerender: Request failed for /knowledge/methods/: \n")).toBe(true);
-    expect(isTransientPrerenderFailure("Error: Prerender: Request timed out for /app/A1/: The operation was aborted")).toBe(true);
-    expect(isTransientPrerenderFailure("Error: Prerender: Request failed for /app/: connect ECONNREFUSED 127.0.0.1:4173")).toBe(true);
-    expect(isTransientPrerenderFailure("Error: Prerender: Request failed for /app/: socket hang up")).toBe(true);
+    expect(
+      isTransientPrerenderFailure(
+        "Error: Prerender: Request failed for /knowledge/theory/: \n    at defaultHandleError",
+      ),
+    ).toBe(true);
+    expect(isTransientPrerenderFailure("Error: Prerender: Request failed for /knowledge/methods/: \n")).toBe(
+      true,
+    );
+    expect(
+      isTransientPrerenderFailure(
+        "Error: Prerender: Request timed out for /app/A1/: The operation was aborted",
+      ),
+    ).toBe(true);
+    expect(
+      isTransientPrerenderFailure(
+        "Error: Prerender: Request failed for /app/: connect ECONNREFUSED 127.0.0.1:4173",
+      ),
+    ).toBe(true);
+    expect(isTransientPrerenderFailure("Error: Prerender: Request failed for /app/: socket hang up")).toBe(
+      true,
+    );
   });
   it("FR-018-97 · an error status of the server, a type error and a missing file are never retried", () => {
-    expect(isTransientPrerenderFailure("Error: Prerender: Request failed for /app/A1/: 500 Internal Server Error")).toBe(false);
-    expect(isTransientPrerenderFailure("Error: Prerender: Request failed for /app/A1/: 404 Not Found")).toBe(false);
+    expect(
+      isTransientPrerenderFailure("Error: Prerender: Request failed for /app/A1/: 500 Internal Server Error"),
+    ).toBe(false);
+    expect(isTransientPrerenderFailure("Error: Prerender: Request failed for /app/A1/: 404 Not Found")).toBe(
+      false,
+    );
     expect(isTransientPrerenderFailure("error TS2345: Argument of type")).toBe(false);
     expect(isTransientPrerenderFailure("")).toBe(false);
   });

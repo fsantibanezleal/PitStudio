@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "node scripts/build-studio-index.mjs && react-router dev",
-    "build": "node scripts/stage-results.mjs && node scripts/build-studio-index.mjs && react-router build && node scripts/postbuild.mjs",
+    "build": "node scripts/build-site.mjs",
     "serve": "node scripts/serve-static.mjs",
     "typecheck": "node scripts/build-studio-index.mjs && react-router typegen && node scripts/tsc-selected.mjs",
     "lint": "biome ci .",
@@ -40,6 +40,7 @@
     "isbot": "^5.2.2",
     "katex": "^0.16.47",
     "lucide-react": "^1.51.0",
+    "onnxruntime-web": "1.30.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-i18next": "^17.0.15",
