@@ -99,6 +99,7 @@ start with the requirement ID followed by " · " (for example `it("FR-018-39 · 
 - [ ] T-018-119 [US-018-2] (FR-018-95, FR-018-96, FR-018-22) the clock exists only where something is time-driven, has a playback speed, and drives the replay shards of the published runs on the 3D pit — test: web/src/sim/t_018_119_replay_clock.test.tsx
 - [ ] T-018-120 [US-018-7] (FR-018-97) the site builds: every route of FR-018-90 and FR-018-91 prerenders, and a prerender request that failed before the server answered is retried by the build wrapper — test: web/src/routes/t_018_120_prerender_routes.test.tsx
 - [ ] T-018-121 [US-018-7] (FR-018-98) the ready rule from the web manifest, the rail and overview states ("in production" with the missing layers, no link), and the redirect of a case that is not ready — test: web/src/cases/t_018_121_readiness.test.tsx
+- [ ] T-018-124 [US-018-2] (FR-018-99, FR-018-96) the particle, field and point layers of the 3D view driven by the clock, the generic replay loader and its legend — test: web/src/terrain/t_018_124_shard_layers.test.tsx
 
 ## Phase 9 — Gates, polish and independent review
 - [ ] T-018-088 [US-018-3] (SC-018-01, FR-018-67) parity-report completeness: every engine of §7.1 passes or is shown in T0; invalid report or measurement files fail the build — test: web/src/engines/t_018_088_parity_report.test.ts
