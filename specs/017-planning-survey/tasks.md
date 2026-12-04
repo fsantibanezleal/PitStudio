@@ -65,7 +65,7 @@ reconstruction work.
 - [ ] T-017-108 [US-017-4] (FR-017-55, FR-017-33) the stable-ground offset and sigma of the lidar pair survive real change on the stable ground (3-sigma clipping); the plausibility table combines only cited figures — test: tests/pipeline/test_t_017_108_stable_clip_plausibility.py
 
 ## Phase — replay shards of the E1 and E2 results (showcase redefinition of 2026-12-02, track P1)
-- [ ] T-017-109 [US-017-3] (FR-017-56, FR-016-41) the E1 block shard: the ultimate pit by period of the schedule as one point shard — test: tests/pipeline/test_t_017_109_e1_block_shard.py
+- [x] T-017-109 [US-017-3] (FR-017-56, FR-016-41) the E1 block shard: the ultimate pit by period of the schedule as one point shard — test: tests/pipeline/test_t_017_109_e1_block_shard.py
 - [ ] T-017-110 [US-017-4] (FR-017-57, FR-016-41, FR-016-42) the E2 dz field and the 2006 ground point sample as shards — test: tests/pipeline/test_t_017_110_e2_shards.py
 
 ## Phase 8 — Polish and independent review

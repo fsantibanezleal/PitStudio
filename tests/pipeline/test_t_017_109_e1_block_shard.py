@@ -94,7 +94,7 @@ def test_every_block_of_the_ultimate_pit_appears_once_at_its_centroid(run):
     order_w = np.lexsort((want[:, 0], want[:, 1], want[:, 2]))
     assert np.abs(dec[order][:, :3] - want[order_w]).max() <= step
     rounded = {tuple(np.round(r / 5.0).astype(int)) for r in dec[:, :3]}  # a block is 10 m: half-block cells never collide
-    assert len(rounded) == int(pit.sum())
+    assert len(rounded) == pit.size
 
 
 def test_the_blocks_of_each_period_have_the_tonnage_the_schedule_mines_in_it(run):

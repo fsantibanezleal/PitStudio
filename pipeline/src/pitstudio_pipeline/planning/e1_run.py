@@ -23,13 +23,14 @@ from typing import Any
 import numpy as np
 
 from pitstudio.cases.d1.design_grid import minephys_identity
+from pitstudio.export.replay_shards import check_replay, check_shard, write_replay
 from pitstudio.planning.bev import block_values, to_cents
 from pitstudio.planning.outputs import assemble_pit_shells, e1_kpis
 from pitstudio.planning.pushbacks import build_pushbacks
 from pitstudio.planning.shells import LAMBDA_GRID, ShellTable, compute_shells, encode_bitset
 from pitstudio.planning.timing import record_mincut_time, timing_manifest_entries
 from pitstudio_pipeline.paths import resolve_data_root
-from pitstudio_pipeline.planning import e1_schedule
+from pitstudio_pipeline.planning import e1_replay, e1_schedule
 from pitstudio_pipeline.planning.oreblocks_io import TwinInstance, twin_instance
 
 LABEL = "calibrated synthetic: seeded oreblocks deposit, not validated against a real deposit"
@@ -215,6 +216,12 @@ def run_e1(
         schedule=plan["schedule"].as_document() if plan else None,
     )
     (out_dir / "e1-shells.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8", newline="\n")
+    if plan is not None:  # the ultimate pit by period as one point shard in the block model frame (FR-017-56)
+        blocks = e1_replay.blocks_replay(doc, inst, seed=seed)
+        for header, payload in blocks.shards:
+            check_shard(header, payload)
+        check_replay(blocks.manifest, blocks.shards)
+        write_replay(blocks, out_dir, stem="e1-blocks")
 
     rows = table.rows
     lam_x = [r["lambda"] for r in rows]
