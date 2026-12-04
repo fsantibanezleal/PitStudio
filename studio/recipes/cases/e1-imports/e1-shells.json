@@ -14,7 +14,8 @@
  "notes": [
   "Exact minimum-cut shells at 40 revenue factors, the pushback rule, the oracle comparison with the oreblocks stamped optimum, and the HiGHS life-of-mine schedule over the pushbacks (units, schedule and NPV in e1-shells.json, one DC-017-03 document).",
   "Supersedes the shells-only run of 2026-12-01 02:15Z: the shells, pushbacks and charts of that run are reproduced unchanged and the schedule charts (NPV, cash flow, tonnage, grade, pushback sequence, in-pit haul distance and lift per period, table) are added.",
-  "The haul distance is a design distance on the road of the A1 pit design (Bingham) with the benches of the synthetic pit placed at the same depth below the rim; it is not a simulation."
+  "The haul distance is a design distance on the road of the A1 pit design (Bingham) with the benches of the synthetic pit placed at the same depth below the rim; it is not a simulation.",
+  "Republished with the ultimate pit as one point shard (43,257 blocks, period mined, block value) in the block-model frame, not the Bingham frame; same configuration and seed, identical optimum (NPV 1,761,739,276 USD)."
  ],
  "stages": [
   {
@@ -199,9 +200,45 @@
      "media_type": "application/json",
      "licence_class": "own",
      "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "replay-manifest.json",
+     "from": "replay-manifest.json",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-blocks-replay-manifest",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Block model: oreblocks 0.5.2 seeded porphyry deposit (twin-porphyry-50x50x25-s3, synthetic); shells: minimum cut over 40 revenue factors (minephys); schedule: HiGHS 1.15.1 time-indexed MILP over the bench-phase units of the pushbacks; positions are block centroids in the block-model frame, period 0 means the unit is not mined within the 20 periods."
+    },
+    {
+     "name": "shards/e1-blocks-000.json",
+     "from": "shards/e1-blocks-000.json",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-blocks-shard-000-header",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Block model: oreblocks 0.5.2 seeded porphyry deposit (twin-porphyry-50x50x25-s3, synthetic); shells: minimum cut over 40 revenue factors (minephys); schedule: HiGHS 1.15.1 time-indexed MILP over the bench-phase units of the pushbacks; positions are block centroids in the block-model frame, period 0 means the unit is not mined within the 20 periods."
+    },
+    {
+     "name": "shards/e1-blocks-000.bin",
+     "from": "shards/e1-blocks-000.bin",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-blocks-shard-000",
+     "media_type": "application/octet-stream",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Block model: oreblocks 0.5.2 seeded porphyry deposit (twin-porphyry-50x50x25-s3, synthetic); shells: minimum cut over 40 revenue factors (minephys); schedule: HiGHS 1.15.1 time-indexed MILP over the bench-phase units of the pushbacks; positions are block centroids in the block-model frame, period 0 means the unit is not mined within the 20 periods."
     }
    ]
   }
  ],
- "supersedes": "20261201T021548Z-e1-shells"
+ "supersedes": "20261201T143814Z-e1-shells"
 }

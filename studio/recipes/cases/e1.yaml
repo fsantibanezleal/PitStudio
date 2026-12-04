@@ -47,3 +47,6 @@ stages:
       - {path: charts/e1-schedule-haul-distance.json, schema: contract-chart-series, publish: true}
       - {path: charts/e1-schedule-lift.json, schema: contract-chart-series, publish: true}
       - {path: charts/e1-schedule-table.json, schema: contract-chart-series, publish: true}
+      - {path: replay-manifest.json, schema: replay-manifest, publish: true}
+      - {path: shards/e1-blocks-000.json, schema: replay-shard-header, publish: true}
+      - {path: shards/e1-blocks-000.bin, schema: replay-shard, publish: true}
