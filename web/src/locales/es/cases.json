@@ -10,7 +10,15 @@
     "overview": "Resumen de los casos",
     "status": "Estado",
     "latestColumn": "Última ejecución",
-    "notRun": "Sin ejecutar"
+    "notRun": "Sin ejecutar",
+    "inProduction": "En producción",
+    "inProductionMissing": "En producción: falta {{layers}}",
+    "layerNames": {
+      "dynamic3d": "3D dinámico",
+      "physics": "un modelo físico",
+      "model": "un modelo entrenado"
+    },
+    "layerOr": "o"
   },
   "kpi": {
     "name": "KPI",

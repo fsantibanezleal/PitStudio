@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import { casePath } from "~/shell/paths";
 import styles from "./cases.module.css";
 import type { RailStatus } from "./railStatus";
+import type { CaseReadiness, ReadinessLayer } from "./readiness";
 import {
   CATEGORY_IDS,
   type CaseId,
@@ -20,6 +21,20 @@ export interface CaseRailProps {
   selected?: string | null;
   /** What each case has ready, from `railStatuses`; without it an entry shows no status. */
   status?: Partial<Record<CaseId, RailStatus>>;
+  /** What each case is ready for, from `readinessOfAll`: a case that is not ready is "in production" and is not a link (FR-018-98). */
+  readiness?: Partial<Record<CaseId, CaseReadiness>>;
+}
+
+/** "dynamic 3D and a physics model or a trained model": the layers a case is still missing, in words (FR-018-98). */
+export function MissingText({ missing }: { missing: readonly ReadinessLayer[] }) {
+  const { t } = useTranslation("cases");
+  const name = (l: ReadinessLayer) => t(`rail.layerNames.${l}`);
+  const alt = missing.filter((l) => l !== "dynamic3d");
+  const parts = [
+    ...(missing.includes("dynamic3d") ? [name("dynamic3d")] : []),
+    ...(alt.length > 0 ? [alt.map(name).join(` ${t("rail.layerOr")} `)] : []),
+  ];
+  return <>{t("rail.inProductionMissing", { layers: parts.join(", ") })}</>;
 }
 
 /** "2 results · latest run 2026-11-25", or "Not yet run" (FR-018-89). */
@@ -35,7 +50,7 @@ export function StatusText({ status }: { status: RailStatus }) {
 }
 
 /** The 12 cases in 5 labelled groups (A to E), in canonical order whatever the key order of the registry (FR-018-02). */
-export function CaseRail({ registry, selected, status }: CaseRailProps) {
+export function CaseRail({ registry, selected, status, readiness }: CaseRailProps) {
   const { i18n } = useTranslation("cases");
   const lang: Lang = i18n.resolvedLanguage === "es" ? "es" : "en";
   const ids = orderedCaseIds(registry);
@@ -55,23 +70,49 @@ export function CaseRail({ registry, selected, status }: CaseRailProps) {
               {letter} · {title}
             </h3>
             <ul className={styles.railList}>
-              {members.map((id) => (
-                <li key={id} data-case-id={id} className={styles.railItem}>
-                  <Link
-                    to={casePath(id)}
-                    className={styles.railSelect}
-                    aria-current={current === id ? "page" : undefined}
-                  >
+              {members.map((id) => {
+                const ready = readiness?.[id];
+                const inProduction = ready !== undefined && !ready.ready;
+                const label = (
+                  <>
                     <span className={styles.railId}>{id}</span> {pick(caseEntry(registry, id)?.title, lang)}
-                    {status?.[id] ? (
-                      <span className={styles.unit} data-rail-status>
-                        <br />
-                        <StatusText status={status[id]} />
+                  </>
+                );
+                return (
+                  <li
+                    key={id}
+                    data-case-id={id}
+                    data-state={ready === undefined ? undefined : inProduction ? "in-production" : "ready"}
+                    className={styles.railItem}
+                  >
+                    {inProduction ? (
+                      <span className={styles.railSelect}>
+                        {label}
+                        <span className={styles.unit} data-rail-status>
+                          <br />
+                          <span className={styles.pending}>
+                            <MissingText missing={ready.missing} />
+                          </span>
+                        </span>
                       </span>
-                    ) : null}
-                  </Link>
-                </li>
-              ))}
+                    ) : (
+                      <Link
+                        to={casePath(id)}
+                        className={styles.railSelect}
+                        aria-current={current === id ? "page" : undefined}
+                      >
+                        {label}
+                        {status?.[id] ? (
+                          <span className={styles.unit} data-rail-status>
+                            <br />
+                            <StatusText status={status[id]} />
+                          </span>
+                        ) : null}
+                      </Link>
+                    )}
+                  </li>
+                );
+              })}
             </ul>
           </fieldset>
         );

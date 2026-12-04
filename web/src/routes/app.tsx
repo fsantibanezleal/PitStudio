@@ -4,6 +4,7 @@ import { CaseRail } from "~/cases/CaseRail";
 import styles from "~/cases/cases.module.css";
 import { useWebManifest } from "~/cases/manifest";
 import { railStatuses } from "~/cases/railStatus";
+import { readinessOfAll } from "~/cases/readiness";
 import { caseRegistry } from "~/cases/registry";
 import { isCaseId } from "~/cases/types";
 import { NotFound } from "~/shell/NotFound";
@@ -14,7 +15,12 @@ function AppShell({ selected }: { selected: string | null }) {
   return (
     <div className={styles.explore}>
       <nav data-testid="case-rail" aria-label={t("rail.title")}>
-        <CaseRail registry={caseRegistry} selected={selected} status={railStatuses(manifest.artefacts)} />
+        <CaseRail
+          registry={caseRegistry}
+          selected={selected}
+          status={railStatuses(manifest.artefacts)}
+          readiness={manifest.status === "ready" ? readinessOfAll(manifest.artefacts) : undefined}
+        />
       </nav>
       <div className={styles.stage}>
         <Outlet />

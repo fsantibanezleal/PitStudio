@@ -4,6 +4,7 @@ import { CatalogueView } from "~/cases/CatalogueView";
 import styles from "~/cases/cases.module.css";
 import { useWebManifest } from "~/cases/manifest";
 import { railStatuses } from "~/cases/railStatus";
+import { readinessOfAll } from "~/cases/readiness";
 import { caseRegistry } from "~/cases/registry";
 import { toolRegistry } from "~/cases/tools";
 import { TierBadge } from "~/tier/TierBadge";
@@ -20,7 +21,11 @@ export default function AppIndexPage() {
       <h1>{t("app:pages.explore.title")}</h1>
       <p className={styles.unit}>{t("app:pages.explore.lead")}</p>
       <TierBadge />
-      <AppOverview registry={caseRegistry} status={railStatuses(manifest.artefacts)} />
+      <AppOverview
+        registry={caseRegistry}
+        status={railStatuses(manifest.artefacts)}
+        readiness={manifest.status === "ready" ? readinessOfAll(manifest.artefacts) : undefined}
+      />
       <details>
         <summary>{t("cases:overview.catalogueSummary")}</summary>
         <CatalogueView registry={caseRegistry} tools={toolRegistry} />

@@ -10,7 +10,15 @@
     "overview": "Overview of the cases",
     "status": "Status",
     "latestColumn": "Latest run",
-    "notRun": "Not yet run"
+    "notRun": "Not yet run",
+    "inProduction": "In production",
+    "inProductionMissing": "In production: needs {{layers}}",
+    "layerNames": {
+      "dynamic3d": "dynamic 3D",
+      "physics": "a physics model",
+      "model": "a trained model"
+    },
+    "layerOr": "or"
   },
   "kpi": {
     "name": "KPI",
