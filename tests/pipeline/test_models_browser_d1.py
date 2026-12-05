@@ -99,3 +99,59 @@ def test_x80_of_a_failed_fit_is_none() -> None:
         status, x50, b, x_max, rmse = "no-fit", None, None, None, None
 
     assert d1.x80_of(Fit()) is None
+
+
+def _scene(n: int = 3, side: int = 48):
+    """Photos, manual instance labels and class scores of `n` synthetic tiles: two square fragments each, the scores follow the labels."""
+    rng = np.random.default_rng(2)
+    images = rng.integers(0, 256, size=(n, side, side, 3), dtype=np.uint8)
+    labels = np.zeros((n, side, side), dtype=np.int32)
+    scores = np.full((n, 3, side, side), 0.05, dtype=np.float32)
+    scores[:, 0] = 0.9
+    for k in range(n):
+        for i, (y, x) in enumerate(((6, 6), (6, 28))):
+            labels[k, y : y + 14, x : x + 14] = i + 1
+            scores[k, :, y : y + 14, x : x + 14] = 0.05
+            scores[k, 1, y + 1 : y + 13, x + 1 : x + 13] = 0.9
+            scores[k, 2, y : y + 14, x : x + 14][[0, -1], :] = 0.9
+            scores[k, 2, y : y + 14, x : x + 14][:, [0, -1]] = 0.9
+    return images, labels, scores
+
+
+def test_the_photo_bundle_holds_lossless_photos_label_maps_and_the_per_photo_table(tmp_path: Path) -> None:
+    from PIL import Image
+
+    images, labels, scores = _scene()
+    manifest = d1.build_photo_bundle(tmp_path, images, labels, scores, files=[7, 15, 16], meta={"fold": 4, "model": "unet-trtr-fold4-int8w.onnx", "model_sha256": "a" * 64})
+    assert manifest["photos"] == 3
+    for k in (1, 2, 3):
+        photo = np.asarray(Image.open(tmp_path / f"photos/photo-{k:02d}.webp").convert("RGB"))
+        assert np.array_equal(photo, images[k - 1])  # lossless
+        pred = np.asarray(Image.open(tmp_path / f"masks/pred-{k:02d}.png"))
+        truth = np.asarray(Image.open(tmp_path / f"masks/gt-{k:02d}.png"))
+        assert pred.dtype == np.uint16 and pred.shape == (48, 48) and truth.shape == (48, 48)
+        assert int(truth.max()) == 2 and int(pred.max()) >= 2
+    table = json.loads((tmp_path / "photos-index.json").read_text())
+    assert [p["file"] for p in table["photos"]] == [7, 15, 16] and table["fold"] == 4
+    row = table["photos"][0]
+    assert 0.8 < row["fg_iou"] <= 1.0 and row["instances"] == 2 and row["gt_instances"] == 2
+    assert row["x50_px"] is None or row["x50_px"] > 0  # two fragments are fewer than the three the fit needs: no fit, no number
+
+
+def test_the_photo_bundle_carries_the_attribution_the_split_and_the_pixel_scale_note(tmp_path: Path) -> None:
+    images, labels, scores = _scene()
+    d1.build_photo_bundle(tmp_path, images, labels, scores, files=[1, 2, 3], meta={"fold": 4, "model": "m.onnx", "model_sha256": "b" * 64})
+    table = json.loads((tmp_path / "photos-index.json").read_text())
+    assert "CC BY 4.0" in table["attribution"] and "10.17632/78ht3pjsr4" in table["attribution"]
+    assert "held-out" in table["split"] and "never trained" in table["split"]
+    assert "pixel scale" in table["size_basis"]
+    summary = json.loads((tmp_path / "results-summary.json").read_text())
+    assert summary["headline"][0]["unit"] == "foreground IoU" and "held-out" in summary["headline"][0]["note"]
+
+
+def test_the_photo_bundle_refuses_a_set_that_is_not_held_out_or_arrays_that_do_not_match(tmp_path: Path) -> None:
+    images, labels, scores = _scene()
+    with pytest.raises(ValueError, match="files"):
+        d1.build_photo_bundle(tmp_path, images, labels, scores, files=[1, 2], meta={"fold": 4})
+    with pytest.raises(ValueError, match="shape"):
+        d1.build_photo_bundle(tmp_path, images, labels[:, :40], scores, files=[1, 2, 3], meta={"fold": 4})
