@@ -173,7 +173,7 @@ def test_weight_only_int8_stores_convolution_weights_per_channel_and_keeps_the_o
     assert record["bytes"] == out.stat().st_size and record["convolutions"] == 1
     model = onnx.load(str(out))
     inits = {i.name: i for i in model.graph.initializer}
-    int8 = [i for i in model.graph.initializer if i.data_type == TensorProto.INT8]
+    int8 = [i for i in model.graph.initializer if i.data_type == TensorProto.INT8 and len(i.dims) == 4]  # the zero points are int8 vectors
     assert len(int8) == 1 and tuple(int8[0].dims) == (16, 16, 3, 3)
     dq = [n for n in model.graph.node if n.op_type == "DequantizeLinear"]
     assert len(dq) == 1 and next(a.i for a in dq[0].attribute if a.name == "axis") == 0
