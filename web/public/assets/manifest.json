@@ -153,6 +153,11 @@
    "run_id": "20261205T172435Z-e2-lidar-2006",
    "manifest": "20261205T172435Z-e2-lidar-2006/manifest.json",
    "sha256": "1ba37abc558f228ee6ce536db97d61170f07cbb4a97134f0c4c84c936a5d482e"
+  },
+  {
+   "run_id": "20261205T172745Z-b1-replay",
+   "manifest": "20261205T172745Z-b1-replay/manifest.json",
+   "sha256": "30989b9fe5e22484a0d9ec2485b3f642117c84a3e58f59d158e49f36e756f42f"
   }
  ],
  "artefacts": [
@@ -10291,6 +10296,113 @@
    ],
    "media_type": "application/octet-stream",
    "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
+  },
+  {
+   "id": "b1-replay-record",
+   "run_id": "20261205T172745Z-b1-replay",
+   "git_sha": "5f9778d38f98744f3b57750edd65990eb875f934",
+   "path": "assets/20261205T172745Z-b1-replay/b1-replay.json",
+   "bytes": 431,
+   "sha256": "ca1f22f73c1bbfcc9ef925fc4ee5a45e882c12317d307edb3a7275bcbb3e3836",
+   "kind": "table",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "mixed-traffic-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "b1-replay-manifest",
+   "run_id": "20261205T172745Z-b1-replay",
+   "git_sha": "5f9778d38f98744f3b57750edd65990eb875f934",
+   "path": "assets/20261205T172745Z-b1-replay/replay-manifest.json",
+   "bytes": 650,
+   "sha256": "9bc6578d91b0e79d758bed25e400caff48b014798763059a9556ef82defdb995",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "mixed-traffic-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; Replay: seed 0, 50 % autonomous trucks, 8 light vehicles, positions of the traced time-stepped layer every 0.5 s, z from the nearest road vertex."
+  },
+  {
+   "id": "b1-replay-shard-000-header",
+   "run_id": "20261205T172745Z-b1-replay",
+   "git_sha": "5f9778d38f98744f3b57750edd65990eb875f934",
+   "path": "assets/20261205T172745Z-b1-replay/shards/shard-000.json",
+   "bytes": 992,
+   "sha256": "84334137430e5cfd4e698bd314daa5e1b27ec2d5e1172623bf8d2e96b3c92a11",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "mixed-traffic-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; Replay: seed 0, 50 % autonomous trucks, 8 light vehicles, positions of the traced time-stepped layer every 0.5 s, z from the nearest road vertex."
+  },
+  {
+   "id": "b1-replay-shard-000",
+   "run_id": "20261205T172745Z-b1-replay",
+   "git_sha": "5f9778d38f98744f3b57750edd65990eb875f934",
+   "path": "assets/20261205T172745Z-b1-replay/shards/shard-000.bin",
+   "bytes": 1008280,
+   "sha256": "6f11355bdebc8de0b8665b8f5aef41ee23315bad150584681fedfd7a395e83bf",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "mixed-traffic-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B1"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; Replay: seed 0, 50 % autonomous trucks, 8 light vehicles, positions of the traced time-stepped layer every 0.5 s, z from the nearest road vertex."
   }
  ]
 }
