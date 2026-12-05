@@ -72,3 +72,6 @@ stages:
       - {path: charts/b1-throughput-vs-share.json, schema: contract-chart-series, publish: true}
       - {path: charts/b1-scenario-table.json, schema: contract-chart-series, publish: true}
       - {path: charts/b1-inputs-table.json, schema: contract-chart-series, publish: true}
+      - {path: replay-manifest.json, schema: replay-manifest, publish: true}
+      - {path: shards/shard-000.json, schema: replay-shard-header, publish: true}
+      - {path: shards/shard-000.bin, schema: replay-shard, publish: true}

@@ -32,7 +32,7 @@ def near_miss_flags(
         if not (np.isfinite(ttc) and ttc < ttc_s):
             continue
         i, j = int(e["i"]), int(e["j"])
-        s = int(round(float(e["t0"]) / dt_s))
+        s = round(float(e["t0"]) / dt_s)
         while s < steps and float(np.hypot(*(trace_pos[s, j] - trace_pos[s, i]))) <= enc_r_m:
             flags[s, i] = flags[s, j] = 1
             s += 1
@@ -88,8 +88,8 @@ def build_b1_replay(
     stride = round(1.0 / (fps * dt))
     if abs(stride * fps * dt - 1.0) > 1e-9 or stride < 1:
         raise ValueError("fps must be a whole fraction of the traffic time step")
-    frames = int(round(window_s * fps)) + 1
-    first = int(round(start_s / dt))
+    frames = round(window_s * fps) + 1
+    first = round(start_s / dt)
     steps = first + stride * np.arange(frames)
     if start_s < 0 or steps[-1] >= traced.trace_pos.shape[0]:
         raise ValueError("the window is not inside the traced horizon")
@@ -114,7 +114,7 @@ def build_b1_replay(
         return {
             "near_misses": int(r.near_misses),
             "collisions": int(r.collisions),
-            "encounters": int(len(r.encounters)),
+            "encounters": len(r.encounters),
         }
 
     info = {
@@ -127,3 +127,62 @@ def build_b1_replay(
         "counts_traced": counts(traced),
     }
     return replay, info
+
+
+def main(argv: list[str] | None = None) -> int:
+    """`python -m pitstudio_pipeline.haulage.b1_replay`: the replay of the reference scenario of the B1 recipe, seed 0 (FR-007-50)."""
+    import argparse
+    import json
+    import shutil
+    from pathlib import Path
+
+    import yaml
+
+    from pitstudio.export.replay_shards import check_replay, write_replay
+
+    from .a1_run import design_bundle
+    from .legs import run_shift_with_legs
+    from .pin import load_pin
+
+    ap = argparse.ArgumentParser(description=main.__doc__)
+    ap.add_argument("--recipe", type=Path, required=True)
+    ap.add_argument("--data-root", type=Path, required=True)
+    ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--work", type=Path, required=True)
+    ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--window-s", type=float, default=1800.0)
+    ap.add_argument("--fps", type=float, default=2.0)
+    a = ap.parse_args(argv)
+    params = yaml.safe_load(a.recipe.read_text(encoding="utf-8"))["stages"][0]["params"]
+    sc, sw = dict(params["scenario"]), params["sweep"]
+    geo = json.loads((a.data_root / params["inputs"]["road_network"]).read_text(encoding="utf-8"))
+    limits = sc["speed_limit_kmh"]
+    sc["speed_limit_kmh"] = {**limits, **{k.replace("-", "_"): v for k, v in limits.items()}}
+    bundle = design_bundle(geo, sc, sw["fleet_size"], sw["dispatcher"])
+    a.work.mkdir(parents=True, exist_ok=True)
+    try:
+        path = a.work / "b1-replay-bundle.json"
+        path.write_text(json.dumps(bundle), encoding="utf-8")
+        run = run_shift_with_legs(path, seed=a.seed)
+    finally:
+        shutil.rmtree(a.work, ignore_errors=True)
+    pin = load_pin(None)
+    ref = sw["reference"]
+    replay, info = build_b1_replay(
+        bundle, geo, run, seed=a.seed, share=ref["share"], n_light=ref["light_vehicles"], start_s=float(bundle["kpi_window"]["warmup_s"]),
+        window_s=a.window_s, fps=a.fps, traffic=params.get("traffic"), solver={"name": pin["package"], "version": pin["version"]},
+    )  # fmt: skip
+    check_replay(replay.manifest, replay.shards)
+    for rel in write_replay(replay, a.out):
+        print(rel)
+    (a.out / "b1-replay.json").write_text(
+        json.dumps({**info, "share": ref["share"], "light_vehicles": ref["light_vehicles"], "seed": a.seed}, indent=1)
+        + chr(10),
+        encoding="utf-8",
+    )
+    print(json.dumps(info))
+    return 0 if info["counts_plain"] == info["counts_traced"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
