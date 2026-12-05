@@ -415,6 +415,126 @@ def golden_stage(onnx_path: Path, data: Path, out: Path, *, n: int = GOLDEN_MIN,
     return write_detector_golden(Path(out), Path(onnx_path).stem, frames, outputs, record_ids=ids, model_sha256=sha256_of(onnx_path))
 
 
+def frame_xyxy_to_original_xywh(box: Sequence[float], p: Letterbox, width: int, height: int) -> list[float] | None:
+    """A graph box (xyxy, frame pixels) as `[x, y, w, h]` in the pixels of the original render, clipped to it; None without area."""
+    x0, y0, x1, y1 = (float(v) for v in box)
+    ox0, oy0 = min(max((x0 - p.left) / p.scale, 0.0), float(width)), min(max((y0 - p.top) / p.scale, 0.0), float(height))
+    ox1, oy1 = min(max((x1 - p.left) / p.scale, 0.0), float(width)), min(max((y1 - p.top) / p.scale, 0.0), float(height))
+    if ox1 - ox0 <= 0.0 or oy1 - oy0 <= 0.0:
+        return None
+    return [ox0, oy0, ox1 - ox0, oy1 - oy0]
+
+
+def check_export_record(record: Mapping[str, Any]) -> None:
+    """The bundle is built only from an export of a trained checkpoint whose fp16 file passed the layer-2 gate and fits the lane gate."""
+    if record.get("fixture") is not False:
+        raise ValueError("the export record is a fixture (a pretrained checkpoint): fixtures are never published")
+    layer2 = record.get("layer2")
+    if not isinstance(layer2, Mapping) or "verdict" not in layer2:
+        raise ValueError("the export record has no layer-2 verdict")
+    if layer2["verdict"] != "pass":
+        raise ValueError(f"the fp16 file was rejected by the layer-2 gate: {layer2.get('reason', 'no reason recorded')}")
+    if int(record.get("fp16", {}).get("bytes", 0)) > LANE_GATE_BYTES:
+        raise ValueError(f"the fp16 file is over the lane gate of {LANE_GATE_BYTES} bytes")
+
+
+def onnx_map50(onnx_path: Path, records: Sequence[Mapping[str, Any]], root: Path) -> float:
+    """Box mAP50 of a detector file on the held-out pit test split, by ONNX Runtime CPU, with the evaluation job's matching."""
+    import onnxruntime as ort
+
+    from pitstudio_pipeline.perception import evaluate, infer
+
+    gt, _, _ = infer.build_test_gt(records, root)
+    session = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
+    sizes = np.array([[SIZE, SIZE]], dtype=np.int64)
+    detections: list[dict[str, Any]] = []
+    for k, rec in enumerate(infer.test_records(records), start=1):
+        w, h = int(rec["image"]["width_px"]), int(rec["image"]["height_px"])
+        p = letterbox_params(w, h)
+        x = (np.transpose(frame_pixels(root / rec["image"]["path"]), (2, 0, 1)).astype(np.float32) / np.float32(255.0))[None]
+        lab, box, sc = session.run(["labels", "boxes", "scores"], {"images": x, "orig_target_sizes": sizes})
+        for label, b, score in zip(lab[0], box[0], sc[0], strict=True):
+            xywh = frame_xyxy_to_original_xywh(b, p, w, h)
+            if xywh is not None:
+                detections.append({"image_id": k, "category_id": int(label) + 1, "bbox": xywh, "score": float(score)})
+    result = evaluate.evaluate_boxes(gt, detections)
+    if result.map50 is None:
+        raise ValueError("the held-out split has no class with enough instances for a mAP50")
+    return float(result.map50)
+
+
+def export_stage(checkpoint: Path, data: Path, out: Path) -> dict[str, Any]:
+    """Export a TRAINED D-FINE-N checkpoint (FR-009-35), make its fp16 variant and gate it by the mAP50 on the held-out split (FR-009-39)."""
+    from pitstudio_pipeline.export import browser_models as bm
+    from pitstudio_pipeline.export.precision import layer2_gate
+    from pitstudio_pipeline.perception.loader import read_index
+
+    checkpoint, out = Path(checkpoint), Path(out)
+    record_path = checkpoint.parent / "training_record.json"
+    if not record_path.is_file():
+        raise ValueError(f"{record_path} is absent: a checkpoint without a training record is a pretrained fixture and is never exported for the site")
+    training = json.loads(record_path.read_text(encoding="utf-8"))
+    out.mkdir(parents=True, exist_ok=True)
+    fp32 = bm.export_detector(checkpoint, out / "d-fine-n-fp32.onnx")
+    fp16 = out / "d-fine-n-fp16.onnx"
+    bm.make_fp16(Path(fp32["path"]), fp16)
+    root = Path(data) / "processed" / "perception"
+    records = [dict(r) for r in read_index(root / "index.jsonl").records]
+    map32, map16 = onnx_map50(Path(fp32["path"]), records, root), onnx_map50(fp16, records, root)
+    gate = layer2_gate(metric_fp32=100.0 * map32, metric_variant=100.0 * map16)
+    record = {
+        "fixture": False,
+        "checkpoint_sha256": training.get("checkpoint_sha256"),
+        "training_set_sha256": training.get("training_set_sha256"),
+        "fp32": fp32,
+        "fp16": {"path": str(fp16), "sha256": bm.sha256_of(fp16), "bytes": fp16.stat().st_size},
+        "layer2": {"map50_fp32": map32, "map50_fp16": map16, "delta_pp": gate.delta_pp, "verdict": gate.verdict, "reason": gate.reason},
+    }
+    (out / "export-record.json").write_text(json.dumps(record, indent=1, sort_keys=True), encoding="utf-8")
+    return record
+
+
+def bundle_stage(data: Path, models: Path, export_dir: Path, out: Path, *, n: int = 24, seed: int = 20261203, threshold: float = 0.3) -> dict[str, Any]:
+    """Build the files of the B2 browser run from the evaluation job, its predictions and the exported fp16 file (after `export_stage`)."""
+    import shutil
+
+    from pitstudio_pipeline.perception.loader import read_index
+
+    record = json.loads((Path(export_dir) / "export-record.json").read_text(encoding="utf-8"))
+    check_export_record(record)
+    root = Path(data) / "processed" / "perception"
+    records = [dict(r) for r in read_index(root / "index.jsonl").records]
+    by_id = {r["record_id"]: r for r in records}
+    evaluation = json.loads((Path(models) / "perception" / "detection-eval.json").read_text(encoding="utf-8"))
+    winner = winning_model(evaluation)
+    body = json.loads((Path(models) / "perception" / "predictions" / f"{winner[0]}-{winner[1]}-fp32.json").read_text(encoding="utf-8"))
+    if body.get("fixture"):
+        raise ValueError("the predictions of the winning detector come from a fixture")
+    chosen = select_frames(frame_candidates(records, root), n=n, seed=seed)
+    frames = np.stack([frame_pixels(root / by_id[c["record_id"]]["image"]["path"]) for c in chosen])
+    outputs = detector_reference(Path(record["fp16"]["path"]), frames)
+    live: list[dict[str, Any]] = []
+    for k in range(len(chosen)):
+        live.extend(results_from_graph(k + 1, outputs["labels"][k], outputs["boxes"][k], outputs["scores"][k], threshold=0.05))
+    first = by_id[chosen[0]["record_id"]]
+    live_model = {"file": "d-fine-n-fp16.onnx", "sha256": record["fp16"]["sha256"], "bytes": record["fp16"]["bytes"], "precision": "fp16", "fixture": False}
+    manifest = build_bundle(
+        out=Path(out),
+        records=records,
+        root=root,
+        frames=chosen,
+        recorded=body["detections"],
+        live=live,
+        winner=winner,
+        evaluation=evaluation,
+        letterbox=letterbox_params(int(first["image"]["width_px"]), int(first["image"]["height_px"])),
+        threshold=threshold,
+        live_model=live_model,
+    )
+    shutil.copyfile(record["fp16"]["path"], Path(out) / "d-fine-n-fp16.onnx")
+    return {**manifest, "winner": winner}
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     import argparse
     import sys
@@ -426,10 +546,25 @@ def main(argv: Sequence[str] | None = None) -> int:
     g.add_argument("--data", required=True)
     g.add_argument("--out", required=True)
     g.add_argument("--n", type=int, default=GOLDEN_MIN)
+    e = sub.add_parser("export", help="export a trained D-FINE-N checkpoint (fp32, fp16) and gate the fp16 file by mAP50 on the held-out split")
+    e.add_argument("--checkpoint", required=True)
+    e.add_argument("--data", required=True)
+    e.add_argument("--out", required=True)
+    b = sub.add_parser("bundle", help="the files of the B2 browser run (24 held-out frames, ground truth, predictions, AP table, model)")
+    b.add_argument("--data", required=True)
+    b.add_argument("--models", required=True)
+    b.add_argument("--export", required=True)
+    b.add_argument("--out", required=True)
+    b.add_argument("--n", type=int, default=24)
     args = ap.parse_args(argv)
     if args.cmd == "golden":
         manifest = golden_stage(Path(args.onnx), Path(args.data), Path(args.out), n=args.n)
         print(json.dumps({"name": manifest["name"], "n": manifest["n"], "model_sha256": manifest["model_sha256"]}))
+    elif args.cmd == "export":
+        record = export_stage(Path(args.checkpoint), Path(args.data), Path(args.out))
+        print(json.dumps(record["layer2"]))
+    else:
+        print(json.dumps(bundle_stage(Path(args.data), Path(args.models), Path(args.export), Path(args.out), n=args.n)))
     return 0
 
 
