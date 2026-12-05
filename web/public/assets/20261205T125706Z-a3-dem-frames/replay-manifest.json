@@ -1,0 +1,69 @@
+{
+ "bbox_m": {
+  "max": [
+   0.35088595747947693,
+   0.3424445390701294,
+   0.258563369512558
+  ],
+  "min": [
+   -0.33737778663635254,
+   -0.3547005355358124,
+   0.003962173592299223
+  ]
+ },
+ "code_type": "uint16",
+ "document": "replay-manifest",
+ "fps": 8.456055683506866,
+ "frames": 203,
+ "items": 20000,
+ "kind": "particle",
+ "schema_version": "1.0",
+ "seed": 10,
+ "shards": [
+  {
+   "bytes": 9920000,
+   "frames": {
+    "count": 62,
+    "start": 0
+   },
+   "header": "shards/shard-000.json",
+   "payload": "shards/shard-000.bin",
+   "sha256": "84025059620c216820561514737faad5427fa2c7b74f9c5af78ef263267407ef"
+  },
+  {
+   "bytes": 9920000,
+   "frames": {
+    "count": 62,
+    "start": 62
+   },
+   "header": "shards/shard-001.json",
+   "payload": "shards/shard-001.bin",
+   "sha256": "069961ee4edb46a493cce3ae09fd1985fcaedeaffe9915fbcd06b0d8cad0dd86"
+  },
+  {
+   "bytes": 9920000,
+   "frames": {
+    "count": 62,
+    "start": 124
+   },
+   "header": "shards/shard-002.json",
+   "payload": "shards/shard-002.bin",
+   "sha256": "ba7201ca85725cdead2e585d27afbe4e290ef1c1feabe00deb30cb328965bec8"
+  },
+  {
+   "bytes": 2720000,
+   "frames": {
+    "count": 17,
+    "start": 186
+   },
+   "header": "shards/shard-003.json",
+   "payload": "shards/shard-003.bin",
+   "sha256": "d526955f3455b4d09687793a7eefbfbe78906a903dd5a24c7f47c7825393eb64"
+  }
+ ],
+ "solver": {
+  "name": "warp-dem",
+  "version": "1.17.0"
+ },
+ "units": "m"
+}

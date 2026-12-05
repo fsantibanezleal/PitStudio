@@ -1,0 +1,60 @@
+{
+ "bbox_m": {
+  "max": [
+   0.35088595747947693,
+   0.3424445390701294,
+   0.258563369512558
+  ],
+  "min": [
+   -0.33737778663635254,
+   -0.3547005355358124,
+   0.003962173592299223
+  ]
+ },
+ "channels": [
+  {
+   "max": 0.35088595747947693,
+   "min": -0.296486496925354,
+   "name": "x",
+   "unit": "m"
+  },
+  {
+   "max": 0.27942466735839844,
+   "min": -0.27864232659339905,
+   "name": "y",
+   "unit": "m"
+  },
+  {
+   "max": 0.258563369512558,
+   "min": 0.003970378078520298,
+   "name": "z",
+   "unit": "m"
+  },
+  {
+   "max": 1.0,
+   "min": 0.0,
+   "name": "alive",
+   "unit": "1"
+  }
+ ],
+ "code_range": {
+  "max": 65535,
+  "min": 0
+ },
+ "code_type": "uint16",
+ "document": "replay-shard-header",
+ "encoding": "raw16",
+ "fps": 8.456055683506866,
+ "frames": {
+  "count": 62,
+  "start": 62
+ },
+ "items": 20000,
+ "kind": "particle",
+ "payload": {
+  "bytes": 9920000,
+  "path": "shard-001.bin",
+  "sha256": "069961ee4edb46a493cce3ae09fd1985fcaedeaffe9915fbcd06b0d8cad0dd86"
+ },
+ "schema_version": "1.0"
+}
