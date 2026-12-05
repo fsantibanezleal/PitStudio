@@ -1,0 +1,37 @@
+# Case A3 particle replay of the Warp DEM funnel pour (spec 005 FR-005-58, spec 016 FR-016-41, spec 018 FR-018-96), GPU queue job 95s-a3-dem-frames.
+# The pour of the published repose configuration (job 21: 20,000 particles, funnel 5 d, seed 10, CUDA) run again with a frame every 10 chunks of 500
+# steps (0.118 s of simulated time, 8.456 frames per simulated second): x, y, z in m of the pour frame (the plate at z = 0) and `alive`, written as
+# raw16 particle shards with a replay manifest. The recording does not change the trajectory: the repose angle and the step count equal the published run.
+# Particles are spheres of diameter 0.01 m (+-20 %, uniform), reduced modulus (the slot-benchmark material); nothing here is a measurement of a real material.
+id: a3-dem-frames
+case: A3
+seed: 10
+description: A3 Warp DEM funnel pour of 20,000 particles as 203 particle frames (replay shards), the repose configuration of the published repose run.
+stages:
+  - id: st50_physics
+    variant: dem-pour-frames
+    env: studio
+    tool: warp
+    entry: pitstudio_studio.physics.dem.pour_frames
+    inputs: []
+    params:
+      n: 20000
+      seed: 10
+      every_chunks: 10
+      chunk_steps: 500
+      funnel_r_d: 5.0
+      settled_speed: 0.01
+    resources: {gpu: gpu0.compute, disk_gib_est: 0.1, cpu: 1}
+    determinism: statistical
+    timeout_s: 3600
+    outputs:
+      - {path: record.json, schema: json, publish: true}
+      - {path: replay-manifest.json, schema: replay-manifest, publish: true}
+      - {path: shards/shard-000.json, schema: replay-shard-header, publish: true}
+      - {path: shards/shard-000.bin, schema: replay-shard, publish: true}
+      - {path: shards/shard-001.json, schema: replay-shard-header, publish: true}
+      - {path: shards/shard-001.bin, schema: replay-shard, publish: true}
+      - {path: shards/shard-002.json, schema: replay-shard-header, publish: true}
+      - {path: shards/shard-002.bin, schema: replay-shard, publish: true}
+      - {path: shards/shard-003.json, schema: replay-shard-header, publish: true}
+      - {path: shards/shard-003.bin, schema: replay-shard, publish: true}
