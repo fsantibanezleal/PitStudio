@@ -90,11 +90,6 @@
    "sha256": "351947c5649f1954c42a5e6b8cdf78ae87ad093f2a8c94ff886f0778929d2dce"
   },
   {
-   "run_id": "20261201T020651Z-a2-route-energy",
-   "manifest": "20261201T020651Z-a2-route-energy/manifest.json",
-   "sha256": "b8f62105d9e36d910ab838187eca7be6c8f5da2b3118ebd34500a7a975ff2b57"
-  },
-  {
    "run_id": "20261201T025350Z-c1-radar-los",
    "manifest": "20261201T025350Z-c1-radar-los/manifest.json",
    "sha256": "3b11b57ba6e9d20d9b59ad94400b862446dc7996a59fed95f73220cd8467ca34"
@@ -148,6 +143,11 @@
    "run_id": "20261205T125706Z-a3-dem-frames",
    "manifest": "20261205T125706Z-a3-dem-frames/manifest.json",
    "sha256": "b2cca1529993d765d550af9dec3a7e1bf1ad772f2e43b9b43e14f61b3e64f275"
+  },
+  {
+   "run_id": "20261205T170659Z-a2-route-energy",
+   "manifest": "20261205T170659Z-a2-route-energy/manifest.json",
+   "sha256": "8f6239765aa18589b691bef0fb5c05d5115bdaac2edb13e5938a916227193f2b"
   }
  ],
  "artefacts": [
@@ -5363,240 +5363,6 @@
    "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys."
   },
   {
-   "id": "a2-route-energy-results",
-   "run_id": "20261201T020651Z-a2-route-energy",
-   "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
-   "path": "assets/20261201T020651Z-a2-route-energy/results-summary.json",
-   "bytes": 5654,
-   "sha256": "e8a73a20d7779fca9cd0a3203bfaae2813bbfa6e2f471315b430f560652149d5",
-   "kind": "table",
-   "producer": {
-    "tool": "minephys",
-    "stage": {
-     "id": "s05_synthesize"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "A2"
-   ],
-   "media_type": "application/json",
-   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
-  },
-  {
-   "id": "a2-fuel-vs-grade",
-   "run_id": "20261201T020651Z-a2-route-energy",
-   "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
-   "path": "assets/20261201T020651Z-a2-route-energy/charts/a2-fuel-vs-grade.json",
-   "bytes": 3922,
-   "sha256": "5325f19edb10b0f6ba998ee92ec8dd5499b2ac2c2f93fbaf2d10265298e57140",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "minephys",
-    "stage": {
-     "id": "s05_synthesize"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "A2"
-   ],
-   "media_type": "application/json",
-   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
-  },
-  {
-   "id": "a2-energy-vs-grade",
-   "run_id": "20261201T020651Z-a2-route-energy",
-   "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
-   "path": "assets/20261201T020651Z-a2-route-energy/charts/a2-energy-vs-grade.json",
-   "bytes": 3823,
-   "sha256": "c53a9974bd6532122ccb2e28427421908478aeec3bb90eebf475670bfd8bf59e",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "minephys",
-    "stage": {
-     "id": "s05_synthesize"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "A2"
-   ],
-   "media_type": "application/json",
-   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
-  },
-  {
-   "id": "a2-co2-vs-grade",
-   "run_id": "20261201T020651Z-a2-route-energy",
-   "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
-   "path": "assets/20261201T020651Z-a2-route-energy/charts/a2-co2-vs-grade.json",
-   "bytes": 2179,
-   "sha256": "dba26100d7b14bfb077cc399477004b447fc880b2b8d8523aeae3b0db2bdd9f7",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "minephys",
-    "stage": {
-     "id": "s05_synthesize"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "A2"
-   ],
-   "media_type": "application/json",
-   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
-  },
-  {
-   "id": "a2-drivetrain-energy",
-   "run_id": "20261201T020651Z-a2-route-energy",
-   "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
-   "path": "assets/20261201T020651Z-a2-route-energy/charts/a2-drivetrain-energy.json",
-   "bytes": 2013,
-   "sha256": "771a6a89e3c138c5fa76b8caa15d710aa4521137d327ef0dc7a53fe0050a61c8",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "minephys",
-    "stage": {
-     "id": "s05_synthesize"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "A2"
-   ],
-   "media_type": "application/json",
-   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
-  },
-  {
-   "id": "a2-trolley-length",
-   "run_id": "20261201T020651Z-a2-route-energy",
-   "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
-   "path": "assets/20261201T020651Z-a2-route-energy/charts/a2-trolley-length.json",
-   "bytes": 2525,
-   "sha256": "b02496811015be59017798ce1c876612da7f400af4bf7d85aee318df2b49822a",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "minephys",
-    "stage": {
-     "id": "s05_synthesize"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "A2"
-   ],
-   "media_type": "application/json",
-   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
-  },
-  {
-   "id": "a2-route-length-vs-gmax",
-   "run_id": "20261201T020651Z-a2-route-energy",
-   "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
-   "path": "assets/20261201T020651Z-a2-route-energy/charts/a2-route-length-vs-gmax.json",
-   "bytes": 1563,
-   "sha256": "f148f3dba82ca17513a5e5a361b4033b2d767d1ddf396fee9c67166b1525b920",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "minephys",
-    "stage": {
-     "id": "s05_synthesize"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "A2"
-   ],
-   "media_type": "application/json",
-   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
-  },
-  {
-   "id": "a2-route-table",
-   "run_id": "20261201T020651Z-a2-route-energy",
-   "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
-   "path": "assets/20261201T020651Z-a2-route-energy/charts/a2-route-table.json",
-   "bytes": 2745,
-   "sha256": "4f6cf521d64b5f9581ef1fe9c5c06d670324156526dd1cdbd071a53abe899d14",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "minephys",
-    "stage": {
-     "id": "s05_synthesize"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "A2"
-   ],
-   "media_type": "application/json",
-   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
-  },
-  {
-   "id": "a2-assumptions",
-   "run_id": "20261201T020651Z-a2-route-energy",
-   "git_sha": "3d7475d7d5ec16aa2a683e4dc79e7bbc3a840034",
-   "path": "assets/20261201T020651Z-a2-route-energy/charts/a2-assumptions.json",
-   "bytes": 3312,
-   "sha256": "37b9d769c54c1849b40ac8d885a70fe636d5c7d7a41cde34672a7d433cbc5fb8",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "minephys",
-    "stage": {
-     "id": "s05_synthesize"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "A2"
-   ],
-   "media_type": "application/json",
-   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
-  },
-  {
    "id": "c1-radar-los-map-psi0",
    "run_id": "20261201T025350Z-c1-radar-los",
    "git_sha": "e3500da43258385b3af4b492169d79d81c5b30e2",
@@ -8798,6 +8564,318 @@
    ],
    "media_type": "application/octet-stream",
    "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+  },
+  {
+   "id": "a2-route-energy-results",
+   "run_id": "20261205T170659Z-a2-route-energy",
+   "git_sha": "0d1c22dfc41fec0656928beedd6de63de859a65d",
+   "path": "assets/20261205T170659Z-a2-route-energy/results-summary.json",
+   "bytes": 5654,
+   "sha256": "e8a73a20d7779fca9cd0a3203bfaae2813bbfa6e2f471315b430f560652149d5",
+   "kind": "table",
+   "producer": {
+    "tool": "minephys",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
+  },
+  {
+   "id": "a2-fuel-vs-grade",
+   "run_id": "20261205T170659Z-a2-route-energy",
+   "git_sha": "0d1c22dfc41fec0656928beedd6de63de859a65d",
+   "path": "assets/20261205T170659Z-a2-route-energy/charts/a2-fuel-vs-grade.json",
+   "bytes": 3922,
+   "sha256": "5325f19edb10b0f6ba998ee92ec8dd5499b2ac2c2f93fbaf2d10265298e57140",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minephys",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
+  },
+  {
+   "id": "a2-energy-vs-grade",
+   "run_id": "20261205T170659Z-a2-route-energy",
+   "git_sha": "0d1c22dfc41fec0656928beedd6de63de859a65d",
+   "path": "assets/20261205T170659Z-a2-route-energy/charts/a2-energy-vs-grade.json",
+   "bytes": 3823,
+   "sha256": "c53a9974bd6532122ccb2e28427421908478aeec3bb90eebf475670bfd8bf59e",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minephys",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
+  },
+  {
+   "id": "a2-co2-vs-grade",
+   "run_id": "20261205T170659Z-a2-route-energy",
+   "git_sha": "0d1c22dfc41fec0656928beedd6de63de859a65d",
+   "path": "assets/20261205T170659Z-a2-route-energy/charts/a2-co2-vs-grade.json",
+   "bytes": 2179,
+   "sha256": "dba26100d7b14bfb077cc399477004b447fc880b2b8d8523aeae3b0db2bdd9f7",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minephys",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
+  },
+  {
+   "id": "a2-drivetrain-energy",
+   "run_id": "20261205T170659Z-a2-route-energy",
+   "git_sha": "0d1c22dfc41fec0656928beedd6de63de859a65d",
+   "path": "assets/20261205T170659Z-a2-route-energy/charts/a2-drivetrain-energy.json",
+   "bytes": 2013,
+   "sha256": "771a6a89e3c138c5fa76b8caa15d710aa4521137d327ef0dc7a53fe0050a61c8",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minephys",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
+  },
+  {
+   "id": "a2-trolley-length",
+   "run_id": "20261205T170659Z-a2-route-energy",
+   "git_sha": "0d1c22dfc41fec0656928beedd6de63de859a65d",
+   "path": "assets/20261205T170659Z-a2-route-energy/charts/a2-trolley-length.json",
+   "bytes": 2525,
+   "sha256": "b02496811015be59017798ce1c876612da7f400af4bf7d85aee318df2b49822a",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minephys",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
+  },
+  {
+   "id": "a2-route-length-vs-gmax",
+   "run_id": "20261205T170659Z-a2-route-energy",
+   "git_sha": "0d1c22dfc41fec0656928beedd6de63de859a65d",
+   "path": "assets/20261205T170659Z-a2-route-energy/charts/a2-route-length-vs-gmax.json",
+   "bytes": 1563,
+   "sha256": "f148f3dba82ca17513a5e5a361b4033b2d767d1ddf396fee9c67166b1525b920",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minephys",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
+  },
+  {
+   "id": "a2-route-table",
+   "run_id": "20261205T170659Z-a2-route-energy",
+   "git_sha": "0d1c22dfc41fec0656928beedd6de63de859a65d",
+   "path": "assets/20261205T170659Z-a2-route-energy/charts/a2-route-table.json",
+   "bytes": 2745,
+   "sha256": "4f6cf521d64b5f9581ef1fe9c5c06d670324156526dd1cdbd071a53abe899d14",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minephys",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
+  },
+  {
+   "id": "a2-assumptions",
+   "run_id": "20261205T170659Z-a2-route-energy",
+   "git_sha": "0d1c22dfc41fec0656928beedd6de63de859a65d",
+   "path": "assets/20261205T170659Z-a2-route-energy/charts/a2-assumptions.json",
+   "bytes": 3312,
+   "sha256": "37b9d769c54c1849b40ac8d885a70fe636d5c7d7a41cde34672a7d433cbc5fb8",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minephys",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative)."
+  },
+  {
+   "id": "a2-replay-manifest",
+   "run_id": "20261205T170659Z-a2-route-energy",
+   "git_sha": "0d1c22dfc41fec0656928beedd6de63de859a65d",
+   "path": "assets/20261205T170659Z-a2-route-energy/replay-manifest.json",
+   "bytes": 664,
+   "sha256": "aaf798374c5264051f9c27f4d422fe33b1b5679f48abfdf89d8c8bbdab0fb6ca",
+   "kind": "shard",
+   "producer": {
+    "tool": "minephys",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative). Replay: positions are the engine cycle log interpolated at uniform speed along the road segments; energy accumulated along them with the A2 segment energy law."
+  },
+  {
+   "id": "a2-replay-shard-000-header",
+   "run_id": "20261205T170659Z-a2-route-energy",
+   "git_sha": "0d1c22dfc41fec0656928beedd6de63de859a65d",
+   "path": "assets/20261205T170659Z-a2-route-energy/shards/shard-000.json",
+   "bytes": 1158,
+   "sha256": "4be5e2da7287ebb8663e5dc3e93fe75d661a483e0e82facbe023965b63287a50",
+   "kind": "shard",
+   "producer": {
+    "tool": "minephys",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative). Replay: positions are the engine cycle log interpolated at uniform speed along the road segments; energy accumulated along them with the A2 segment energy law."
+  },
+  {
+   "id": "a2-replay-shard-000",
+   "run_id": "20261205T170659Z-a2-route-energy",
+   "git_sha": "0d1c22dfc41fec0656928beedd6de63de859a65d",
+   "path": "assets/20261205T170659Z-a2-route-energy/shards/shard-000.bin",
+   "bytes": 518544,
+   "sha256": "5c2d1de5da81cc12ac261072d81f7aee604d306ca36114a1a9fc6c15ab520b53",
+   "kind": "shard",
+   "producer": {
+    "tool": "minephys",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "Energy physics: minephys (gravity: NIST SP 811; diesel CO2 factor: US EPA GHG Emission Factors Hub 2025, public domain; drivetrain efficiencies: Lindgren, Grauers, Ranggard and Maki 2022, Energies 15(13) 4871, CC-BY-4.0, Table 2 p. 7; diesel lower heating value: US DOE Alternative Fuels Data Center, Fuel Properties Comparison, public domain); terrain: USGS 3DEP, UT Central QL2 2018 (public domain); road network: the A1 pit design of PitStudio; truck: minehaulsim catalog class (public specification magnitudes, class-representative). Replay: positions are the engine cycle log interpolated at uniform speed along the road segments; energy accumulated along them with the A2 segment energy law."
   }
  ]
 }
