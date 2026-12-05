@@ -118,3 +118,5 @@ Rules:
   `web/src/engines/{random,des,lp,routing,haulage}`; record the scores against `thresholds.yaml` `mutation`
 - [ ] T-007-091 Independent review of the diff against this spec; append tasks for gaps
 - [ ] T-007-094 (FR-007-48, FR-016-19) the A1 run exports the truck positions of one shift as 16-bit replay shards with a replay manifest — test: tests/pipeline/test_t_007_094_replay_shard.py
+- [ ] T-007-095 (FR-007-49) the A2 replay: the A1 truck replay with the energy each drivetrain has drawn along the route travelled — test: tests/pipeline/test_t_007_095_replay_energy.py
+- [ ] T-007-096 (FR-007-50) the B1 replay: the vehicles of one scenario with class and near-miss flag from the traced traffic layer — test: tests/pipeline/test_t_007_096_b1_replay.py
