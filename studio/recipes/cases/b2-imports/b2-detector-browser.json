@@ -5,7 +5,7 @@
  "recipe": "cases/b2-browser.yaml",
  "slug": "b2-detector-browser",
  "seed": 20261203,
- "label": "calibrated synthetic, not validated against real data; sim-to-real not measured: 24 held-out Isaac Sim frames with the ground truth, the recorded boxes of the best detector of the evaluation, the boxes of D-FINE-N fp16 (ONNX Runtime CPU; the file failed its browser parity and is withheld) and the per-class AP table",
+ "label": "calibrated synthetic, not validated against real data; sim-to-real not measured: 24 held-out Isaac Sim frames, ground truth, D-FINE-N boxes and per-class AP",
  "producer_paths": [
   "pipeline/src/pitstudio_pipeline/perception/b2_browser.py",
   "pipeline/src/pitstudio_pipeline/export/browser_models.py",
