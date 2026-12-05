@@ -39,11 +39,11 @@ describe("detector parity on detections (FR-018-58)", () => {
     const near = rows(
       REF.map((e, i) => (i === 1 ? [e[0] + 0.3, e[1], e[2], e[3] - 0.2, e[4], e[5]] : e)) as typeof REF,
     );
-    expect(compareDetections(rows(REF), near).max_abs_px).toBeCloseTo(0.3, 6);
+    expect(compareDetections(rows(REF), near).max_abs_px).toBeCloseTo(0.3, 3); // float32 boxes
     const far = rows(
       REF.map((e, i) => (i === 2 ? [e[0], e[1] - 2, e[2], e[3], e[4], e[5]] : e)) as typeof REF,
     );
-    expect(compareDetections(rows(REF), far).max_abs_px).toBeCloseTo(2, 6);
+    expect(compareDetections(rows(REF), far).max_abs_px).toBeCloseTo(2, 3);
   });
 
   it("the order of the rows does not matter: swapping two rows of near-equal score leaves the verdict unchanged", () => {
@@ -51,7 +51,7 @@ describe("detector parity on detections (FR-018-58)", () => {
     expect(compareDetections(rows(REF), rows(swapped))).toEqual(compareDetections(rows(REF), rows(REF)));
   });
 
-  it("a detection above 0.5 with no box of the other run within its rows above 0.4 is unmatched, in either direction", () => {
+  it("a detection above 0.5 whose nearest box in the other run is farther than 5 px, or that has none, is unmatched, in either direction", () => {
     const missing = rows(REF.filter((_, i) => i !== 2));
     const a = compareDetections(rows(REF), missing);
     expect(a.unmatched_ref).toBe(1);

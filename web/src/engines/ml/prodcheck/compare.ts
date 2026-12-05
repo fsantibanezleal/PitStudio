@@ -11,17 +11,18 @@ export interface DetectorRows {
 export interface DetectionComparison {
   ref_detections: number;
   live_detections: number;
-  /** Largest L-infinity distance in px between a detection and its nearest box in the other run (both directions). */
+  /** Largest L-infinity distance in px between a matched detection and its nearest box in the other run (both directions). */
   max_abs_px: number;
   /** Share of the matches whose nearest box has the same label. */
   label_agreement: number;
+  /** Detections whose nearest box in the other run is farther than `radius` (5 px) or that have no candidate: different detections, not a numerical difference. */
   unmatched_ref: number;
   unmatched_live: number;
   /** Largest score difference between a detection and its match. */
   max_abs_score: number;
 }
 
-function matchAll(a: DetectorRows, b: DetectorRows, high: number, low: number) {
+function matchAll(a: DetectorRows, b: DetectorRows, high: number, low: number, radius: number) {
   let maxPx = 0;
   let maxScore = 0;
   let matches = 0;
@@ -44,7 +45,7 @@ function matchAll(a: DetectorRows, b: DetectorRows, high: number, low: number) {
         best = j;
       }
     }
-    if (best < 0) {
+    if (best < 0 || bestD > radius) {
       unmatched++;
       continue;
     }
@@ -59,12 +60,13 @@ function matchAll(a: DetectorRows, b: DetectorRows, high: number, low: number) {
 export function compareDetections(
   ref: DetectorRows,
   live: DetectorRows,
-  opts: { high?: number; band?: number } = {},
+  opts: { high?: number; band?: number; radius?: number } = {},
 ): DetectionComparison {
   const high = opts.high ?? 0.5;
   const low = high - (opts.band ?? 0.1);
-  const fwd = matchAll(ref, live, high, low);
-  const bwd = matchAll(live, ref, high, low);
+  const radius = opts.radius ?? 5;
+  const fwd = matchAll(ref, live, high, low, radius);
+  const bwd = matchAll(live, ref, high, low, radius);
   const matches = fwd.matches + bwd.matches;
   return {
     ref_detections: fwd.detections,
