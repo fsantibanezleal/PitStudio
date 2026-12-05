@@ -29,7 +29,7 @@ dependencies = [
     "lazrs>=0.8.2",
     "pycocotools>=2.0.11",
     "imagehash==4.3.2",
-    "rfdetr==1.11.1",
+    "rfdetr[train]==1.11.1",
     "faster-coco-eval>=1.8.0",
     "calflops>=0.3.2",
     "tensorboard>=2.21.0",
