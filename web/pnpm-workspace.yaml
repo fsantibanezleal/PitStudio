@@ -1,3 +1,6 @@
 allowBuilds:
   better-sqlite3: false
+  # onnxruntime-web (T-018-060) depends on protobufjs; its install script only prints a notice, and an unreviewed build script fails
+  # `pnpm install --frozen-lockfile` on a clean checkout (ERR_PNPM_IGNORED_BUILDS, found by the local gate of 2026-12-05)
+  protobufjs: false
   sharp: true
