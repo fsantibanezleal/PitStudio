@@ -224,3 +224,105 @@ def ap_table(evaluation: Mapping[str, Any], model: str, arm: str) -> list[dict[s
         raise ValueError(f"the evaluation has no rows for {model} (arm {arm})")
     keys = ("class", "support", "ap50", "ap50_95", "ap50_interval", "ap50_95_interval", "honesty_label", "sim_to_real")
     return [{k: rows[name][k] for k in keys if k in rows[name]} for _, name in CLASSES if name in rows]
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# golden frames of the parity run (FR-018-58, FR-018-57)
+# ---------------------------------------------------------------------------------------------------------------------
+GOLDEN_MIN = 200
+
+
+def golden_record_ids(records: Sequence[Mapping[str, Any]], *, n: int = GOLDEN_MIN, seed: int) -> list[str]:
+    """`n` seeded record ids of the held-out pit test records, sorted; a golden set never reaches into training data."""
+    if n < GOLDEN_MIN:
+        raise ValueError(f"a golden set holds at least {GOLDEN_MIN} inputs, {n} requested")
+    pool = sorted(r["record_id"] for r in records if r["split"] == "test" and r["family"] == "pit")
+    if len(pool) < n:
+        raise ValueError(f"only {len(pool)} test records are available, {n} needed")
+    picks = np.random.default_rng(seed).choice(len(pool), size=n, replace=False)
+    return sorted(pool[int(i)] for i in picks)
+
+
+def frame_pixels(path: Path, *, size: int = SIZE) -> np.ndarray:
+    """The shipped frame of a render: RGB, letterboxed to `size` x `size` (grey 114 padding, bilinear), the detector input."""
+    from PIL import Image
+
+    image = np.asarray(Image.open(path).convert("RGB"))
+    h, w = image.shape[:2]
+    scale = size / max(h, w)
+    nh, nw = round(h * scale), round(w * scale)
+    canvas = np.full((size, size, 3), 114, dtype=np.uint8)
+    top, left = (size - nh) // 2, (size - nw) // 2
+    canvas[top : top + nh, left : left + nw] = np.asarray(Image.fromarray(image).resize((nw, nh), Image.BILINEAR))
+    return canvas
+
+
+def write_detector_golden(
+    folder: Path,
+    name: str,
+    frames: np.ndarray,
+    outputs: Mapping[str, np.ndarray],
+    *,
+    record_ids: Sequence[str],
+    model_sha256: str,
+) -> dict[str, Any]:
+    """The golden bundle of a detector file: frames (uint8 [N, 640, 640, 3]) and the ONNX Runtime CPU outputs, hashed."""
+    from pitstudio_pipeline.export.browser_models import write_golden_bundle
+
+    meta = {"record_ids": list(record_ids), "model_sha256": model_sha256, "reference": "ONNX Runtime CPU", "n": int(frames.shape[0])}
+    return write_golden_bundle(Path(folder), name, {"frames_u8": frames, **dict(outputs)}, meta)
+
+
+def detector_reference(onnx_path: Path, frames: np.ndarray) -> dict[str, np.ndarray]:
+    """ONNX Runtime CPU outputs of a detector file on uint8 frames [N, 640, 640, 3]: labels, boxes and scores of the 300 queries."""
+    import onnxruntime as ort
+
+    session = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
+    sizes = np.array([[SIZE, SIZE]], dtype=np.int64)
+    labels, boxes, scores = [], [], []
+    for frame in frames:
+        # float32(i) / float32(255): the spec 009 preprocessing and the u8 table of the browser (FR-018-58)
+        x = (np.transpose(frame, (2, 0, 1)).astype(np.float32) / np.float32(255.0))[None]
+        lab, box, sc = session.run(["labels", "boxes", "scores"], {"images": x, "orig_target_sizes": sizes})
+        labels.append(lab[0])
+        boxes.append(box[0])
+        scores.append(sc[0])
+    return {"labels": np.stack(labels), "boxes": np.stack(boxes), "scores": np.stack(scores)}
+
+
+def golden_stage(onnx_path: Path, data: Path, out: Path, *, n: int = GOLDEN_MIN, seed: int = 20261007) -> dict[str, Any]:
+    """Write the golden bundle of a detector file: `n` held-out test frames and the ONNX Runtime CPU outputs on them."""
+    from pitstudio_pipeline.export.browser_models import sha256_of
+    from pitstudio_pipeline.perception.loader import read_index
+
+    root = Path(data) / "processed" / "perception"
+    records = [dict(r) for r in read_index(root / "index.jsonl").records]
+    ids = golden_record_ids(records, n=n, seed=seed)
+    by_id = {r["record_id"]: r for r in records}
+    frames = np.stack([frame_pixels(root / by_id[i]["image"]["path"]) for i in ids])
+    outputs = detector_reference(Path(onnx_path), frames)
+    return write_detector_golden(Path(out), Path(onnx_path).stem, frames, outputs, record_ids=ids, model_sha256=sha256_of(onnx_path))
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    import argparse
+    import sys
+
+    ap = argparse.ArgumentParser(description="B2 browser run tools (CPU)")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    g = sub.add_parser("golden", help="golden frames and ONNX Runtime CPU outputs of a detector file")
+    g.add_argument("--onnx", required=True)
+    g.add_argument("--data", required=True)
+    g.add_argument("--out", required=True)
+    g.add_argument("--n", type=int, default=GOLDEN_MIN)
+    args = ap.parse_args(argv)
+    if args.cmd == "golden":
+        manifest = golden_stage(Path(args.onnx), Path(args.data), Path(args.out), n=args.n)
+        print(json.dumps({"name": manifest["name"], "n": manifest["n"], "model_sha256": manifest["model_sha256"]}))
+    return 0
+
+
+if __name__ == "__main__":
+    import sys
+
+    sys.exit(main())

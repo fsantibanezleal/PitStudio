@@ -4,7 +4,7 @@ detector input, with the reference outputs of ONNX Runtime CPU stored beside the
 
 Requirements: FR-018-58, FR-018-57 (golden set of at least 200 inputs from held-out data), FR-009-22 (the held-out test split).
 
-Oracles: a hand-built 128 x 72 frame (letterbox to 64 gives scale 0.5, rows 18 to 54, grey 114 elsewhere), counting, and the manifest hashes
+Oracles: a hand-built 128 x 72 frame (letterbox to 64 gives scale 0.5, rows 14 to 50, grey 114 elsewhere), counting, and the manifest hashes
 recomputed with hashlib.
 """
 
@@ -59,8 +59,8 @@ def test_frame_pixels_are_the_letterboxed_square_with_grey_padding(tmp_path: Pat
     Image.fromarray(img).save(tmp_path / "f.png")
     px = b2.frame_pixels(tmp_path / "f.png", size=64)
     assert px.shape == (64, 64, 3) and px.dtype == np.uint8
-    assert np.all(px[:18] == 114) and np.all(px[54:] == 114)
-    assert np.all(px[18:54, :, 0] == 200) and np.all(px[18:54, :, 1] == 0)
+    assert np.all(px[:14] == 114) and np.all(px[50:] == 114)
+    assert np.all(px[14:50, :, 0] == 200) and np.all(px[14:50, :, 1] == 0)
 
 
 def test_golden_bundle_manifest_hashes_match_the_files(tmp_path: Path) -> None:
