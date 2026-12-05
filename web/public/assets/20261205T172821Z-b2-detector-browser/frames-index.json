@@ -1,0 +1,297 @@
+{
+ "class_coverage": {
+  "1": 24,
+  "2": 12,
+  "3": 18,
+  "4": 21,
+  "5": 0
+ },
+ "coordinates": "pixels of the shipped 640 x 640 letterboxed frame (the long side of the render scaled to 640, grey 114 bands)",
+ "frames": [
+  {
+   "classes": {
+    "1": 3,
+    "2": 1,
+    "4": 1
+   },
+   "file_name": "frames/frame-01.webp",
+   "id": 1,
+   "layout_id": "edge-n22-n23",
+   "record_id": "pit-s-00025"
+  },
+  {
+   "classes": {
+    "1": 1,
+    "2": 1,
+    "3": 1
+   },
+   "file_name": "frames/frame-02.webp",
+   "id": 2,
+   "layout_id": "edge-n2-n3",
+   "record_id": "pit-s-00254"
+  },
+  {
+   "classes": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 1
+   },
+   "file_name": "frames/frame-03.webp",
+   "id": 3,
+   "layout_id": "edge-n35-n36",
+   "record_id": "pit-s-00560"
+  },
+  {
+   "classes": {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 2
+   },
+   "file_name": "frames/frame-04.webp",
+   "id": 4,
+   "layout_id": "edge-n11-n47",
+   "record_id": "pit-s-00902"
+  },
+  {
+   "classes": {
+    "1": 2,
+    "2": 1,
+    "3": 1,
+    "4": 1
+   },
+   "file_name": "frames/frame-05.webp",
+   "id": 5,
+   "layout_id": "edge-n0-n1",
+   "record_id": "pit-s-01532"
+  },
+  {
+   "classes": {
+    "1": 3,
+    "3": 1,
+    "4": 2
+   },
+   "file_name": "frames/frame-06.webp",
+   "id": 6,
+   "layout_id": "edge-n1-n2",
+   "record_id": "pit-s-02341"
+  },
+  {
+   "classes": {
+    "1": 1,
+    "2": 1,
+    "4": 3
+   },
+   "file_name": "frames/frame-07.webp",
+   "id": 7,
+   "layout_id": "edge-n11-n47",
+   "record_id": "pit-s-03361"
+  },
+  {
+   "classes": {
+    "1": 1,
+    "2": 1,
+    "4": 1
+   },
+   "file_name": "frames/frame-08.webp",
+   "id": 8,
+   "layout_id": "edge-n2-n3",
+   "record_id": "pit-s-03735"
+  },
+  {
+   "classes": {
+    "1": 3,
+    "2": 1,
+    "3": 2
+   },
+   "file_name": "frames/frame-09.webp",
+   "id": 9,
+   "layout_id": "edge-n4-n5",
+   "record_id": "pit-s-04101"
+  },
+  {
+   "classes": {
+    "1": 3,
+    "3": 1,
+    "4": 1
+   },
+   "file_name": "frames/frame-10.webp",
+   "id": 10,
+   "layout_id": "edge-n16-n17",
+   "record_id": "pit-s-04430"
+  },
+  {
+   "classes": {
+    "1": 1,
+    "3": 2
+   },
+   "file_name": "frames/frame-11.webp",
+   "id": 11,
+   "layout_id": "edge-n1-n2",
+   "record_id": "pit-s-04802"
+  },
+  {
+   "classes": {
+    "1": 2,
+    "3": 1,
+    "4": 3
+   },
+   "file_name": "frames/frame-12.webp",
+   "id": 12,
+   "layout_id": "edge-n0-n1",
+   "record_id": "pit-s-05010"
+  },
+  {
+   "classes": {
+    "1": 2,
+    "2": 1,
+    "4": 2
+   },
+   "file_name": "frames/frame-13.webp",
+   "id": 13,
+   "layout_id": "edge-n22-n23",
+   "record_id": "pit-s-05249"
+  },
+  {
+   "classes": {
+    "1": 3,
+    "3": 1,
+    "4": 1
+   },
+   "file_name": "frames/frame-14.webp",
+   "id": 14,
+   "layout_id": "edge-n11-n47",
+   "record_id": "pit-s-05444"
+  },
+  {
+   "classes": {
+    "1": 1,
+    "3": 1,
+    "4": 2
+   },
+   "file_name": "frames/frame-15.webp",
+   "id": 15,
+   "layout_id": "edge-n4-n5",
+   "record_id": "pit-s-05664"
+  },
+  {
+   "classes": {
+    "1": 3,
+    "2": 1,
+    "3": 1,
+    "4": 1
+   },
+   "file_name": "frames/frame-16.webp",
+   "id": 16,
+   "layout_id": "edge-n22-n23",
+   "record_id": "pit-s-05880"
+  },
+  {
+   "classes": {
+    "1": 1,
+    "2": 1,
+    "3": 2,
+    "4": 1
+   },
+   "file_name": "frames/frame-17.webp",
+   "id": 17,
+   "layout_id": "edge-n35-n36",
+   "record_id": "pit-s-06142"
+  },
+  {
+   "classes": {
+    "1": 2,
+    "3": 1,
+    "4": 1
+   },
+   "file_name": "frames/frame-18.webp",
+   "id": 18,
+   "layout_id": "edge-n16-n17",
+   "record_id": "pit-s-06903"
+  },
+  {
+   "classes": {
+    "1": 2,
+    "3": 2,
+    "4": 3
+   },
+   "file_name": "frames/frame-19.webp",
+   "id": 19,
+   "layout_id": "edge-n35-n36",
+   "record_id": "pit-s-08277"
+  },
+  {
+   "classes": {
+    "1": 1,
+    "3": 1,
+    "4": 1
+   },
+   "file_name": "frames/frame-20.webp",
+   "id": 20,
+   "layout_id": "edge-n0-n1",
+   "record_id": "pit-s-08422"
+  },
+  {
+   "classes": {
+    "1": 1,
+    "2": 1,
+    "4": 2
+   },
+   "file_name": "frames/frame-21.webp",
+   "id": 21,
+   "layout_id": "edge-n2-n3",
+   "record_id": "pit-s-08530"
+  },
+  {
+   "classes": {
+    "1": 2,
+    "3": 1,
+    "4": 2
+   },
+   "file_name": "frames/frame-22.webp",
+   "id": 22,
+   "layout_id": "edge-n21-n22",
+   "record_id": "pit-s-08960"
+  },
+  {
+   "classes": {
+    "1": 1,
+    "3": 1,
+    "4": 1
+   },
+   "file_name": "frames/frame-23.webp",
+   "id": 23,
+   "layout_id": "edge-n21-n22",
+   "record_id": "pit-s-09062"
+  },
+  {
+   "classes": {
+    "1": 3,
+    "4": 1
+   },
+   "file_name": "frames/frame-24.webp",
+   "id": 24,
+   "layout_id": "edge-n16-n17",
+   "record_id": "pit-s-09272"
+  }
+ ],
+ "honesty_label": "calibrated synthetic \u00e2\u20ac\u201d not validated against real data",
+ "kind": "b2-held-out-frames",
+ "live_model": {
+  "bytes": 8053960,
+  "file": "d-fine-n-fp16.onnx",
+  "live": false,
+  "precision": "fp16",
+  "reason": "the fp16 file differs from ONNX Runtime CPU by up to 2.25 px on 919 detections of 200 golden frames, above the 0.5 px of FR-018-58 (labels agree 100 percent); it is not shown live",
+  "sha256": "5dd6ce274d405deaf5c301ed5b5616c4dd531fc787b043a6e0d4202bbb1a3230"
+ },
+ "note": "This run shows D-FINE-N (job 96, epoch 40, fine-tuned on the structured arm); jobs 9a and 9b have not run, so its AP is computed by the evaluation job code on the same ONNX Runtime run and has no bootstrap interval. It is superseded when job 9b names the best detector.",
+ "recorded_model": {
+  "arm": "S",
+  "model": "d-fine-n"
+ },
+ "score_threshold": 0.3,
+ "sim_to_real": "not measured",
+ "test_data": "synthetic held-out"
+}

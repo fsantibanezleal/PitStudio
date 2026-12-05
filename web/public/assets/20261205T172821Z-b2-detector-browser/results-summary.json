@@ -1,0 +1,26 @@
+{
+ "extra": {
+  "frames": 24,
+  "live_model": null,
+  "live_model_withheld": "the fp16 file differs from ONNX Runtime CPU by up to 2.25 px on 919 detections of 200 golden frames, above the 0.5 px of FR-018-58 (labels agree 100 percent); it is not shown live",
+  "note": "This run shows D-FINE-N (job 96, epoch 40, fine-tuned on the structured arm); jobs 9a and 9b have not run, so its AP is computed by the evaluation job code on the same ONNX Runtime run and has no bootstrap interval. It is superseded when job 9b names the best detector.",
+  "recorded_model": "d-fine-n"
+ },
+ "headline": [
+  {
+   "name": "Held-out frames shown",
+   "note": "stratified over the scenario layouts and the classes; synthetic held-out, sim-to-real not measured",
+   "unit": "frames",
+   "value": 24
+  },
+  {
+   "name": "Box mAP50 of d-fine-n on the held-out split",
+   "note": "pit family, synthetic held-out; sim-to-real not measured",
+   "unit": "mAP50",
+   "value": 0.9042723250912041
+  }
+ ],
+ "honesty_label": "calibrated synthetic \u00e2\u20ac\u201d not validated against real data",
+ "sim_to_real": "not measured",
+ "test_data": "synthetic held-out"
+}
