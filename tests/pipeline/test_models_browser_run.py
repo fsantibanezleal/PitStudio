@@ -159,3 +159,18 @@ def test_a_real_report_has_no_fixture_key_and_is_accepted(tmp_path: Path) -> Non
     real = _evaluation()
     del real["fixture"]  # s50_evaluate writes the key only for a fixture index
     assert _bundle(tmp_path, evaluation=real)["frames"] == 3
+
+
+def test_the_own_evaluation_has_labelled_rows_a_summary_and_names_its_model_the_winner() -> None:
+    gt = {
+        "images": [{"id": 1, "file_name": "a.png", "width": 128, "height": 72}],
+        "annotations": [{"id": i + 1, "image_id": 1, "category_id": 1, "bbox": [10 + 20 * i, 10, 10, 10], "area": 100, "iscrowd": 0, "segmentation": [[0, 0, 1, 0, 1, 1]]} for i in range(3)],
+        "categories": [{"id": c, "name": n} for c, n in b2.CLASSES],
+    }
+    det = [{"image_id": 1, "category_id": 1, "bbox": [10 + 20 * i, 10, 10, 10], "score": 0.9 - 0.1 * i} for i in range(3)]
+    doc = b2.evaluation_doc(gt, det, model="d-fine-n", arm="S")
+    assert [r["class"] for r in doc["per_class"]] == [n for _, n in b2.CLASSES]
+    first = doc["per_class"][0]
+    assert first["support"] == 3 and first["ap50"] == 1.0 and first["sim_to_real"] == "not measured" and first["honesty_label"] == honesty.HONESTY_LABEL
+    assert doc["per_class"][4].get("ap50") is None and doc["per_class"][4]["support"] == 0  # a class without an instance has no AP
+    assert b2.ap_table(doc, "d-fine-n", "S")[0]["class"] == "haul_truck"

@@ -438,11 +438,12 @@ def check_export_record(record: Mapping[str, Any]) -> None:
         raise ValueError(f"the fp16 file is over the lane gate of {LANE_GATE_BYTES} bytes")
 
 
-def onnx_map50(onnx_path: Path, records: Sequence[Mapping[str, Any]], root: Path) -> float:
-    """Box mAP50 of a detector file on the held-out pit test split, by ONNX Runtime CPU, with the evaluation job's matching."""
+def onnx_test_detections(onnx_path: Path, records: Sequence[Mapping[str, Any]], root: Path) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """(ground truth, detections) of a detector file on the held-out pit test split by ONNX Runtime CPU: boxes in the pixels of the original render,
+    evaluation image ids as in `infer.test_records`, every one of the 300 graph rows kept (the evaluation job's protocol)."""
     import onnxruntime as ort
 
-    from pitstudio_pipeline.perception import evaluate, infer
+    from pitstudio_pipeline.perception import infer
 
     gt, _, _ = infer.build_test_gt(records, root)
     session = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
@@ -457,10 +458,55 @@ def onnx_map50(onnx_path: Path, records: Sequence[Mapping[str, Any]], root: Path
             xywh = frame_xyxy_to_original_xywh(b, p, w, h)
             if xywh is not None:
                 detections.append({"image_id": k, "category_id": int(label) + 1, "bbox": xywh, "score": float(score)})
+    return gt, detections
+
+
+def evaluation_doc(gt: Mapping[str, Any], detections: Sequence[Mapping[str, Any]], *, model: str, arm: str = "S") -> dict[str, Any]:
+    """An evaluation document (per-class rows and one summary row, with the synthetic labels) of one detector on the held-out split, by the
+    evaluation job's own AP code; it stands in for `detection-eval.json` until job 9b has run."""
+    from pitstudio_pipeline.perception import evaluate, honesty
+
     result = evaluate.evaluate_boxes(gt, detections)
-    if result.map50 is None:
+    names = dict(CLASSES)
+    rows = []
+    for cid, m in result.per_class.items():
+        row: dict[str, Any] = {
+            "model": model,
+            "precision": "fp32",
+            "training_arm": arm,
+            "family": "pit",
+            "task": "box",
+            "class": names[cid],
+            "support": int(m.support),
+            "descriptive": cid not in result.classes_included,
+            "honesty_label": honesty.HONESTY_LABEL,
+            "sim_to_real": honesty.NOT_MEASURED,
+        }
+        if m.ap50 is not None:
+            row["ap50"], row["ap50_95"] = float(m.ap50), float(m.ap50_95)
+        rows.append(row)
+    summary = {
+        "model": model,
+        "precision": "fp32",
+        "training_arm": arm,
+        "family": "pit",
+        "task": "box",
+        "metric": "map50",
+        "classes_included": [names[c] for c in result.classes_included],
+        "descriptive": False,
+    }
+    if result.map50 is not None:
+        summary["value"] = float(result.map50)
+    return {"per_class": rows, "summary": [summary]}
+
+
+def onnx_map50(onnx_path: Path, records: Sequence[Mapping[str, Any]], root: Path) -> float:
+    """Box mAP50 of a detector file on the held-out pit test split, by ONNX Runtime CPU, with the evaluation job's matching."""
+    gt, detections = onnx_test_detections(onnx_path, records, root)
+    value = evaluation_doc(gt, detections, model="d-fine-n")["summary"][0].get("value")
+    if value is None:
         raise ValueError("the held-out split has no class with enough instances for a mAP50")
-    return float(result.map50)
+    return float(value)
 
 
 def export_stage(checkpoint: Path, data: Path, out: Path) -> dict[str, Any]:
@@ -505,11 +551,19 @@ def bundle_stage(data: Path, models: Path, export_dir: Path, out: Path, *, n: in
     root = Path(data) / "processed" / "perception"
     records = [dict(r) for r in read_index(root / "index.jsonl").records]
     by_id = {r["record_id"]: r for r in records}
-    evaluation = json.loads((Path(models) / "perception" / "detection-eval.json").read_text(encoding="utf-8"))
-    winner = winning_model(evaluation)
-    body = json.loads((Path(models) / "perception" / "predictions" / f"{winner[0]}-{winner[1]}-fp32.json").read_text(encoding="utf-8"))
-    if body.get("fixture"):
-        raise ValueError("the predictions of the winning detector come from a fixture")
+    eval_path = Path(models) / "perception" / "detection-eval.json"
+    if eval_path.is_file():
+        evaluation = json.loads(eval_path.read_text(encoding="utf-8"))
+        winner = winning_model(evaluation)
+        body = json.loads((Path(models) / "perception" / "predictions" / f"{winner[0]}-{winner[1]}-fp32.json").read_text(encoding="utf-8"))
+        if body.get("fixture"):
+            raise ValueError("the predictions of the winning detector come from a fixture")
+        recorded = body["detections"]
+    else:
+        # job 9b has not run: the run states that it shows D-FINE-N (the browser model) and is superseded when 9b names the best model
+        gt, recorded = onnx_test_detections(Path(record["fp32"]["path"]), records, root)
+        evaluation = evaluation_doc(gt, recorded, model="d-fine-n")
+        winner = ("d-fine-n", "S")
     chosen = select_frames(frame_candidates(records, root), n=n, seed=seed)
     frames = np.stack([frame_pixels(root / by_id[c["record_id"]]["image"]["path"]) for c in chosen])
     outputs = detector_reference(Path(record["fp16"]["path"]), frames)
@@ -523,7 +577,7 @@ def bundle_stage(data: Path, models: Path, export_dir: Path, out: Path, *, n: in
         records=records,
         root=root,
         frames=chosen,
-        recorded=body["detections"],
+        recorded=recorded,
         live=live,
         winner=winner,
         evaluation=evaluation,
