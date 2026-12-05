@@ -78,3 +78,27 @@ def test_golden_bundle_manifest_hashes_match_the_files(tmp_path: Path) -> None:
     for key, entry in on_disk["files"].items():
         assert hashlib.sha256((tmp_path / entry["file"]).read_bytes()).hexdigest() == entry["sha256"], key
     assert on_disk["files"]["frames_u8"]["shape"] == [3, 4, 4, 3] and on_disk["record_ids"] == ["a", "b", "c"]
+
+
+def test_the_inverse_letterbox_returns_a_frame_box_to_the_original_pixels() -> None:
+    p = b2.letterbox_params(1280, 720)
+    original = [100.0, 50.0, 40.0, 20.0]
+    frame = b2.to_frame_xywh(original, p)
+    x0, y0, x1, y1 = frame[0], frame[1], frame[0] + frame[2], frame[1] + frame[3]
+    assert b2.frame_xyxy_to_original_xywh([x0, y0, x1, y1], p, 1280, 720) == pytest.approx(original)
+    # a box that leaves the render is clipped to it: the top band of the frame is padding
+    assert b2.frame_xyxy_to_original_xywh([-5.0, 100.0, 50.0, 200.0], p, 1280, 720)[1] == 0.0
+    assert b2.frame_xyxy_to_original_xywh([10.0, 10.0, 10.0, 90.0], p, 1280, 720) is None  # no width
+
+
+def test_an_export_record_is_accepted_only_for_a_trained_passing_small_file() -> None:
+    record = {"fixture": False, "layer2": {"verdict": "pass"}, "fp16": {"bytes": 8_000_000}}
+    b2.check_export_record(record)
+    for bad, text in (
+        ({**record, "fixture": True}, "fixture"),
+        ({**record, "layer2": {"verdict": "rejected", "reason": "mAP50 changed by -2 pp"}}, "rejected"),
+        ({**record, "fp16": {"bytes": 25_000_001}}, "25000000"),
+        ({"fixture": False}, "layer-2"),
+    ):
+        with pytest.raises(ValueError, match=text):
+            b2.check_export_record(bad)
