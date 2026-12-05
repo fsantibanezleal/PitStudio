@@ -174,7 +174,7 @@ describe("the B2 detector adapter (FR-018-58, FR-018-37)", () => {
       },
     });
     expect(out.results).toEqual([{ image_id: 7, category_id: 1, bbox: [10, 20, 100, 200], score: 0.9 }]);
-    expect(out.agreement.agreement).toBe(1);
+    expect(out.agreement?.agreement).toBe(1);
     expect(out.model).toEqual({ artefact: MODEL.artefact, sha256: MODEL.sha256 });
     expect(out.elapsedMs).toBeGreaterThanOrEqual(0);
     expect(progress).toEqual([]); // the fake backend downloads nothing

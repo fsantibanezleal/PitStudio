@@ -91,7 +91,7 @@ describe("fetchModelBytes (FR-018-37, FR-018-39)", () => {
 
   it("FR-018-39 · a file whose SHA-256 differs from the manifest is refused (never run)", async () => {
     const tampered = bytes.slice();
-    tampered[500] ^= 1;
+    tampered[500] = (tampered[500] as number) ^ 1;
     await expect(
       fetchModelBytes("m.onnx", ref, { fetchImpl: async () => body([tampered]) }),
     ).rejects.toBeInstanceOf(ModelHashError);

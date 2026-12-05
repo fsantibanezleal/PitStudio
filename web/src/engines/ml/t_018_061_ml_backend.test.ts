@@ -141,7 +141,7 @@ describe("the detector engine through the host (FR-018-58, FR-018-38)", () => {
     expect(Array.from(sizes.dims)).toEqual([1, 2]);
     expect(Array.from(sizes.data as BigInt64Array)).toEqual(Array.from(ORIG_TARGET_SIZES));
     const result = (
-      res as {
+      res as unknown as {
         result: {
           detections: Array<{ label: string; score: number; box_xyxy_px: number[] }>;
           boxes_px: { byte_length: number };
@@ -204,7 +204,7 @@ describe("the detector engine through the host (FR-018-58, FR-018-38)", () => {
 
   it("FR-018-39 · a served file that is not the manifest's is never run: E_RUNTIME ModelHashError, no session", async () => {
     const tampered = modelBytes.slice();
-    tampered[10] ^= 1;
+    tampered[10] = (tampered[10] as number) ^ 1;
     const { probe, backend, host } = setup({ bytes: tampered });
     backend.stage({ frame: frameBytes() });
     const res = await host.request(request());
@@ -313,7 +313,7 @@ describe("the unet engine through the host (FR-018-57)", () => {
     expect(Array.from(feed.dims)).toEqual([1, 3, UNET_TILE, UNET_TILE]);
     expect((feed.data as Float32Array)[0]).toBeCloseTo((128 / 255 - 0.485) / 0.229, 6); // channel 0 at byte 128, by hand
     const result = (
-      res as {
+      res as unknown as {
         result: {
           instance_count: number;
           scores: { byte_length: number };
