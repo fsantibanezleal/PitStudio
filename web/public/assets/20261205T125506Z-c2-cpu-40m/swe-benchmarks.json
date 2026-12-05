@@ -4,7 +4,7 @@
  "solver": "pitstudio_studio.physics.swe (Warp, Rusanov, hydrostatic reconstruction, implicit Bingham stress)",
  "device": "cpu",
  "order": 2,
- "wall_s": 200.02,
+ "wall_s": 242.3,
  "rows": [
   {
    "id": "ritter-l1-400",

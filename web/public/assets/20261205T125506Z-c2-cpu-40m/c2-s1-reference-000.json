@@ -1,0 +1,41 @@
+{
+ "bbox_m": {
+  "max": [
+   2300.0,
+   1900.0,
+   994.8806472778319
+  ],
+  "min": [
+   -2500.0,
+   -6100.0,
+   -534.7730825042725
+  ]
+ },
+ "channels": [
+  {
+   "max": 3.6934564113616943,
+   "min": 0.0,
+   "name": "depth",
+   "unit": "m"
+  }
+ ],
+ "document": "replay-shard-header",
+ "encoding": "float32",
+ "fps": 0.0016666666666666668,
+ "frames": {
+  "count": 37,
+  "start": 0
+ },
+ "grid": {
+  "height": 200,
+  "width": 120
+ },
+ "items": 24000,
+ "kind": "field",
+ "payload": {
+  "bytes": 3552000,
+  "path": "c2-s1-reference-000.bin",
+  "sha256": "a09b802e804e1efaaa6954bdd60dd2d310158247965d34fafc91d1fea80611fc"
+ },
+ "schema_version": "1.0"
+}

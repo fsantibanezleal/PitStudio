@@ -61,7 +61,7 @@
    "n_td": 0.07,
    "rho_kg_m3": 1800.0,
    "steps": 29068,
-   "wall_s": 826.95,
+   "wall_s": 1152.28,
    "kpi": {
     "arrival_time_pit_min": null,
     "max_depth_beyond_exclusion_m": 3.6946072597269426,
@@ -91,7 +91,7 @@
    "n_td": 0.07,
    "rho_kg_m3": 1800.0,
    "steps": 36522,
-   "wall_s": 1058.84,
+   "wall_s": 1633.54,
    "kpi": {
     "arrival_time_pit_min": null,
     "max_depth_beyond_exclusion_m": 5.999030998724793,
@@ -121,7 +121,7 @@
    "n_td": 0.07,
    "rho_kg_m3": 1800.0,
    "steps": 43900,
-   "wall_s": 924.86,
+   "wall_s": 1182.73,
    "kpi": {
     "arrival_time_pit_min": 292.53505054279833,
     "max_depth_beyond_exclusion_m": 7.708263714352738,
@@ -151,7 +151,7 @@
    "n_td": 0.03,
    "rho_kg_m3": 1800.0,
    "steps": 34652,
-   "wall_s": 1049.77,
+   "wall_s": 678.4,
    "kpi": {
     "arrival_time_pit_min": null,
     "max_depth_beyond_exclusion_m": 8.840479779944694,
@@ -181,7 +181,7 @@
    "n_td": 0.15,
    "rho_kg_m3": 1800.0,
    "steps": 20579,
-   "wall_s": 500.54,
+   "wall_s": 435.49,
    "kpi": {
     "arrival_time_pit_min": null,
     "max_depth_beyond_exclusion_m": 4.711689864472121,
@@ -206,7 +206,7 @@
   "n_pass": 22,
   "n_fail": 0,
   "n_known_limit": 2,
-  "wall_s": 200.02,
+  "wall_s": 242.3,
   "version": "swe-benchmarks-2.0"
  },
  "limits": [
@@ -221,5 +221,40 @@
   "the velocity of a thin layer is desingularised, u = sqrt(2) h q / sqrt(h^4 + max(h^4, eps)) with eps = (cell size)^4, as in the central-upwind papers (Kurganov and Petrova 2007), so a thin front cannot collapse the time step; the value of eps is UNVERIFIED against the paper",
   "the edge cells of the window use one-sided slopes and the open boundary lets water out and never in",
   "the pit walls are steeper than the long-wave assumption of the shallow-water equations allows, so the flow on them is indicative"
+ ],
+ "replay": [
+  {
+   "id": "s1-reference",
+   "frames": 37,
+   "fps": 0.0016666666666666668,
+   "depth_threshold_m": 0.05,
+   "grid": {
+    "width": 120,
+    "height": 200
+   },
+   "bbox_m": {
+    "min": [
+     -2500.0,
+     -6100.0,
+     -534.7730825042725
+    ],
+    "max": [
+     2300.0,
+     1900.0,
+     994.8806472778319
+    ]
+   },
+   "shards": [
+    {
+     "header": "shards/c2-s1-reference-000.json",
+     "payload": "shards/c2-s1-reference-000.bin",
+     "bytes": 3552000,
+     "frames": {
+      "start": 0,
+      "count": 37
+     }
+    }
+   ]
+  }
  ]
 }
