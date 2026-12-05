@@ -6,9 +6,7 @@ import { ChartsTab } from "~/cases/ChartsTab";
 import { C1GeotechPanel } from "~/cases/c1/Workbench";
 import styles from "~/cases/cases.module.css";
 import { useWebManifest } from "~/cases/manifest";
-import { caseRegistry } from "~/cases/registry";
 import { type CaseEntry, type CaseId, type Lang, pick } from "~/cases/types";
-import { publishedBundles } from "~/results/bundles";
 import { knowledgeCasePath } from "~/shell/paths";
 import { useHydrated } from "~/shell/useHydrated";
 import { timeDrivenOf } from "~/sim/timeDriven";
@@ -16,8 +14,14 @@ import { useReplayManifests } from "~/sim/useReplayManifests";
 import { DEFAULT_DURATION_S, useSimClock } from "~/sim/useSimClock";
 import { TerrainView } from "~/terrain/TerrainView";
 import { useChain, useThreeD } from "~/tier/probe";
-import { ModelResults } from "./ModelResults";
 import { replayLayersOf, ShowcaseControls } from "./ShowcaseControls";
+
+// Everything below the viewport is its own chunk (NFR-018-02): the first load of a case page holds the shell, the viewport and the controls.
+const ShowcaseCharts = lazy(() => import("./ShowcaseCharts"));
+const ModelResults = lazy(() => import("./ModelResults").then((m) => ({ default: m.ModelResults })));
+const C1GeotechPanel = lazy(() =>
+  import("~/cases/c1/Workbench").then((m) => ({ default: m.C1GeotechPanel })),
+);
 
 // The rendered scene (poster, stills, clip loader) is drawn after the summary is read in the browser, so its code is a chunk of its own.
 const SceneRender = lazy(() => import("~/cases/SceneRender").then((m) => ({ default: m.SceneRender })));
@@ -99,7 +103,9 @@ function Showcase({ caseId, entry }: { caseId: CaseId; entry: CaseEntry }) {
           clock={timeDriven ? clock : null}
         />
       </div>
-      <ModelResults caseId={caseId} artefacts={manifest.artefacts} />
+      <Suspense fallback={null}>
+        <ModelResults caseId={caseId} artefacts={manifest.artefacts} />
+      </Suspense>
       {render.model && (
         <section data-testid="showcase-render" aria-label={t("showcase.render")}>
           <Suspense fallback={null}>
@@ -108,17 +114,16 @@ function Showcase({ caseId, entry }: { caseId: CaseId; entry: CaseEntry }) {
         </section>
       )}
       <section data-testid="showcase-charts" aria-label={t("showcase.charts")}>
-        <ChartsTab
-          caseId={caseId}
-          registry={caseRegistry}
-          rows={publishedBundles.flatMap((bundle) => bundle.comparison)}
-          placeholders={false}
-        />
+        <Suspense fallback={null}>
+          <ShowcaseCharts caseId={caseId} />
+        </Suspense>
       </section>
       {caseId === "C1" && (
         <section data-testid="showcase-live" aria-label={t("showcase.live")}>
           <h2>{t("showcase.live")}</h2>
-          <C1GeotechPanel tier={chain ? chain.tierOf("geotech") : "t0"} />
+          <Suspense fallback={null}>
+            <C1GeotechPanel tier={chain ? chain.tierOf("geotech") : "t0"} />
+          </Suspense>
         </section>
       )}
       <BuiltWithUsed groups={groups} />
