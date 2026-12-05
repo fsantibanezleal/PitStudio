@@ -66,7 +66,7 @@ def test_the_extra_value_accumulates_along_the_legs_and_stands_still_at_a_node()
     loaded_leg, back_leg = 3.0 * LEN_AB, 1.0 * LEN_AB
     want = [0, 0, 0.5 * loaded_leg, loaded_leg, loaded_leg, loaded_leg, loaded_leg + 0.5 * back_leg, loaded_leg + back_leg, loaded_leg + back_leg]
     assert out[:, 0, 4].tolist() == pytest.approx(want)
-    assert out[:, 0, :4].shape == truck_positions(bundle(), EVENTS, times).shape[:2] + (4,)
+    assert out[:, :, :4].shape == truck_positions(bundle(), EVENTS, times).shape
 
 
 def test_without_extra_the_result_is_the_a1_result_unchanged():

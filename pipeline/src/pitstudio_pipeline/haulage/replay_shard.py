@@ -18,6 +18,7 @@ import hashlib
 import heapq
 import json
 import math
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -32,6 +33,16 @@ CODES = 65535  # uint16: the codes 0..65535 map affinely onto [min, max] of each
 
 class ReplayError(ValueError):
     """A refusal: the events cannot be turned into positions without inventing any, or an argument is out of range."""
+
+
+@dataclass
+class PathExtra:
+    """Extra channels accumulated along the route polylines (FR-007-49): `cumulative(line, loaded)` gives (vertices, k) values that grow from 0 at
+    the first vertex of a route polyline; with `reset_at_start` the replay counts them from its first frame."""
+
+    channels: list[tuple[str, str]]
+    cumulative: Callable[[np.ndarray, bool], np.ndarray]
+    reset_at_start: bool = True
 
 
 @dataclass
@@ -111,12 +122,25 @@ def _truck_events(bundle: dict, events: list[dict]) -> dict[int, list[dict]]:
 _LOADED = {"load": 0, "haul": 1, "dump": 1, "return": 0}
 
 
-def truck_positions(bundle: dict, cyclelog: list[dict], times: np.ndarray) -> np.ndarray:
-    """(len(times), n_trucks, 4): x, y, z in m and the loaded flag, trucks in fleet order (FR-007-48)."""
+def _leg_extra(extra: PathExtra, line: np.ndarray, loaded: bool) -> np.ndarray:
+    k = len(extra.channels)
+    cum = np.asarray(extra.cumulative(line, loaded), dtype=float)
+    if cum.shape != (len(line), k):
+        raise ReplayError(f"an extra channel set has the shape {cum.shape}, expected {(len(line), k)}")
+    if not np.isfinite(cum).all():
+        raise ReplayError("an extra channel is not finite along a route")
+    return cum
+
+
+def truck_positions(
+    bundle: dict, cyclelog: list[dict], times: np.ndarray, extra: PathExtra | None = None
+) -> np.ndarray:
+    """(len(times), n_trucks, 4 + k): x, y, z in m, the loaded flag and the k extra channels, trucks in fleet order (FR-007-48, FR-007-49)."""
     nodes, adj = _geometry(bundle)
     times = np.asarray(times, dtype=float)
     per = _truck_events(bundle, cyclelog)
-    out = np.zeros((len(times), len(per), 4))
+    n_extra = len(extra.channels) if extra is not None else 0
+    out = np.zeros((len(times), len(per), 4 + n_extra))
     for col, (truck, evs) in enumerate(per.items()):
         start = int(next(t["start_loader"] for t in bundle["fleet"] if int(t["id"]) == truck))
         node_at = [start] + [int(e["node"]) for e in evs]
@@ -136,6 +160,14 @@ def truck_positions(bundle: dict, cyclelog: list[dict], times: np.ndarray) -> np
                     f"truck {truck} is recorded moving from node {node_at[k - 1]} to node {node_at[k]}, and no route reaches it"
                 )
             routes[k] = line
+        base_at = np.zeros((len(node_at), n_extra))  # the extra value accumulated when the truck is at event i
+        leg_cum: dict[int, np.ndarray] = {}
+        if extra is not None:
+            for k in range(1, len(node_at)):
+                base_at[k] = base_at[k - 1]
+                if k in routes:
+                    leg_cum[k] = _leg_extra(extra, routes[k], bool(loaded_at[k - 1]))
+                    base_at[k] = base_at[k - 1] + leg_cum[k][-1]
         idx = np.searchsorted(t_at, times, side="right") - 1
         for row, t in enumerate(times):
             i = int(idx[row])
@@ -145,6 +177,16 @@ def truck_positions(bundle: dict, cyclelog: list[dict], times: np.ndarray) -> np
                 pos = _along(routes[i + 1], (t - t_at[i]) / span if span > 0 else 1.0)
             out[row, col, :3] = pos
             out[row, col, 3] = loaded_at[i]
+            if extra is not None:
+                val = base_at[i].copy()
+                if (i + 1) in routes:
+                    line = routes[i + 1]
+                    seg = np.linalg.norm(np.diff(line, axis=0), axis=1)
+                    arc = np.concatenate([[0.0], np.cumsum(seg)])
+                    frac = (t - t_at[i]) / span if span > 0 else 1.0
+                    s = min(max(frac, 0.0), 1.0) * arc[-1]
+                    val = val + np.array([np.interp(s, arc, leg_cum[i + 1][:, c]) for c in range(n_extra)])
+                out[row, col, 4:] = val
     return out
 
 
@@ -161,11 +203,11 @@ def _check(bundle: dict, t0_s: float, window_s: float, fps: float, max_payload_b
     return math.floor(window_s * fps + 1e-9) + 1
 
 
-def _quantise(block: np.ndarray) -> tuple[bytes, list[dict[str, Any]]]:
+def _quantise(block: np.ndarray, names: tuple | list = CHANNELS) -> tuple[bytes, list[dict[str, Any]]]:
     """The raw16 payload (frame, item, channel order) of a block and the channel ranges its codes map onto."""
     channels = []
     codes = np.zeros(block.shape, dtype="<u2")
-    for k, (name, unit) in enumerate(CHANNELS):
+    for k, (name, unit) in enumerate(names):
         lo, hi = float(block[:, :, k].min()), float(block[:, :, k].max())
         if hi <= lo:
             hi = lo + 1.0  # a flat channel: every code is 0 and decodes to `lo`
@@ -184,14 +226,18 @@ def build_replay(
     seed: int,
     solver: dict[str, str],
     max_payload_bytes: int = MAX_SHARD_BYTES,
+    extra: PathExtra | None = None,
 ) -> Replay:
     """The replay of one window of a recorded shift: shards of at most `max_payload_bytes` and the replay manifest."""
     frames = _check(bundle, t0_s, window_s, fps, max_payload_bytes)
     items = len(bundle["fleet"])
-    per_frame = items * len(CHANNELS) * 2
+    names = list(CHANNELS) + (list(extra.channels) if extra is not None else [])
+    per_frame = items * len(names) * 2
     if per_frame > max_payload_bytes:
         raise ReplayError("one frame is larger than the shard limit")
-    block = truck_positions(bundle, events, t0_s + np.arange(frames) / fps)
+    block = truck_positions(bundle, events, t0_s + np.arange(frames) / fps, extra=extra)
+    if extra is not None and extra.reset_at_start:
+        block[:, :, 4:] -= block[0:1, :, 4:]
     bbox = {
         "min": [float(block[:, :, k].min()) for k in range(3)],
         "max": [float(block[:, :, k].max()) for k in range(3)],
@@ -201,7 +247,7 @@ def build_replay(
     entries: list[dict[str, Any]] = []
     for n, start in enumerate(range(0, frames, per_shard)):
         part = block[start : start + per_shard]
-        payload, channels = _quantise(part)
+        payload, channels = _quantise(part, names)
         digest = hashlib.sha256(payload).hexdigest()
         header = {
             "document": "replay-shard-header",
