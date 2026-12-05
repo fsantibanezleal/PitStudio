@@ -12,7 +12,8 @@
   "studio/recipes/cases/e2-lidar-2006.yaml"
  ],
  "notes": [
-  "Separate from the coarse 2000 to 2018 run, which stays as its own result. The 2006 vertical datum is not recorded (UNVERIFIED): the offset is measured on stable ground and declared. The plausibility table cites Rio Tinto Form 20-F filings; the rock density is UNVERIFIED."
+  "Separate from the coarse 2000 to 2018 run, which stays as its own result. The 2006 vertical datum is not recorded (UNVERIFIED): the offset is measured on stable ground and declared. The plausibility table cites Rio Tinto Form 20-F filings; the rock density is UNVERIFIED.",
+  "Republished with the dz field over the change footprint (|dz| above 0.327 m, connected to the A1 outline: 670,620 cells), the footprint volume with the A1 outline row beside it, and a seeded sample of 400,000 of the 8,307,091 ground points of 2006; the volumes and charts of the superseded run are unchanged."
  ],
  "stages": [
   {
@@ -114,8 +115,81 @@
      "licence_class": "public-domain",
      "spdx": "LicenseRef-USGov-PD",
      "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+    },
+    {
+     "name": "e2-footprint-volume.json",
+     "from": "charts/e2-footprint-volume.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e2l-e2-footprint-volume",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+    },
+    {
+     "name": "replay-manifest.json",
+     "from": "replay-manifest.json",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e2l-replay-manifest",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
+    },
+    {
+     "name": "shards/e2-dz-000.json",
+     "from": "shards/e2-dz-000.json",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e2l-dz-shard-header",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
+    },
+    {
+     "name": "shards/e2-dz-000.bin",
+     "from": "shards/e2-dz-000.bin",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e2l-dz-shard",
+     "media_type": "application/octet-stream",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
+    },
+    {
+     "name": "shards/e2-ground-2006-000.json",
+     "from": "shards/e2-ground-2006-000.json",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e2l-ground-shard-header",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
+    },
+    {
+     "name": "shards/e2-ground-2006-000.bin",
+     "from": "shards/e2-ground-2006-000.bin",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e2l-ground-shard",
+     "media_type": "application/octet-stream",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
     }
    ]
   }
- ]
+ ],
+ "supersedes": "20261202T130104Z-e2-lidar-2006"
 }
