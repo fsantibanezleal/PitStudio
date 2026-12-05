@@ -13,7 +13,7 @@
  ],
  "notes": [
   "Separate from the coarse 2000 to 2018 run, which stays as its own result. The 2006 vertical datum is not recorded (UNVERIFIED): the offset is measured on stable ground and declared. The plausibility table cites Rio Tinto Form 20-F filings; the rock density is UNVERIFIED.",
-  "Republished with the dz field over the change footprint (|dz| above 0.327 m, connected to the A1 outline: 670,620 cells), the footprint volume with the A1 outline row beside it, and a seeded sample of 400,000 of the 8,307,091 ground points of 2006; the volumes and charts of the superseded run are unchanged."
+  "Republished with the dz field over the change footprint (670,620 cells), its volume beside the A1 outline row, and a seeded sample of 400,000 of the 8,307,091 ground points of 2006; volumes and charts of the superseded run unchanged."
  ],
  "stages": [
   {
