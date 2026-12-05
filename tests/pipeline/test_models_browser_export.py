@@ -161,3 +161,47 @@ def test_fp16_variant_keeps_float32_io_shrinks_the_file_and_stays_close(tmp_path
     b = bm.ort_run(out, {"image": x})["scores"]
     assert b.dtype == np.float32  # the graph keeps its float32 inputs and outputs (spec 016, keep_io_types)
     assert np.max(np.abs(a - b)) <= 5e-2  # the weights are rounded to fp16 (relative 2^-11 per weight)
+
+
+def test_weight_only_int8_stores_convolution_weights_per_channel_and_keeps_the_outputs_close(tmp_path: Path) -> None:
+    import onnx
+    from onnx import TensorProto, numpy_helper
+
+    src = _tiny_conv_onnx(tmp_path / "tiny.onnx", channels=16)
+    out = bm.quantize_weights_int8(src, tmp_path / "tiny-w8.onnx")
+    model = onnx.load(str(out))
+    inits = {i.name: i for i in model.graph.initializer}
+    int8 = [i for i in model.graph.initializer if i.data_type == TensorProto.INT8]
+    assert len(int8) == 1 and tuple(int8[0].dims) == (16, 16, 3, 3)
+    dq = [n for n in model.graph.node if n.op_type == "DequantizeLinear"]
+    assert len(dq) == 1 and next(a.i for a in dq[0].attribute if a.name == "axis") == 0
+    assert "b" in inits and inits["b"].data_type == TensorProto.FLOAT  # the bias stays float32
+    assert out.stat().st_size < src.stat().st_size
+    # per-channel scales: max |w_c| / 127, so the largest weight of every output channel is exact up to one step
+    w = numpy_helper.to_array(next(i for i in onnx.load(str(src)).graph.initializer if i.name == "w"))
+    scale = numpy_helper.to_array(next(i for i in model.graph.initializer if i.name.endswith("_s")))
+    assert np.allclose(scale, np.abs(w.reshape(16, -1)).max(axis=1) / 127.0, rtol=1e-6)
+    x = np.random.default_rng(4).normal(size=(1, 16, 16, 16)).astype(np.float32)
+    a = bm.ort_run(src, {"image": x})["scores"]
+    b = bm.ort_run(out, {"image": x})["scores"]
+    # each weight moves by at most half a step, scale / 2 = max |w_c| / 254: the output error is bounded by the sum of those over the 144 taps
+    bound = float(np.max(np.abs(w).reshape(16, -1).max(axis=1)) / 254.0 * np.abs(x).max() * 144)
+    assert np.max(np.abs(a - b)) <= bound
+
+
+def test_weight_only_int8_leaves_a_graph_without_convolutions_untouched(tmp_path: Path) -> None:
+    import onnx
+    from onnx import TensorProto, helper
+
+    node = helper.make_node("Relu", ["x"], ["y"])
+    graph = helper.make_graph(
+        [node],
+        "relu",
+        [helper.make_tensor_value_info("x", TensorProto.FLOAT, [1, 4])],
+        [helper.make_tensor_value_info("y", TensorProto.FLOAT, [1, 4])],
+    )
+    model = helper.make_model(graph, opset_imports=[helper.make_opsetid("", 17)])
+    model.ir_version = 10
+    onnx.save(model, str(tmp_path / "relu.onnx"))
+    with pytest.raises(bm.BrowserModelError, match="no convolution"):
+        bm.quantize_weights_int8(tmp_path / "relu.onnx", tmp_path / "out.onnx")
