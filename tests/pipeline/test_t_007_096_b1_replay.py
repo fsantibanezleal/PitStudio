@@ -12,6 +12,7 @@ Expected API (module `pitstudio_pipeline.haulage.b1_replay`):
 
 from __future__ import annotations
 
+import json
 import sys
 from pathlib import Path
 
@@ -28,6 +29,11 @@ from pitstudio_pipeline.haulage.legs import run_shift_with_legs
 from pitstudio.export import replay_shards as rs
 
 DT = 0.5
+
+
+def scenario(horizon_s: float = 1800.0) -> dict:
+    """The kit scenario with the recipe key spelling of `design_bundle` (bench_road)."""
+    return {**kit.scenario(horizon_s), "speed_limit_kmh": {"ramp": 30.0, "bench_road": 40.0}}
 
 
 def enc(i, j, t0, ttc):
@@ -59,7 +65,7 @@ def test_a_non_finite_ttc_is_never_a_near_miss():
 
 
 def test_road_z_reads_the_nearest_road_vertex():
-    b = design_bundle(kit.geojson(), kit.scenario(), 1, "sptf")
+    b = design_bundle(kit.geojson(), scenario(), 1, "sptf")
     f = road_z(b)
     node = b["network"]["nodes"][1]["pos_m"]
     assert abs(f(np.array([[node[0] + 0.1, node[1] - 0.1]]))[0] - node[2]) < 1e-9
@@ -68,7 +74,9 @@ def test_road_z_reads_the_nearest_road_vertex():
 @pytest.fixture(scope="module")
 def replay(tmp_path_factory):
     folder = tmp_path_factory.mktemp("b1r")
-    path, bundle = kit.write_bundle(folder, 3, 1800.0)
+    bundle = design_bundle(kit.geojson(), scenario(), 3, "sptf")
+    path = folder / "b1-bundle.json"
+    path.write_text(json.dumps(bundle), encoding="utf-8")
     run = run_shift_with_legs(path, seed=0)
     kw = dict(seed=0, share=0.5, n_light=2, start_s=600.0, window_s=120.0, fps=2.0, traffic={}, solver={"name": "minehaulsim", "version": "0.12.1"})
     rep, info = build_b1_replay(bundle, kit.geojson(), run, **kw)
