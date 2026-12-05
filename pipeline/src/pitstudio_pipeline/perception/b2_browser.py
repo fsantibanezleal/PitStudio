@@ -589,6 +589,23 @@ def bundle_stage(data: Path, models: Path, export_dir: Path, out: Path, *, n: in
     return {**manifest, "winner": winner}
 
 
+def mark_not_live(bundle: Path, reason: str) -> None:
+    """A model that fails its parity is not shown live: the model file leaves the bundle and the index says why (recorded predictions only)."""
+    bundle = Path(bundle)
+    index_path = bundle / "frames-index.json"
+    index = json.loads(index_path.read_text(encoding="utf-8"))
+    name = index["live_model"]["file"]
+    (bundle / name).unlink(missing_ok=True)
+    index["live_model"] = {**index["live_model"], "live": False, "reason": reason}
+    _write_json(index_path, index)
+    summary_path = bundle / "results-summary.json"
+    summary = json.loads(summary_path.read_text(encoding="utf-8"))
+    summary["extra"]["live_model"] = None
+    summary["extra"]["live_model_withheld"] = reason
+    summary["headline"] = [h for h in summary["headline"] if h["name"] != "Browser model"]
+    _write_json(summary_path, summary)
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     import argparse
     import sys
@@ -610,6 +627,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     b.add_argument("--export", required=True)
     b.add_argument("--out", required=True)
     b.add_argument("--n", type=int, default=24)
+    b.add_argument("--withhold-live", default=None, help="reason: the model file fails its parity and is not shown live")
     args = ap.parse_args(argv)
     if args.cmd == "golden":
         manifest = golden_stage(Path(args.onnx), Path(args.data), Path(args.out), n=args.n)
@@ -618,7 +636,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         record = export_stage(Path(args.checkpoint), Path(args.data), Path(args.out))
         print(json.dumps(record["layer2"]))
     else:
-        print(json.dumps(bundle_stage(Path(args.data), Path(args.models), Path(args.export), Path(args.out), n=args.n)))
+        result = bundle_stage(Path(args.data), Path(args.models), Path(args.export), Path(args.out), n=args.n)
+        if args.withhold_live:
+            mark_not_live(Path(args.out), args.withhold_live)
+        print(json.dumps(result))
     return 0
 
 

@@ -174,3 +174,15 @@ def test_the_own_evaluation_has_labelled_rows_a_summary_and_names_its_model_the_
     assert first["support"] == 3 and first["ap50"] == 1.0 and first["sim_to_real"] == "not measured" and first["honesty_label"] == honesty.HONESTY_LABEL
     assert doc["per_class"][4].get("ap50") is None and doc["per_class"][4]["support"] == 0  # a class without an instance has no AP
     assert b2.ap_table(doc, "d-fine-n", "S")[0]["class"] == "haul_truck"
+
+
+def test_a_model_that_fails_its_parity_leaves_the_bundle_and_the_index_says_why(tmp_path: Path) -> None:
+    _bundle(tmp_path)
+    out = tmp_path / "bundle"
+    (out / "d-fine-n-fp16.onnx").write_bytes(b"x")
+    b2.mark_not_live(out, "boxes differ from ONNX Runtime CPU by 2.25 px, above 0.5 px")
+    assert not (out / "d-fine-n-fp16.onnx").exists()
+    index = json.loads((out / "frames-index.json").read_text())
+    assert index["live_model"]["live"] is False and "2.25 px" in index["live_model"]["reason"]
+    summary = json.loads((out / "results-summary.json").read_text())
+    assert summary["extra"]["live_model"] is None and all(h["name"] != "Browser model" for h in summary["headline"])
