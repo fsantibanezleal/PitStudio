@@ -119,7 +119,7 @@ def test_the_index_and_the_table_carry_the_synthetic_labels_and_no_real_domain_f
     _bundle(tmp_path)
     for name in ("frames-index.json", "ap-table.json", "results-summary.json"):
         doc = json.loads((tmp_path / "bundle" / name).read_text())
-        honesty.check_honesty(doc) if hasattr(honesty, "check_honesty") else None
+        honesty.check_sim_to_real_labels(doc)
         text = json.dumps(doc)
         assert "synthetic held-out" in text and "not measured" in text, name
     table = json.loads((tmp_path / "bundle/ap-table.json").read_text())

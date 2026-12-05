@@ -227,6 +227,117 @@ def ap_table(evaluation: Mapping[str, Any], model: str, arm: str) -> list[dict[s
 
 
 # ---------------------------------------------------------------------------------------------------------------------
+# the files of the run
+# ---------------------------------------------------------------------------------------------------------------------
+LANE_GATE_BYTES = 25_000_000
+
+
+def _write_json(path: Path, doc: Any) -> None:
+    path.write_text(json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def build_bundle(
+    *,
+    out: Path,
+    records: Sequence[Mapping[str, Any]],
+    root: Path,
+    frames: Sequence[Mapping[str, Any]],
+    recorded: Sequence[Mapping[str, Any]],
+    live: Sequence[Mapping[str, Any]],
+    winner: tuple[str, str],
+    evaluation: Mapping[str, Any],
+    letterbox: Letterbox,
+    size: int = SIZE,
+    threshold: float,
+    live_model: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Write the files of the B2 browser run into `out`.
+
+    `frames` are the chosen candidates (`select_frames`), `recorded` the predictions of the winning detector from the evaluation
+    job (original pixels, evaluation image ids) and `live` the predictions of the shipped browser model on the same frames
+    (ONNX Runtime CPU, frame pixels, frame ids 1..n). A report computed on a fixture index, a model file that is a fixture or over
+    the lane gate, and an empty frame list are refused: nothing of a pretrained or fixture model is ever published.
+    """
+    from PIL import Image
+
+    from pitstudio_pipeline.perception import honesty
+
+    if evaluation.get("fixture") is not False:
+        raise ValueError("the evaluation is a fixture or does not say it is real: no metric is published from a fixture index")
+    if live_model.get("fixture"):
+        raise ValueError("the live model is a fixture (pretrained checkpoint): fixtures are never published")
+    if int(live_model["bytes"]) > LANE_GATE_BYTES:
+        raise ValueError(f"the live model is over the lane gate of {LANE_GATE_BYTES} bytes")
+    if not frames:
+        raise ValueError("no frames were chosen: a run shows at least one held-out frame")
+    out = Path(out)
+    (out / "frames").mkdir(parents=True, exist_ok=True)
+    by_id = {r["record_id"]: r for r in records}
+    names: list[tuple[str, int]] = []
+    annotations: list[dict[str, Any]] = []
+    index_frames: list[dict[str, Any]] = []
+    coco_cache: dict[str, dict[int, list[dict[str, Any]]]] = {}
+    for k, c in enumerate(frames, start=1):
+        rec = by_id[c["record_id"]]
+        name = f"frames/frame-{k:02d}.webp"
+        Image.fromarray(frame_pixels(Path(root) / rec["image"]["path"], size=size)).save(out / name, "WEBP", lossless=True)
+        path = rec["coco"]["path"]
+        if path not in coco_cache:
+            doc = json.loads((Path(root) / path).read_text(encoding="utf-8"))
+            grouped: dict[int, list[dict[str, Any]]] = {}
+            for a in doc["annotations"]:
+                grouped.setdefault(int(a["image_id"]), []).append(a)
+            coco_cache[path] = grouped
+        for a in coco_cache[path].get(int(rec["coco_image_id"]), []):
+            annotations.append({**a, "image_id": int(c["image_id"])})
+        names.append((name, int(c["image_id"])))
+        index_frames.append(
+            {"id": k, "file_name": name, "record_id": c["record_id"], "layout_id": c["layout_id"], "classes": {str(cid): n for cid, n in sorted(c["classes"].items())}}
+        )
+    _write_json(out / "ground-truth.coco.json", ground_truth_document(names, annotations, letterbox))
+    image_map = {int(c["image_id"]): k for k, c in enumerate(frames, start=1)}
+    _write_json(out / "predictions-recorded.coco-results.json", recorded_to_frame(recorded, image_map, letterbox))
+    _write_json(out / "predictions-d-fine-n-ort-cpu.coco-results.json", [dict(r) for r in live])
+    model, arm = winner
+    rows = ap_table(evaluation, model, arm)
+    labels = {"honesty_label": honesty.HONESTY_LABEL, "sim_to_real": honesty.NOT_MEASURED, "test_data": "synthetic held-out"}
+    models = [
+        {"model": r["model"], "arm": r["training_arm"], "map50": r["value"], "interval": r.get("interval")}
+        for r in evaluation.get("summary", [])
+        if r.get("family") == "pit" and r.get("task") == "box" and r.get("training_arm") == "S"
+    ]
+    _write_json(
+        out / "ap-table.json",
+        {**labels, "model": model, "arm": arm, "rows": rows, "models_map50": models, "protocol": "pycocotools box AP, IoU 0.50 and 0.50:0.95, pit family, held-out test split"},
+    )
+    index = {
+        **labels,
+        "kind": "b2-held-out-frames",
+        "coordinates": "pixels of the shipped 640 x 640 letterboxed frame (the long side of the render scaled to 640, grey 114 bands)",
+        "score_threshold": threshold,
+        "recorded_model": {"model": model, "arm": arm},
+        "live_model": {k: live_model[k] for k in ("file", "sha256", "bytes", "precision")},
+        "class_coverage": {str(cid): n for cid, n in class_coverage(frames).items()},
+        "frames": index_frames,
+    }
+    _write_json(out / "frames-index.json", index)
+    best = next((m for m in models if m["model"] == model), None)
+    _write_json(
+        out / "results-summary.json",
+        {
+            **labels,
+            "headline": [
+                {"name": "Held-out frames shown", "value": len(frames), "unit": "frames", "note": "stratified over the scenario layouts and the classes; synthetic held-out, sim-to-real not measured"},
+                {"name": f"Box mAP50 of {model} on the held-out split", "value": None if best is None else best["map50"], "unit": "mAP50", "note": "pit family, synthetic held-out; sim-to-real not measured"},
+                {"name": "Browser model", "value": int(live_model["bytes"]), "unit": "bytes", "note": f"{live_model['file']} ({live_model['precision']}), run in the page with ONNX Runtime Web (WASM)"},
+            ],
+            "extra": {"frames": len(frames), "recorded_model": model, "live_model": live_model["file"]},
+        },
+    )
+    return {"frames": len(frames), "files": sorted(p.relative_to(out).as_posix() for p in out.rglob("*") if p.is_file())}
+
+
+# ---------------------------------------------------------------------------------------------------------------------
 # golden frames of the parity run (FR-018-58, FR-018-57)
 # ---------------------------------------------------------------------------------------------------------------------
 GOLDEN_MIN = 200
