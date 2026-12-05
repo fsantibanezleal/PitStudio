@@ -5,7 +5,7 @@
  "recipe": "cases/b2-browser.yaml",
  "slug": "b2-detector-browser",
  "seed": 20261203,
- "label": "calibrated synthetic, not validated against real data; sim-to-real not measured: 24 held-out Isaac Sim frames with the ground truth, the recorded boxes of the best detector of the evaluation, the boxes of the browser model (D-FINE-N fp16, ONNX Runtime CPU) and the per-class AP table",
+ "label": "calibrated synthetic, not validated against real data; sim-to-real not measured: 24 held-out Isaac Sim frames with the ground truth, the recorded boxes of the best detector of the evaluation, the boxes of D-FINE-N fp16 (ONNX Runtime CPU; the file failed its browser parity and is withheld) and the per-class AP table",
  "producer_paths": [
   "pipeline/src/pitstudio_pipeline/perception/b2_browser.py",
   "pipeline/src/pitstudio_pipeline/export/browser_models.py",
@@ -90,6 +90,18 @@
      "from": "predictions-d-fine-n-ort-cpu.coco-results.json",
      "kind": "table",
      "id": "b2-browser-predictions-ort-cpu",
+     "media_type": "application/json",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic held-out frames, sim-to-real not measured; detector: D-FINE (Apache-2.0) fine-tuned by PitStudio."
+    },
+    {
+     "name": "parity-entry.json",
+     "from": "parity-entry.json",
+     "kind": "table",
+     "id": "b2-browser-parity-entry",
      "media_type": "application/json",
      "budget_class": "studio-showcase",
      "publish": true,
@@ -384,18 +396,6 @@
      "licence_class": "own",
      "spdx": "CC-BY-4.0",
      "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic held-out frames, sim-to-real not measured; detector: D-FINE (Apache-2.0) fine-tuned by PitStudio."
-    },
-    {
-     "name": "d-fine-n-fp16.onnx",
-     "from": "d-fine-n-fp16.onnx",
-     "kind": "onnx",
-     "id": "b2-browser-d-fine-n-fp16",
-     "media_type": "application/octet-stream",
-     "budget_class": "onnx",
-     "publish": true,
-     "licence_class": "own",
-     "spdx": "Apache-2.0",
-     "attribution": "D-FINE-N (Apache-2.0, github.com/Peterande/D-FINE) fine-tuned by PitStudio on synthetic Isaac Sim frames; weights stored in fp16 (spec 016 variant)."
     }
    ]
   }

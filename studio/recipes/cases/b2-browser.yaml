@@ -26,3 +26,4 @@ stages:
       - {path: ground-truth.coco.json, schema: json, publish: true}
       - {path: predictions-recorded.coco-results.json, schema: json, publish: true}
       - {path: predictions-d-fine-n-ort-cpu.coco-results.json, schema: json, publish: true}
+      - {path: parity-entry.json, schema: json, publish: true}
