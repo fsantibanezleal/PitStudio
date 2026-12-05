@@ -36,9 +36,13 @@ describe("detector parity on detections (FR-018-58)", () => {
   });
 
   it("a shift of 0.3 px is within the 0.5 px tolerance and 2 px is not, and the largest distance is reported", () => {
-    const near = rows(REF.map((e, i) => (i === 1 ? [e[0] + 0.3, e[1], e[2], e[3] - 0.2, e[4], e[5]] : e)) as typeof REF);
+    const near = rows(
+      REF.map((e, i) => (i === 1 ? [e[0] + 0.3, e[1], e[2], e[3] - 0.2, e[4], e[5]] : e)) as typeof REF,
+    );
     expect(compareDetections(rows(REF), near).max_abs_px).toBeCloseTo(0.3, 6);
-    const far = rows(REF.map((e, i) => (i === 2 ? [e[0], e[1] - 2, e[2], e[3], e[4], e[5]] : e)) as typeof REF);
+    const far = rows(
+      REF.map((e, i) => (i === 2 ? [e[0], e[1] - 2, e[2], e[3], e[4], e[5]] : e)) as typeof REF,
+    );
     expect(compareDetections(rows(REF), far).max_abs_px).toBeCloseTo(2, 6);
   });
 
