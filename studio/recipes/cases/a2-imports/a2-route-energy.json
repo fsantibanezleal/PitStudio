@@ -10,9 +10,7 @@
   "pipeline/src/pitstudio_pipeline/haulage",
   "src/pitstudio/haulage",
   "pipeline/src/pitstudio_pipeline/chartkit.py",
-  "studio/recipes/cases/a2.yaml",
-  "pipeline/src/pitstudio_pipeline/haulage/a2_replay.py",
-  "pipeline/src/pitstudio_pipeline/haulage/replay_shard.py"
+  "studio/recipes/cases/a2.yaml"
  ],
  "notes": [
   "Produced on the CPU by pitstudio_pipeline.haulage.a2_run (not by the GPU queue); no GPU time is used.",
