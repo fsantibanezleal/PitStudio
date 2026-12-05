@@ -288,6 +288,14 @@ def _plausibility_chart(out_dir: Path, recipe: Mapping[str, Any], summary: Mappi
     return {"pairs": result["pairs"], "density_t_m3": result["density_t_m3"], "reasons": result["reasons"]}
 
 
+def _release(text: str) -> str:
+    """The release number of a PDAL version line such as `pdal 2.10.2 (git-version: Release)`."""
+    m = re.search(r"[0-9]+[.][0-9]+[.][0-9]+", str(text))
+    if m is None:
+        raise ValueError(f"no release number in {text!r}")
+    return m.group(0)
+
+
 def _shards(out_dir, recipe, summary, producer, ground, after, offset, sigma, t6, data_root, scratch) -> dict:
     """The dz field, the footprint volume with the outline row beside it, and the ground point sample (FR-017-57)."""
     spec = recipe["shards"]
@@ -307,7 +315,7 @@ def _shards(out_dir, recipe, summary, producer, ground, after, offset, sigma, t6
         sample_n=int(spec["sample_n"]),
         seed=int(spec["seed"]),
         offset_m=offset,
-        solver={"name": "pdal", "version": re.search(r"[0-9]+[.][0-9]+[.][0-9]+", str(ground.report["pdal_version"])).group(0)},
+        solver={"name": "pdal", "version": _release(ground.report["pdal_version"])},
     )
     fp, ol = res["footprint"], res["outline"]
     columns = [
