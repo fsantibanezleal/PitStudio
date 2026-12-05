@@ -207,3 +207,47 @@ def test_weight_only_int8_leaves_a_graph_without_convolutions_untouched(tmp_path
     onnx.save(model, str(tmp_path / "relu.onnx"))
     with pytest.raises(bm.BrowserModelError, match="no convolution"):
         bm.quantize_weights_int8(tmp_path / "relu.onnx", tmp_path / "out.onnx")
+
+
+def _report_of(entry: dict) -> dict:
+    return {"schema_version": "1.0", "git_sha": "0" * 40, "generated": "2026-12-05T10:00:00Z", "engines": [entry]}
+
+
+def test_parity_entry_of_the_detector_is_a_valid_report_entry_with_the_measured_errors() -> None:
+    from pitstudio_pipeline._contracts import schema_errors
+
+    record = {
+        "engine": "detector",
+        "vectors": 200,
+        "max_error": {"abs_px": 0.12, "top1_agreement": 1.0, "mismatches": 0},
+        "tolerance": {"class": "detector-wasm", "max_abs_px": 0.5, "top1_agreement_min": 0.995},
+    }
+    entry = bm.parity_entry(record, engine_version="1.0.0", browsers=["chromium"])
+    assert schema_errors("parity-report.schema.json", _report_of(entry)) == []
+    assert entry["verdict"] == "pass" and entry["fixtures"] == {"files": 1, "vectors": 200}
+    assert entry["max_error"]["abs_px"] == 0.12 and entry["browsers"] == ["chromium"]
+
+
+def test_parity_entry_of_the_unet_and_the_verdict_follows_the_measured_error_not_the_record() -> None:
+    from pitstudio_pipeline._contracts import schema_errors
+
+    record = {
+        "engine": "unet",
+        "vectors": 200,
+        "max_error": {"abs": 3e-5, "top1_agreement": 0.99999},
+        "tolerance": {"class": "ml-wasm-fp32", "max_abs": 1e-4, "top1_agreement_min": 0.995},
+        "verdict": "fail",  # a claim in the record is ignored: the numbers decide
+    }
+    entry = bm.parity_entry(record, engine_version="1.0.0", browsers=["chromium"])
+    assert schema_errors("parity-report.schema.json", _report_of(entry)) == [] and entry["verdict"] == "pass"
+    worse = {**record, "max_error": {"abs": 2e-4, "top1_agreement": 0.99999}}
+    bad = bm.parity_entry(worse, engine_version="1.0.0", browsers=["chromium"])
+    assert bad["verdict"] == "fail" and schema_errors("parity-report.schema.json", _report_of(bad)) == []
+
+
+def test_parity_entry_refuses_fewer_than_200_vectors_for_a_model_and_an_unknown_engine() -> None:
+    record = {"engine": "unet", "vectors": 199, "max_error": {"abs": 1e-6, "top1_agreement": 1.0}, "tolerance": {"class": "ml-wasm-fp32", "max_abs": 1e-4, "top1_agreement_min": 0.995}}
+    with pytest.raises(bm.BrowserModelError, match="200"):
+        bm.parity_entry(record, engine_version="1.0.0", browsers=["chromium"])
+    with pytest.raises(bm.BrowserModelError, match="engine"):
+        bm.parity_entry({**record, "engine": "gns", "vectors": 200}, engine_version="1.0.0", browsers=["chromium"])
