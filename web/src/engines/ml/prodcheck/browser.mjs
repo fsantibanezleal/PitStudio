@@ -84,6 +84,7 @@ for (let i = 0; i < n; i++) {
 // the page script, built from the sources of this checkout
 await build({
   root: WEB,
+  configFile: false,
   logLevel: "warn",
   resolve: { tsconfigPaths: true },
   build: {
