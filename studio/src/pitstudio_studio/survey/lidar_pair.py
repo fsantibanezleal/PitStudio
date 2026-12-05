@@ -27,6 +27,7 @@ import numpy as np
 from pitstudio.survey.real_volume import LABEL
 from pitstudio_studio.survey.coarse_pair import _grid, _write_tif, aggregate_dem
 from pitstudio_studio.survey.dem_prepare import EM_DASH
+from pitstudio_studio.survey.e2_shards import write_e2_shards
 from pitstudio_studio.survey.lidar_ground import GroundFilterError, ground_grid
 from pitstudio_studio.survey.plausibility import build_plausibility
 from pitstudio_studio.survey.real_run import (
@@ -286,6 +287,64 @@ def _plausibility_chart(out_dir: Path, recipe: Mapping[str, Any], summary: Mappi
     return {"pairs": result["pairs"], "density_t_m3": result["density_t_m3"], "reasons": result["reasons"]}
 
 
+def _shards(out_dir, recipe, summary, producer, ground, after, offset, sigma, t6, data_root, scratch) -> dict:
+    """The dz field, the footprint volume with the outline row beside it, and the ground point sample (FR-017-57)."""
+    spec = recipe["shards"]
+    area = next(a for a in recipe["areas"] if a["id"] == spec["area"])
+    polygon, _ = _footprint(area, data_root)
+    sigma_after = float(recipe["dem_metadata"]["after"]["rmse_z_m"])
+    res = write_e2_shards(
+        out_dir,
+        before=ground.z + offset,
+        after=after,
+        transform=t6,
+        pit_polygon=polygon,
+        sigma_m=float(np.hypot(sigma, sigma_after)),
+        site_origin_m=spec["site_origin_m"],
+        z0_m=float(spec["z0_m"]),
+        las_path=Path(scratch) / "base" / "ground.las",
+        sample_n=int(spec["sample_n"]),
+        seed=int(spec["seed"]),
+        offset_m=offset,
+        solver={"name": "pdal", "version": str(ground.report["pdal_version"]).split()[-1]},
+    )
+    fp, ol = res["footprint"], res["outline"]
+    columns = [
+        {"id": "area", "label": _en_es("Area of interest", "Area de interés"), "type": "text"},
+        {"id": "cut", "label": _en_es("Cut", "Corte"), "type": "number", "unit": "m3"},
+        {"id": "fill", "label": _en_es("Fill", "Relleno"), "type": "number", "unit": "m3"},
+        {"id": "net", "label": _en_es("Net", "Neto"), "type": "number", "unit": "m3"},
+        {"id": "cells", "label": _en_es("Cells", "Celdas"), "type": "number", "unit": "1"},
+    ]
+    rows = [
+        [
+            f"Change footprint (|dz| above {fp['threshold_m']:.3f} m, connected to the pit)",
+            fp["v_cut_m3"],
+            fp["v_fill_m3"],
+            fp["v_net_m3"],
+            fp["cells"],
+        ],
+        ["A1 pit outline (sensitivity row)", ol["v_cut_m3"], ol["v_fill_m3"], ol["v_net_m3"], ol["cells"]],
+    ]
+    chart = _chart(
+        "e2-footprint-volume",
+        "table",
+        _en_es(
+            "Volume over the change footprint and over the A1 outline",
+            "Volumen sobre la huella de cambio y sobre el contorno A1",
+        ),
+        SERVES,
+        producer,
+        table={"columns": columns, "rows": rows},
+        caption=_en_es(
+            "The change footprint is the area of the dz field; the A1 outline volume stays as a sensitivity row.",
+            "La huella de cambio es el área del campo dz; el volumen del contorno A1 queda como fila de sensibilidad.",
+        ),
+    )
+    _write(out_dir, "charts/e2-footprint-volume.json", chart)
+    return res
+
+
 def run_lidar(
     out_dir: Path,
     *,
@@ -444,6 +503,11 @@ def run_lidar(
     if "plausibility" in recipe:
         summary["plausibility"] = _plausibility_chart(out_dir, recipe, summary, producer)
         summary["charts"].append("e2-plausibility")
+    if "shards" in recipe:
+        summary["shards"] = _shards(
+            out_dir, recipe, summary, producer, base_ground, after, offset, sigma, t6, data_root, scratch
+        )
+        summary["charts"].append("e2-footprint-volume")
     summary.update(
         {
             "ground": base_ground.report,

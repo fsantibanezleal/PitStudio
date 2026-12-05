@@ -136,6 +136,9 @@ stages:
           label: Every cell with data in both surveys (tile extent, not the pit)
           label_es: Toda celda con dato en ambos levantamientos (extensión de los tiles, no el pit)
       map_area: pit-outline
+      # shards of the 3D view (FR-017-57): the dz field over the change footprint (|dz| above the combined survey uncertainty, connected to the
+      # A1 outline; the outline volume stays beside it as a sensitivity row) and a seeded sample of the 2006 ground points, in the site frame of the scene
+      shards: {area: pit-outline, site_origin_m: [402500.0, 4486500.0], z0_m: 1800.0, sample_n: 400000, seed: 20061202}
       notes:
         - the site label stays provisional because the Tang and Werner mining footprint is not fetched
         - the 2006 points have no return numbers, so vegetation, structures and machines are separated from the ground by SMRF alone
@@ -150,3 +153,9 @@ stages:
       - {path: charts/e2-volume-table.json, schema: contract-chart-series, publish: true}
       - {path: charts/e2-ground-sensitivity.json, schema: contract-chart-series, publish: true}
       - {path: charts/e2-plausibility.json, schema: contract-chart-series, publish: true}
+      - {path: charts/e2-footprint-volume.json, schema: contract-chart-series, publish: true}
+      - {path: replay-manifest.json, schema: replay-manifest, publish: true}
+      - {path: shards/e2-dz-000.json, schema: replay-shard-header, publish: true}
+      - {path: shards/e2-dz-000.bin, schema: replay-shard, publish: true}
+      - {path: shards/e2-ground-2006-000.json, schema: replay-shard-header, publish: true}
+      - {path: shards/e2-ground-2006-000.bin, schema: replay-shard, publish: true}
