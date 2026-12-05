@@ -100,7 +100,8 @@
   "e2-difference-map",
   "e2-volume-table",
   "e2-ground-sensitivity",
-  "e2-plausibility"
+  "e2-plausibility",
+  "e2-footprint-volume"
  ],
  "plausibility": {
   "pairs": [
@@ -196,6 +197,48 @@
     "La masa sobre la densidad de grano es el volumen de roca s\u00f3lida, cota inferior del volumen in situ; la densidad no est\u00e1 verificada.",
     "Los a\u00f1os sin tonelaje citado (2009 a 2017) solo entran en las filas de supuesto rotuladas."
    ]
+  }
+ },
+ "shards": {
+  "footprint": {
+   "cells": 670620,
+   "area_m2": 10729920.0,
+   "v_cut_m3": 692085623.3462802,
+   "v_fill_m3": 23808400.34395388,
+   "v_net_m3": -668277223.0023264,
+   "threshold_m": 0.32692658507239775,
+   "rule": "cells of both surfaces with |dz| above the survey uncertainty, connected (8 neighbours) to a changed cell inside the A1 pit outline",
+   "tile": {
+    "rows": 1002,
+    "cols": 1002,
+    "bbox_m": {
+     "min": [
+      -2504.0,
+      -2504.0,
+      -536.1318359375
+     ],
+     "max": [
+      1504.0,
+      1504.0,
+      946.52490234375
+     ]
+    }
+   }
+  },
+  "outline": {
+   "v_cut_m3": 310230134.77233946,
+   "v_fill_m3": 1380860.601102865,
+   "v_net_m3": -308849274.1712366,
+   "cells": 244170,
+   "note": "the A1 outline over the same pair, the sensitivity row of the area of interest"
+  },
+  "points": {
+   "n": 400000,
+   "of_total": 8307091,
+   "seed": 20061202,
+   "without_replacement": true,
+   "ordered": "file order of the ground points",
+   "offset_m": -0.021152343749690772
   }
  },
  "ground": {

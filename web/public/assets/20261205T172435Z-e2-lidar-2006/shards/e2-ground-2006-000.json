@@ -1,0 +1,54 @@
+{
+ "bbox_m": {
+  "max": [
+   1499.9899999999907,
+   1499.980000000447,
+   945.5788476562502
+  ],
+  "min": [
+   -2500.0,
+   -2500.0,
+   -401.84115234374985
+  ]
+ },
+ "channels": [
+  {
+   "max": 1499.9899999999907,
+   "min": -2500.0,
+   "name": "x",
+   "unit": "m"
+  },
+  {
+   "max": 1499.980000000447,
+   "min": -2500.0,
+   "name": "y",
+   "unit": "m"
+  },
+  {
+   "max": 945.5788476562502,
+   "min": -401.84115234374985,
+   "name": "z",
+   "unit": "m"
+  }
+ ],
+ "code_range": {
+  "max": 65535,
+  "min": 0
+ },
+ "code_type": "uint16",
+ "document": "replay-shard-header",
+ "encoding": "raw16",
+ "fps": 1.0,
+ "frames": {
+  "count": 1,
+  "start": 0
+ },
+ "items": 400000,
+ "kind": "point",
+ "payload": {
+  "bytes": 2400000,
+  "path": "e2-ground-2006-000.bin",
+  "sha256": "50811fdd0c2d91beff15073761838c26143f44bf1d1a06dac4d8484f994e6aff"
+ },
+ "schema_version": "1.0"
+}

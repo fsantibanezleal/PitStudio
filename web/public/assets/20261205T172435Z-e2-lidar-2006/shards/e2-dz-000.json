@@ -1,0 +1,47 @@
+{
+ "bbox_m": {
+  "max": [
+   1504.0,
+   1504.0,
+   946.52490234375
+  ],
+  "min": [
+   -2504.0,
+   -2504.0,
+   -536.1318359375
+  ]
+ },
+ "channels": [
+  {
+   "max": 133.5795440673828,
+   "min": -220.36778259277344,
+   "name": "dz",
+   "unit": "m"
+  },
+  {
+   "max": 1.0,
+   "min": 0.0,
+   "name": "footprint",
+   "unit": "1"
+  }
+ ],
+ "document": "replay-shard-header",
+ "encoding": "float32",
+ "fps": 1.0,
+ "frames": {
+  "count": 1,
+  "start": 0
+ },
+ "grid": {
+  "height": 1002,
+  "width": 1002
+ },
+ "items": 1004004,
+ "kind": "field",
+ "payload": {
+  "bytes": 8032032,
+  "path": "e2-dz-000.bin",
+  "sha256": "8e1dc4a0ca4e19d546e62cdeac8d3ea1a55e5f065f0c80d4354704ea5f1fa796"
+ },
+ "schema_version": "1.0"
+}
