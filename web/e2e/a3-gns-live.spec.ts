@@ -1,6 +1,6 @@
 // T-011-020 [red] · FR-011-09, FR-011-11, NFR-011-02: A3 live GNS (worker graph, tier, baked reference, extrapolation label, step time).
 //
-// What the green commit must deliver on `app/A3/?tab=simulate` (spec 018 case page, tab "Simulate (live)", engine `gns`; the `?tier=t0|t1|t2`
+// What the green commit must deliver on `knowledge/cases/A3/?tab=simulate` (spec 018 case page, tab "Simulate (live)", engine `gns`; the `?tier=t0|t1|t2`
 // override of spec 018 FR-018-29 selects the tier, the default Chromium project has no WebGPU so the tests force `?tier=t2`):
 //   - a region named "GNS granular flow" holding the controls: a combobox "Geometry family" (Column collapse, Pile formation, Dump over crest), spin
 //     buttons "Aspect ratio" (collapse), "Particle count" (default value <= 2000, max <= 5000), a button "Start" and, while a rollout runs, a button "Stop";
@@ -20,7 +20,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { open } from "./helpers";
 
-const SIMULATE = "app/A3/?tab=simulate&tier=t2";
+const SIMULATE = "knowledge/cases/A3/?tab=simulate&tier=t2";
 const EXTRAPOLATION = "extrapolation — no accuracy claim";
 
 async function start(page: Page): Promise<void> {

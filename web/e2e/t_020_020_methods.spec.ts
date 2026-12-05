@@ -2,7 +2,7 @@
 // Unit half: web/src/routes/t_020_020_methods.test.tsx.
 //
 // Oracles: the 23 page stems of docs/methods/ (m01-match-factor-queueing ... m23-rtx-sensor-simulation) for the ids; for the page of M2 the registry example (lanes live and precompute, cases A1, A2, B1, C3, docs page docs/methods/m02-haulage-des.md);
-// the independent test of US-020-4 ("/knowledge/methods/m02/ shows the DES comparison design and links to /app/A1/?tab=simulate"). Hooks as in the unit half.
+// the independent test of US-020-4 ("/knowledge/methods/m02/ shows the DES comparison design and links to /knowledge/cases/A1/?tab=simulate"). Hooks as in the unit half.
 import { readdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { expect, test } from "@playwright/test";
@@ -79,7 +79,7 @@ test.describe("a method page (FR-020-18)", () => {
     await expect(page.getByTestId("computes")).toContainText("minehaulsim");
     await expect(page.getByTestId("lane")).toContainText(/live/);
     await expect(page.getByTestId("lane")).toContainText(/estimate|T2/);
-    await expect(page.locator('[data-testid="simulate-links"] a[href$="/app/A1/?tab=simulate"]')).toHaveCount(
+    await expect(page.locator('[data-testid="simulate-links"] a[href$="/knowledge/cases/A1/?tab=simulate"]')).toHaveCount(
       1,
     );
     await expect(page.locator('[data-testid="docs-link"]')).toContainText(/m02-haulage-des/);

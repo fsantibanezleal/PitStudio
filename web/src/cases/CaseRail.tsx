@@ -102,7 +102,8 @@ export function CaseRail({ registry, selected, status, readiness }: CaseRailProp
                         aria-current={current === id ? "page" : undefined}
                       >
                         {label}
-                        {status?.[id] ? (
+                        {/* a ready case with no published summary says nothing: "Not yet run" is a placeholder the App never shows (FR-018-101) */}
+                        {status?.[id] && !(ready !== undefined && status[id].results === 0) ? (
                           <span className={styles.unit} data-rail-status>
                             <br />
                             <StatusText status={status[id]} />

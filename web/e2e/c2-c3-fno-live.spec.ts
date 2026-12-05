@@ -1,6 +1,6 @@
 // T-011-056 [red] · FR-011-38, FR-011-39: C2 and C3 live controls, baked comparison, extrapolation label (engine `fno`).
 //
-// What the green commit must deliver on `app/C2/?tab=simulate` (tailings breach) and `app/C3/?tab=simulate` (dust), spec 018 Simulate tab, forced
+// What the green commit must deliver on `knowledge/cases/C2/?tab=simulate` (tailings breach) and `knowledge/cases/C3/?tab=simulate` (dust), spec 018 Simulate tab, forced
 // tier T2 (`?tier=t2`; the default Chromium project has no WebGPU):
 //   - C2 region named "FNO tailings flow": spin buttons "Breach row" (0 ... 63), "Breach column" (0 ... 63), "Release volume (m³)" (10,000 ... 200,000),
 //     "Yield stress τ_y (Pa)" (10 ... 200), "Plastic viscosity μ_B (Pa·s)" (0.05 ... 1.0) with the ranges of the DC-011-02 training envelope as `min` and
@@ -18,8 +18,8 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { open } from "./helpers";
 
-const C2 = "app/C2/?tab=simulate&tier=t2";
-const C3 = "app/C3/?tab=simulate&tier=t2";
+const C2 = "knowledge/cases/C2/?tab=simulate&tier=t2";
+const C3 = "knowledge/cases/C3/?tab=simulate&tier=t2";
 const EXTRAPOLATION = "extrapolation — no accuracy claim";
 
 async function snapshot(canvas: Locator): Promise<string> {

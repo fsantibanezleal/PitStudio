@@ -30,7 +30,7 @@ test.describe("the clock drives the replay (FR-018-96)", () => {
     await expect(page.getByTestId("scene-canvas")).toBeVisible();
     await page.waitForLoadState("networkidle");
     expect(shardRequests).toEqual([]);
-    await expect(page.getByTestId("replay-label")).toContainText("minehaulsim");
+    await expect(page.locator('[data-producer="replay"]').first()).toContainText("minehaulsim");
 
     await page.getByRole("combobox", { name: /speed/i }).selectOption("60");
     await page.getByTestId("sim-clock").getByRole("button", { name: "Play" }).click();

@@ -19,7 +19,7 @@ const TOP = [
 ];
 const TEMPLATES = [
   "app/A1/",
-  "app/C2/?tab=simulate",
+  "knowledge/cases/C2/?tab=simulate",
   "knowledge/studio/tools/warp/",
   `knowledge/studio/runs/${RUN_A}/`,
   "knowledge/studio/gpu/",

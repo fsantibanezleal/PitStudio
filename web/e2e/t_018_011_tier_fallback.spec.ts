@@ -79,7 +79,7 @@ test.describe("fallback on device loss (FR-018-31, FR-000-02)", () => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await injectGpu(page, { lostAfterMs: 1500 });
-    await open(page, "app/A3/?tab=simulate");
+    await open(page, "knowledge/cases/A3/?tab=simulate");
     const badge = page.getByTestId("tier-badge");
     await expect(badge).toHaveAttribute("data-tier", "t1");
     await expect(badge).toHaveAttribute("data-tier", "t2", { timeout: 4000 });
@@ -96,7 +96,7 @@ test.describe("fallback on device loss (FR-018-31, FR-000-02)", () => {
     page,
   }) => {
     await injectGpu(page, { lostAfterMs: 500 });
-    await open(page, "app/A3/?tab=simulate");
+    await open(page, "knowledge/cases/A3/?tab=simulate");
     await expect(page.getByTestId("tier-badge")).toHaveAttribute("data-tier", "t2", { timeout: 4000 });
     const tabs = page.getByRole("tab");
     await tabs.first().focus();
@@ -112,7 +112,7 @@ test.describe("fallback on device loss (FR-018-31, FR-000-02)", () => {
     const errors: string[] = [];
     page.on("pageerror", (e) => errors.push(e.message));
     await injectGpu(page, "device-rejects");
-    await open(page, "app/A3/?tab=simulate");
+    await open(page, "knowledge/cases/A3/?tab=simulate");
     await expect(page.getByTestId("tier-badge")).toHaveAttribute("data-tier", "t2");
     expect(errors).toEqual([]);
   });

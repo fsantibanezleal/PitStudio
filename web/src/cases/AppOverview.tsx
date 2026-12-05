@@ -65,7 +65,7 @@ export function AppOverview({
                       <span className={styles.pending}>
                         <MissingText missing={ready.missing} />
                       </span>
-                    ) : st ? (
+                    ) : st && !(ready !== undefined && st.results === 0) ? (
                       <StatusText status={{ results: st.results, latest: null }} />
                     ) : null}
                   </td>

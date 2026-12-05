@@ -13,7 +13,7 @@
 // 5 - 3 = 2 USD and the strip ratio 3,000 t / 1,000 t = 3.0; nesting (the block count never decreases as lambda grows);
 // the live cap 10^5 blocks (thresholds `web.mincut_blocks_live_max`).
 //
-// What the green commit must deliver (route `app/E1/?tab=simulate&fixture=<name>`; fixtures are baked block models):
+// What the green commit must deliver (route `knowledge/cases/E1/?tab=simulate&fixture=<name>`; fixtures are baked block models):
 //   - slider `data-testid="e1-lambda-slider"` (range 0.025 to 1, step 0.025), outputs `e1-block-count`, `e1-pit-value` (USD),
 //     `e1-strip-ratio` (text "-" when the pit has no ore), `e1-compute-ms`, `e1-mode` ("LIVE" or "REPLAY"), and for REPLAY the
 //     badge `e1-replay-badge` and the reason `e1-replay-reason` (mentions the blocks count and the 100000 cap);
@@ -23,7 +23,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { open } from "./helpers";
 
 async function openFixture(page: Page, name: string): Promise<void> {
-  await open(page, `app/E1/?tab=simulate&fixture=${name}`);
+  await open(page, `knowledge/cases/E1/?tab=simulate&fixture=${name}`);
   await expect(page.getByTestId("e1-lambda-slider")).toBeVisible();
 }
 

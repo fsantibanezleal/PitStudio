@@ -417,7 +417,7 @@ test.describe("the time parameter t (FR-018-42)", () => {
     const seen = watch(page);
     await stubCapabilities(page, { av1: SUPPORTED, h264: SUPPORTED });
     await routeVideo(page, video);
-    await open(page, `app/C2/?tab=replay&t=${t}`);
+    await open(page, `knowledge/cases/C2/?tab=replay&t=${t}`);
     await expect(page.getByTestId("sim-clock")).toBeVisible();
     return seen;
   }

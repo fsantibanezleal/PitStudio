@@ -14,7 +14,7 @@
 // on both epochs; the polygon (130, 60)-(170, 140) holds the trench, cut 2,880 m^3 exactly, fill 0; invalid polygons written
 // by hand; a 10,000-vertex circle for the speed check.
 //
-// What the green commit must deliver (route `app/E2/?tab=simulate&fixture=known-volume`, a fixture mode of the E2 tab that
+// What the green commit must deliver (route `knowledge/cases/E2/?tab=simulate&fixture=known-volume`, a fixture mode of the E2 tab that
 // loads the known-volume scene as two 4 m grids with RMSEz 0.1 m, and `&fixture=stress` that loads two 2,048 x 2,048 grids):
 //   - the map `data-testid="e2-map"` (canvas or SVG, coordinates in metres of the grid frame: x right, y up, 0..200 m for the
 //     known-volume scene); clicks add vertices; `data-testid="e2-close-polygon"` closes the polygon;
@@ -27,7 +27,7 @@ import { expect, type Page, test } from "@playwright/test";
 import { open } from "./helpers";
 
 async function openFixture(page: Page, fixture = "known-volume"): Promise<void> {
-  await open(page, `app/E2/?tab=simulate&fixture=${fixture}`);
+  await open(page, `knowledge/cases/E2/?tab=simulate&fixture=${fixture}`);
   await expect(page.getByTestId("e2-map")).toBeVisible();
 }
 

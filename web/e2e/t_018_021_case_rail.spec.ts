@@ -38,7 +38,10 @@ test.describe("case rail (FR-018-02)", () => {
         const item = group.locator("li[data-case-id]").nth(j);
         await expect(item).toHaveAttribute("data-case-id", id);
         await expect(item).toContainText(registry.cases[id]?.title.en as string);
-        await expect(item.getByRole("link")).toHaveAttribute("href", `${BASE}app/${id}/`);
+        // FR-018-98: a ready case links to its page, a case in production does not (the published runs decide which is which)
+        if ((await item.getAttribute("data-state")) === "ready")
+          await expect(item.getByRole("link")).toHaveAttribute("href", `${BASE}app/${id}/`);
+        else await expect(item.getByRole("link")).toHaveCount(0);
       }
     }
     await expect(rail.locator("li[data-case-id]")).toHaveCount(12);
@@ -62,41 +65,32 @@ test.describe("case rail (FR-018-02)", () => {
 });
 
 test.describe("case selection (FR-018-03, FR-018-88)", () => {
-  test("FR-018-03 · selecting a case in the rail opens it inside the App, highlights it and shows its headline KPIs within 2 s, without playing anything", async ({
+  test("FR-018-03 · selecting the ready case in the rail opens it inside the App and highlights it, without playing anything", async ({
     page,
   }) => {
     await open(page, "app/");
-    await page.getByTestId("case-rail").locator('li[data-case-id="C1"] a').click();
-    await expect(page.getByTestId("kpi-panel")).toHaveAttribute("data-case", "C1", { timeout: 2000 });
-    expect(new URL(page.url()).pathname).toBe(`${BASE}app/C1/`);
+    await page.getByTestId("case-rail").locator('li[data-case-id="A1"] a').click();
+    await expect(page.getByTestId("showcase-stage")).toBeVisible({ timeout: 30000 });
+    expect(new URL(page.url()).pathname).toBe(`${BASE}app/A1/`);
     const rail = page.getByTestId("case-rail");
     await expect(rail).toBeVisible();
     await expect(rail.locator("a[aria-current='page']")).toHaveCount(1);
-    await expect(rail.locator('li[data-case-id="C1"] a')).toHaveAttribute("aria-current", "page");
-    const panel = page.getByTestId("kpi-panel");
-    for (const kpi of headlineKpis(registry, "C1")) {
-      await expect(panel.locator(`[data-kpi="${kpi.id}"]`)).toContainText(kpi.name.en);
-    }
-    await expect(panel.locator("[data-kpi]")).toHaveCount(headlineKpis(registry, "C1").length);
+    await expect(rail.locator('li[data-case-id="A1"] a')).toHaveAttribute("aria-current", "page");
     const anyPlaying = await page.evaluate(() =>
       [...document.querySelectorAll("video")].some((v) => !v.paused),
     );
     expect(anyPlaying).toBe(false);
   });
 
-  test("FR-018-03 · /app/B2/ opens with B2 highlighted in the rail and its headline KPIs shown", async ({
+  test("FR-018-98 · /app/B2/ is a case in production: no page, the visitor lands on /app/", async ({
     page,
   }) => {
     await open(page, "app/B2/");
-    await expect(page.getByTestId("case-rail").locator('li[data-case-id="B2"] a')).toHaveAttribute(
-      "aria-current",
-      "page",
+    await expect(page).toHaveURL(/\/app\/?$/);
+    await expect(page.getByTestId("case-rail").locator('li[data-case-id="B2"]')).toHaveAttribute(
+      "data-state",
+      "in-production",
     );
-    const panel = page.getByTestId("kpi-panel");
-    await expect(panel).toHaveAttribute("data-case", "B2");
-    for (const kpi of headlineKpis(registry, "B2")) {
-      await expect(panel.locator(`[data-kpi="${kpi.id}"]`)).toContainText(kpi.name.en);
-    }
   });
 
   test("FR-018-89 · each rail entry states what is ready, from the published runs", async ({ page }) => {
@@ -106,14 +100,25 @@ test.describe("case selection (FR-018-03, FR-018-88)", () => {
     await expect(rail.locator('li[data-case-id="A1"]')).toContainText(/\d{4}-\d{2}-\d{2}/);
   });
 
-  test("FR-018-03 · every known case id opens its case in the App", async ({ page }) => {
+  test("FR-018-03 · every known case id answers: a ready case opens its page, a case in production goes to /app/", async ({
+    page,
+  }) => {
     for (const id of CASE_IDS) {
+      await open(page, "app/");
+      const state = await page
+        .getByTestId("case-rail")
+        .locator(`li[data-case-id="${id}"]`)
+        .getAttribute("data-state");
       await open(page, `app/${id}/`);
-      await expect(page.getByTestId("kpi-panel")).toHaveAttribute("data-case", id);
-      await expect(page.getByTestId("case-rail").locator(`li[data-case-id="${id}"] a`)).toHaveAttribute(
-        "aria-current",
-        "page",
-      );
+      if (state === "ready") {
+        await expect(page.getByTestId("showcase-stage")).toBeVisible({ timeout: 30000 });
+        await expect(page.getByTestId("case-rail").locator(`li[data-case-id="${id}"] a`)).toHaveAttribute(
+          "aria-current",
+          "page",
+        );
+      } else {
+        await expect(page).toHaveURL(/\/app\/?$/, { timeout: 30000 });
+      }
     }
   });
 });

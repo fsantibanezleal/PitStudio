@@ -1,7 +1,7 @@
 // T-010-017 [red] · FR-010-04, FR-010-05, FR-010-10: the C1 Simulate tab (static stability): PoF labels, UNVERIFIED acceptance inputs,
 // hostile controls and query.
 //
-// What the green commit must deliver (route `app/C1/?tab=simulate`, web/src/cases/c1/, engine `geotech` of spec 018). UI contract:
+// What the green commit must deliver (route `knowledge/cases/C1/?tab=simulate`, web/src/cases/c1/, engine `geotech` of spec 018). UI contract:
 //   - region `role="region"` named "Slope section" with `role="spinbutton"` controls named exactly: "Cohesion c′ (kPa)",
 //     "Friction angle φ′ (°)", "Unit weight γ (kN/m³)", "Pore-pressure ratio r_u", "Slices n_s", "Samples N"; each has an element
 //     `data-testid="c1-hint-<key>"` (keys: cohesion, friction, unit-weight, ru, slices, samples) that shows the valid range and the unit
@@ -21,7 +21,7 @@
 import { expect, type Page, test } from "@playwright/test";
 import { open } from "./helpers";
 
-const SIMULATE = "app/C1/?tab=simulate";
+const SIMULATE = "knowledge/cases/C1/?tab=simulate";
 const LIVE_LABEL = "PoF over the 64 most critical surfaces of the mean case";
 const DISCLAIMER = "Educational, not design software";
 

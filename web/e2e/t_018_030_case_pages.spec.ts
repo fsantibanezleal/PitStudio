@@ -18,10 +18,16 @@
 import { readdirSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { expect, type Page, test } from "@playwright/test";
-import { CASE_IDS, CASE_TABS, loadCaseRegistry } from "../src/test-support/fixtures";
+import { CASE_IDS, loadCaseRegistry } from "../src/test-support/fixtures";
 import { open } from "./helpers";
 
 const registry = loadCaseRegistry();
+// The sub-tabs moved with the redefinition of 2026-12-02 (FR-018-102): the App case view has none, the Knowledge page of a case has these three.
+const CASE_TABS: ReadonlyArray<readonly [label: string, param: string]> = [
+  ["Simulate (live)", "simulate"],
+  ["Studio replay", "replay"],
+  ["Context", "context"],
+];
 const BASE = process.env.BASE_PATH ?? "/";
 const BUILT_CASES = fileURLToPath(new URL("../build/client/app", import.meta.url));
 
@@ -55,9 +61,11 @@ test.describe("prerendered pages (FR-018-11)", () => {
     });
   }
 
-  test("FR-018-11 · every case page shows its title and the four sub-tabs in order", async ({ page }) => {
+  test("FR-018-11 · the Knowledge page of every case shows its title and the three sub-tabs in order", async ({
+    page,
+  }) => {
     for (const id of CASE_IDS) {
-      await open(page, `app/${id}/`);
+      await open(page, `knowledge/cases/${id}/`);
       const h1 = page.locator("main h1");
       await expect(h1).toContainText(id);
       await expect(h1).toContainText(registry.cases[id]?.title.en as string);
@@ -70,9 +78,9 @@ test.describe("prerendered pages (FR-018-11)", () => {
   test("FR-018-11 · the tab list follows WAI-ARIA: selected state, roving tabindex, tab to panel wiring", async ({
     page,
   }) => {
-    await open(page, "app/A1/");
+    await open(page, "knowledge/cases/A1/");
     const tabs = page.getByRole("tablist").getByRole("tab");
-    await expect(tabs).toHaveCount(4);
+    await expect(tabs).toHaveCount(3);
     for (let i = 0; i < CASE_TABS.length; i++) {
       const tab = tabs.nth(i);
       const selected = i === 0;
@@ -91,7 +99,7 @@ test.describe("prerendered pages (FR-018-11)", () => {
   });
 
   test("FR-018-11 · arrow keys, Home and End move between the tabs and wrap around", async ({ page }) => {
-    await open(page, "app/A1/");
+    await open(page, "knowledge/cases/A1/");
     const tabs = page.getByRole("tablist").getByRole("tab");
     await tabs.nth(0).focus();
     await expect(tabs.nth(0)).toBeFocused();
@@ -101,11 +109,11 @@ test.describe("prerendered pages (FR-018-11)", () => {
     await page.keyboard.press("ArrowRight");
     await expect(tabs.nth(2)).toBeFocused();
     await page.keyboard.press("End");
-    await expect(tabs.nth(3)).toBeFocused();
+    await expect(tabs.nth(2)).toBeFocused();
     await page.keyboard.press("ArrowRight");
     await expect(tabs.nth(0)).toBeFocused();
     await page.keyboard.press("ArrowLeft");
-    await expect(tabs.nth(3)).toBeFocused();
+    await expect(tabs.nth(2)).toBeFocused();
     await page.keyboard.press("Home");
     await expect(tabs.nth(0)).toBeFocused();
 
@@ -121,7 +129,7 @@ test.describe("?tab= (FR-018-12)", () => {
   test("FR-018-12 · selecting a sub-tab sets tab= in the URL, keeps the other parameters and does not load a new document", async ({
     page,
   }) => {
-    await open(page, "app/A1/?lang=en&t=3&foo=bar");
+    await open(page, "knowledge/cases/A1/?lang=en&t=3&foo=bar");
     await page.evaluate(() => {
       (window as unknown as { __marker?: number }).__marker = 42;
     });
@@ -131,7 +139,7 @@ test.describe("?tab= (FR-018-12)", () => {
       await expect(tabs.nth(i)).toHaveAttribute("aria-selected", "true");
       await expect(page).toHaveURL((url) => url.searchParams.get("tab") === param);
       const url = new URL(page.url());
-      expect(url.pathname).toBe(`${BASE}app/A1/`);
+      expect(url.pathname).toBe(`${BASE}knowledge/cases/A1/`);
       expect(url.searchParams.get("t")).toBe("3");
       expect(url.searchParams.get("foo")).toBe("bar");
       expect(url.searchParams.get("lang")).toBe("en");
@@ -143,7 +151,7 @@ test.describe("?tab= (FR-018-12)", () => {
 
   test("FR-018-12 · loading ?tab=<value> opens that sub-tab", async ({ page }) => {
     for (const [i, [, param]] of CASE_TABS.entries()) {
-      await open(page, `app/C1/?tab=${param}`);
+      await open(page, `knowledge/cases/C1/?tab=${param}`);
       const tabs = page.getByRole("tablist").getByRole("tab");
       await expect(tabs.nth(i)).toHaveAttribute("aria-selected", "true");
       await expect(page.getByRole("tabpanel")).toHaveCount(1);
@@ -153,8 +161,8 @@ test.describe("?tab= (FR-018-12)", () => {
     }
   });
 
-  test("FR-018-12 · without ?tab= the Charts tab is open", async ({ page }) => {
-    await open(page, "app/B1/");
+  test("FR-018-12 · without ?tab= the first tab (Simulate) is open", async ({ page }) => {
+    await open(page, "knowledge/cases/B1/");
     await expect(page.getByRole("tablist").getByRole("tab").nth(0)).toHaveAttribute("aria-selected", "true");
   });
 });
@@ -189,7 +197,7 @@ test.describe("unknown ids (FR-018-13, hostile)", () => {
   test("FR-018-13 · the canonical ids still work after a not-found visit", async ({ page }) => {
     await open(page, "app/Z9/");
     await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
-    await open(page, "app/E2/");
+    await open(page, "knowledge/cases/E2/");
     await expect(page.locator("main h1")).toContainText(registry.cases.E2?.title.en as string);
   });
 });

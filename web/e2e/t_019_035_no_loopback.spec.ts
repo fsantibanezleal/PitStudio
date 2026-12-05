@@ -105,7 +105,7 @@ test.describe("studio pages stay on their own origin (FR-000-11)", () => {
     page,
   }) => {
     const seen = await watch(page);
-    for (const route of ["", "app/", "app/A1/", "app/C2/?tab=simulate"]) {
+    for (const route of ["", "app/", "app/A1/", "knowledge/cases/C2/?tab=simulate"]) {
       await open(page, route);
       await page.waitForLoadState("networkidle");
     }

@@ -18,7 +18,7 @@ const yes = { supported: true, smooth: true, powerEfficient: true };
 const no = { supported: false, smooth: false, powerEfficient: false };
 
 async function openReplay(page: Page): Promise<void> {
-  await open(page, "app/C2/?tab=replay");
+  await open(page, "knowledge/cases/C2/?tab=replay");
   await expect(page.getByTestId("video-card").first()).toBeVisible();
 }
 

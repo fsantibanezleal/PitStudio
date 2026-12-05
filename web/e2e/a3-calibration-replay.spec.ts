@@ -1,6 +1,6 @@
 // T-011-040 [red] · FR-011-31: the A3 calibration replay view.
 //
-// What the green commit must deliver on `app/A3/?tab=replay` (spec 018 case page, tab "Studio replay"): a region named "Calibration replay" with
+// What the green commit must deliver on `knowledge/cases/A3/?tab=replay` (spec 018 case page, tab "Studio replay"): a region named "Calibration replay" with
 //   - the badge REPLAY (text "REPLAY") in the region and no LIVE badge anywhere in it, at every compute tier (the calibration is precomputed);
 //   - four image-role charts inside `figure` elements, each with a "Show data" button (spec 020 FR-020-11 convention) that reveals a table with units in
 //     its header cells:
@@ -18,7 +18,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 import { open } from "./helpers";
 
-const REPLAY = "app/A3/?tab=replay";
+const REPLAY = "knowledge/cases/A3/?tab=replay";
 
 async function chart(page: Page, name: string): Promise<Locator> {
   const region = page.getByRole("region", { name: "Calibration replay" });

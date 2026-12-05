@@ -132,11 +132,11 @@ test.describe("no cross-origin isolation, no SharedArrayBuffer (FR-018-35)", () 
   test("FR-018-35 · with engines running the page is not cross-origin isolated, has no SharedArrayBuffer and ORT runs on one thread", async ({
     page,
   }) => {
-    const res = await page.goto("app/C1/?tab=simulate&tier=t2");
+    const res = await page.goto("knowledge/cases/C1/?tab=simulate&tier=t2");
     const headers = res?.headers() ?? {};
     expect(headers["cross-origin-opener-policy"]).toBeUndefined();
     expect(headers["cross-origin-embedder-policy"]).toBeUndefined();
-    await open(page, "app/C1/?tab=simulate&tier=t2");
+    await open(page, "knowledge/cases/C1/?tab=simulate&tier=t2");
     await expect(enginePanel(page, "forecasters")).toBeVisible();
     await expect
       .poll(() => enginePanel(page, "forecasters").getAttribute("data-state"), { timeout: 60_000 })
