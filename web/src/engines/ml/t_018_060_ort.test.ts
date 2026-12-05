@@ -110,9 +110,9 @@ describe("fetchModelBytes (FR-018-37, FR-018-39)", () => {
         else c.enqueue(extra.slice(0, 300));
       },
     });
-    await expect(fetchModelBytes("m.onnx", ref, { fetchImpl: async () => new Response(stream) })).rejects.toBeInstanceOf(
-      ModelHashError,
-    );
+    await expect(
+      fetchModelBytes("m.onnx", ref, { fetchImpl: async () => new Response(stream) }),
+    ).rejects.toBeInstanceOf(ModelHashError);
     expect(pulled).toBeLessThanOrEqual(6);
   });
 
@@ -166,7 +166,9 @@ describe("the session configuration (FR-018-35)", () => {
     const b = await loadOrt({ runtimeBase: "http://localhost/site/assets/runtimes/ort/", importer });
     expect(a).toBe(b);
     expect(urls).toEqual(["http://localhost/site/assets/runtimes/ort/ort.wasm.min.mjs"]);
-    expect((a as unknown as typeof fake).env.wasm).toMatchObject({ wasmPaths: "http://localhost/site/assets/runtimes/ort/" });
+    expect((a as unknown as typeof fake).env.wasm).toMatchObject({
+      wasmPaths: "http://localhost/site/assets/runtimes/ort/",
+    });
   });
 });
 
@@ -190,7 +192,8 @@ describe("the real ORT-web on the WASM path (FR-018-57)", () => {
     const got = out.scores?.data as Float32Array;
     expect(got).toHaveLength(want.length);
     let worst = 0;
-    for (let i = 0; i < want.length; i++) worst = Math.max(worst, Math.abs((got[i] as number) - (want[i] as number)));
+    for (let i = 0; i < want.length; i++)
+      worst = Math.max(worst, Math.abs((got[i] as number) - (want[i] as number)));
     expect(worst).toBeLessThanOrEqual(1e-4);
     await session.release?.();
   });

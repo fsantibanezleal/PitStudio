@@ -15,7 +15,7 @@ import {
   type Progress,
   type SessionLike,
 } from "./ort";
-import { UNET_TILE, type UnetOutput, runUnet } from "./unet";
+import { runUnet, UNET_TILE, type UnetOutput } from "./unet";
 
 export const ML_ENGINE_VERSION = "1.0.0";
 
@@ -74,12 +74,17 @@ export function createMlBackend(engine: "detector" | "unet", opts: MlBackendOpti
     const hit = sessions.get(ref.sha256);
     if (hit) return hit;
     const url = opts.catalogue.urlOf(ref.artefact);
-    if (url === undefined) return Promise.reject(new ModelFetchError(`the manifest lists no artefact ${JSON.stringify(ref.artefact)}`));
+    if (url === undefined)
+      return Promise.reject(
+        new ModelFetchError(`the manifest lists no artefact ${JSON.stringify(ref.artefact)}`),
+      );
     const promise = (async () => {
       const bytes = await fetchModelBytes(url, ref, {
         ...(opts.fetchImpl ? { fetchImpl: opts.fetchImpl } : {}),
         ...(extra?.signal ? { signal: extra.signal } : {}),
-        ...((extra?.onProgress ?? opts.onProgress) ? { onProgress: (extra?.onProgress ?? opts.onProgress) as Progress } : {}),
+        ...((extra?.onProgress ?? opts.onProgress)
+          ? { onProgress: (extra?.onProgress ?? opts.onProgress) as Progress }
+          : {}),
       });
       const ort = await opts.runtime();
       return { session: await createWasmSession(ort, bytes), ort };
@@ -98,16 +103,23 @@ export function createMlBackend(engine: "detector" | "unet", opts: MlBackendOpti
     staged = {};
     if (!frame) throw new RangeError("no frame was staged for this request");
     if (frame.length !== args.frame.byte_length)
-      throw new RangeError(`the staged frame holds ${frame.length} bytes, the request describes ${args.frame.byte_length}`);
+      throw new RangeError(
+        `the staged frame holds ${frame.length} bytes, the request describes ${args.frame.byte_length}`,
+      );
     const { session, ort } = await load(args.model, { signal });
-    const output: DetectorOutput & { labels: BigInt64Array } = await runDetector(session, frame, makeTensor(ort));
+    const output: DetectorOutput & { labels: BigInt64Array } = await runDetector(
+      session,
+      frame,
+      makeTensor(ort),
+    );
     last = { boxes: output.boxes, labels: output.labels, scores: output.scores };
     const detections = showDetections(output, args.score_threshold).map((d) => ({
       label: d.label,
       score: d.score,
       box_xyxy_px: d.box_xyxy_px.map(clip),
     }));
-    if (!detections.every((d) => DETECTOR_CLASSES.includes(d.label))) throw new RangeError("a label is not a class of the graph");
+    if (!detections.every((d) => DETECTOR_CLASSES.includes(d.label)))
+      throw new RangeError("a label is not a class of the graph");
     return {
       kind: "output",
       engine: "detector",
@@ -128,7 +140,9 @@ export function createMlBackend(engine: "detector" | "unet", opts: MlBackendOpti
     staged = {};
     if (!tile) throw new RangeError("no tile was staged for this request");
     if (tile.length !== args.tile.byte_length)
-      throw new RangeError(`the staged tile holds ${tile.length} bytes, the request describes ${args.tile.byte_length}`);
+      throw new RangeError(
+        `the staged tile holds ${tile.length} bytes, the request describes ${args.tile.byte_length}`,
+      );
     const { session, ort } = await load(args.model, { signal });
     const out = await runUnet(session, tile, makeTensor(ort));
     last = { boxes: new Float32Array(0), labels: new BigInt64Array(0), scores: out.scores, decoded: out };
@@ -138,7 +152,11 @@ export function createMlBackend(engine: "detector" | "unet", opts: MlBackendOpti
       engine_version: req.engine_version,
       function: "segment",
       result: {
-        scores: descriptor("float32", { classes: 3, rows: UNET_TILE, cols: UNET_TILE }, 3 * UNET_TILE * UNET_TILE * 4),
+        scores: descriptor(
+          "float32",
+          { classes: 3, rows: UNET_TILE, cols: UNET_TILE },
+          3 * UNET_TILE * UNET_TILE * 4,
+        ),
         class_map: descriptor("uint8", { rows: UNET_TILE, cols: UNET_TILE }, UNET_TILE * UNET_TILE),
         instance_count: out.instanceCount,
       },
@@ -147,7 +165,8 @@ export function createMlBackend(engine: "detector" | "unet", opts: MlBackendOpti
 
   return {
     runtime: "ort-web-wasm",
-    run: (request, ctx) => (engine === "detector" ? detect(request, ctx.signal) : segment(request, ctx.signal)),
+    run: (request, ctx) =>
+      engine === "detector" ? detect(request, ctx.signal) : segment(request, ctx.signal),
     terminate() {
       for (const p of sessions.values()) p.then((l) => l.session.release?.()).catch(() => undefined);
       sessions.clear();

@@ -12,14 +12,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import type { SessionLike, TensorLike } from "~/engines/ml/ort";
-import {
-  classMap,
-  decodeInstances,
-  runUnet,
-  tileToInput,
-  UNET_TABLES,
-  UNET_TILE,
-} from "~/engines/ml/unet";
+import { classMap, decodeInstances, runUnet, tileToInput, UNET_TABLES, UNET_TILE } from "~/engines/ml/unet";
 
 const f32 = (b64: string) => new Float32Array(Uint8Array.from(Buffer.from(b64, "base64")).buffer);
 const i32 = (b64: string) => new Int32Array(Uint8Array.from(Buffer.from(b64, "base64")).buffer);
@@ -59,9 +52,18 @@ describe("the graph input (FR-012-20, FR-012-23)", () => {
     const pick = (c: number, v: number) => (UNET_TABLES[c] as Float32Array)[v] as number;
     // channel 0 over (y, x) row-major, then channel 1, then channel 2
     expect(Array.from(t)).toEqual([
-      pick(0, 0), pick(0, 255), pick(0, 1), pick(0, 10),
-      pick(1, 51), pick(1, 128), pick(1, 2), pick(1, 20),
-      pick(2, 255), pick(2, 0), pick(2, 3), pick(2, 30),
+      pick(0, 0),
+      pick(0, 255),
+      pick(0, 1),
+      pick(0, 10),
+      pick(1, 51),
+      pick(1, 128),
+      pick(1, 2),
+      pick(1, 20),
+      pick(2, 255),
+      pick(2, 0),
+      pick(2, 3),
+      pick(2, 30),
     ]);
   });
 
@@ -86,8 +88,18 @@ describe("class map (FR-012-19)", () => {
 });
 
 describe("the decoder equals the Python decoder (FR-012-19)", () => {
-  const fx = JSON.parse(readFileSync(fileURLToPath(new URL("./fixtures/unet-decode.json", import.meta.url)), "utf8")) as {
-    cases: Array<{ seed: number; rows: number; cols: number; scores_f32_b64: string; labels_i32_b64: string; instances: number; foreground: number }>;
+  const fx = JSON.parse(
+    readFileSync(fileURLToPath(new URL("./fixtures/unet-decode.json", import.meta.url)), "utf8"),
+  ) as {
+    cases: Array<{
+      seed: number;
+      rows: number;
+      cols: number;
+      scores_f32_b64: string;
+      labels_i32_b64: string;
+      instances: number;
+      foreground: number;
+    }>;
   };
 
   for (const c of fx.cases) {
@@ -118,14 +130,18 @@ describe("the decoder on hand-built score maps (FR-012-19)", () => {
       }
     return s;
   }
+  const paint = (g: number[][], y: number, x: number, v: number) => {
+    const row = g[y];
+    if (row) row[x] = v;
+  };
   const blank = () => Array.from({ length: 16 }, () => Array<number>(16).fill(0));
 
   it("two interior blobs split by a boundary column give two instances, and the boundary pixels join an adjacent one", () => {
     const g = blank();
     for (let y = 2; y < 10; y++) {
-      for (let x = 2; x < 6; x++) g[y]![x] = 1;
-      g[y]![6] = 2;
-      for (let x = 7; x < 11; x++) g[y]![x] = 1;
+      for (let x = 2; x < 6; x++) paint(g, y, x, 1);
+      paint(g, y, 6, 2);
+      for (let x = 7; x < 11; x++) paint(g, y, x, 1);
     }
     const d = decodeInstances(scoresOf(g), 16, 16);
     expect(d.instanceCount).toBe(2);
@@ -139,10 +155,10 @@ describe("the decoder on hand-built score maps (FR-012-19)", () => {
 
   it("an interior blob smaller than 4 pixels is not an instance and its pixels stay unassigned", () => {
     const g = blank();
-    g[13]![13] = 1;
-    g[13]![14] = 1;
-    g[14]![13] = 1; // 3 pixels
-    for (let y = 2; y < 6; y++) for (let x = 2; x < 6; x++) g[y]![x] = 1;
+    paint(g, 13, 13, 1);
+    paint(g, 13, 14, 1);
+    paint(g, 14, 13, 1); // 3 pixels
+    for (let y = 2; y < 6; y++) for (let x = 2; x < 6; x++) paint(g, y, x, 1);
     const d = decodeInstances(scoresOf(g), 16, 16);
     expect(d.instanceCount).toBe(1);
     expect(d.labels[13 * 16 + 13]).toBe(0);
@@ -170,7 +186,11 @@ describe("runUnet (FR-018-57, FR-018-39)", () => {
     };
     return { s, feeds };
   }
-  const tensor = (type: string, data: ArrayBufferView, dims: readonly number[]): TensorLike => ({ type, data, dims });
+  const tensor = (type: string, data: ArrayBufferView, dims: readonly number[]): TensorLike => ({
+    type,
+    data,
+    dims,
+  });
 
   it("feeds `image` as float32 [1, 3, 512, 512] and returns the scores, the class map and the instance count", async () => {
     const { s, feeds } = session(3 * UNET_TILE * UNET_TILE);
@@ -193,7 +213,9 @@ describe("runUnet (FR-018-57, FR-018-39)", () => {
 
   it("an answer whose scores are not 3 x 512 x 512 float32, or hold a non-finite value, is refused", async () => {
     const short = session(3 * 10);
-    await expect(runUnet(short.s, new Uint8Array(UNET_TILE * UNET_TILE * 3), tensor)).rejects.toThrow(RangeError);
+    await expect(runUnet(short.s, new Uint8Array(UNET_TILE * UNET_TILE * 3), tensor)).rejects.toThrow(
+      RangeError,
+    );
     const bad: SessionLike = {
       inputNames: ["image"],
       outputNames: ["scores"],

@@ -73,7 +73,11 @@ export async function sha256Hex(bytes: Uint8Array): Promise<string> {
  * Downloads a model file: bytes received are reported over the manifest size (`ref.bytes`), an abort rejects with `DownloadAborted`
  * at once and cancels the stream, and a file whose size or SHA-256 differs from `ref` is refused with `ModelHashError`.
  */
-export async function fetchModelBytes(url: string, ref: ModelRef, opts: FetchOptions = {}): Promise<Uint8Array> {
+export async function fetchModelBytes(
+  url: string,
+  ref: ModelRef,
+  opts: FetchOptions = {},
+): Promise<Uint8Array> {
   const { signal, onProgress } = opts;
   const doFetch = opts.fetchImpl ?? globalThis.fetch.bind(globalThis);
   if (signal?.aborted) throw new DownloadAborted();
@@ -82,7 +86,9 @@ export async function fetchModelBytes(url: string, ref: ModelRef, opts: FetchOpt
     response = await doFetch(url, signal ? { signal } : undefined);
   } catch (error) {
     if (signal?.aborted) throw new DownloadAborted();
-    throw new ModelFetchError(`the model could not be downloaded: ${error instanceof Error ? error.message : String(error)}`);
+    throw new ModelFetchError(
+      `the model could not be downloaded: ${error instanceof Error ? error.message : String(error)}`,
+    );
   }
   if (!response.ok) throw new ModelFetchError(`the model request answered ${response.status}`);
   if (response.body === null) throw new ModelFetchError("the model response has no body");
@@ -109,7 +115,8 @@ export async function fetchModelBytes(url: string, ref: ModelRef, opts: FetchOpt
       if (step.done) break;
       chunks.push(step.value);
       received += step.value.byteLength;
-      if (received > ref.bytes) throw new ModelHashError(`the model is larger than its manifest size of ${ref.bytes} bytes`);
+      if (received > ref.bytes)
+        throw new ModelHashError(`the model is larger than its manifest size of ${ref.bytes} bytes`);
       onProgress?.(received, ref.bytes);
     }
   } catch (error) {
@@ -117,7 +124,9 @@ export async function fetchModelBytes(url: string, ref: ModelRef, opts: FetchOpt
       reader.cancel().catch(() => undefined);
       throw error;
     }
-    throw new ModelFetchError(`the model download failed: ${error instanceof Error ? error.message : String(error)}`);
+    throw new ModelFetchError(
+      `the model download failed: ${error instanceof Error ? error.message : String(error)}`,
+    );
   }
   if (wasAborted) throw new DownloadAborted();
   if (received !== ref.bytes)
@@ -163,7 +172,8 @@ export function loadOrt(opts: OrtRuntimeOptions): Promise<OrtLike> {
   const key = base;
   const hit = loaded.get(key);
   if (hit) return hit;
-  const url = new URL("ort.wasm.min.mjs", new URL(base, globalThis.location?.href ?? "http://localhost/")).href;
+  const url = new URL("ort.wasm.min.mjs", new URL(base, globalThis.location?.href ?? "http://localhost/"))
+    .href;
   const importer = opts.importer ?? ((u: string) => import(/* @vite-ignore */ u));
   const promise = importer(url).then((mod) => {
     const ort = ((mod as { default?: unknown }).default ?? mod) as OrtLike;

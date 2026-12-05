@@ -2,7 +2,7 @@
 // a published run first; this module recomputes the same frame live with the engine host and returns the live result and its agreement with the recorded
 // one. The model is downloaded on the first run with progress and an Abort (FR-018-37); an Abort or an error leaves the adapter idle and the next run starts
 // clean. Boxes are COCO results in the pixels of the shipped frame (clipped to it), masks are label maps at the tile resolution.
-import { type MlBackend, ML_ENGINE_VERSION } from "../../engines/ml/backend";
+import { ML_ENGINE_VERSION, type MlBackend } from "../../engines/ml/backend";
 import { DETECTOR_CLASSES } from "../../engines/ml/detector";
 import { DETECTOR_SIZE } from "../../engines/ml/detectorRun";
 import type { ModelRef, Progress } from "../../engines/ml/ort";
@@ -55,7 +55,9 @@ export interface Agreement {
 }
 
 export interface Host {
-  request(raw: unknown): Promise<{ kind: string; code?: string; message?: string; detail?: { name?: string } }>;
+  request(
+    raw: unknown,
+  ): Promise<{ kind: string; code?: string; message?: string; detail?: { name?: string } }>;
 }
 
 export interface DecodedImage {
@@ -72,22 +74,31 @@ export function toCocoResults(
   out: { labels: BigInt64Array | number[]; boxes: Float32Array; scores: Float32Array },
   threshold: number,
 ): CocoResult[] {
-  if (!Number.isFinite(threshold) || threshold < 0 || threshold > 1) throw new RangeError("the display threshold must lie in [0, 1]");
+  if (!Number.isFinite(threshold) || threshold < 0 || threshold > 1)
+    throw new RangeError("the display threshold must lie in [0, 1]");
   const n = out.scores.length;
-  if (out.labels.length !== n || out.boxes.length !== 4 * n) throw new RangeError("boxes, labels and scores have inconsistent lengths");
+  if (out.labels.length !== n || out.boxes.length !== 4 * n)
+    throw new RangeError("boxes, labels and scores have inconsistent lengths");
   const results: CocoResult[] = [];
   for (let i = 0; i < n; i++) {
     const score = out.scores[i] as number;
     if (!(score > threshold)) continue;
     const label = Number(out.labels[i]);
     if (!Number.isInteger(label) || label < 0 || label >= DETECTOR_CLASSES.length)
-      throw new RangeError(`label index ${String(out.labels[i])} is outside 0..${DETECTOR_CLASSES.length - 1}`);
+      throw new RangeError(
+        `label index ${String(out.labels[i])} is outside 0..${DETECTOR_CLASSES.length - 1}`,
+      );
     const x0 = Math.min(Math.max(out.boxes[4 * i] as number, 0), DETECTOR_SIZE);
     const y0 = Math.min(Math.max(out.boxes[4 * i + 1] as number, 0), DETECTOR_SIZE);
     const x1 = Math.min(Math.max(out.boxes[4 * i + 2] as number, 0), DETECTOR_SIZE);
     const y1 = Math.min(Math.max(out.boxes[4 * i + 3] as number, 0), DETECTOR_SIZE);
     if (x1 - x0 <= 0 || y1 - y0 <= 0) continue;
-    results.push({ image_id: imageId, category_id: label + 1, bbox: [round(x0, 3), round(y0, 3), round(x1 - x0, 3), round(y1 - y0, 3)], score: round(score, 6) });
+    results.push({
+      image_id: imageId,
+      category_id: label + 1,
+      bbox: [round(x0, 3), round(y0, 3), round(x1 - x0, 3), round(y1 - y0, 3)],
+      score: round(score, 6),
+    });
   }
   return results;
 }
@@ -104,7 +115,11 @@ export function boxIou(a: readonly number[], b: readonly number[]): number {
 }
 
 /** Greedy matching, highest live score first: a live box takes the unmatched recorded box of its class with the best IoU of at least `iouMin`. */
-export function matchDetections(recorded: readonly CocoResult[], live: readonly CocoResult[], iouMin: number): Agreement {
+export function matchDetections(
+  recorded: readonly CocoResult[],
+  live: readonly CocoResult[],
+  iouMin: number,
+): Agreement {
   const taken = new Set<number>();
   let matched = 0;
   let sum = 0;
@@ -114,7 +129,10 @@ export function matchDetections(recorded: readonly CocoResult[], live: readonly 
     recorded.forEach((r, k) => {
       if (taken.has(k) || r.category_id !== l.category_id) return;
       const iou = boxIou(r.bbox, l.bbox);
-      if (iou >= bestIou) ((best = k), (bestIou = iou));
+      if (iou >= bestIou) {
+        best = k;
+        bestIou = iou;
+      }
     });
     if (best >= 0) {
       taken.add(best);
@@ -123,7 +141,13 @@ export function matchDetections(recorded: readonly CocoResult[], live: readonly 
     }
   }
   const total = recorded.length + live.length;
-  return { matched, recorded: recorded.length, live: live.length, meanIou: matched ? sum / matched : 0, agreement: total === 0 ? 1 : (2 * matched) / total };
+  return {
+    matched,
+    recorded: recorded.length,
+    live: live.length,
+    meanIou: matched ? sum / matched : 0,
+    agreement: total === 0 ? 1 : (2 * matched) / total,
+  };
 }
 
 function stages(ctl?: RunControl) {
@@ -143,7 +167,8 @@ function stages(ctl?: RunControl) {
 }
 
 function assertOk(res: { kind: string; code?: string; message?: string; detail?: { name?: string } }): void {
-  if (res.kind === "error") throw new ModelRunError(res.code ?? "E_RUNTIME", res.message ?? "the engine failed", res.detail?.name);
+  if (res.kind === "error")
+    throw new ModelRunError(res.code ?? "E_RUNTIME", res.message ?? "the engine failed", res.detail?.name);
 }
 
 export interface DetectorAdapterOptions {
@@ -164,16 +189,27 @@ export interface DetectorRun {
   elapsedMs: number;
 }
 
-export function createDetectorAdapter(opts: DetectorAdapterOptions): (image: FrameRef, ctl?: RunControl) => Promise<DetectorRun> {
+export function createDetectorAdapter(
+  opts: DetectorAdapterOptions,
+): (image: FrameRef, ctl?: RunControl) => Promise<DetectorRun> {
   return async (image, ctl) => {
     const s = stages(ctl);
     return s.guard(async () => {
       s.emit("download");
-      await opts.backend.prepare(opts.model, { ...(ctl?.signal ? { signal: ctl.signal } : {}), ...(ctl?.onProgress ? { onProgress: ctl.onProgress } : {}) });
+      await opts.backend.prepare(opts.model, {
+        ...(ctl?.signal ? { signal: ctl.signal } : {}),
+        ...(ctl?.onProgress ? { onProgress: ctl.onProgress } : {}),
+      });
       s.emit("decode");
       const frame = await opts.loadFrame(image.url);
-      if (frame.width !== DETECTOR_SIZE || frame.height !== DETECTOR_SIZE || frame.rgb.length !== DETECTOR_SIZE * DETECTOR_SIZE * 3)
-        throw new RangeError(`the frame is ${frame.width} x ${frame.height}, the detector takes the shipped ${DETECTOR_SIZE} x ${DETECTOR_SIZE}`);
+      if (
+        frame.width !== DETECTOR_SIZE ||
+        frame.height !== DETECTOR_SIZE ||
+        frame.rgb.length !== DETECTOR_SIZE * DETECTOR_SIZE * 3
+      )
+        throw new RangeError(
+          `the frame is ${frame.width} x ${frame.height}, the detector takes the shipped ${DETECTOR_SIZE} x ${DETECTOR_SIZE}`,
+        );
       s.emit("infer");
       opts.backend.stage({ frame: frame.rgb });
       const started = performance.now();
@@ -185,7 +221,11 @@ export function createDetectorAdapter(opts: DetectorAdapterOptions): (image: Fra
         args: {
           model: { artefact: opts.model.artefact, sha256: opts.model.sha256, bytes: opts.model.bytes },
           variant: opts.variant,
-          frame: { dtype: "uint8", shape: { rows: DETECTOR_SIZE, cols: DETECTOR_SIZE, channels: 3 }, byte_length: frame.rgb.length },
+          frame: {
+            dtype: "uint8",
+            shape: { rows: DETECTOR_SIZE, cols: DETECTOR_SIZE, channels: 3 },
+            byte_length: frame.rgb.length,
+          },
           score_threshold: opts.threshold,
         },
       });
@@ -198,7 +238,15 @@ export function createDetectorAdapter(opts: DetectorAdapterOptions): (image: Fra
       s.emit("done");
       return {
         results,
-        ...(recorded ? { agreement: matchDetections(recorded.filter((r) => r.score > opts.threshold), results, 0.5) } : {}),
+        ...(recorded
+          ? {
+              agreement: matchDetections(
+                recorded.filter((r) => r.score > opts.threshold),
+                results,
+                0.5,
+              ),
+            }
+          : {}),
         model: { artefact: opts.model.artefact, sha256: opts.model.sha256 },
         elapsedMs,
       };
@@ -242,16 +290,27 @@ function maskIou(a: Uint8Array, b: Uint8Array): number {
   return union === 0 ? 1 : inter / union;
 }
 
-export function createUnetAdapter(opts: UnetAdapterOptions): (image: FrameRef, ctl?: RunControl) => Promise<UnetRun> {
+export function createUnetAdapter(
+  opts: UnetAdapterOptions,
+): (image: FrameRef, ctl?: RunControl) => Promise<UnetRun> {
   return async (image, ctl) => {
     const s = stages(ctl);
     return s.guard(async () => {
       s.emit("download");
-      await opts.backend.prepare(opts.model, { ...(ctl?.signal ? { signal: ctl.signal } : {}), ...(ctl?.onProgress ? { onProgress: ctl.onProgress } : {}) });
+      await opts.backend.prepare(opts.model, {
+        ...(ctl?.signal ? { signal: ctl.signal } : {}),
+        ...(ctl?.onProgress ? { onProgress: ctl.onProgress } : {}),
+      });
       s.emit("decode");
       const tile = await opts.loadTile(image.url);
-      if (tile.width !== UNET_TILE || tile.height !== UNET_TILE || tile.rgb.length !== UNET_TILE * UNET_TILE * 3)
-        throw new RangeError(`the photo is ${tile.width} x ${tile.height}, the segmenter takes the shipped ${UNET_TILE} x ${UNET_TILE}`);
+      if (
+        tile.width !== UNET_TILE ||
+        tile.height !== UNET_TILE ||
+        tile.rgb.length !== UNET_TILE * UNET_TILE * 3
+      )
+        throw new RangeError(
+          `the photo is ${tile.width} x ${tile.height}, the segmenter takes the shipped ${UNET_TILE} x ${UNET_TILE}`,
+        );
       s.emit("infer");
       opts.backend.stage({ tile: tile.rgb });
       const started = performance.now();
@@ -262,7 +321,11 @@ export function createUnetAdapter(opts: UnetAdapterOptions): (image: FrameRef, c
         function: "segment",
         args: {
           model: { artefact: opts.model.artefact, sha256: opts.model.sha256, bytes: opts.model.bytes },
-          tile: { dtype: "uint8", shape: { rows: UNET_TILE, cols: UNET_TILE, channels: 3 }, byte_length: tile.rgb.length },
+          tile: {
+            dtype: "uint8",
+            shape: { rows: UNET_TILE, cols: UNET_TILE, channels: 3 },
+            byte_length: tile.rgb.length,
+          },
           min_area_px: 4,
         },
       });

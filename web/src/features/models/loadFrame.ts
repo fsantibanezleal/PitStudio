@@ -2,7 +2,10 @@
 // pixels the Python reference (ONNX Runtime CPU) read from the same file. The shipped files are lossless (PNG or lossless WebP).
 import type { DecodedImage } from "./adapters";
 
-export async function loadRgbFromUrl(url: string, fetchImpl: typeof fetch = globalThis.fetch.bind(globalThis)): Promise<DecodedImage> {
+export async function loadRgbFromUrl(
+  url: string,
+  fetchImpl: typeof fetch = globalThis.fetch.bind(globalThis),
+): Promise<DecodedImage> {
   const response = await fetchImpl(url);
   if (!response.ok) throw new Error(`the image request answered ${response.status}`);
   const blob = await response.blob();

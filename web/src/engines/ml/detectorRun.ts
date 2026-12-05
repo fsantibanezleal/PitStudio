@@ -19,7 +19,12 @@ export async function runDetector(
     throw new RangeError(
       `the frame holds ${frame.length} bytes, ${DETECTOR_SIZE} x ${DETECTOR_SIZE} x 3 = ${DETECTOR_SIZE * DETECTOR_SIZE * 3} expected`,
     );
-  const images = makeTensor("float32", frameToTensor(frame, DETECTOR_SIZE, DETECTOR_SIZE), [1, 3, DETECTOR_SIZE, DETECTOR_SIZE]);
+  const images = makeTensor("float32", frameToTensor(frame, DETECTOR_SIZE, DETECTOR_SIZE), [
+    1,
+    3,
+    DETECTOR_SIZE,
+    DETECTOR_SIZE,
+  ]);
   const sizes = makeTensor("int64", ORIG_TARGET_SIZES.slice(), [1, 2]);
   const out = await session.run({ images, orig_target_sizes: sizes });
   const labels = out.labels?.data;
@@ -31,7 +36,9 @@ export async function runDetector(
     throw new RangeError("the graph did not answer `boxes` as float32 [1, 300, 4]");
   if (!(scores instanceof Float32Array) || scores.length !== DETECTOR_QUERIES)
     throw new RangeError("the graph did not answer `scores` as float32 [1, 300]");
-  for (let i = 0; i < boxes.length; i++) if (!Number.isFinite(boxes[i])) throw new RangeError(`boxes[${i}] is not finite`);
-  for (let i = 0; i < scores.length; i++) if (!Number.isFinite(scores[i])) throw new RangeError(`scores[${i}] is not finite`);
+  for (let i = 0; i < boxes.length; i++)
+    if (!Number.isFinite(boxes[i])) throw new RangeError(`boxes[${i}] is not finite`);
+  for (let i = 0; i < scores.length; i++)
+    if (!Number.isFinite(scores[i])) throw new RangeError(`scores[${i}] is not finite`);
   return { labels, boxes, scores };
 }

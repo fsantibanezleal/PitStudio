@@ -24,7 +24,9 @@ export function tileToInput(tile: Uint8Array, rows: number, cols: number): Float
   if (!Number.isInteger(rows) || rows < 1 || !Number.isInteger(cols) || cols < 1)
     throw new RangeError("rows and cols must be positive integers");
   if (tile.length !== rows * cols * 3)
-    throw new RangeError(`the tile holds ${tile.length} bytes, ${rows} x ${cols} x 3 = ${rows * cols * 3} expected`);
+    throw new RangeError(
+      `the tile holds ${tile.length} bytes, ${rows} x ${cols} x 3 = ${rows * cols * 3} expected`,
+    );
   const plane = rows * cols;
   const out = new Float32Array(3 * plane);
   const [t0, t1, t2] = UNET_TABLES as [Float32Array, Float32Array, Float32Array];
@@ -41,7 +43,8 @@ function checkScores(scores: Float32Array, rows: number, cols: number): number {
   if (!Number.isInteger(rows) || rows < 1 || !Number.isInteger(cols) || cols < 1)
     throw new RangeError("rows and cols must be positive integers");
   const n = rows * cols;
-  if (scores.length !== 3 * n) throw new RangeError(`the scores hold ${scores.length} values, 3 x ${rows} x ${cols} expected`);
+  if (scores.length !== 3 * n)
+    throw new RangeError(`the scores hold ${scores.length} values, 3 x ${rows} x ${cols} expected`);
   return n;
 }
 
@@ -76,7 +79,11 @@ export interface Decoded {
 }
 
 /** Markers: the 4-connected components of interior pixels with at least MIN_SEED_AREA pixels, numbered in raster order of their first pixel. */
-function seedMarkers(classes: Uint8Array, rows: number, cols: number): { markers: Int32Array; count: number } {
+function seedMarkers(
+  classes: Uint8Array,
+  rows: number,
+  cols: number,
+): { markers: Int32Array; count: number } {
   const n = rows * cols;
   const markers = new Int32Array(n);
   const seen = new Uint8Array(n);
@@ -95,10 +102,16 @@ function seedMarkers(classes: Uint8Array, rows: number, cols: number): { markers
       size++;
       const y = (i / cols) | 0;
       const x = i - y * cols;
-      if (y > 0 && classes[i - cols] === 1 && !seen[i - cols]) (seen[i - cols] = 1), (stack[top++] = i - cols);
-      if (y < rows - 1 && classes[i + cols] === 1 && !seen[i + cols]) (seen[i + cols] = 1), (stack[top++] = i + cols);
-      if (x > 0 && classes[i - 1] === 1 && !seen[i - 1]) (seen[i - 1] = 1), (stack[top++] = i - 1);
-      if (x < cols - 1 && classes[i + 1] === 1 && !seen[i + 1]) (seen[i + 1] = 1), (stack[top++] = i + 1);
+      const push = (j: number) => {
+        if (classes[j] === 1 && !seen[j]) {
+          seen[j] = 1;
+          stack[top++] = j;
+        }
+      };
+      if (y > 0) push(i - cols);
+      if (y < rows - 1) push(i + cols);
+      if (x > 0) push(i - 1);
+      if (x < cols - 1) push(i + 1);
     }
     if (size >= MIN_SEED_AREA) {
       count++;
@@ -142,7 +155,11 @@ export interface UnetOutput extends Decoded {
 export type TensorFactory = (type: string, data: ArrayBufferView, dims: readonly number[]) => TensorLike;
 
 /** One shipped 512 x 512 tile through the exported graph (`image` -> `scores`, softmax inside) and the decoder. */
-export async function runUnet(session: SessionLike, tile: Uint8Array, makeTensor: TensorFactory): Promise<UnetOutput> {
+export async function runUnet(
+  session: SessionLike,
+  tile: Uint8Array,
+  makeTensor: TensorFactory,
+): Promise<UnetOutput> {
   const input = tileToInput(tile, UNET_TILE, UNET_TILE);
   const out = await session.run({ image: makeTensor("float32", input, [1, 3, UNET_TILE, UNET_TILE]) });
   const answer = out.scores;

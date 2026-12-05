@@ -9,8 +9,8 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { createEngineHost } from "~/engines/host/host";
-import { DETECTOR_CLASSES, ORIG_TARGET_SIZES, U8_TO_F32 } from "~/engines/ml/detector";
 import { createMlBackend, ML_ENGINE_VERSION } from "~/engines/ml/backend";
+import { DETECTOR_CLASSES, ORIG_TARGET_SIZES, U8_TO_F32 } from "~/engines/ml/detector";
 import { DownloadAborted, type OrtLike, type SessionLike, type TensorLike } from "~/engines/ml/ort";
 import { UNET_TILE } from "~/engines/ml/unet";
 
@@ -24,7 +24,10 @@ interface Probe {
   feeds: Array<Record<string, TensorLike>>;
 }
 
-function fakeOrt(probe: Probe, answer: (feeds: Record<string, TensorLike>) => Record<string, TensorLike>): OrtLike {
+function fakeOrt(
+  probe: Probe,
+  answer: (feeds: Record<string, TensorLike>) => Record<string, TensorLike>,
+): OrtLike {
   return {
     env: { wasm: {} },
     Tensor: class {
@@ -72,11 +75,19 @@ function detectorAnswer(): Record<string, TensorLike> {
   };
 }
 
-function setup(opts: { bytes?: Uint8Array; answer?: () => Record<string, TensorLike>; onProgress?: (r: number, t: number) => void } = {}) {
+function setup(
+  opts: {
+    bytes?: Uint8Array;
+    answer?: () => Record<string, TensorLike>;
+    onProgress?: (r: number, t: number) => void;
+  } = {},
+) {
   const probe: Probe = { creates: 0, fetches: 0, feeds: [] };
   const served = opts.bytes ?? modelBytes;
   const backend = createMlBackend("detector", {
-    catalogue: { urlOf: (id) => (id === MODEL.artefact ? "https://site.test/assets/run/model.onnx" : undefined) },
+    catalogue: {
+      urlOf: (id) => (id === MODEL.artefact ? "https://site.test/assets/run/model.onnx" : undefined),
+    },
     runtime: async () => fakeOrt(probe, opts.answer ?? detectorAnswer),
     fetchImpl: async () => {
       probe.fetches++;
@@ -88,7 +99,10 @@ function setup(opts: { bytes?: Uint8Array; answer?: () => Record<string, TensorL
   return { probe, backend, host };
 }
 
-const request = (over: Record<string, unknown> = {}, frame = { rows: 640, cols: 640, channels: 3, byte_length: 640 * 640 * 3 }) => ({
+const request = (
+  over: Record<string, unknown> = {},
+  frame = { rows: 640, cols: 640, channels: 3, byte_length: 640 * 640 * 3 },
+) => ({
   kind: "input",
   engine: "detector",
   engine_version: ML_ENGINE_VERSION,
@@ -96,7 +110,11 @@ const request = (over: Record<string, unknown> = {}, frame = { rows: 640, cols: 
   args: {
     model: MODEL,
     variant: "d-fine-n-fp16",
-    frame: { dtype: "uint8", shape: { rows: frame.rows, cols: frame.cols, channels: frame.channels }, byte_length: frame.byte_length },
+    frame: {
+      dtype: "uint8",
+      shape: { rows: frame.rows, cols: frame.cols, channels: frame.channels },
+      byte_length: frame.byte_length,
+    },
     score_threshold: 0.4,
     ...over,
   },
@@ -122,7 +140,14 @@ describe("the detector engine through the host (FR-018-58, FR-018-38)", () => {
     expect(sizes.type).toBe("int64");
     expect(Array.from(sizes.dims)).toEqual([1, 2]);
     expect(Array.from(sizes.data as BigInt64Array)).toEqual(Array.from(ORIG_TARGET_SIZES));
-    const result = (res as { result: { detections: Array<{ label: string; score: number; box_xyxy_px: number[] }>; boxes_px: { byte_length: number } } }).result;
+    const result = (
+      res as {
+        result: {
+          detections: Array<{ label: string; score: number; box_xyxy_px: number[] }>;
+          boxes_px: { byte_length: number };
+        };
+      }
+    ).result;
     expect(result.detections.map((d) => d.label)).toEqual(["haul_truck", "boulder"]); // 0.35 is not above 0.4; no NMS
     expect(result.detections[0]?.box_xyxy_px).toEqual([10, 20, 110, 220]);
     expect(result.boxes_px.byte_length).toBe(4800);
@@ -189,17 +214,30 @@ describe("the detector engine through the host (FR-018-58, FR-018-38)", () => {
 
   it("FR-018-39 · a frame that is not 640 x 640 x 3, a threshold above 1 and NaN are typed errors answered by the host without a download", async () => {
     const { probe, host } = setup();
-    expect(await host.request(request({}, { rows: 320, cols: 640, channels: 3, byte_length: 320 * 640 * 3 }))).toMatchObject({ kind: "error", code: "E_SCHEMA" });
-    expect(await host.request(request({ score_threshold: 1.5 }))).toMatchObject({ kind: "error", code: "E_RANGE" });
-    expect(await host.request(request({ score_threshold: Number.NaN }))).toMatchObject({ kind: "error", code: "E_NONFINITE" });
-    expect(await host.request(request({ variant: "d-fine-x" }))).toMatchObject({ kind: "error", code: "E_SCHEMA" });
+    expect(
+      await host.request(request({}, { rows: 320, cols: 640, channels: 3, byte_length: 320 * 640 * 3 })),
+    ).toMatchObject({ kind: "error", code: "E_SCHEMA" });
+    expect(await host.request(request({ score_threshold: 1.5 }))).toMatchObject({
+      kind: "error",
+      code: "E_RANGE",
+    });
+    expect(await host.request(request({ score_threshold: Number.NaN }))).toMatchObject({
+      kind: "error",
+      code: "E_NONFINITE",
+    });
+    expect(await host.request(request({ variant: "d-fine-x" }))).toMatchObject({
+      kind: "error",
+      code: "E_SCHEMA",
+    });
     expect(probe.fetches).toBe(0);
   });
 
   it("FR-018-43 · an artefact id that the manifest does not list, or a frame that was not staged, is E_RUNTIME and nothing is fetched", async () => {
     const { probe, backend, host } = setup();
     backend.stage({ frame: frameBytes() });
-    const unknown = await host.request(request({ model: { artefact: "not-listed", sha256: MODEL.sha256, bytes: MODEL.bytes } }));
+    const unknown = await host.request(
+      request({ model: { artefact: "not-listed", sha256: MODEL.sha256, bytes: MODEL.bytes } }),
+    );
     expect(unknown).toMatchObject({ kind: "error", code: "E_RUNTIME" });
     const unstaged = await host.request(request());
     expect(unstaged).toMatchObject({ kind: "error", code: "E_RUNTIME" });
@@ -226,7 +264,11 @@ describe("the unet engine through the host (FR-018-57)", () => {
     function: "segment",
     args: {
       model: MODEL,
-      tile: { dtype: "uint8", shape: { rows: UNET_TILE, cols: UNET_TILE, channels: 3 }, byte_length: UNET_TILE * UNET_TILE * 3 },
+      tile: {
+        dtype: "uint8",
+        shape: { rows: UNET_TILE, cols: UNET_TILE, channels: 3 },
+        byte_length: UNET_TILE * UNET_TILE * 3,
+      },
       min_area_px: 4,
       ...over,
     },
@@ -245,8 +287,12 @@ describe("the unet engine through the host (FR-018-57)", () => {
           scores[c * n + y * UNET_TILE + x] = 0.9;
           scores[0 * n + y * UNET_TILE + x] = 0.05;
         }
-      for (let i = 0; i < n; i++) if (scores[i] === 0 && scores[n + i] === 0 && scores[2 * n + i] === 0) scores[i] = 1;
-      return { scores: { type: "float32", data: scores, dims: [1, 3, UNET_TILE, UNET_TILE] } } as Record<string, TensorLike>;
+      for (let i = 0; i < n; i++)
+        if (scores[i] === 0 && scores[n + i] === 0 && scores[2 * n + i] === 0) scores[i] = 1;
+      return { scores: { type: "float32", data: scores, dims: [1, 3, UNET_TILE, UNET_TILE] } } as Record<
+        string,
+        TensorLike
+      >;
     };
     const backend = createMlBackend("unet", {
       catalogue: { urlOf: () => "https://site.test/unet.onnx" },
@@ -266,7 +312,15 @@ describe("the unet engine through the host (FR-018-57)", () => {
     const feed = (probe.feeds[0] as Record<string, TensorLike>).image as TensorLike;
     expect(Array.from(feed.dims)).toEqual([1, 3, UNET_TILE, UNET_TILE]);
     expect((feed.data as Float32Array)[0]).toBeCloseTo((128 / 255 - 0.485) / 0.229, 6); // channel 0 at byte 128, by hand
-    const result = (res as { result: { instance_count: number; scores: { byte_length: number }; class_map: { byte_length: number } } }).result;
+    const result = (
+      res as {
+        result: {
+          instance_count: number;
+          scores: { byte_length: number };
+          class_map: { byte_length: number };
+        };
+      }
+    ).result;
     expect(result.instance_count).toBe(1);
     expect(result.scores.byte_length).toBe(3 * UNET_TILE * UNET_TILE * 4);
     expect(result.class_map.byte_length).toBe(UNET_TILE * UNET_TILE);
