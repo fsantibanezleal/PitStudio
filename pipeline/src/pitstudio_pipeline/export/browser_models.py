@@ -206,6 +206,41 @@ def quantize_weights_int8(src: Path, dst: Path) -> dict[str, Any]:
     return _file_record(out, convolutions=len(replaced), scheme="int8 per output channel, symmetric, weights only")
 
 
+PARITY_ENGINES = ("detector", "unet")
+_TOLERANCE = {
+    "detector": {"class": "detector-wasm", "max_abs_px": 0.5, "top1_agreement_min": 0.995},  # FR-018-58, web.detector_box_px_max.wasm
+    "unet": {"class": "ml-wasm-fp32", "max_abs": 1e-4, "top1_agreement_min": 0.995},  # FR-018-57, web.wasm_fp32_max_abs
+}
+
+
+def parity_entry(record: Mapping[str, Any], *, engine_version: str, browsers: Sequence[str]) -> dict[str, Any]:
+    """The entry of the web parity report (DC-018-05) for a measured parity record of `detector` or `unet`.
+
+    The verdict comes from the measured errors and the tolerance of the engine's class (FR-018-57, FR-018-58), never from a claim in the
+    record; a golden set of fewer than 200 vectors passes nothing.
+    """
+    engine = record.get("engine")
+    if engine not in PARITY_ENGINES:
+        raise BrowserModelError(f"engine {engine!r} has no browser parity entry here (detector or unet)")
+    vectors = int(record["vectors"])
+    if vectors < GOLDEN_MIN:
+        raise BrowserModelError(f"a golden set holds at least {GOLDEN_MIN} inputs, got {vectors}")
+    tol = _TOLERANCE[str(engine)]
+    err = dict(record["max_error"])
+    worst = float(err["abs_px"] if engine == "detector" else err["abs"])
+    limit = float(tol["max_abs_px"] if engine == "detector" else tol["max_abs"])
+    ok = worst <= limit and float(err["top1_agreement"]) >= float(tol["top1_agreement_min"]) and int(err.get("mismatches", 0)) == 0
+    return {
+        "engine": engine,
+        "engine_version": engine_version,
+        "tolerance": dict(tol),
+        "fixtures": {"files": 1, "vectors": vectors},
+        "max_error": err,
+        "browsers": list(browsers),
+        "verdict": "pass" if ok else "fail",
+    }
+
+
 def export_detector(checkpoint: Path, path: Path) -> dict[str, Any]:
     """The D-FINE graph of a checkpoint (FR-009-35: post-processor and top-300 inside, no NMS), checked and size-gated."""
     import onnx
