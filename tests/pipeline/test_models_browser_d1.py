@@ -155,3 +155,21 @@ def test_the_photo_bundle_refuses_a_set_that_is_not_held_out_or_arrays_that_do_n
         d1.build_photo_bundle(tmp_path, images, labels, scores, files=[1, 2], meta={"fold": 4})
     with pytest.raises(ValueError, match="shape"):
         d1.build_photo_bundle(tmp_path, images, labels[:, :40], scores, files=[1, 2, 3], meta={"fold": 4})
+
+
+def test_publish_subset_keeps_every_row_and_ships_only_n_photos_with_their_masks(tmp_path: Path) -> None:
+    images, labels, scores = _scene(n=5)
+    stage = tmp_path / "stage"
+    d1.build_photo_bundle(stage, images, labels, scores, files=[1, 2, 3, 4, 5], meta={"fold": 4, "model": "m.onnx", "model_sha256": "c" * 64})
+    out = tmp_path / "pub"
+    got = d1.publish_subset(stage, out, n=2, seed=3)
+    assert got["n"] == 2 and len(got["shipped"]) == 2
+    index = json.loads((out / "photos-index.json").read_text())
+    assert len(index["photos"]) == 5 and index["photos_shipped"] == 2 and index["photos_total"] == 5
+    shown = [r for r in index["photos"] if r["photo"] is not None]
+    assert len(shown) == 2 and all((out / r[k]).is_file() for r in shown for k in ("photo", "mask_pred", "mask_gt"))
+    assert all(r["fg_iou"] > 0 for r in index["photos"])  # every photo keeps its numbers
+    assert sum(1 for _ in (out / "photos").iterdir()) == 2
+    assert d1.publish_subset(stage, tmp_path / "pub2", n=2, seed=3) == got
+    with pytest.raises(ValueError):
+        d1.publish_subset(stage, tmp_path / "pub3", n=9)

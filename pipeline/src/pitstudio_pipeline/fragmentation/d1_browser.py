@@ -330,6 +330,34 @@ def photos_stage(run_dir: Path, data: Path, export_dir: Path, out: Path) -> dict
     return build_photo_bundle(out, np.stack(held), np.stack([np.asarray(labels[f - 1]) for f in files]), scores, files=files, meta=meta)
 
 
+def publish_subset(bundle: Path, out: Path, *, n: int = 12, seed: int = SEED) -> dict[str, Any]:
+    """The files to publish from a staged photo bundle: the whole per-photo table (every held-out photo's numbers) but the photos and masks of
+    `n` seeded photos only, so the run stays inside the size class of the showcase; the other rows keep their numbers and lose their file names."""
+    import shutil
+
+    bundle, out = Path(bundle), Path(out)
+    index = json.loads((bundle / "photos-index.json").read_text(encoding="utf-8"))
+    rows = index["photos"]
+    if not 1 <= n <= len(rows):
+        raise ValueError(f"n must lie in 1..{len(rows)}, got {n}")
+    shown = sorted(int(i) for i in np.random.default_rng(seed).choice(len(rows), size=n, replace=False))
+    (out / "photos").mkdir(parents=True, exist_ok=True)
+    (out / "masks").mkdir(parents=True, exist_ok=True)
+    kept = set(shown)
+    for i, row in enumerate(rows):
+        if i in kept:
+            for key in ("photo", "mask_pred", "mask_gt"):
+                shutil.copyfile(bundle / row[key], out / row[key])
+        else:
+            for key in ("photo", "mask_pred", "mask_gt"):
+                row[key] = None
+    index["photos_shipped"] = n
+    index["photos_total"] = len(rows)
+    (out / "photos-index.json").write_text(json.dumps(index, indent=1, sort_keys=True), encoding="utf-8")
+    shutil.copyfile(bundle / "results-summary.json", out / "results-summary.json")
+    return {"shipped": [rows[i]["file"] for i in shown], "n": n}
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
