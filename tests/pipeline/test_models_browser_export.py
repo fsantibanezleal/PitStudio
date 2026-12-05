@@ -168,7 +168,9 @@ def test_weight_only_int8_stores_convolution_weights_per_channel_and_keeps_the_o
     from onnx import TensorProto, numpy_helper
 
     src = _tiny_conv_onnx(tmp_path / "tiny.onnx", channels=16)
-    out = bm.quantize_weights_int8(src, tmp_path / "tiny-w8.onnx")
+    record = bm.quantize_weights_int8(src, tmp_path / "tiny-w8.onnx")
+    out = Path(record["path"])
+    assert record["bytes"] == out.stat().st_size and record["convolutions"] == 1
     model = onnx.load(str(out))
     inits = {i.name: i for i in model.graph.initializer}
     int8 = [i for i in model.graph.initializer if i.data_type == TensorProto.INT8]

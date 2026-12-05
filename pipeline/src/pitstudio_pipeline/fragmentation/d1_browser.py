@@ -3,9 +3,9 @@
 The TRTR run `fragmentation-unet/trtr-v2-scene-groups` holds five fold models, each trained on the real Mendeley photos of the
 other scene groups. The model that ships is the fold with the best *validation* score (never the test score), and it is shown
 only on the photos of its own held-out scene group (its `test_fg_iou_per_file` files): a mask on a photo the checkpoint
-trained on would be a training-set result. The fp32 graph (57 MB) is over the lane gate of FR-018-65, so the shipped file is the
-static QDQ int8 variant of spec 012 (FR-012-42), calibrated on photos of the other scene groups; the variant is accepted only
-within 1 pp of fp32 on the held-out photos with a mask IoU of at least 0.99 (spec 016, layer 2).
+trained on would be a training-set result. The fp32 graph (57 MB) is over the lane gate of FR-018-65, so the shipped file is an int8 variant,
+accepted only within 1 pp of fp32 on the held-out photos with a mask IoU of at least 0.99 (spec 016, layer 2). The static QDQ
+variant of spec 012 failed that gate (`STATIC_QDQ_MEASURED`); the weight-only int8 of `quantize_weights_int8` passes it.
 
 CPU only. `export` writes the ONNX files, the golden bundle for the browser parity run and `d1-browser-export.json` under
 `--out` (a folder of the data root); `predictions` writes the per-photo masks, the instance labels and the x50 and x80 of
@@ -27,7 +27,14 @@ from typing import Any
 import numpy as np
 
 REAL_TARGETS = "processed/mendeley-unet-targets"
-CALIBRATION_N = 200  # the spec asks for 500 synthetic tiles (FR-012-42); real photos of other scene groups are scarcer
+CALIBRATION_N = 200  # calibration reads photos of the other scene groups (`calibration_files`); the shipped variant needs none
+# The static QDQ int8 of FR-012-42 (per-channel weights, per-tensor activations, MinMax calibration on photos of the other scene groups) on fold 4,
+# measured on its 45 held-out photos against the fp32 model: the mean mask IoU the layer-2 gate asks to be at least 0.99.
+STATIC_QDQ_MEASURED = [
+    {"calibration_photos": 200, "mean_mask_iou_vs_fp32": 0.9857, "verdict": "rejected"},
+    {"calibration_photos": 500, "mean_mask_iou_vs_fp32": 0.9875, "verdict": "rejected"},
+    {"calibration_photos": 200, "last_decoder_block_and_head_kept_fp32": True, "mean_mask_iou_vs_fp32": 0.9874, "verdict": "rejected"},
+]
 GOLDEN_N = 200
 SEED = 20261004
 
@@ -147,9 +154,8 @@ def export_stage(run_dir: Path, data: Path, out: Path) -> dict[str, Any]:
     print(f"[d1-browser] fp32 ONNX Runtime against PyTorch on {len(golden)} inputs: {export_parity['verdict']} (max abs {export_parity['max_abs']:.2e})", flush=True)
     del want, fp32_scores
 
-    calib = calibration_files(len(images), files)
-    int8 = out / f"unet-trtr-fold{fold}-int8.onnx"
-    int8_record = bm.quantize_unet(fp32, int8, [bm.tile_to_input(np.asarray(images[f - 1])) for f in calib])
+    int8 = out / f"unet-trtr-fold{fold}-int8w.onnx"
+    int8_record = bm.quantize_weights_int8(fp32, int8)
     int8_session = _session(int8)
 
     held = [np.asarray(images[f - 1]) for f in files]
@@ -201,7 +207,7 @@ def export_stage(run_dir: Path, data: Path, out: Path) -> dict[str, Any]:
             "reason": gate.reason,
             "files": rows,
         },
-        "calibration": {"files": calib, "n": len(calib)},
+        "static_qdq_measured_and_rejected": STATIC_QDQ_MEASURED,
         "golden": {"n": len(golden), "source": "held-out originals under the eight dihedral maps", "manifest": manifest["name"]},
         "psd_fit_module": psd.__name__,
     }
