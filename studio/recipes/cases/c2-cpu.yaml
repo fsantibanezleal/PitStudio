@@ -42,6 +42,9 @@ stages:
         # HYPOTHETICAL release point: a scenario input chosen by the author on the north-west bench above the pit, 700 m from the
         # north edge of the window and 1000 m from the west edge (the bed elevation is recorded in c2-run.json), one 40 m cell; it is not the location of any real facility (docs/cases/c2-tailings-breach.md)
         breach: {x_m: 401000.0, y_m: 4487700.0, width_cells: 1}
+      # depth frames of the headline scenario as a Float32 field replay (FR-005-59): the dry initial state and every snapshot, in the site frame of the
+      # scene (UTM metres minus the site origin of the A1 scene, 402500 E and 4486500 N; z0 1800 m); the recording does not change the solver result
+      replay: {scenarios: [s1-reference], site_origin_m: [402500.0, 4486500.0], z0_m: 1800.0}
       scenarios:
         - id: s1-reference
           label: "Reference: 100,000 m3, 100 Pa"
@@ -129,3 +132,5 @@ stages:
       - {path: charts/c2-depth-bars.json, schema: contract-chart-series, publish: true}
       - {path: charts/c2-kpi-table.json, schema: contract-chart-series, publish: true}
       - {path: charts/c2-solver-verification.json, schema: contract-chart-series, publish: true}
+      - {path: shards/c2-s1-reference-000.json, schema: replay-shard-header, publish: true}
+      - {path: shards/c2-s1-reference-000.bin, schema: replay-shard, publish: true}

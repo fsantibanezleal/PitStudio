@@ -4,7 +4,7 @@
  "case": "C2",
  "recipe": "cases/c2-cpu.yaml",
  "slug": "c2-cpu-40m",
- "supersedes": "20261125T035023Z-c2-cpu-40m",
+ "supersedes": "20261201T192324Z-c2-cpu-40m",
  "seed": 0,
  "label": "synthetic breach scenario of a hypothetical facility on real terrain, not validated against real data; computed on the CPU at 40 m cells (the GPU run supersedes it)",
  "producer_paths": [
@@ -15,7 +15,8 @@
  ],
  "notes": [
   "Second-order MUSCL scheme with SSP-RK2, the hydrostatic reconstruction of Audusse et al. 2004 and the quadratic rheology of O'Brien, Julien and Fullerton 1993 (turbulent-dispersive stress with n_td low, central and high); the recipe lists the limits.",
-  "Three breach scenarios of a hypothetical facility plus two n_td sensitivity rows over the 3DEP 2018 DEM block-averaged to 40 m; the benchmark report is that of the CPU device."
+  "Three breach scenarios of a hypothetical facility plus two n_td sensitivity rows over the 3DEP 2018 DEM block-averaged to 40 m; the benchmark report is that of the CPU device.",
+  "Republished with depth frames: s1-reference as a Float32 field tile (37 frames, 10 min apart, 120 x 200 cells of 40 m, depth in m, site frame, threshold 0.05 m); all five scenarios rerun, KPIs, steps and balances identical to the superseded run."
  ],
  "stages": [
   {
@@ -270,6 +271,30 @@
      "publish": true,
      "id": "c2cpu-solver-verification",
      "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-s1-reference-000.json",
+     "from": "shards/c2-s1-reference-000.json",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-depth-shard-000-header",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-s1-reference-000.bin",
+     "from": "shards/c2-s1-reference-000.bin",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-depth-shard-000",
+     "media_type": "application/octet-stream",
      "licence_class": "public-domain",
      "spdx": "LicenseRef-USGov-PD",
      "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
