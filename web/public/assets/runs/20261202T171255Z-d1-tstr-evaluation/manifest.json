@@ -1,0 +1,216 @@
+{
+ "kind": "run",
+ "schema_version": "1.0",
+ "run_id": "20261202T171255Z-d1-tstr-evaluation",
+ "recipe": {
+  "id": "d1-tstr-eval",
+  "path": "cases/d1-tstr.yaml",
+  "sha256": "2a83bad56e38f5cda42cc0ef2efa5cb3facfb375bc570ef5996095bf2eb262a0"
+ },
+ "git_sha": "f83ee9049457d3e7adacf7333d4ed36f8d7a4b90",
+ "git_dirty": false,
+ "runner_version": "0.1.0",
+ "created": "2026-12-02T17:12:55Z",
+ "profile": "imported",
+ "seed": 20261004,
+ "published": true,
+ "launcher": "uv",
+ "gpu": null,
+ "stages": [
+  {
+   "key": {
+    "id": "s50_evaluate"
+   },
+   "tool": "pitstudio",
+   "env": {
+    "name": "external",
+    "python": null,
+    "lock_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "versions": {}
+   },
+   "cache_key": "572373bb076bd90074b67c1ed1646a471c6e01074f9bd0978bc5d4154ae52797",
+   "cache": "miss",
+   "status": "succeeded",
+   "exit_code": 0,
+   "error_class": null,
+   "attempts": [
+    {
+     "n": 1,
+     "error_class": null,
+     "duration_s": 0.0
+    }
+   ],
+   "params": {},
+   "seed": 20261004,
+   "determinism": {
+    "class": "none",
+    "rerun_check": "not-applicable"
+   },
+   "performance": "public",
+   "wall_s": 0.0,
+   "telemetry": null,
+   "thermal_flag": false,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "fragmentation-eval.json",
+     "sha256": "e75f270d18bc3a81b3f52f09b9a922223c28f971bd3109279b1dc2af22fa2c16",
+     "bytes": 1921
+    },
+    {
+     "name": "results-summary.json",
+     "sha256": "833a07102af6e0f7f1202736440a4c2457b2b85c1134007dfbaf7d8bc47b1a78",
+     "bytes": 3239
+    },
+    {
+     "name": "charts/d1-pile-passing.json",
+     "sha256": "8c3d99ced95a7ea4ca98a74f8ea1838bf7be95040f933f9ebd5ea06cc886b08d",
+     "bytes": 8113
+    },
+    {
+     "name": "charts/d1-fold-iou-spec008.json",
+     "sha256": "0637bdc3cb69fcb3a5a599e78b6dbfb874cb8c8530052bf8d5b7c2bf9ab54c43",
+     "bytes": 1752
+    },
+    {
+     "name": "charts/d1-watershed-x50-error.json",
+     "sha256": "1510fa7d94c8e73b364d865710e3b0b72a106916a01a5503bdfd3b9c0bca3495",
+     "bytes": 1920
+    }
+   ]
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "d1-tstr-evaluation-results",
+   "run_id": "20261202T171255Z-d1-tstr-evaluation",
+   "git_sha": "f83ee9049457d3e7adacf7333d4ed36f8d7a4b90",
+   "path": "assets/20261202T171255Z-d1-tstr-evaluation/results-summary.json",
+   "bytes": 3239,
+   "sha256": "833a07102af6e0f7f1202736440a4c2457b2b85c1134007dfbaf7d8bc47b1a78",
+   "kind": "table",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [
+    {
+     "id": "mendeley-78ht3pjsr4",
+     "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+     "kind": "source"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "attribution",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "D1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Metrics computed on Mendeley Data set 78ht3pjsr4, CC BY 4.0; no image is redistributed."
+  },
+  {
+   "id": "d1-pile-passing",
+   "run_id": "20261202T171255Z-d1-tstr-evaluation",
+   "git_sha": "f83ee9049457d3e7adacf7333d4ed36f8d7a4b90",
+   "path": "assets/20261202T171255Z-d1-tstr-evaluation/charts/d1-pile-passing.json",
+   "bytes": 8113,
+   "sha256": "8c3d99ced95a7ea4ca98a74f8ea1838bf7be95040f933f9ebd5ea06cc886b08d",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "D1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "d1-fold-iou-spec008",
+   "run_id": "20261202T171255Z-d1-tstr-evaluation",
+   "git_sha": "f83ee9049457d3e7adacf7333d4ed36f8d7a4b90",
+   "path": "assets/20261202T171255Z-d1-tstr-evaluation/charts/d1-fold-iou-spec008.json",
+   "bytes": 1752,
+   "sha256": "0637bdc3cb69fcb3a5a599e78b6dbfb874cb8c8530052bf8d5b7c2bf9ab54c43",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [
+    {
+     "id": "mendeley-78ht3pjsr4",
+     "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+     "kind": "source"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "attribution",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "D1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Metrics computed on Mendeley Data set 78ht3pjsr4, CC BY 4.0; no image is redistributed."
+  },
+  {
+   "id": "d1-watershed-x50-error",
+   "run_id": "20261202T171255Z-d1-tstr-evaluation",
+   "git_sha": "f83ee9049457d3e7adacf7333d4ed36f8d7a4b90",
+   "path": "assets/20261202T171255Z-d1-tstr-evaluation/charts/d1-watershed-x50-error.json",
+   "bytes": 1920,
+   "sha256": "1510fa7d94c8e73b364d865710e3b0b72a106916a01a5503bdfd3b9c0bca3495",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [
+    {
+     "id": "mendeley-78ht3pjsr4",
+     "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+     "kind": "source"
+    }
+   ],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "attribution",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "D1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Metrics computed on Mendeley Data set 78ht3pjsr4, CC BY 4.0; no image is redistributed."
+  }
+ ],
+ "notes": [
+  "produced on the CPU, on this machine, with pitstudio, outside the runner",
+  "job d1-tstr-eval",
+  "no GPU time and no timing are recorded",
+  "D1 evaluation: watershed + Swebrec baseline on real images (Mendeley Data 78ht3pjsr4, CC BY 4.0, metrics only) and the exact-PSD pile generator; the TSTR U-Net, the synthetic renders, the realism test and the int8 export are NOT RUN (their queue jobs a0-d1-1 to a0-d1-4 have not run)",
+  "producer paths: pipeline/src/pitstudio_pipeline/fragmentation, pipeline/src/pitstudio_pipeline/chartkit.py, studio/recipes/cases/d1-tstr.yaml; git sha f83ee9049457d3e7adacf7333d4ed36f8d7a4b90; unmodified",
+  "git_sha is the checkout that imported the run, not the code that produced it; launcher uv is recorded for the contract, the stages were not launched by the runner",
+  "Produced on the CPU by pitstudio_pipeline.fragmentation.d1_eval (folds, baseline-real) and d1_report (not by the GPU queue); no GPU time is used.",
+  "The TRTR models of the spec 008 folds, the TSTR model and the Isaac Sim renders belong to the queued jobs a0-d1-1 to a0-d1-4; their sections read not_run."
+ ]
+}

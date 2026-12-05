@@ -1,0 +1,116 @@
+{
+ "job": "a3-il2",
+ "kind": "gpu",
+ "case": "A3",
+ "recipe": "cases/a3-il2.yaml",
+ "slug": "a3-il2",
+ "seed": 1000000,
+ "label": "Simulation only, against a classical controller on the same simulator; no field claim; calibrated synthetic, not validated against real data",
+ "producer_paths": [
+  "studio/isaaclab/src/pitstudio_isaaclab",
+  "studio/isaaclab/tasks",
+  "studio/isaaclab/machines",
+  "pipeline/src/pitstudio_pipeline/evaluate/il_run.py",
+  "src/pitstudio/robots"
+ ],
+ "notes": [
+  "Produced by the queue jobs a1-il-2-il2-train and a1-il-4-il2-eval; the run folder is Data/Data/pitstudio/interim/il/a3-il2.",
+  "The FEE to MPM gap is a chart with status not-run."
+ ],
+ "stages": [
+  {
+   "id": "st60_il_train",
+   "tool": "isaac-lab",
+   "outputs": [
+    {
+     "name": "results-summary.json",
+     "from": "results-summary.json",
+     "kind": "table",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a3-il2-results",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine.",
+     "required_fields": [
+      "headline",
+      "extra"
+     ]
+    },
+    {
+     "name": "charts/a3-il2-fill.json",
+     "from": "charts/a3-il2-fill.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a3-il2-fill",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+    },
+    {
+     "name": "charts/a3-il2-cycle.json",
+     "from": "charts/a3-il2-cycle.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a3-il2-cycle",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+    },
+    {
+     "name": "charts/a3-il2-productivity.json",
+     "from": "charts/a3-il2-productivity.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a3-il2-productivity",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+    },
+    {
+     "name": "charts/a3-il2-verdicts.json",
+     "from": "charts/a3-il2-verdicts.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a3-il2-verdicts",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+    },
+    {
+     "name": "charts/a3-il2-acceptance.json",
+     "from": "charts/a3-il2-acceptance.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a3-il2-acceptance",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+    },
+    {
+     "name": "charts/a3-il2-fee-mpm.json",
+     "from": "charts/a3-il2-fee-mpm.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a3-il2-fee-mpm",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "caption": {
+  "en": "Structured: solar position over one year (5 degrees or more); unstructured: uniform over the upper hemisphere. Synthetic.",
+  "es": "Estructurado: posicion solar durante un ano (5 grados o mas); no estructurado: uniforme en el hemisferio superior. Sintetico."
+ },
+ "case": "B2",
+ "categories": [
+  {
+   "id": "0-10",
+   "label": {
+    "en": "0-10 deg",
+    "es": "0-10 deg"
+   }
+  },
+  {
+   "id": "10-20",
+   "label": {
+    "en": "10-20 deg",
+    "es": "10-20 deg"
+   }
+  },
+  {
+   "id": "20-30",
+   "label": {
+    "en": "20-30 deg",
+    "es": "20-30 deg"
+   }
+  },
+  {
+   "id": "30-40",
+   "label": {
+    "en": "30-40 deg",
+    "es": "30-40 deg"
+   }
+  },
+  {
+   "id": "40-50",
+   "label": {
+    "en": "40-50 deg",
+    "es": "40-50 deg"
+   }
+  },
+  {
+   "id": "50-60",
+   "label": {
+    "en": "50-60 deg",
+    "es": "50-60 deg"
+   }
+  },
+  {
+   "id": "60-90",
+   "label": {
+    "en": "60-90 deg",
+    "es": "60-90 deg"
+   }
+  }
+ ],
+ "chart_type": "bar",
+ "id": "b2-sun-elevation",
+ "kind": "chart-series",
+ "producer": {
+  "label": "calibrated synthetic \u2014 not validated against real data; sim-to-real not measured; counts of the dataset index",
+  "method": "Replicator (omni.replicator.core 1.13.36) domain-randomised rendering, structured and unstructured arms",
+  "tool": "isaac-sim-replicator",
+  "version": "6.1.0.0"
+ },
+ "schema_version": "1.0",
+ "series": [
+  {
+   "id": "structured",
+   "label": {
+    "en": "Structured randomisation",
+    "es": "Aleatorizacion estructurada"
+   },
+   "y": [
+    861.0,
+    1789.0,
+    2274.0,
+    1759.0,
+    1271.0,
+    1055.0,
+    941.0
+   ]
+  },
+  {
+   "id": "unstructured",
+   "label": {
+    "en": "Unstructured randomisation",
+    "es": "Aleatorizacion no estructurada"
+   },
+   "y": [
+    1683.0,
+    1700.0,
+    1593.0,
+    1388.0,
+    1170.0,
+    1018.0,
+    1326.0
+   ]
+  }
+ ],
+ "serves": [
+  "FR-009-02",
+  "FR-009-16",
+  "FR-009-64",
+  "FR-009-65"
+ ],
+ "status": "ok",
+ "title": {
+  "en": "Frames by sun elevation",
+  "es": "Cuadros por elevacion solar"
+ },
+ "x_axis": {
+  "label": {
+   "en": "Sun elevation",
+   "es": "Elevacion solar"
+  },
+  "unit": "deg"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Frames",
+   "es": "Cuadros"
+  },
+  "unit": "frames"
+ }
+}

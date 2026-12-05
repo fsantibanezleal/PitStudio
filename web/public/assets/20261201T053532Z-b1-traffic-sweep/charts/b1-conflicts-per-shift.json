@@ -1,0 +1,242 @@
+{
+ "caption": {
+  "en": "8 light vehicles, 7 h window. A collision event is two vehicle footprints that would have overlapped in the model (the body is stopped); it has no TTC and is not a real collision.",
+  "es": "8 vehiculos livianos, ventana de 7 h. Un evento de colision es el solape que habrian tenido dos huellas de vehiculo en el modelo (el cuerpo se detiene); no tiene TTC y no es una colision real."
+ },
+ "case": "B1",
+ "chart_type": "line",
+ "id": "b1-conflicts-per-shift",
+ "kind": "chart-series",
+ "producer": {
+  "label": "calibrated synthetic \u2014 not validated against real data; rule-based agents, behaviour inputs sourced or UNVERIFIED as listed in the run summary",
+  "method": "seeded DES truck trajectories on the pit road network replayed with lane-based mixed traffic, constant-velocity TTC per encounter, paired seeds",
+  "tool": "minehaulsim",
+  "version": "0.12.1+mp0.0.0+gcabb880"
+ },
+ "schema_version": "1.0",
+ "series": [
+  {
+   "band_label": {
+    "en": "95 % interval over 12 seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 12 semillas (t de Student)"
+   },
+   "hi": [
+    36.2579,
+    43.0189,
+    37.3464,
+    33.301,
+    34.7843
+   ],
+   "id": "nm-tl",
+   "label": {
+    "en": "Near-misses, truck - light vehicle",
+    "es": "Cuasi-accidentes, camion - vehiculo liviano"
+   },
+   "lo": [
+    12.7421,
+    14.8145,
+    14.9869,
+    12.3656,
+    11.5491
+   ],
+   "n": 12,
+   "x": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0
+   ],
+   "y": [
+    24.5,
+    28.9167,
+    26.1667,
+    22.8333,
+    23.1667
+   ]
+  },
+  {
+   "band_label": {
+    "en": "95 % interval over 12 seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 12 semillas (t de Student)"
+   },
+   "hi": [
+    11.229,
+    13.6105,
+    13.521,
+    11.1004,
+    9.02294
+   ],
+   "id": "nm-ll",
+   "label": {
+    "en": "Near-misses, light vehicle - light vehicle",
+    "es": "Cuasi-accidentes, vehiculo liviano - vehiculo liviano"
+   },
+   "lo": [
+    3.10433,
+    1.72281,
+    3.97895,
+    3.56631,
+    2.8104
+   ],
+   "n": 12,
+   "x": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0
+   ],
+   "y": [
+    7.16667,
+    7.66667,
+    8.75,
+    7.33333,
+    5.91667
+   ]
+  },
+  {
+   "band_label": {
+    "en": "95 % interval over 12 seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 12 semillas (t de Student)"
+   },
+   "hi": [
+    24.8497,
+    29.9212,
+    23.6148,
+    21.3246,
+    20.4628
+   ],
+   "id": "collision-tl",
+   "label": {
+    "en": "Collision events, truck - light vehicle",
+    "es": "Eventos de colision, camion - vehiculo liviano"
+   },
+   "lo": [
+    7.15032,
+    8.07876,
+    8.3852,
+    5.84206,
+    6.53724
+   ],
+   "n": 12,
+   "x": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0
+   ],
+   "y": [
+    16.0,
+    19.0,
+    16.0,
+    13.5833,
+    13.5
+   ]
+  },
+  {
+   "band_label": {
+    "en": "95 % interval over 12 seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 12 semillas (t de Student)"
+   },
+   "hi": [
+    13.7462,
+    22.2754,
+    19.5159,
+    15.105,
+    7.01973
+   ],
+   "id": "collision-ll",
+   "label": {
+    "en": "Collision events, light vehicle - light vehicle",
+    "es": "Eventos de colision, vehiculo liviano - vehiculo liviano"
+   },
+   "lo": [
+    1.42047,
+    1.05794,
+    2.31745,
+    2.0617,
+    1.98027
+   ],
+   "n": 12,
+   "x": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0
+   ],
+   "y": [
+    7.58333,
+    11.6667,
+    10.9167,
+    8.58333,
+    4.5
+   ]
+  },
+  {
+   "band_label": {
+    "en": "95 % interval over 12 seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 12 semillas (t de Student)"
+   },
+   "hi": [
+    123.881,
+    127.757,
+    105.38,
+    123.106,
+    115.81
+   ],
+   "id": "collision-tt",
+   "label": {
+    "en": "Collision events, truck - truck",
+    "es": "Eventos de colision, camion - camion"
+   },
+   "lo": [
+    52.4523,
+    49.9101,
+    56.1197,
+    57.0603,
+    66.1902
+   ],
+   "n": 12,
+   "x": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0
+   ],
+   "y": [
+    88.1667,
+    88.8333,
+    80.75,
+    90.0833,
+    91.0
+   ]
+  }
+ ],
+ "serves": [
+  "FR-018-55",
+  "FR-018-16"
+ ],
+ "status": "ok",
+ "title": {
+  "en": "Conflicts per shift against the autonomous share",
+  "es": "Conflictos por turno segun la proporcion de autonomos"
+ },
+ "x_axis": {
+  "label": {
+   "en": "Autonomous share of the haul trucks",
+   "es": "Proporcion de camiones autonomos"
+  },
+  "unit": "%"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Events per shift",
+   "es": "Eventos por turno"
+  },
+  "unit": "1"
+ }
+}

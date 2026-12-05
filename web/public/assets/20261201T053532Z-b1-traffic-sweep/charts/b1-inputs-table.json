@@ -1,0 +1,154 @@
+{
+ "caption": {
+  "en": "Each value with its source and page or table, or marked UNVERIFIED when no source was read; the results move with the unverified ones.",
+  "es": "Cada valor con su fuente y pagina o tabla, o marcado UNVERIFIED cuando no se leyo una fuente; los resultados cambian con los no verificados."
+ },
+ "case": "B1",
+ "chart_type": "table",
+ "id": "b1-inputs-table",
+ "kind": "chart-series",
+ "producer": {
+  "label": "calibrated synthetic \u2014 not validated against real data; rule-based agents, behaviour inputs sourced or UNVERIFIED as listed in the run summary",
+  "method": "seeded DES truck trajectories on the pit road network replayed with lane-based mixed traffic, constant-velocity TTC per encounter, paired seeds",
+  "tool": "minehaulsim",
+  "version": "0.12.1+mp0.0.0+gcabb880"
+ },
+ "schema_version": "1.0",
+ "serves": [
+  "FR-018-55",
+  "FR-018-16"
+ ],
+ "status": "ok",
+ "table": {
+  "columns": [
+   {
+    "id": "name",
+    "label": {
+     "en": "Input",
+     "es": "Parametro"
+    },
+    "type": "text"
+   },
+   {
+    "id": "value",
+    "label": {
+     "en": "Value",
+     "es": "Valor"
+    },
+    "type": "text"
+   },
+   {
+    "id": "status",
+    "label": {
+     "en": "Status",
+     "es": "Estado"
+    },
+    "type": "text"
+   },
+   {
+    "id": "source",
+    "label": {
+     "en": "Source",
+     "es": "Fuente"
+    },
+    "type": "text"
+   }
+  ],
+  "rows": [
+   [
+    "Footprint, haul truck (length x width)",
+    "13.36 x 8.563 m",
+    "Asset specification",
+    "Cat 793F sheet, dimensions table (13,360 x 8,563 mm), as cited by the scene asset specification (FR-004-51); sheet not re-read"
+   ],
+   [
+    "Footprint, light vehicle (length x width)",
+    "5.275 x 1.96 m",
+    "Asset specification",
+    "Land Cruiser 79 sheet (5,235 x 1,800 mm), bounding box of the asset geometry (FR-004-51); sheet not re-read"
+   ],
+   [
+    "Lane offset from the road centre line",
+    "7.493 m",
+    "Derived from a source",
+    "Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), Eq. 5, p. 17 (3.5 x truck width, two lanes); vehicles centred: 0.875 x 8.563 m"
+   ],
+   [
+    "Reaction time, manned vehicle",
+    "1.5 s",
+    "Sourced",
+    "Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), p. 14, driver reaction t2, reasonable value 1.5 s (haul truck); applied to light-vehicle drivers"
+   ],
+   [
+    "Deceleration, haul truck",
+    "2.94 m/s2",
+    "Sourced",
+    "Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), p. 14, Kaufman and Ault (1977): friction 0.3, about 2.94 m/s2; Holman (1989) 9 % grade test consistent"
+   ],
+   [
+    "Deceleration, light vehicle",
+    "3.4 m/s2",
+    "Sourced",
+    "AASHTO Green Book 11.2 ft/s2 (3.4 m/s2) as printed in TxDOT Roadway Design Manual 4.11.1; comfortable threshold, not a gravel maximum"
+   ],
+   [
+    "Reaction time, autonomous truck",
+    "0.5 s",
+    "UNVERIFIED",
+    "ISO 17757:2019 covers stop systems and late detection; its numbers are paywalled and were not read"
+   ],
+   [
+    "Acceleration, haul truck",
+    "1 m/s2",
+    "UNVERIFIED",
+    "No source read (re-acceleration after braking)"
+   ],
+   [
+    "Acceleration, light vehicle",
+    "2 m/s2",
+    "UNVERIFIED",
+    "No source read (re-acceleration after braking)"
+   ],
+   [
+    "Yield when TTC is below",
+    "6 s",
+    "UNVERIFIED",
+    "Model rule, no source read"
+   ],
+   [
+    "Brake for any moving vehicle when TTC is below",
+    "3.5 s",
+    "UNVERIFIED",
+    "Model rule, no source read"
+   ],
+   [
+    "Standstill gap between queued trucks",
+    "13.36 m",
+    "UNVERIFIED",
+    "One truck length behind a stopped truck, from a search excerpt of a mining SOP (NACG SOP 016) whose page could not be opened; headway = truck length + gap"
+   ],
+   [
+    "Near-miss threshold",
+    "3 s",
+    "Specification",
+    "FR-018-55 (spec 018) fixes the threshold"
+   ],
+   [
+    "Light-vehicle speed as a share of the limit",
+    "0.9 1",
+    "UNVERIFIED",
+    "No source read (patrol pattern)"
+   ],
+   [
+    "Light-vehicle dwell time at a node (mean)",
+    "60 s",
+    "UNVERIFIED",
+    "No source read (patrol pattern)"
+   ]
+  ]
+ },
+ "title": {
+  "en": "Behaviour inputs of the traffic model",
+  "es": "Parametros de comportamiento del modelo de trafico"
+ }
+}

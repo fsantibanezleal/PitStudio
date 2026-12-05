@@ -1,0 +1,609 @@
+{
+ "kind": "e2-run",
+ "case": "E2",
+ "status": "ok",
+ "label": "measurement, not validation",
+ "prepare": {
+  "crs": "EPSG:26912",
+  "transform": [
+   4.0,
+   0.0,
+   399992.0,
+   0.0,
+   -4.0,
+   4490008.0
+  ],
+  "resampling": "none",
+  "sha256_2018": "e70cbea86bc37ebb4ad81e72e72703944e72539f9a370a34bcaf5c56d504fc46",
+  "sha256_2023": "6a3cc5b833e25fa82bd4ecb7aba8646dfaa22785db5f171f34482727c9aeb97e",
+  "project_2018": "USGS 3DEP legacy lidar UT_SALTLAKE 2006 (2X0M and 1X4M)",
+  "project_2023": "UT Central QL2 2018",
+  "vertical_datum_2018": "unverified",
+  "vertical_datum_2023": "NAVD88",
+  "geoid_2018": "unverified",
+  "geoid_2023": null,
+  "rmse_z_2018_m": 0.31125711562484754,
+  "rmse_z_2023_m": 0.1,
+  "source_crs_2018": "EPSG:26912",
+  "vertical_transform": {
+   "kind": "constant",
+   "offset_m": -0.021152343749690772,
+   "source": "median of the newer minus older elevation on stable ground (cells at least 500 m from the area of interest, after 3-sigma clipping of real change), an empirical co-registration: the vertical datum of the older survey is not recorded"
+  }
+ },
+ "metadata_from_recipe": {
+  "before": [
+   "geoid",
+   "project",
+   "rmse_z_m",
+   "source",
+   "vertical_datum"
+  ],
+  "after": [
+   "project",
+   "rmse_z_m",
+   "source",
+   "vertical_datum"
+  ]
+ },
+ "dem_metadata_sources": {
+  "before": "The six LAS 1.2 tile headers carry no CRS, no vertical datum and no accuracy record; the horizontal frame is taken as NAD83 UTM zone 12N metres from the header extents (tile edges at multiples of 2,000 m) and verified by the stable-ground check against the 2018 DEM",
+  "after": "The National Map product text: elevations in metres referenced to NAVD88; RMSEz is the QL2 specification bound, not the project-reported value (UNVERIFIED)"
+ },
+ "footprint_sha256": {
+  "pit-outline": "70d4767606f9700b0cc864fafe9d4fcb38a44c145117611fda5c80f4ce2494c0"
+ },
+ "volumes": [
+  {
+   "id": "bingham-2006-2018-pit-outline",
+   "v_cut_m3": 310230134.1295323,
+   "v_fill_m3": 1380860.663906084,
+   "v_net_m3": -308849273.4656262,
+   "uncertainty_m3": {
+    "uncorrelated": 2584.7370749756687,
+    "correlated": 1277210.6284340378
+   },
+   "overlap_ratio": 1.0,
+   "cells": {
+    "valid": 244170,
+    "nodata": 356,
+    "nodata_fraction": 0.0014558779025543296
+   }
+  },
+  {
+   "id": "bingham-2006-2018-both-surveys",
+   "v_cut_m3": 692999630.503519,
+   "v_fill_m3": 24365374.02343601,
+   "v_net_m3": -668634256.480083,
+   "uncertainty_m3": {
+    "uncorrelated": 5220.3925375503295,
+    "correlated": 5209980.522094148
+   },
+   "overlap_ratio": 0.0,
+   "cells": {
+    "valid": 996015,
+    "nodata": 2016297,
+    "nodata_fraction": 0.6693519794762296
+   }
+  }
+ ],
+ "notes": [
+  "the site label stays provisional because the Tang and Werner mining footprint is not fetched",
+  "the 2006 points have no return numbers, so vegetation, structures and machines are separated from the ground by SMRF alone",
+  "the 2006 volume covers 12 years (2006 to 2018), the coarse 2000 to 2018 run covers 18; the two are separate results"
+ ],
+ "versions": {
+  "python": "3.14.4"
+ },
+ "charts": [
+  "e2-volume-bars",
+  "e2-difference-map",
+  "e2-volume-table",
+  "e2-ground-sensitivity",
+  "e2-plausibility"
+ ],
+ "plausibility": {
+  "pairs": [
+   {
+    "id": "pair-2000-2018",
+    "label": "2000 to 2018 (coarse run)",
+    "years": [
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017
+    ],
+    "years_cited": [
+     2000,
+     2001,
+     2002,
+     2003,
+     2004,
+     2005,
+     2006,
+     2007,
+     2008
+    ],
+    "cited_rock_mined_mt": 1310.998,
+    "implied_volume_cited_mm3": 471.58201438848926,
+    "assumed_rock_mined_mt": 2621.996,
+    "implied_volume_assumed_mm3": 943.1640287769785,
+    "measured_cut_mm3": 546.843327,
+    "ratio_measured_to_cited": 1.1595932633459394,
+    "ratio_measured_to_assumed": 0.5797966316729697
+   },
+   {
+    "id": "pair-2006-2018",
+    "label": "2006 to 2018 (this run)",
+    "years": [
+     2006,
+     2007,
+     2008,
+     2009,
+     2010,
+     2011,
+     2012,
+     2013,
+     2014,
+     2015,
+     2016,
+     2017
+    ],
+    "years_cited": [
+     2006,
+     2007,
+     2008
+    ],
+    "cited_rock_mined_mt": 441.401,
+    "implied_volume_cited_mm3": 158.77733812949643,
+    "assumed_rock_mined_mt": 1765.604,
+    "implied_volume_assumed_mm3": 635.1093525179857,
+    "measured_cut_mm3": 310.2301341295323,
+    "ratio_measured_to_cited": 1.9538690960829261,
+    "ratio_measured_to_assumed": 0.48846727402073153,
+    "measured_cut_all_cells_mm3": 692.999630503519
+   }
+  ],
+  "density_t_m3": 2.78,
+  "reasons": {
+   "en": [
+    "The cut is the surface lowered inside the A1 outline, which comes from the 2018 DEM; the second area shows change outside it, so some of what was mined lies outside the outline.",
+    "Rock mined is ore plus waste at the operator's definition; the cut is the net surface change, after backfill, the April 2013 slide debris and dump growth inside the outline.",
+    "Waste hauled out of the pit is dumped outside the outline, where it shows as fill, not as cut.",
+    "Grid resolution (4 m here, 30 m in the coarse run) and the ground filter smooth benches and walls; the sensitivity table bounds the filter effect.",
+    "Mass over grain density is the volume of solid rock, a lower bound of the in-situ volume; the density is UNVERIFIED.",
+    "Years without a cited tonnage (2009 to 2017) enter only the labelled assumption rows."
+   ],
+   "es": [
+    "El corte es la superficie rebajada dentro del contorno A1, derivado del DEM 2018; la segunda \u00e1rea muestra cambio fuera de \u00e9l, as\u00ed que parte de lo extra\u00eddo queda fuera del contorno.",
+    "La roca extra\u00edda es mineral m\u00e1s est\u00e9ril seg\u00fan el operador; el corte es el cambio neto de superficie, tras relleno, escombro del deslizamiento de abril de 2013 y crecimiento de botaderos dentro del contorno.",
+    "El est\u00e9ril sacado del pit se deposita fuera del contorno, donde aparece como relleno y no como corte.",
+    "La resoluci\u00f3n de grilla (4 m aqu\u00ed, 30 m en la corrida gruesa) y el filtro de suelo suavizan bancos y paredes; la tabla de sensibilidad acota el efecto del filtro.",
+    "La masa sobre la densidad de grano es el volumen de roca s\u00f3lida, cota inferior del volumen in situ; la densidad no est\u00e1 verificada.",
+    "Los a\u00f1os sin tonelaje citado (2009 a 2017) solo entran en las filas de supuesto rotuladas."
+   ]
+  }
+ },
+ "ground": {
+  "method": "PDAL filters.outlier (statistical) then filters.smrf (Pingel, Clarke and McBride 2013), mean of the ground points per cell",
+  "pdal_version": "pdal 2.10.2 (git-version: Release)",
+  "pipeline": [
+   {
+    "type": "readers.las",
+    "filename": "USGS_LPC_UT_SALTLAKE_2X0M_2006_000054.laz",
+    "override_srs": "EPSG:26912",
+    "tag": "read0"
+   },
+   {
+    "type": "readers.las",
+    "filename": "USGS_LPC_UT_SALTLAKE_2X0M_2006_000055.laz",
+    "override_srs": "EPSG:26912",
+    "tag": "read1"
+   },
+   {
+    "type": "readers.las",
+    "filename": "USGS_LPC_UT_SALTLAKE_2X0M_2006_000065.laz",
+    "override_srs": "EPSG:26912",
+    "tag": "read2"
+   },
+   {
+    "type": "readers.las",
+    "filename": "USGS_LPC_UT_SALTLAKE_2X0M_2006_000066.laz",
+    "override_srs": "EPSG:26912",
+    "tag": "read3"
+   },
+   {
+    "type": "readers.las",
+    "filename": "USGS_LPC_UT_SALTLAKE_1X4M_2006_000025.laz",
+    "override_srs": "EPSG:26912",
+    "tag": "read4"
+   },
+   {
+    "type": "filters.crop",
+    "bounds": "([403521.0,404001.0],[4483999.0,4488001.0])",
+    "inputs": [
+     "read4"
+    ],
+    "tag": "crop4"
+   },
+   {
+    "type": "readers.las",
+    "filename": "USGS_LPC_UT_SALTLAKE_1X4M_2006_000026.laz",
+    "override_srs": "EPSG:26912",
+    "tag": "read5"
+   },
+   {
+    "type": "filters.crop",
+    "bounds": "([403521.0,404001.0],[4483999.0,4488001.0])",
+    "inputs": [
+     "read5"
+    ],
+    "tag": "crop5"
+   },
+   {
+    "type": "filters.merge",
+    "inputs": [
+     "read0",
+     "read1",
+     "read2",
+     "read3",
+     "crop4",
+     "crop5"
+    ],
+    "tag": "merged"
+   },
+   {
+    "type": "filters.outlier",
+    "method": "statistical",
+    "mean_k": 8,
+    "multiplier": 3.0
+   },
+   {
+    "type": "filters.smrf",
+    "ignore": "Classification[7:7]",
+    "cell": 2.0,
+    "slope": 1.0,
+    "window": 32.0,
+    "threshold": 0.5,
+    "scalar": 1.25
+   },
+   {
+    "type": "filters.stats",
+    "dimensions": "Classification",
+    "count": "Classification"
+   },
+   {
+    "type": "filters.range",
+    "limits": "Classification[2:2]"
+   },
+   {
+    "type": "writers.las",
+    "filename": "ground.las",
+    "scale_x": 0.001,
+    "scale_y": 0.001,
+    "scale_z": 0.001,
+    "offset_x": "auto",
+    "offset_y": "auto",
+    "offset_z": "auto"
+   }
+  ],
+  "params": {
+   "smrf": {
+    "cell": 2.0,
+    "slope": 1.0,
+    "window": 32.0,
+    "threshold": 0.5,
+    "scalar": 1.25
+   },
+   "outlier": {
+    "mean_k": 8,
+    "multiplier": 3.0
+   },
+   "min_points": 2
+  },
+  "crs_assumed": "EPSG:26912",
+  "points_read": 9085043,
+  "points_noise": 13421,
+  "points_ground": 8307091,
+  "points_ground_in_grid": 8307091,
+  "cells_with_data": 996015,
+  "cells_total": 3012312,
+  "tiles": [
+   {
+    "name": "USGS_LPC_UT_SALTLAKE_2X0M_2006_000054.laz",
+    "bytes": 4780830,
+    "sha256": "d5687ad8f7ec8f0e31a20fadf67da3f9b1654eda2575423d542d805108f58a92"
+   },
+   {
+    "name": "USGS_LPC_UT_SALTLAKE_2X0M_2006_000055.laz",
+    "bytes": 3659650,
+    "sha256": "9f65b821d1c5d6d665705a9ca308b81c66c39167f84ee2366c23bfbb0217470a"
+   },
+   {
+    "name": "USGS_LPC_UT_SALTLAKE_2X0M_2006_000065.laz",
+    "bytes": 2918454,
+    "sha256": "cf3c5a52518710231d51d926fa4199b7aa87805c8fb80f339dbd1783e8d597ed"
+   },
+   {
+    "name": "USGS_LPC_UT_SALTLAKE_2X0M_2006_000066.laz",
+    "bytes": 2433053,
+    "sha256": "eecbf0beb59a658d1c1b2553103acbb4bc14f2c0b82329e407d3741a7fa6c577"
+   },
+   {
+    "name": "USGS_LPC_UT_SALTLAKE_1X4M_2006_000025.laz",
+    "bytes": 2537183,
+    "sha256": "fb5833be2fd532c1b55c02de1233090cca76749ba63ba3fe577335bac990f53b"
+   },
+   {
+    "name": "USGS_LPC_UT_SALTLAKE_1X4M_2006_000026.laz",
+    "bytes": 2187295,
+    "sha256": "b1bb6ad4ca8bbc014f0c81028323ef0c3cb0a325969007c28de7489d1c710ad6"
+   }
+  ]
+ },
+ "stable_ground": {
+  "mean_m": -18.875815346546286,
+  "sd_m": 46.33048709539025,
+  "median_m": -0.1557324218752001,
+  "nmad_m": 0.719278177735103,
+  "p05_m": -119.85175507812505,
+  "p95_m": 6.117613997396093,
+  "n_cells": 489563,
+  "min_distance_m": 500.0,
+  "rmse_after_offset_m": 49.96950224538457,
+  "clipped": {
+   "n_cells": 288263,
+   "median_m": -0.021152343749690772,
+   "mean_m": -0.03133007707951584,
+   "sd_m": 0.31125711562484754,
+   "k_sigma": 3.0,
+   "iterations": 16
+  }
+ },
+ "stable_ground_sensitivity": [
+  {
+   "mean_m": -26.890276297718803,
+   "sd_m": 50.96726663154254,
+   "median_m": -0.22985742187438518,
+   "nmad_m": 1.0892749898449003,
+   "p05_m": -133.91289713541664,
+   "p95_m": 2.944999999999709,
+   "n_cells": 621621,
+   "min_distance_m": 250.0,
+   "rmse_after_offset_m": 57.519005760479345,
+   "clipped": {
+    "n_cells": 340898,
+    "median_m": -0.003325334821738579,
+    "mean_m": -0.00667961052181065,
+    "sd_m": 0.36495662297092024,
+    "k_sigma": 3.0,
+    "iterations": 20
+   }
+  },
+  {
+   "mean_m": -18.875815346546286,
+   "sd_m": 46.33048709539025,
+   "median_m": -0.1557324218752001,
+   "nmad_m": 0.719278177735103,
+   "p05_m": -119.85175507812505,
+   "p95_m": 6.117613997396093,
+   "n_cells": 489563,
+   "min_distance_m": 500.0,
+   "rmse_after_offset_m": 49.96950224538457,
+   "clipped": {
+    "n_cells": 288263,
+    "median_m": -0.021152343749690772,
+    "mean_m": -0.03133007707951584,
+    "sd_m": 0.31125711562484754,
+    "k_sigma": 3.0,
+    "iterations": 16
+   }
+  },
+  {
+   "mean_m": 2.4425678433821,
+   "sd_m": 23.595577708555133,
+   "median_m": -0.02051757812478172,
+   "nmad_m": 0.4384721933592761,
+   "p05_m": -15.062447916666494,
+   "p95_m": 29.195219951923026,
+   "n_cells": 258829,
+   "min_distance_m": 1000.0,
+   "rmse_after_offset_m": 23.723741824489856,
+   "clipped": {
+    "n_cells": 184234,
+    "median_m": -0.020432617187225333,
+    "mean_m": -0.030257287815349407,
+    "sd_m": 0.31106047073107884,
+    "k_sigma": 3.0,
+    "iterations": 14
+   }
+  }
+ ],
+ "vertical_offset_m": -0.021152343749690772,
+ "sigma_before_m": 0.31125711562484754,
+ "sensitivity": [
+  {
+   "id": "base",
+   "label": "base parameters",
+   "smrf": {
+    "cell": 2.0,
+    "slope": 1.0,
+    "window": 32.0,
+    "threshold": 0.5,
+    "scalar": 1.25
+   },
+   "outlier": {
+    "mean_k": 8,
+    "multiplier": 3.0
+   },
+   "min_points": 2,
+   "vertical_offset_m": -0.021152343749690772,
+   "v_cut_m3": 310230134.1295323,
+   "v_fill_m3": 1380860.663906084,
+   "v_net_m3": -308849273.4656262,
+   "cells_valid": 244170,
+   "nodata_fraction": 0.0014558779025543296,
+   "stable_median_m": -0.021152343749690772,
+   "stable_sd_m": 0.31125711562484754,
+   "stable_cells": 288263,
+   "points_ground": 8307091
+  },
+  {
+   "id": "slope-0.5",
+   "label": "SMRF slope 0.5",
+   "smrf": {
+    "cell": 2.0,
+    "slope": 0.5,
+    "window": 32.0,
+    "threshold": 0.5,
+    "scalar": 1.25
+   },
+   "outlier": {
+    "mean_k": 8,
+    "multiplier": 3.0
+   },
+   "min_points": 2,
+   "vertical_offset_m": -0.013633789062851065,
+   "v_cut_m3": 309774962.82613945,
+   "v_fill_m3": 1379592.1682658135,
+   "v_net_m3": -308395370.65787363,
+   "cells_valid": 243836,
+   "nodata_fraction": 0.0028217858223665375,
+   "stable_median_m": -0.013633789062851065,
+   "stable_sd_m": 0.3028646216181164,
+   "stable_cells": 291610,
+   "points_ground": 8208514
+  },
+  {
+   "id": "slope-1.5",
+   "label": "SMRF slope 1.5",
+   "smrf": {
+    "cell": 2.0,
+    "slope": 1.5,
+    "window": 32.0,
+    "threshold": 0.5,
+    "scalar": 1.25
+   },
+   "outlier": {
+    "mean_k": 8,
+    "multiplier": 3.0
+   },
+   "min_points": 2,
+   "vertical_offset_m": -0.025345052083139308,
+   "v_cut_m3": 310363026.34247464,
+   "v_fill_m3": 1382339.2486978124,
+   "v_net_m3": -308980687.0937768,
+   "cells_valid": 244267,
+   "nodata_fraction": 0.0010591920695549757,
+   "stable_median_m": -0.025345052083139308,
+   "stable_sd_m": 0.3173036585325675,
+   "stable_cells": 285215,
+   "points_ground": 8342451
+  },
+  {
+   "id": "window-16",
+   "label": "SMRF window 16 m",
+   "smrf": {
+    "cell": 2.0,
+    "slope": 1.0,
+    "window": 16.0,
+    "threshold": 0.5,
+    "scalar": 1.25
+   },
+   "outlier": {
+    "mean_k": 8,
+    "multiplier": 3.0
+   },
+   "min_points": 2,
+   "vertical_offset_m": -0.021152343749690772,
+   "v_cut_m3": 310230134.1295323,
+   "v_fill_m3": 1380860.663906084,
+   "v_net_m3": -308849273.4656262,
+   "cells_valid": 244170,
+   "nodata_fraction": 0.0014558779025543296,
+   "stable_median_m": -0.021152343749690772,
+   "stable_sd_m": 0.31125711562484754,
+   "stable_cells": 288263,
+   "points_ground": 8307091
+  },
+  {
+   "id": "window-64",
+   "label": "SMRF window 64 m",
+   "smrf": {
+    "cell": 2.0,
+    "slope": 1.0,
+    "window": 64.0,
+    "threshold": 0.5,
+    "scalar": 1.25
+   },
+   "outlier": {
+    "mean_k": 8,
+    "multiplier": 3.0
+   },
+   "min_points": 2,
+   "vertical_offset_m": -0.021152343749690772,
+   "v_cut_m3": 310230134.1295323,
+   "v_fill_m3": 1380860.663906084,
+   "v_net_m3": -308849273.4656262,
+   "cells_valid": 244170,
+   "nodata_fraction": 0.0014558779025543296,
+   "stable_median_m": -0.021152343749690772,
+   "stable_sd_m": 0.31125711562484754,
+   "stable_cells": 288263,
+   "points_ground": 8307091
+  },
+  {
+   "id": "no offset applied",
+   "label": "no offset applied",
+   "smrf": {
+    "cell": 2.0,
+    "slope": 1.0,
+    "window": 32.0,
+    "threshold": 0.5,
+    "scalar": 1.25
+   },
+   "outlier": {
+    "mean_k": 8,
+    "multiplier": 3.0
+   },
+   "min_points": 2,
+   "vertical_offset_m": 0.0,
+   "v_cut_m3": 310301427.1816406,
+   "v_fill_m3": 1369517.431640625,
+   "v_net_m3": -308931909.75,
+   "cells_valid": 244170,
+   "nodata_fraction": 0.0014558779025543296,
+   "stable_median_m": -0.021152343749690772,
+   "stable_sd_m": 0.31125711562484754,
+   "stable_cells": 288263,
+   "points_ground": 8307091
+  }
+ ],
+ "grid": {
+  "cell_m": 4.0,
+  "shape": [
+   2504,
+   1203
+  ],
+  "crs": "EPSG:26912"
+ },
+ "dem_source_sha256": "484a57cc33c95696d163bddf5dc6de353e71cc3d1946b568cf895939c6c90391",
+ "area_labels": {
+  "pit-outline": "Bingham pit outline (scene A1)",
+  "both-surveys": "Every cell with data in both surveys (tile extent, not the pit)"
+ }
+}

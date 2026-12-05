@@ -1,0 +1,40 @@
+# Case D1, TSTR evaluation (spec 012-fragmentation): the DC-012-03 report of the sim-to-real question, its criteria and charts.
+# CPU stage over the outputs of the evaluation stages (`d1_eval`, `d1_models`; the GPU stages are the queue jobs a0-d1-1 to
+# a0-d1-4). Every section is built from the stage that measured it; a stage that has not run is a "not_run" section with its
+# reason (ADR-0040), never a number. Only metrics leave the stage (FR-012-38).
+id: d1-tstr-eval
+case: D1
+seed: 20261004
+description: "D1 evaluation of the synthetic-to-real question (report, criteria SC-012-01 to SC-012-05 and chart series)."
+stages:
+  - id: s50_evaluate
+    variant: tstr-evaluation
+    env: pipeline
+    tool: pitstudio
+    entry: pitstudio_pipeline.fragmentation.d1_report
+    inputs: []
+    params:
+      run_dir: d1/tstr-v1               # under PITSTUDIO_DATA: split.json, folds.json and the stage outputs
+      synthetic_root: d1/synthetic/v1   # under PITSTUDIO_DATA: the verified renders, when they exist
+    resources:
+      gpu: none
+    determinism:
+      class: statistical
+      observables:
+        watershed_mean_fold_iou: {rtol: 0.001, atol: 0.0001}
+    timeout_s: 3600
+    outputs:
+      - path: fragmentation-eval.json
+        schema: contract-fragmentation-eval
+      - path: results-summary.json
+        schema: json
+        publish: true
+      - path: charts/d1-pile-passing.json
+        schema: contract-chart-series
+        publish: true
+      - path: charts/d1-fold-iou-spec008.json
+        schema: contract-chart-series
+        publish: true
+      - path: charts/d1-watershed-x50-error.json
+        schema: contract-chart-series
+        publish: true

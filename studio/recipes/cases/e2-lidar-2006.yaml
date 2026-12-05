@@ -1,0 +1,152 @@
+# Case E2, survey-resolution pit volume: the Bingham Canyon pit between the 2006 USGS airborne lidar point clouds and the 3DEP
+# 2018 lidar DEM at 4 m (spec 017, FR-017-30..34, FR-017-54, FR-017-55), CPU only. The 2006 tiles carry no ground class, no
+# return numbers and no CRS record: the ground is classified here by PDAL's Simple Morphological Filter (Pingel, Clarke and
+# McBride 2013) after a statistical outlier filter, and the mean of the ground points per 4 m cell is the 2006 surface. The
+# coarse 30 m run (e2-coarse.yaml, SRTM 2000 to 2018) stays as its own result.
+id: e2-lidar-2006
+case: E2
+seed: 0
+description: E2 real Bingham Canyon pit volume 2006 to 2018 at 4 m, 2006 lidar (PDAL SMRF ground) against 3DEP 2018 lidar, with bounds, stable-ground check, sensitivity table, map and table.
+stages:
+  - id: st10_terrain
+    variant: lidar-2006-2018
+    env: studio
+    tool: pitstudio
+    entry: pitstudio_studio.survey.lidar_pair
+    inputs:
+      - {id: usgs-3dep-bingham, sha256: 484a57cc33c95696d163bddf5dc6de353e71cc3d1946b568cf895939c6c90391}  # UT Central QL2 2018
+      - {id: usgs-3dep-lpc-bingham-2006, sha256: d5687ad8f7ec8f0e31a20fadf67da3f9b1654eda2575423d542d805108f58a92}  # 2X0M 000054
+      - {id: usgs-3dep-lpc-bingham-2006, sha256: 9f65b821d1c5d6d665705a9ca308b81c66c39167f84ee2366c23bfbb0217470a}  # 2X0M 000055
+      - {id: usgs-3dep-lpc-bingham-2006, sha256: cf3c5a52518710231d51d926fa4199b7aa87805c8fb80f339dbd1783e8d597ed}  # 2X0M 000065
+      - {id: usgs-3dep-lpc-bingham-2006, sha256: eecbf0beb59a658d1c1b2553103acbb4bc14f2c0b82329e407d3741a7fa6c577}  # 2X0M 000066
+      - {id: usgs-3dep-lpc-bingham-2006, sha256: fb5833be2fd532c1b55c02de1233090cca76749ba63ba3fe577335bac990f53b}  # 1X4M 000025
+      - {id: usgs-3dep-lpc-bingham-2006, sha256: b1bb6ad4ca8bbc014f0c81028323ef0c3cb0a325969007c28de7489d1c710ad6}  # 1X4M 000026
+    params:
+      id: bingham-2006-2018
+      dem: raw/usgs-3dep-bingham/ut-central-ql2-2018-dem.tif
+      # The 2X0M tiles end at x 403,521 m and the 1X4M tiles start at x 403,491 m: the 1X4M tiles are clipped at 403,521 m so
+      # that the 30 m overlap is read once. The clip window is [xmin, xmax, ymin, ymax] in metres.
+      tiles:
+        - {file: raw/usgs-3dep-lpc-bingham-2006/USGS_LPC_UT_SALTLAKE_2X0M_2006_000054.laz}
+        - {file: raw/usgs-3dep-lpc-bingham-2006/USGS_LPC_UT_SALTLAKE_2X0M_2006_000055.laz}
+        - {file: raw/usgs-3dep-lpc-bingham-2006/USGS_LPC_UT_SALTLAKE_2X0M_2006_000065.laz}
+        - {file: raw/usgs-3dep-lpc-bingham-2006/USGS_LPC_UT_SALTLAKE_2X0M_2006_000066.laz}
+        - {file: raw/usgs-3dep-lpc-bingham-2006/USGS_LPC_UT_SALTLAKE_1X4M_2006_000025.laz, clip: [403521.0, 404001.0, 4483999.0, 4488001.0]}
+        - {file: raw/usgs-3dep-lpc-bingham-2006/USGS_LPC_UT_SALTLAKE_1X4M_2006_000026.laz, clip: [403521.0, 404001.0, 4483999.0, 4488001.0]}
+      epochs: ["2006", "2018"]
+      period: 2006 to 2018
+      run_label: survey 4 m, 2006 to 2018
+      surface_paths:
+        - data/processed/lidar-2006-ground-4m.tif
+        - data/processed/dem-2018-4m.tif
+      licence:
+        spdx: LicenseRef-USGov-PD
+        licence_class: public-domain
+        attribution: "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+      grid: {cell_m: 4.0, min_coverage: 0.95}
+      # The ground filter, every parameter stated (FR-017-54). The points are about 2 m apart (0.5 per m2), so the minimum
+      # surface cell of SMRF is 2 m; the slope tolerance is 1.0 (45 degrees, the order of the pit's overall wall angle); the
+      # window radius of 32 m removes objects up to about 60 m across (haul trucks, shovels, buildings); the elevation
+      # threshold of 0.5 m and the scalar 1.25 are PDAL's defaults (0.45 m and 1.25) rounded up for the 0.01 m height
+      # resolution. The outlier filter marks a point as noise when its mean distance to its 8 nearest neighbours is more
+      # than 3 standard deviations above the mean of all points. A 4 m cell needs at least 2 ground points (about 8 expected).
+      ground:
+        smrf: {cell: 2.0, slope: 1.0, window: 32.0, threshold: 0.5, scalar: 1.25}
+        outlier: {mean_k: 8, multiplier: 3.0}
+        min_points: 2
+      # The sensitivity rows: one parameter at a time around the base, then no vertical offset applied.
+      sensitivity:
+        - {id: slope-0.5, label: "SMRF slope 0.5", smrf: {slope: 0.5}}
+        - {id: slope-1.5, label: "SMRF slope 1.5", smrf: {slope: 1.5}}
+        - {id: window-16, label: "SMRF window 16 m", smrf: {window: 16.0}}
+        - {id: window-64, label: "SMRF window 64 m", smrf: {window: 64.0}}
+      # Stable ground: cells of both surfaces at least this far from the pit outline, then 3-sigma clipped (real change outside
+      # the outline, waste dumps and the south wall, is rejected, not averaged in). The distances of the sensitivity row are reported.
+      stable_ground: {min_distance_m: 500.0, area: pit-outline, sensitivity_distances_m: [250.0, 500.0, 1000.0]}
+      vertical_offset: {mode: stable-ground-median}
+      # No reported vertical accuracy of the 2006 survey was found (UNVERIFIED): the sigma of the bounds is the standard
+      # deviation of newer minus older on stable ground, which includes the ground-filter and the terrain-change error.
+      rmse_nominal_m: 0.0
+      dem_metadata:
+        before:
+          project: USGS 3DEP legacy lidar UT_SALTLAKE 2006 (2X0M and 1X4M)
+          vertical_datum: unverified
+          geoid: unverified
+          source: "The six LAS 1.2 tile headers carry no CRS, no vertical datum and no accuracy record; the horizontal frame is taken as NAD83 UTM zone 12N metres from the header extents (tile edges at multiples of 2,000 m) and verified by the stable-ground check against the 2018 DEM"
+        after:
+          project: UT Central QL2 2018
+          vertical_datum: NAVD88
+          rmse_z_m: 0.10
+          source: "The National Map product text: elevations in metres referenced to NAVD88; RMSEz is the QL2 specification bound, not the project-reported value (UNVERIFIED)"
+      # Plausibility against the material the operator reports (FR-017-55). Rock mined is ore plus waste excavated from the open pit
+      # (the filing's own definition). The filings of 2009 to 2018 give no tonnage for Kennecott, only stripping ratios, so the
+      # years 2009 to 2017 have no cited figure and enter the table only through the labelled assumption row.
+      plausibility:
+        outline_area: pit-outline
+        wide_area: both-surveys
+        density:
+          value_t_m3: 2.78
+          source: "Schofield et al. 2021, Bingham Canyon waste rock study (bc-mlard.ca): specific gravity 2.78 g/cm3; read via a search summary only, UNVERIFIED; grain density"
+        rock_mined_kt:
+        - {year: 2000, value_kt: 154052, source: "Rio Tinto Form 20-F 2002, Item 4, KUC operating statistics, rock mined, page about 41; sec.gov/Archives/edgar/data/863064/000102123103000488"}
+        - {year: 2001, value_kt: 159908, source: "Rio Tinto Form 20-F 2002, Item 4, KUC operating statistics, rock mined, page about 41; sec.gov/Archives/edgar/data/863064/000102123103000488"}
+        - {year: 2002, value_kt: 150331, source: "Rio Tinto Form 20-F 2002, Item 4, KUC operating statistics, rock mined, page about 41; sec.gov/Archives/edgar/data/863064/000102123103000488"}
+        - {year: 2003, value_kt: 135204, source: "Rio Tinto Form 20-F 2003, Item 4, KUC operating statistics, rock mined, page about 46; sec.gov/Archives/edgar/data/863064/000102123104000209"}
+        - {year: 2004, value_kt: 129196, source: "Rio Tinto Form 20-F 2005, Item 4, KUC operating statistics, rock mined, page about 68; sec.gov/Archives/edgar/data/863064/000102123106000393"}
+        - {year: 2005, value_kt: 140906, source: "Rio Tinto Form 20-F 2005, Item 4, KUC operating statistics, rock mined, page about 68; sec.gov/Archives/edgar/data/863064/000102123106000393"}
+        - {year: 2006, value_kt: 145343, source: "Rio Tinto Form 20-F 2006, Item 4, KUC operating statistics, rock mined, page about 59; sec.gov/Archives/edgar/data/863064/000115697307001047"}
+        - {year: 2007, value_kt: 142297, source: "Rio Tinto Form 20-F 2007, Item 4, KUC operating statistics, rock mined, page about 69; sec.gov/Archives/edgar/data/863064/000115697308000384"}
+        - {year: 2008, value_kt: 153761, source: "Rio Tinto Form 20-F 2008, Item 4, KUC operating statistics, rock mined, page about 82; sec.gov/Archives/edgar/data/863064/000115697309000194"}
+        pairs:
+          - id: pair-2000-2018
+            label: "2000 to 2018 (coarse run)"
+            years: [2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
+            years_note: "calendar years 2000 to 2017: the SRTM acquisition is February 2000, the 2018 survey date is not stated by the product text read"
+            measured:
+              cut_m3: 546843327.0
+              source: "published run 20261124T121159Z-e2-coarse, area pit outline, 30 m grid (SRTM GL1 against 3DEP 2018)"
+          - id: pair-2006-2018
+            label: "2006 to 2018 (this run)"
+            years: [2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017]
+            years_note: "calendar years 2006 to 2017: the 2006 flight dates and the 2018 survey date are not stated by the product text read"
+            measured: this-run
+        reasons:
+          en:
+            - "The cut is the surface lowered inside the A1 outline, which comes from the 2018 DEM; the second area shows change outside it, so some of what was mined lies outside the outline."
+            - "Rock mined is ore plus waste at the operator's definition; the cut is the net surface change, after backfill, the April 2013 slide debris and dump growth inside the outline."
+            - "Waste hauled out of the pit is dumped outside the outline, where it shows as fill, not as cut."
+            - "Grid resolution (4 m here, 30 m in the coarse run) and the ground filter smooth benches and walls; the sensitivity table bounds the filter effect."
+            - "Mass over grain density is the volume of solid rock, a lower bound of the in-situ volume; the density is UNVERIFIED."
+            - "Years without a cited tonnage (2009 to 2017) enter only the labelled assumption rows."
+          es:
+            - "El corte es la superficie rebajada dentro del contorno A1, derivado del DEM 2018; la segunda área muestra cambio fuera de él, así que parte de lo extraído queda fuera del contorno."
+            - "La roca extraída es mineral más estéril según el operador; el corte es el cambio neto de superficie, tras relleno, escombro del deslizamiento de abril de 2013 y crecimiento de botaderos dentro del contorno."
+            - "El estéril sacado del pit se deposita fuera del contorno, donde aparece como relleno y no como corte."
+            - "La resolución de grilla (4 m aquí, 30 m en la corrida gruesa) y el filtro de suelo suavizan bancos y paredes; la tabla de sensibilidad acota el efecto del filtro."
+            - "La masa sobre la densidad de grano es el volumen de roca sólida, cota inferior del volumen in situ; la densidad no está verificada."
+            - "Los años sin tonelaje citado (2009 a 2017) solo entran en las filas de supuesto rotuladas."
+      areas:
+        - id: pit-outline
+          label: Bingham pit outline (scene A1)
+          label_es: Contorno del pit de Bingham (escena A1)
+          footprint_file: processed/scene/a1-bingham-v3/inputs/pit-outline.geojson
+          origin_m: [402500.0, 4486500.0]
+          footprint_label: scene A1 pit outline (an st20 input derived from the 2018 DEM, not the Tang and Werner footprint)
+        - id: both-surveys
+          label: Every cell with data in both surveys (tile extent, not the pit)
+          label_es: Toda celda con dato en ambos levantamientos (extensión de los tiles, no el pit)
+      map_area: pit-outline
+      notes:
+        - the site label stays provisional because the Tang and Werner mining footprint is not fetched
+        - the 2006 points have no return numbers, so vegetation, structures and machines are separated from the ground by SMRF alone
+        - the 2006 volume covers 12 years (2006 to 2018), the coarse 2000 to 2018 run covers 18; the two are separate results
+    resources: {gpu: none, disk_gib_est: 2.0, cpu: 1}
+    determinism: bitwise
+    timeout_s: 3600
+    outputs:
+      - {path: survey-volume.json, schema: contract-survey-volume, publish: true}
+      - {path: charts/e2-volume-bars.json, schema: contract-chart-series, publish: true}
+      - {path: charts/e2-difference-map.json, schema: contract-chart-series, publish: true}
+      - {path: charts/e2-volume-table.json, schema: contract-chart-series, publish: true}
+      - {path: charts/e2-ground-sensitivity.json, schema: contract-chart-series, publish: true}
+      - {path: charts/e2-plausibility.json, schema: contract-chart-series, publish: true}

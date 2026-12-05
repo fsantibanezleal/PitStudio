@@ -1,0 +1,40 @@
+# Case A1 replay of the haul fleet (spec 007 FR-007-48, spec 016 FR-016-19, spec 018 FR-018-22), CPU only.
+# One stage: the same seeded discrete-event shift of the pinned minehaulsim engine as the fleet sweep of a1.yaml (12 trucks, nearest
+# dispatch, seed 0, 8 h over the road network of the A1 pit design), run again with its cycle log kept, and the positions of the
+# 12 trucks over the 30 min after the warm-up hour exported as 16-bit replay shards (at most 10 MB each, replay manifest with the
+# SHA-256 of every payload). A position is the recorded cycle log (arrival at a loader, departure loaded, arrival at the dump,
+# departure empty) interpolated at uniform speed along the shortest route over the road segments: the speed profile inside one leg is
+# not recorded and is not shown. Speed limits, rolling resistance and the loader and dump layout are illustrative and UNVERIFIED.
+id: a1-replay
+case: A1
+seed: 0
+description: A1 truck positions of one simulated shift window as replay shards, from the recorded cycle log of the discrete-event haulage engine.
+stages:
+  - id: s05_synthesize
+    variant: des-fleet-replay
+    env: pipeline
+    tool: minehaulsim
+    entry: pitstudio_pipeline.haulage.replay_shard
+    inputs: []  # the road network file is named in params; its digest is in the run record
+    params:
+      seed: 0
+      inputs:
+        road_network: processed/scene/a1-bingham-v3/st20_pit_design/design/road-network.geojson
+      scenario:
+        horizon_s: 28800.0
+        warmup_s: 3600.0
+        truck_class: CAT_793F
+        loader_class: SHOVEL_45
+        rolling_resistance_pct: 2.5
+        speed_limit_kmh: {ramp: 30.0, bench_road: 40.0}
+        simplify_epsilon_m: 5.0
+        loaders: {n46: 0, n56: 0, n66: 1}
+        dumps: [n0, n1]
+      replay: {dispatcher: nearest, fleet: 12, start_s: 3600.0, window_s: 1800.0, fps: 2.0}
+    resources: {gpu: none, disk_gib_est: 0.01, cpu: 1}
+    determinism: bitwise
+    timeout_s: 900
+    outputs:
+      - {path: replay-manifest.json, schema: replay-manifest, publish: true}
+      - {path: shards/shard-000.json, schema: replay-shard-header, publish: true}
+      - {path: shards/shard-000.bin, schema: replay-shard, publish: true}

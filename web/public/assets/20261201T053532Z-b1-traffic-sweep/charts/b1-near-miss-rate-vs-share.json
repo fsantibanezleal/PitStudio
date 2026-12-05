@@ -1,0 +1,163 @@
+{
+ "caption": {
+  "en": "Calibrated synthetic, 20 trucks, 8 h shift, first 1 h discarded; behaviour inputs sourced or UNVERIFIED as listed. Near-miss: minimum TTC of an encounter below 3 s.",
+  "es": "Sintetico calibrado, 20 camiones, turno de 8 h (primeras 1 h descartadas); parametros de comportamiento ilustrativos. Cuasi-accidente: TTC minimo de un encuentro bajo 3 s."
+ },
+ "case": "B1",
+ "chart_type": "line",
+ "id": "b1-near-miss-rate-vs-share",
+ "kind": "chart-series",
+ "kpi": "near_misses",
+ "producer": {
+  "label": "calibrated synthetic \u2014 not validated against real data; rule-based agents, behaviour inputs sourced or UNVERIFIED as listed in the run summary",
+  "method": "seeded DES truck trajectories on the pit road network replayed with lane-based mixed traffic, constant-velocity TTC per encounter, paired seeds",
+  "tool": "minehaulsim",
+  "version": "0.12.1+mp0.0.0+gcabb880"
+ },
+ "schema_version": "1.0",
+ "series": [
+  {
+   "band_label": {
+    "en": "95 % interval over 12 seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 12 semillas (t de Student)"
+   },
+   "hi": [
+    152.269,
+    203.24,
+    211.027,
+    223.755,
+    186.237
+   ],
+   "id": "lv4",
+   "label": {
+    "en": "4 light vehicles",
+    "es": "4 vehiculos livianos"
+   },
+   "lo": [
+    60.033,
+    74.5383,
+    52.8623,
+    60.9677,
+    74.6756
+   ],
+   "n": 12,
+   "x": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0
+   ],
+   "y": [
+    106.151,
+    138.889,
+    131.944,
+    142.361,
+    130.456
+   ]
+  },
+  {
+   "band_label": {
+    "en": "95 % interval over 12 seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 12 semillas (t de Student)"
+   },
+   "hi": [
+    240.793,
+    285.56,
+    254.777,
+    218.136,
+    218.164
+   ],
+   "id": "lv8",
+   "label": {
+    "en": "8 light vehicles",
+    "es": "8 vehiculos livianos"
+   },
+   "lo": [
+    82.3366,
+    87.7389,
+    101.516,
+    89.6874,
+    78.6049
+   ],
+   "n": 12,
+   "x": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0
+   ],
+   "y": [
+    161.565,
+    186.65,
+    178.146,
+    153.912,
+    148.384
+   ]
+  },
+  {
+   "band_label": {
+    "en": "95 % interval over 12 seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 12 semillas (t de Student)"
+   },
+   "hi": [
+    259.75,
+    230.662,
+    185.496,
+    283.017,
+    316.772
+   ],
+   "id": "lv16",
+   "label": {
+    "en": "16 light vehicles",
+    "es": "16 vehiculos livianos"
+   },
+   "lo": [
+    41.1762,
+    58.3594,
+    47.3086,
+    38.4113,
+    30.45
+   ],
+   "n": 12,
+   "x": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0
+   ],
+   "y": [
+    150.463,
+    144.511,
+    116.402,
+    160.714,
+    173.611
+   ]
+  }
+ ],
+ "serves": [
+  "FR-018-55",
+  "FR-018-16"
+ ],
+ "status": "ok",
+ "title": {
+  "en": "Near-misses per 1,000 vehicle-hours against the autonomous share",
+  "es": "Cuasi-accidentes por 1.000 horas-vehiculo segun la proporcion de autonomos"
+ },
+ "x_axis": {
+  "label": {
+   "en": "Autonomous share of the haul trucks",
+   "es": "Proporcion de camiones autonomos"
+  },
+  "unit": "%"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Near-misses",
+   "es": "Cuasi-accidentes"
+  },
+  "unit": "1/(1000 h)"
+ }
+}

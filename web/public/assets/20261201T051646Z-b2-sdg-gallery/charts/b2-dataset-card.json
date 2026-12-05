@@ -1,0 +1,79 @@
+{
+ "caption": {
+  "en": "Counts of the dataset index; the excluded frames and their reasons are in the dataset card. Synthetic.",
+  "es": "Conteos del indice; los cuadros excluidos y sus razones estan en la ficha del conjunto. Sintetico."
+ },
+ "case": "B2",
+ "chart_type": "table",
+ "id": "b2-dataset-card",
+ "kind": "chart-series",
+ "producer": {
+  "label": "calibrated synthetic \u2014 not validated against real data; sim-to-real not measured; counts of the dataset index",
+  "method": "Replicator (omni.replicator.core 1.13.36) domain-randomised rendering, structured and unstructured arms",
+  "tool": "isaac-sim-replicator",
+  "version": "6.1.0.0"
+ },
+ "schema_version": "1.0",
+ "serves": [
+  "FR-009-02",
+  "FR-009-16",
+  "FR-009-64",
+  "FR-009-65"
+ ],
+ "status": "ok",
+ "table": {
+  "columns": [
+   {
+    "id": "item",
+    "label": {
+     "en": "Item",
+     "es": "Elemento"
+    },
+    "type": "text"
+   },
+   {
+    "id": "value",
+    "label": {
+     "en": "Value",
+     "es": "Valor"
+    },
+    "type": "number",
+    "unit": "frames"
+   }
+  ],
+  "rows": [
+   [
+    "Rendered frames in the index",
+    19828
+   ],
+   [
+    "structured frames, train",
+    7876
+   ],
+   [
+    "structured frames, validation",
+    1029
+   ],
+   [
+    "structured frames, test",
+    1045
+   ],
+   [
+    "unstructured frames, train",
+    9878
+   ],
+   [
+    "excluded: phash-near-duplicate",
+    116
+   ],
+   [
+    "excluded: seed-not-training",
+    56
+   ]
+  ]
+ },
+ "title": {
+  "en": "Dataset card: frames and exclusions",
+  "es": "Ficha del conjunto: cuadros y exclusiones"
+ }
+}

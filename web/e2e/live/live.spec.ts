@@ -8,7 +8,7 @@ test("start page answers", async ({ request }) => {
 });
 
 test("a prerendered deep route answers 200", async ({ request }) => {
-  const res = await request.get("theory/");
+  const res = await request.get("knowledge/theory/");
   expect(res.status()).toBe(200);
   expect(await res.text()).toContain("<title>Theory · PitStudio</title>");
 });

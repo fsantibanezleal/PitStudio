@@ -3,13 +3,9 @@
   "home": "Inicio de PitStudio",
   "nav": {
     "label": "Principal",
-    "explore": "Explorar",
-    "cases": "Casos",
-    "studio": "Estudio",
-    "theory": "Teoría",
-    "methods": "Métodos",
-    "results": "Resultados",
-    "knowledge": "Conocimiento"
+    "explore": "App",
+    "knowledge": "Conocimiento",
+    "introduction": "Introducción"
   },
   "links": {
     "github": "Código fuente en GitHub"
@@ -34,7 +30,7 @@
     "provenance": "Procedencia",
     "source": "Código",
     "licence": "Licencia",
-    "disclaimer": "Proyecto educativo de investigación. Sin afiliación ni respaldo de NVIDIA ni de ninguna empresa minera. Este sitio no recopila datos de usuarios más allá de los registros propios del servidor de GitHub Pages.",
+    "disclaimer": "Proyecto educativo de investigación. Sin afiliación ni respaldo de NVIDIA ni de ninguna empresa minera. Este sitio no recopila datos de usuarios más allá de los registros de acceso del servidor web.",
     "gate": "La puerta de acceso es de demostración, no una barrera de seguridad: todo el contenido de este sitio es público."
   },
   "gate": {
@@ -63,5 +59,15 @@
   "stub": {
     "badge": "Aún no construido",
     "body": "Esta sección está planificada y se llenará con los pipelines y resultados reales del repositorio. Nada de lo que se muestra aquí es un resultado de relleno."
+  },
+  "moved": "Esta página se ha movido a",
+  "movedLink": "la página nueva",
+  "knowledgeNav": {
+    "label": "Secciones de Conocimiento",
+    "reference": "Referencia",
+    "theory": "Teoría",
+    "methods": "Métodos",
+    "results": "Resultados",
+    "studio": "Estudio"
   }
 }

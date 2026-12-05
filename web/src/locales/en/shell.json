@@ -3,13 +3,9 @@
   "home": "PitStudio home",
   "nav": {
     "label": "Main",
-    "explore": "Explore",
-    "cases": "Cases",
-    "studio": "Studio",
-    "theory": "Theory",
-    "methods": "Methods",
-    "results": "Results",
-    "knowledge": "Knowledge"
+    "explore": "App",
+    "knowledge": "Knowledge",
+    "introduction": "Introduction"
   },
   "links": {
     "github": "Source code on GitHub"
@@ -34,7 +30,7 @@
     "provenance": "Provenance",
     "source": "Source",
     "licence": "Licence",
-    "disclaimer": "Educational research project. Not affiliated with or endorsed by NVIDIA or any mining company. This site collects no user data beyond GitHub Pages' own server logs.",
+    "disclaimer": "Educational research project. Not affiliated with or endorsed by NVIDIA or any mining company. This site collects no user data beyond the web server's access logs.",
     "gate": "The access gate is a demo gate, not a security boundary: all content of this site is public."
   },
   "gate": {
@@ -63,5 +59,15 @@
   "stub": {
     "badge": "Not built yet",
     "body": "This section is planned and will be filled from the repository's real pipelines and results. Nothing shown here is a placeholder result."
+  },
+  "moved": "This page has moved to",
+  "movedLink": "the new page",
+  "knowledgeNav": {
+    "label": "Knowledge sections",
+    "reference": "Reference",
+    "theory": "Theory",
+    "methods": "Methods",
+    "results": "Results",
+    "studio": "Studio"
   }
 }

@@ -1,0 +1,74 @@
+{
+  "schema_version": "1.0",
+  "kind": "drivetrain-envelope",
+  "id": "cat793f-class-envelope",
+  "columns": [
+    "speed_m_per_s",
+    "rimpull_n",
+    "retarder_n"
+  ],
+  "rows": [
+    [
+      0.555556,
+      1268600.0,
+      1268600.0
+    ],
+    [
+      0.833333,
+      1268600.0,
+      1268600.0
+    ],
+    [
+      1.111111,
+      1268600.0,
+      1268600.0
+    ],
+    [
+      1.666667,
+      1007800.0,
+      856600.0
+    ],
+    [
+      2.222222,
+      755800.0,
+      642400.0
+    ],
+    [
+      3.055556,
+      549700.0,
+      467200.0
+    ],
+    [
+      4.166667,
+      403100.0,
+      342600.0
+    ],
+    [
+      5.555556,
+      302300.0,
+      257000.0
+    ],
+    [
+      7.5,
+      223900.0,
+      190400.0
+    ],
+    [
+      9.722222,
+      172800.0,
+      146800.0
+    ],
+    [
+      12.5,
+      134400.0,
+      114200.0
+    ],
+    [
+      15.277778,
+      109900.0,
+      93400.0
+    ]
+  ],
+  "source": "minehaulsim 0.12.1 equipment catalog class CAT_793F (rimpull_kn and retarder_kn at the catalog speeds, converted from km/h and kN); public specification magnitudes, class-representative, not a measured machine",
+  "provenance_class": "derived"
+}

@@ -1,0 +1,736 @@
+{
+ "kind": "e1-run",
+ "case": "E1",
+ "label": "calibrated synthetic: seeded oreblocks deposit, not validated against a real deposit",
+ "inputs": {
+  "deposit": "twin-porphyry-50x50x25-s3",
+  "archetype": "porphyry",
+  "dims": [
+   50,
+   50,
+   25
+  ],
+  "seed": 3,
+  "block_size_m": [
+   10.0,
+   10.0,
+   10.0
+  ],
+  "n_blocks": 62500,
+  "n_arcs": 525696,
+  "slope_deg": 45.0,
+  "economics": {
+   "price": 9000.0,
+   "recovery": 0.88,
+   "mining_cost": 2.5,
+   "processing_cost": 9.0
+  },
+  "block_model_sha256": "5630ffc1735e4e8a43c6227403cab241c1dd83089645495f10a74f277770f8d7",
+  "t_min_t": 5000000.0
+ },
+ "versions": {
+  "oreblocks": "0.5.2",
+  "minephys_pin": "cabb880",
+  "python": "3.14.4"
+ },
+ "timing": {
+  "mincut_wall_s": {
+   "twin-porphyry-50x50x25-s3-lambda-0.025": 0.010708699992392212,
+   "twin-porphyry-50x50x25-s3-lambda-0.050": 0.01238329999614507,
+   "twin-porphyry-50x50x25-s3-lambda-0.075": 0.45447619998594746,
+   "twin-porphyry-50x50x25-s3-lambda-0.100": 1.5486808000132442,
+   "twin-porphyry-50x50x25-s3-lambda-0.125": 4.000660599995172,
+   "twin-porphyry-50x50x25-s3-lambda-0.150": 5.1605439000122715,
+   "twin-porphyry-50x50x25-s3-lambda-0.175": 4.948811100010062,
+   "twin-porphyry-50x50x25-s3-lambda-0.200": 5.141365899995435,
+   "twin-porphyry-50x50x25-s3-lambda-0.225": 5.871626300009666,
+   "twin-porphyry-50x50x25-s3-lambda-0.250": 4.829532800009474,
+   "twin-porphyry-50x50x25-s3-lambda-0.275": 5.557616800011601,
+   "twin-porphyry-50x50x25-s3-lambda-0.300": 5.511485900002299,
+   "twin-porphyry-50x50x25-s3-lambda-0.325": 5.104265400004806,
+   "twin-porphyry-50x50x25-s3-lambda-0.350": 5.5217405000003055,
+   "twin-porphyry-50x50x25-s3-lambda-0.375": 5.8053873000026215,
+   "twin-porphyry-50x50x25-s3-lambda-0.400": 6.366233899985673,
+   "twin-porphyry-50x50x25-s3-lambda-0.425": 6.000507699995069,
+   "twin-porphyry-50x50x25-s3-lambda-0.450": 6.605679600004805,
+   "twin-porphyry-50x50x25-s3-lambda-0.475": 6.672335100010969,
+   "twin-porphyry-50x50x25-s3-lambda-0.500": 5.9683010000153445,
+   "twin-porphyry-50x50x25-s3-lambda-0.525": 5.037886999984039,
+   "twin-porphyry-50x50x25-s3-lambda-0.550": 5.9988243999832775,
+   "twin-porphyry-50x50x25-s3-lambda-0.575": 6.533814499998698,
+   "twin-porphyry-50x50x25-s3-lambda-0.600": 5.008573300001444,
+   "twin-porphyry-50x50x25-s3-lambda-0.625": 5.795274599979166,
+   "twin-porphyry-50x50x25-s3-lambda-0.650": 6.153310900001088,
+   "twin-porphyry-50x50x25-s3-lambda-0.675": 4.983552099991357,
+   "twin-porphyry-50x50x25-s3-lambda-0.700": 3.6518764000211377,
+   "twin-porphyry-50x50x25-s3-lambda-0.725": 5.634665000019595,
+   "twin-porphyry-50x50x25-s3-lambda-0.750": 6.631075800018152,
+   "twin-porphyry-50x50x25-s3-lambda-0.775": 5.939496300008614,
+   "twin-porphyry-50x50x25-s3-lambda-0.800": 5.623288100003265,
+   "twin-porphyry-50x50x25-s3-lambda-0.825": 6.385610900004394,
+   "twin-porphyry-50x50x25-s3-lambda-0.850": 4.758533399988664,
+   "twin-porphyry-50x50x25-s3-lambda-0.875": 3.731452099978924,
+   "twin-porphyry-50x50x25-s3-lambda-0.900": 5.4958767000061926,
+   "twin-porphyry-50x50x25-s3-lambda-0.925": 5.068573800002923,
+   "twin-porphyry-50x50x25-s3-lambda-0.950": 6.175902299990412,
+   "twin-porphyry-50x50x25-s3-lambda-0.975": 6.9102444000018295,
+   "twin-porphyry-50x50x25-s3-lambda-1.000": 6.600919699994847
+  },
+  "overruns": []
+ },
+ "oracle": {
+  "name": "oreblocks exact solver (stamped optimum)",
+  "stamped_pit_value_usd": 4685386757.233087,
+  "pit_value_usd": 4685386756.29,
+  "tolerance_usd": 216.285001,
+  "agrees": true,
+  "mask_differences": 0
+ },
+ "scheduler": {
+  "status": "optimal",
+  "label": "calibrated synthetic: a scenario schedule (declared capacities and discount rate) on a seeded oreblocks deposit, not a forecast and not validated against a real mine",
+  "solver": {
+   "name": "highs",
+   "version": "1.15.1"
+  },
+  "gap": 9.616711791586176e-05,
+  "binaries": 3120,
+  "units": 156,
+  "unit_arcs": 281,
+  "time_limit_s": 600.0,
+  "wall_s": 217.548,
+  "npv_usd": 1761739276.439274,
+  "config": {
+   "periods": 20,
+   "mining_capacity_t": [
+    8000000.0,
+    8000000.0,
+    8000000.0,
+    8000000.0,
+    8000000.0,
+    8000000.0,
+    8000000.0,
+    8000000.0,
+    8000000.0,
+    8000000.0,
+    8000000.0,
+    8000000.0,
+    8000000.0,
+    8000000.0,
+    8000000.0,
+    8000000.0,
+    8000000.0,
+    8000000.0,
+    8000000.0,
+    8000000.0
+   ],
+   "processing_capacity_t": [
+    5000000.0,
+    5000000.0,
+    5000000.0,
+    5000000.0,
+    5000000.0,
+    5000000.0,
+    5000000.0,
+    5000000.0,
+    5000000.0,
+    5000000.0,
+    5000000.0,
+    5000000.0,
+    5000000.0,
+    5000000.0,
+    5000000.0,
+    5000000.0,
+    5000000.0,
+    5000000.0,
+    5000000.0,
+    5000000.0
+   ],
+   "discount_rate": 0.1,
+   "time_limit_s": 600.0,
+   "mip_rel_gap": 0.0001
+  },
+  "checker": {
+   "ok": true,
+   "violations": [],
+   "npv_recomputed_usd": 1761739276.439274
+  },
+  "unit_arcs_added_for_block_precedence": false,
+  "block_precedence_pairs_not_implied_by_the_spec_rule": 0,
+  "kpis": {
+   "pit_value_usd": 4685386756.29,
+   "npv_usd": 1761739276.439274,
+   "strip_ratio_pit": 0.3478220228080015,
+   "pushbacks": [
+    {
+     "shell": 4,
+     "ore_t": 35631900.0,
+     "waste_t": 10581300.0,
+     "strip_ratio_incremental": 0.2969614306281731,
+     "strip_ratio_cumulative": 0.2969614306281731
+    },
+    {
+     "shell": 5,
+     "ore_t": 11383200.0,
+     "waste_t": 5751000.0,
+     "strip_ratio_incremental": 0.5052182163187856,
+     "strip_ratio_cumulative": 0.3473841382874864
+    },
+    {
+     "shell": 6,
+     "ore_t": 7878600.0,
+     "waste_t": 3474900.0,
+     "strip_ratio_incremental": 0.4410555174777245,
+     "strip_ratio_cumulative": 0.36082829177118686
+    },
+    {
+     "shell": 7,
+     "ore_t": 6712200.0,
+     "waste_t": 2459700.0,
+     "strip_ratio_incremental": 0.3664521319388576,
+     "strip_ratio_cumulative": 0.3614410308103607
+    },
+    {
+     "shell": 9,
+     "ore_t": 7284600.0,
+     "waste_t": 2316600.0,
+     "strip_ratio_incremental": 0.31801334321719793,
+     "strip_ratio_cumulative": 0.356848912404468
+    },
+    {
+     "shell": 12,
+     "ore_t": 6204600.0,
+     "waste_t": 1784700.0,
+     "strip_ratio_incremental": 0.2876414273281114,
+     "strip_ratio_cumulative": 0.351130766188473
+    },
+    {
+     "shell": 18,
+     "ore_t": 5381100.0,
+     "waste_t": 1706400.0,
+     "strip_ratio_incremental": 0.3171098845960863,
+     "strip_ratio_cumulative": 0.3488559350466349
+    },
+    {
+     "shell": 39,
+     "ore_t": 6177600.0,
+     "waste_t": 2065500.0,
+     "strip_ratio_incremental": 0.3343531468531469,
+     "strip_ratio_cumulative": 0.3478220228080015
+    }
+   ],
+   "tonnage_per_period": [
+    {
+     "t": 1,
+     "mined_t": 5702400.0,
+     "ore_t": 1879200.0
+    },
+    {
+     "t": 2,
+     "mined_t": 5216400.0,
+     "ore_t": 2324700.0
+    },
+    {
+     "t": 3,
+     "mined_t": 4752000.0,
+     "ore_t": 2710800.0
+    },
+    {
+     "t": 4,
+     "mined_t": 4309200.0,
+     "ore_t": 3115800.0
+    },
+    {
+     "t": 5,
+     "mined_t": 7689600.0,
+     "ore_t": 4301100.0
+    },
+    {
+     "t": 6,
+     "mined_t": 7865100.0,
+     "ore_t": 4652100.0
+    },
+    {
+     "t": 7,
+     "mined_t": 7808400.0,
+     "ore_t": 4843800.0
+    },
+    {
+     "t": 8,
+     "mined_t": 6914700.0,
+     "ore_t": 4765500.0
+    },
+    {
+     "t": 9,
+     "mined_t": 5292000.0,
+     "ore_t": 4908600.0
+    },
+    {
+     "t": 10,
+     "mined_t": 4654800.0,
+     "ore_t": 4654800.0
+    },
+    {
+     "t": 11,
+     "mined_t": 4784400.0,
+     "ore_t": 4784400.0
+    },
+    {
+     "t": 12,
+     "mined_t": 4989600.0,
+     "ore_t": 4989600.0
+    },
+    {
+     "t": 13,
+     "mined_t": 5005800.0,
+     "ore_t": 4973400.0
+    },
+    {
+     "t": 14,
+     "mined_t": 6045300.0,
+     "ore_t": 4984200.0
+    },
+    {
+     "t": 15,
+     "mined_t": 6388200.0,
+     "ore_t": 4965300.0
+    },
+    {
+     "t": 16,
+     "mined_t": 5913000.0,
+     "ore_t": 4989600.0
+    },
+    {
+     "t": 17,
+     "mined_t": 5842800.0,
+     "ore_t": 4962600.0
+    },
+    {
+     "t": 18,
+     "mined_t": 6660900.0,
+     "ore_t": 4954500.0
+    },
+    {
+     "t": 19,
+     "mined_t": 5877900.0,
+     "ore_t": 3960900.0
+    },
+    {
+     "t": 20,
+     "mined_t": 5081400.0,
+     "ore_t": 4932900.0
+    }
+   ]
+  },
+  "periods": [
+   {
+    "t": 1,
+    "units": 1,
+    "ore_t": 1879200.0,
+    "waste_t": 3823200.0,
+    "mined_t": 5702400.0,
+    "strip_ratio": 2.0344827586206895,
+    "head_grade": 0.0019882841968553557,
+    "cash_flow_usd": -1576641.5,
+    "discounted_cash_flow_usd": -1433310.4545454544,
+    "cumulative_npv_usd": -1433310.4545454544,
+    "lift_m": 5.0,
+    "haul_km": 0.06269968204481323,
+    "tonne_km": 357538.6668923429,
+    "pushbacks": {
+     "0": 5702400.0
+    }
+   },
+   {
+    "t": 2,
+    "units": 1,
+    "ore_t": 2324700.0,
+    "waste_t": 2891700.0,
+    "mined_t": 5216400.0,
+    "strip_ratio": 1.2439024390243902,
+    "head_grade": 0.0032393959945243556,
+    "cash_flow_usd": 25679240.95,
+    "discounted_cash_flow_usd": 21222513.18181818,
+    "cumulative_npv_usd": 19789202.727272727,
+    "lift_m": 15.0,
+    "haul_km": 0.18809904613459494,
+    "tonne_km": 981199.8642565011,
+    "pushbacks": {
+     "0": 5216400.0
+    }
+   },
+   {
+    "t": 3,
+    "units": 1,
+    "ore_t": 2710800.0,
+    "waste_t": 2041200.0,
+    "mined_t": 4752000.0,
+    "strip_ratio": 0.7529880478087649,
+    "head_grade": 0.004730949652664277,
+    "cash_flow_usd": 65294093.99,
+    "discounted_cash_flow_usd": 49056419.226145744,
+    "cumulative_npv_usd": 68845621.95341846,
+    "lift_m": 25.0,
+    "haul_km": 0.31349841029927883,
+    "tonne_km": 1489744.445742173,
+    "pushbacks": {
+     "0": 4752000.0
+    }
+   },
+   {
+    "t": 4,
+    "units": 1,
+    "ore_t": 3115800.0,
+    "waste_t": 1193400.0,
+    "mined_t": 4309200.0,
+    "strip_ratio": 0.3830155979202773,
+    "head_grade": 0.006193434001619277,
+    "cash_flow_usd": 114021013.25,
+    "discounted_cash_flow_usd": 77877886.24410899,
+    "cumulative_npv_usd": 146723508.19752747,
+    "lift_m": 35.0,
+    "haul_km": 0.4388977707953905,
+    "tonne_km": 1891298.2739114966,
+    "pushbacks": {
+     "0": 4309200.0
+    }
+   },
+   {
+    "t": 5,
+    "units": 4,
+    "ore_t": 4301100.0,
+    "waste_t": 3388500.0,
+    "mined_t": 7689600.0,
+    "strip_ratio": 0.7878217200251099,
+    "head_grade": 0.006379790296596267,
+    "cash_flow_usd": 159391819.03,
+    "discounted_cash_flow_usd": 98969779.156913,
+    "cumulative_npv_usd": 245693287.35444045,
+    "lift_m": 30.617977528089888,
+    "haul_km": 0.3839474857781106,
+    "tonne_km": 2952402.5866393596,
+    "pushbacks": {
+     "0": 3888000.0,
+     "1": 3801600.0
+    }
+   },
+   {
+    "t": 6,
+    "units": 7,
+    "ore_t": 4652100.0,
+    "waste_t": 3213000.0,
+    "mined_t": 7865100.0,
+    "strip_ratio": 0.6906558328496808,
+    "head_grade": 0.007521099754562439,
+    "cash_flow_usd": 215580502.51,
+    "discounted_cash_flow_usd": 121689573.49478787,
+    "cumulative_npv_usd": 367382860.8492283,
+    "lift_m": 47.33779608650875,
+    "haul_km": 0.5936129444956103,
+    "tonne_km": 4668825.1697524255,
+    "pushbacks": {
+     "0": 3488400.0,
+     "1": 3693600.0,
+     "2": 683100.0
+    }
+   },
+   {
+    "t": 7,
+    "units": 6,
+    "ore_t": 4843800.0,
+    "waste_t": 2964600.0,
+    "mined_t": 7808400.0,
+    "strip_ratio": 0.6120401337792643,
+    "head_grade": 0.008669686732069031,
+    "cash_flow_usd": 269479090.39,
+    "discounted_cash_flow_usd": 138285382.92705485,
+    "cumulative_npv_usd": 505668243.77628314,
+    "lift_m": 57.81466113416321,
+    "haul_km": 0.7249921626799541,
+    "tonne_km": 5661028.803070154,
+    "pushbacks": {
+     "0": 3110400.0,
+     "1": 1101600.0,
+     "2": 3596400.0
+    }
+   },
+   {
+    "t": 8,
+    "units": 9,
+    "ore_t": 4765500.0,
+    "waste_t": 2149200.0,
+    "mined_t": 6914700.0,
+    "strip_ratio": 0.4509915014164306,
+    "head_grade": 0.009770315775354303,
+    "cash_flow_usd": 308582433.57,
+    "discounted_cash_flow_usd": 143955982.6634847,
+    "cumulative_npv_usd": 649624226.4397678,
+    "lift_m": 68.09254197579071,
+    "haul_km": 0.8538761289234286,
+    "tonne_km": 5904297.268666832,
+    "pushbacks": {
+     "0": 2754000.0,
+     "1": 1036800.0,
+     "2": 791100.0,
+     "3": 2332800.0
+    }
+   },
+   {
+    "t": 9,
+    "units": 3,
+    "ore_t": 4908600.0,
+    "waste_t": 383400.0,
+    "mined_t": 5292000.0,
+    "strip_ratio": 0.0781078107810781,
+    "head_grade": 0.014358237263509047,
+    "cash_flow_usd": 500785039.94,
+    "discounted_cash_flow_usd": 212381742.75512356,
+    "cumulative_npv_usd": 862005969.1948915,
+    "lift_m": 87.53061224489795,
+    "haul_km": 1.0976282891045657,
+    "tonne_km": 5808648.905941362,
+    "pushbacks": {
+     "0": 4525200.0,
+     "3": 766800.0
+    }
+   },
+   {
+    "t": 10,
+    "units": 3,
+    "ore_t": 4654800.0,
+    "waste_t": 0.0,
+    "mined_t": 4654800.0,
+    "strip_ratio": 0.0,
+    "head_grade": 0.01600279718326032,
+    "cash_flow_usd": 536429176.76,
+    "discounted_cash_flow_usd": 206816669.35402593,
+    "cumulative_npv_usd": 1068822638.5489174,
+    "lift_m": 113.88631090487239,
+    "haul_km": 1.4281270769108019,
+    "tonne_km": 6647645.917604401,
+    "pushbacks": {
+     "0": 4654800.0
+    }
+   },
+   {
+    "t": 11,
+    "units": 8,
+    "ore_t": 4784400.0,
+    "waste_t": 0.0,
+    "mined_t": 4784400.0,
+    "strip_ratio": 0.0,
+    "head_grade": 0.015339761774834527,
+    "cash_flow_usd": 526240525.09000003,
+    "discounted_cash_flow_usd": 184444093.7039295,
+    "cumulative_npv_usd": 1253266732.252847,
+    "lift_m": 139.15349887133183,
+    "haul_km": 1.7449759985708453,
+    "tonne_km": 8348663.167562353,
+    "pushbacks": {
+     "0": 3812400.0,
+     "1": 972000.0
+    }
+   },
+   {
+    "t": 12,
+    "units": 7,
+    "ore_t": 4989600.0,
+    "waste_t": 0.0,
+    "mined_t": 4989600.0,
+    "strip_ratio": 0.0,
+    "head_grade": 0.014087299516114699,
+    "cash_flow_usd": 499316318.3,
+    "discounted_cash_flow_usd": 159097566.79605365,
+    "cumulative_npv_usd": 1412364299.0489006,
+    "lift_m": 121.36363636363636,
+    "haul_km": 1.5218922590239934,
+    "tonne_km": 7593633.615626117,
+    "pushbacks": {
+     "1": 4989600.0
+    }
+   },
+   {
+    "t": 13,
+    "units": 9,
+    "ore_t": 4973400.0,
+    "waste_t": 32400.0,
+    "mined_t": 5005800.0,
+    "strip_ratio": 0.006514657980456026,
+    "head_grade": 0.01019788965253277,
+    "cash_flow_usd": 344412920.28000003,
+    "discounted_cash_flow_usd": 99764154.92620748,
+    "cumulative_npv_usd": 1512128453.9751081,
+    "lift_m": 123.3764832793959,
+    "haul_km": 1.5471332306179375,
+    "tonne_km": 7744639.525827272,
+    "pushbacks": {
+     "1": 1166400.0,
+     "2": 3839400.0
+    }
+   },
+   {
+    "t": 14,
+    "units": 15,
+    "ore_t": 4984200.0,
+    "waste_t": 1061100.0,
+    "mined_t": 6045300.0,
+    "strip_ratio": 0.21289274106175515,
+    "head_grade": 0.008725164606045489,
+    "cash_flow_usd": 284453636.26,
+    "discounted_cash_flow_usd": 74905532.82827115,
+    "cumulative_npv_usd": 1587033986.8033793,
+    "lift_m": 119.13130861991961,
+    "haul_km": 1.493899010418944,
+    "tonne_km": 9031067.687685642,
+    "pushbacks": {
+     "1": 372600.0,
+     "2": 2011500.0,
+     "3": 2635200.0,
+     "4": 1026000.0
+    }
+   },
+   {
+    "t": 15,
+    "units": 14,
+    "ore_t": 4965300.0,
+    "waste_t": 1422900.0,
+    "mined_t": 6388200.0,
+    "strip_ratio": 0.2865687873844481,
+    "head_grade": 0.008282946795065067,
+    "cash_flow_usd": 265070140.46,
+    "discounted_cash_flow_usd": 63455684.151291385,
+    "cumulative_npv_usd": 1650489670.9546707,
+    "lift_m": 131.75401521555366,
+    "haul_km": 1.6521869444873936,
+    "tonne_km": 10554500.638774367,
+    "pushbacks": {
+     "2": 432000.0,
+     "3": 3437100.0,
+     "4": 2519100.0
+    }
+   },
+   {
+    "t": 16,
+    "units": 14,
+    "ore_t": 4989600.0,
+    "waste_t": 923400.0,
+    "mined_t": 5913000.0,
+    "strip_ratio": 0.18506493506493507,
+    "head_grade": 0.006925876682605878,
+    "cash_flow_usd": 214005346.15,
+    "discounted_cash_flow_usd": 46573798.53709608,
+    "cumulative_npv_usd": 1697063469.4917667,
+    "lift_m": 124.86301369863014,
+    "haul_km": 1.5657742273971786,
+    "tonne_km": 9258423.006599518,
+    "pushbacks": {
+     "4": 4816800.0,
+     "5": 1096200.0
+    }
+   },
+   {
+    "t": 17,
+    "units": 10,
+    "ore_t": 4962600.0,
+    "waste_t": 880200.0,
+    "mined_t": 5842800.0,
+    "strip_ratio": 0.17736670293797607,
+    "head_grade": 0.005164271544636159,
+    "cash_flow_usd": 143705054.65,
+    "discounted_cash_flow_usd": 28431278.956505053,
+    "cumulative_npv_usd": 1725494748.4482718,
+    "lift_m": 134.72735674676525,
+    "haul_km": 1.6894724602713576,
+    "tonne_km": 9871249.690873487,
+    "pushbacks": {
+     "4": 766800.0,
+     "5": 5076000.0
+    }
+   },
+   {
+    "t": 18,
+    "units": 19,
+    "ore_t": 4954500.0,
+    "waste_t": 1706400.0,
+    "mined_t": 6660900.0,
+    "strip_ratio": 0.3444141689373297,
+    "head_grade": 0.004397529701278539,
+    "cash_flow_usd": 111314732.18,
+    "discounted_cash_flow_usd": 20020933.028963,
+    "cumulative_npv_usd": 1745515681.4772348,
+    "lift_m": 145.05269558167817,
+    "haul_km": 1.8189515493509012,
+    "tonne_km": 12115854.375071418,
+    "pushbacks": {
+     "4": 472500.0,
+     "5": 1817100.0,
+     "6": 4371300.0
+    }
+   },
+   {
+    "t": 19,
+    "units": 15,
+    "ore_t": 3960900.0,
+    "waste_t": 1917000.0,
+    "mined_t": 5877900.0,
+    "strip_ratio": 0.4839809134287662,
+    "head_grade": 0.003498913131268264,
+    "cash_flow_usd": 59419202.550000004,
+    "discounted_cash_flow_usd": 9715514.425466781,
+    "cumulative_npv_usd": 1755231195.9027016,
+    "lift_m": 150.44327055581076,
+    "haul_km": 1.8865490165637047,
+    "tonne_km": 11088946.464459801,
+    "pushbacks": {
+     "6": 2716200.0,
+     "7": 3161700.0
+    }
+   },
+   {
+    "t": 20,
+    "units": 9,
+    "ore_t": 4932900.0,
+    "waste_t": 148500.0,
+    "mined_t": 5081400.0,
+    "strip_ratio": 0.030103995621237,
+    "head_grade": 0.0025821962974783143,
+    "cash_flow_usd": 43783111.48,
+    "discounted_cash_flow_usd": 6508080.536572725,
+    "cumulative_npv_usd": 1761739276.4392743,
+    "lift_m": 180.201912858661,
+    "haul_km": 2.259720491187119,
+    "tonne_km": 11482543.703918226,
+    "pushbacks": {
+     "7": 5081400.0
+    }
+   }
+  ],
+  "road_network": {
+   "file": "road-network.geojson",
+   "sha256": "32ca471ebd42de69d96615fe9fc315093abfb770eff4f6f6881ee1e584719107",
+   "provenance": "design-code",
+   "fixture": false,
+   "nodes": 72,
+   "edges": 71,
+   "road_depth_m": 540.0,
+   "road_length_to_deepest_m": 6771.565550151606
+  },
+  "haul_label": "in-pit one-way haul along the road of the A1 pit design (Bingham, design-code network), the benches of the synthetic pit placed on it at the same depth below the rim; a design distance, not a simulation"
+ },
+ "pushbacks": 8,
+ "charts": [
+  "e1-value-vs-lambda",
+  "e1-strip-ratio-vs-lambda",
+  "e1-shell-table",
+  "e1-pushbacks",
+  "e1-sections",
+  "e1-schedule-npv",
+  "e1-schedule-cash-flow",
+  "e1-schedule-tonnage",
+  "e1-schedule-grade",
+  "e1-schedule-pushbacks",
+  "e1-schedule-haul-distance",
+  "e1-schedule-lift",
+  "e1-schedule-table"
+ ]
+}

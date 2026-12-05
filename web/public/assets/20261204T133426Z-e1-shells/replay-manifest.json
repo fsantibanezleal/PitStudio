@@ -1,0 +1,39 @@
+{
+ "bbox_m": {
+  "max": [
+   495.0,
+   495.0,
+   245.0
+  ],
+  "min": [
+   5.0,
+   5.0,
+   25.0
+  ]
+ },
+ "code_type": "uint16",
+ "document": "replay-manifest",
+ "fps": 1.0,
+ "frames": 1,
+ "items": 43257,
+ "kind": "point",
+ "schema_version": "1.0",
+ "seed": 3,
+ "shards": [
+  {
+   "bytes": 432570,
+   "frames": {
+    "count": 1,
+    "start": 0
+   },
+   "header": "shards/e1-blocks-000.json",
+   "payload": "shards/e1-blocks-000.bin",
+   "sha256": "8d6f2306c880ec9fa4e7cc934c6fcfd728d824935ae93898dfb9223c059122fc"
+  }
+ ],
+ "solver": {
+  "name": "highs",
+  "version": "1.15.1"
+ },
+ "units": "m"
+}

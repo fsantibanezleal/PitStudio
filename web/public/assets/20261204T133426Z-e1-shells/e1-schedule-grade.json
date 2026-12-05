@@ -1,0 +1,90 @@
+{
+ "schema_version": "1.0",
+ "kind": "chart-series",
+ "id": "e1-schedule-grade",
+ "case": "E1",
+ "chart_type": "line",
+ "status": "ok",
+ "title": {
+  "en": "Head grade per period",
+  "es": "Ley de cabeza por per\u00edodo"
+ },
+ "producer": {
+  "tool": "pitstudio",
+  "method": "HiGHS time-indexed MILP over the bench-phase units of the pushbacks",
+  "version": "minephys-cabb880-oreblocks-0.5.2",
+  "label": "calibrated synthetic: seeded oreblocks deposit, not validated against a real deposit"
+ },
+ "serves": [
+  "FR-018-16",
+  "FR-017-18"
+ ],
+ "x_axis": {
+  "label": {
+   "en": "Period",
+   "es": "Per\u00edodo"
+  },
+  "unit": "1"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Head grade",
+   "es": "Ley de cabeza"
+  },
+  "unit": "%"
+ },
+ "series": [
+  {
+   "id": "head-grade",
+   "label": {
+    "en": "Tonnage-weighted grade of the mined ore",
+    "es": "Ley del mineral extra\u00eddo, ponderada"
+   },
+   "x": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0,
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0,
+    16.0,
+    17.0,
+    18.0,
+    19.0,
+    20.0
+   ],
+   "y": [
+    0.19882841968553558,
+    0.32393959945243556,
+    0.4730949652664277,
+    0.6193434001619277,
+    0.6379790296596267,
+    0.7521099754562439,
+    0.8669686732069032,
+    0.9770315775354304,
+    1.4358237263509048,
+    1.600279718326032,
+    1.5339761774834526,
+    1.40872995161147,
+    1.019788965253277,
+    0.8725164606045489,
+    0.8282946795065067,
+    0.6925876682605878,
+    0.5164271544636159,
+    0.43975297012785397,
+    0.34989131312682636,
+    0.2582196297478314
+   ],
+   "n": 20
+  }
+ ]
+}

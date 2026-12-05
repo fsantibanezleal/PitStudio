@@ -1,0 +1,110 @@
+{
+ "schema_version": "1.0",
+ "kind": "chart-series",
+ "id": "e2-volume-bars",
+ "case": "E2",
+ "chart_type": "bar",
+ "status": "ok",
+ "title": {
+  "en": "Cut, fill and net surface change 2006 to 2018",
+  "es": "Corte, relleno y cambio neto de superficie 2006 a 2018"
+ },
+ "producer": {
+  "tool": "pitstudio",
+  "method": "DEM differencing with exactly rounded sums (pitstudio.survey)",
+  "version": "pitstudio-survey-1.0",
+  "label": "measurement, not validation; survey 4 m, 2006 to 2018"
+ },
+ "serves": [
+  "FR-018-16",
+  "FR-017-34"
+ ],
+ "y_axis": {
+  "label": {
+   "en": "Volume",
+   "es": "Volumen"
+  },
+  "unit": "m3"
+ },
+ "categories": [
+  {
+   "id": "cut",
+   "label": {
+    "en": "Cut",
+    "es": "Corte"
+   }
+  },
+  {
+   "id": "fill",
+   "label": {
+    "en": "Fill",
+    "es": "Relleno"
+   }
+  },
+  {
+   "id": "net",
+   "label": {
+    "en": "Net (fill minus cut)",
+    "es": "Neto (relleno menos corte)"
+   }
+  }
+ ],
+ "series": [
+  {
+   "id": "pit-outline",
+   "label": {
+    "en": "Bingham pit outline (scene A1)",
+    "es": "Contorno del pit de Bingham (escena A1)"
+   },
+   "y": [
+    310230134.1295323,
+    1380860.663906084,
+    -308849273.4656262
+   ],
+   "lo": [
+    308952923.5010982,
+    103650.03547204612,
+    -310126484.09406024
+   ],
+   "hi": [
+    311507344.75796634,
+    2658071.2923401217,
+    -307572062.8371921
+   ],
+   "band_label": {
+    "en": "Fully correlated vertical-error bound from the RMSEz of both epochs",
+    "es": "Cota de error vertical totalmente correlacionado a partir del RMSEz de ambas \u00e9pocas"
+   }
+  },
+  {
+   "id": "both-surveys",
+   "label": {
+    "en": "Every cell with data in both surveys (tile extent, not the pit)",
+    "es": "Toda celda con dato en ambos levantamientos (extensi\u00f3n de los tiles, no el pit)"
+   },
+   "y": [
+    692999630.503519,
+    24365374.02343601,
+    -668634256.480083
+   ],
+   "lo": [
+    687789649.9814249,
+    19155393.50134186,
+    -673844237.0021771
+   ],
+   "hi": [
+    698209611.0256132,
+    29575354.54553016,
+    -663424275.9579889
+   ],
+   "band_label": {
+    "en": "Fully correlated vertical-error bound from the RMSEz of both epochs",
+    "es": "Cota de error vertical totalmente correlacionado a partir del RMSEz de ambas \u00e9pocas"
+   }
+  }
+ ],
+ "caption": {
+  "en": "Measurement of the surface change between two lidar epochs, not a validation.",
+  "es": "Medici\u00f3n del cambio de superficie entre dos \u00e9pocas lidar, no una validaci\u00f3n."
+ }
+}

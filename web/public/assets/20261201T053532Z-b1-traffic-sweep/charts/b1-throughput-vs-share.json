@@ -1,0 +1,183 @@
+{
+ "caption": {
+  "en": "Tonnes returned in the window after braking delays are applied to the engine schedule (first order: loader and dump queues are not re-simulated).",
+  "es": "Toneladas retornadas en la ventana tras aplicar las demoras de frenado al programa del motor (primer orden: no se re-simulan las colas)."
+ },
+ "case": "B1",
+ "chart_type": "line",
+ "id": "b1-throughput-vs-share",
+ "kind": "chart-series",
+ "producer": {
+  "label": "calibrated synthetic \u2014 not validated against real data; rule-based agents, behaviour inputs sourced or UNVERIFIED as listed in the run summary",
+  "method": "seeded DES truck trajectories on the pit road network replayed with lane-based mixed traffic, constant-velocity TTC per encounter, paired seeds",
+  "tool": "minehaulsim",
+  "version": "0.12.1+mp0.0.0+gcabb880"
+ },
+ "schema_version": "1.0",
+ "series": [
+  {
+   "band_label": {
+    "en": "95 % interval over 12 seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 12 semillas (t de Student)"
+   },
+   "hi": [
+    2189.19,
+    2321.0,
+    2244.89,
+    2332.28,
+    2235.61
+   ],
+   "id": "lv4",
+   "label": {
+    "en": "4 light vehicles",
+    "es": "4 vehiculos livianos"
+   },
+   "lo": [
+    1164.29,
+    1106.0,
+    897.746,
+    1193.29,
+    1154.65
+   ],
+   "n": 12,
+   "x": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0
+   ],
+   "y": [
+    1676.74,
+    1713.5,
+    1571.32,
+    1762.78,
+    1695.13
+   ]
+  },
+  {
+   "band_label": {
+    "en": "95 % interval over 12 seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 12 semillas (t de Student)"
+   },
+   "hi": [
+    2217.43,
+    2199.1,
+    1993.72,
+    2033.75,
+    2047.91
+   ],
+   "id": "lv8",
+   "label": {
+    "en": "8 light vehicles",
+    "es": "8 vehiculos livianos"
+   },
+   "lo": [
+    1045.4,
+    1004.37,
+    1026.05,
+    887.74,
+    1087.07
+   ],
+   "n": 12,
+   "x": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0
+   ],
+   "y": [
+    1631.42,
+    1601.73,
+    1509.89,
+    1460.74,
+    1567.49
+   ]
+  },
+  {
+   "band_label": {
+    "en": "95 % interval over 12 seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 12 semillas (t de Student)"
+   },
+   "hi": [
+    1971.39,
+    1956.86,
+    1691.86,
+    1956.86,
+    2108.38
+   ],
+   "id": "lv16",
+   "label": {
+    "en": "16 light vehicles",
+    "es": "16 vehiculos livianos"
+   },
+   "lo": [
+    1123.28,
+    1121.45,
+    714.102,
+    1121.45,
+    1132.21
+   ],
+   "n": 12,
+   "x": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0
+   ],
+   "y": [
+    1547.33,
+    1539.15,
+    1202.98,
+    1539.15,
+    1620.3
+   ]
+  },
+  {
+   "id": "engine",
+   "label": {
+    "en": "Engine schedule, no light vehicles",
+    "es": "Programa del motor, sin vehiculos livianos"
+   },
+   "x": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0
+   ],
+   "y": [
+    8536.8,
+    8536.8,
+    8536.8,
+    8536.8,
+    8536.8
+   ]
+  }
+ ],
+ "serves": [
+  "FR-018-55",
+  "FR-018-16"
+ ],
+ "status": "ok",
+ "title": {
+  "en": "Throughput against the share of autonomous trucks",
+  "es": "Rendimiento segun la proporcion de camiones autonomos"
+ },
+ "x_axis": {
+  "label": {
+   "en": "Autonomous share of the haul trucks",
+   "es": "Proporcion de camiones autonomos"
+  },
+  "unit": "%"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Throughput",
+   "es": "Rendimiento"
+  },
+  "unit": "t/h"
+ }
+}

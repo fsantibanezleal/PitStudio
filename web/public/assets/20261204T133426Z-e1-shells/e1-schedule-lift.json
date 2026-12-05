@@ -1,0 +1,90 @@
+{
+ "schema_version": "1.0",
+ "kind": "chart-series",
+ "id": "e1-schedule-lift",
+ "case": "E1",
+ "chart_type": "line",
+ "status": "ok",
+ "title": {
+  "en": "Lift per period",
+  "es": "Altura de elevaci\u00f3n por per\u00edodo"
+ },
+ "producer": {
+  "tool": "pitstudio",
+  "method": "shortest road distance to the exit on the A1 pit-design network, bench depth matched",
+  "version": "minephys-cabb880-oreblocks-0.5.2",
+  "label": "calibrated synthetic: seeded oreblocks deposit, not validated against a real deposit"
+ },
+ "serves": [
+  "FR-018-16",
+  "FR-017-21"
+ ],
+ "x_axis": {
+  "label": {
+   "en": "Period",
+   "es": "Per\u00edodo"
+  },
+  "unit": "1"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Mean depth of the mined benches",
+   "es": "Profundidad media de los bancos"
+  },
+  "unit": "m"
+ },
+ "series": [
+  {
+   "id": "lift",
+   "label": {
+    "en": "Tonnage-weighted mean",
+    "es": "Media ponderada por tonelaje"
+   },
+   "x": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0,
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0,
+    16.0,
+    17.0,
+    18.0,
+    19.0,
+    20.0
+   ],
+   "y": [
+    5.0,
+    15.0,
+    25.0,
+    35.0,
+    30.617977528089888,
+    47.33779608650875,
+    57.81466113416321,
+    68.09254197579071,
+    87.53061224489795,
+    113.88631090487239,
+    139.15349887133183,
+    121.36363636363636,
+    123.3764832793959,
+    119.13130861991961,
+    131.75401521555366,
+    124.86301369863014,
+    134.72735674676525,
+    145.05269558167817,
+    150.44327055581076,
+    180.201912858661
+   ],
+   "n": 20
+  }
+ ]
+}

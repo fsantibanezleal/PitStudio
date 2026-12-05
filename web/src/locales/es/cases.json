@@ -1,0 +1,397 @@
+{
+  "notYetRun": "Aún no ejecutado",
+  "rail": {
+    "title": "Casos",
+    "open": "Abrir la página del caso {{id}}",
+    "page": "Página",
+    "results_one": "{{count}} resultado",
+    "results_other": "{{count}} resultados",
+    "latest": "última ejecución {{date}}",
+    "overview": "Resumen de los casos",
+    "status": "Estado",
+    "latestColumn": "Última ejecución",
+    "notRun": "Sin ejecutar",
+    "inProduction": "En producción",
+    "inProductionMissing": "En producción: falta {{layers}}",
+    "layerNames": {
+      "dynamic3d": "3D dinámico",
+      "physics": "un modelo físico",
+      "model": "un modelo entrenado"
+    },
+    "layerOr": "o"
+  },
+  "kpi": {
+    "name": "KPI",
+    "value": "Valor",
+    "provenance": "Procedencia",
+    "panelTitle": "KPI principales",
+    "openCase": "Abrir la página del caso"
+  },
+  "lane": {
+    "live": "LIVE",
+    "replay": "REPLAY",
+    "static": "STATIC"
+  },
+  "layers": {
+    "title": "Capas",
+    "terrain-2018": "Terreno 2018",
+    "terrain-2023": "Terreno 2023",
+    "roads": "Caminos",
+    "pit-shells": "Fases del pit",
+    "fleet": "Flota",
+    "fields": "Campos",
+    "sensors": "Sensores"
+  },
+  "explore": {
+    "pick": "Selecciona un caso en el panel para ver sus capas y KPI principales. Nada se reproduce hasta que lo inicies."
+  },
+  "scene": {
+    "title": "Escena",
+    "terrain": "Teselas del terreno de Bingham Canyon",
+    "noThreeD": "La vista 3D necesita WebGL 2 o WebGPU",
+    "summary": "Capas visibles: {{layers}}",
+    "noLayers": "ninguna"
+  },
+  "render": {
+    "title": "Escena renderizada",
+    "pending": "Aún no hay un render RTX publicado.",
+    "play": "Reproducir el sobrevuelo",
+    "posterAlt": "Fotograma de portada del sobrevuelo renderizado",
+    "stills": "Fotogramas del sobrevuelo",
+    "stillAt": "Sobrevuelo, {{t}}",
+    "stillAlt": "Fotograma del sobrevuelo renderizado a los {{t}}",
+    "unavailable": "Video no disponible en este navegador. La portada y los fotogramas son los publicados.",
+    "failed": "No se pudo cargar el video. La portada y los fotogramas son los publicados.",
+    "state": {
+      "idle": "se carga al reproducir",
+      "loading": "cargando",
+      "playing": "reproduciendo",
+      "unavailable": "no disponible",
+      "failed": "sin cargar",
+      "integrity": "bloqueado"
+    },
+    "role": {
+      "openusd": "escena compuesta (spec 004)",
+      "ovrtx": "trazado de rayos RTX",
+      "nvenc-ffmpeg": "codificación AV1 y H.264"
+    }
+  },
+  "tier": {
+    "label": "Nivel de cómputo",
+    "detecting": "Detectando",
+    "t1": "T1 · WebGPU",
+    "t2": "T2 · WebAssembly",
+    "t0": "T0 · precalculado"
+  },
+  "catalogue": {
+    "title": "Catálogo de casos",
+    "case": "Caso",
+    "name": "Título",
+    "category": "Categoría",
+    "kpis": "KPI",
+    "real": "Datos reales",
+    "synthetic": "Datos sintéticos",
+    "none": "ninguno"
+  },
+  "coverage": {
+    "title": "Matriz de cobertura de métodos",
+    "legend": "● el caso ejercita el método. Cada método M1 a M23 aparece en al menos un caso.",
+    "method": "Método"
+  },
+  "tools": {
+    "title": "Matriz de herramientas del estudio",
+    "legend": "● la herramienta se nombra en el caso. ○ la herramienta cumple un rol de apoyo.",
+    "tool": "Herramienta"
+  },
+  "matrix": {
+    "named": "nombrada",
+    "supporting": "de apoyo"
+  },
+  "context": {
+    "question": "Pregunta",
+    "sources": "Fuentes de datos reales",
+    "noSources": "Este caso no usa fuentes de datos reales.",
+    "kind": {
+      "real": "real",
+      "synthetic": "sintética"
+    },
+    "licence": "Licencia",
+    "unregistered": "Aún no está en el registro de fuentes de datos",
+    "card": "Ficha del conjunto de datos",
+    "landing": "Página del publicador",
+    "synthetic": "Datos sintéticos",
+    "unvalidated": "sintético calibrado — no validado con datos reales",
+    "validated": "validado con una referencia real",
+    "descriptive": "solo comparación descriptiva",
+    "validity": "Rango de validez",
+    "links": "Teoría y métodos",
+    "theory": "Teoría"
+  },
+  "card": {
+    "sources": "Fuentes de datos",
+    "precomputed": "Precalculado en {{gpu}} el {{date}}"
+  },
+  "reproduce": {
+    "title": "Reproducir esto",
+    "recipe": "Receta",
+    "needsGpu": "Esta receta necesita una GPU NVIDIA RTX.",
+    "needsNvenc": "Esta receta necesita una GPU NVIDIA con codificador de video por hardware.",
+    "noGpu": "Esta receta no necesita GPU.",
+    "copy": "Copiar los comandos",
+    "copied": "Copiado",
+    "planned": "Aún no ejecutado — receta planificada",
+    "noRecipe": "Ninguna receta produjo las corridas publicadas de abajo: las produjo un trabajo de la cola de GPU fuera del runner, y cada corrida se registró desde ese trabajo con el comando de importación indicado.",
+    "published": "Corridas publicadas",
+    "cannotYet": "Esta corrida aún no se puede reproducir: su trabajo de la cola no figura en el registro de la corrida."
+  },
+  "engine": {
+    "state": {
+      "idle": "listo",
+      "loading": "cargando",
+      "running": "calculando",
+      "done": "terminado",
+      "error": "error",
+      "replay": "precalculado"
+    },
+    "range": "Ingrese un número de {{min}} a {{max}} {{unit}}. Se conservó el último valor válido.",
+    "capNote": "Limitado al tope de tamaño de {{cap}} {{unit}}.",
+    "notice": {
+      "parity": "paridad no confirmada — se muestran resultados precalculados",
+      "needsWebGpu": "necesita WebGPU para calcular en vivo",
+      "noBackend": "este motor aún no está disponible en el navegador — se muestran resultados precalculados",
+      "runtime": "{{runtime}} no pudo cargarse — se muestran resultados precalculados",
+      "failed": "{{runtime}} falló — continúa en {{tier}}",
+      "tier": "{{runtime}} dejó de funcionar: este motor ahora corre en {{tier}}"
+    },
+    "control": {},
+    "progress": {
+      "label": "Descargando {{runtime}}",
+      "abort": "Cancelar"
+    },
+    "python": {
+      "run": "Ejecutar en Python",
+      "pass": "La referencia en Python coincide con el resultado del navegador",
+      "fail": "La referencia en Python difiere del resultado del navegador",
+      "unavailable": "No se pudo cargar la referencia en Python"
+    }
+  },
+  "clock": {
+    "label": "Reloj de simulación",
+    "play": "Reproducir",
+    "pause": "Pausar",
+    "stepBack": "Paso atrás",
+    "stepForward": "Paso adelante",
+    "time": "Tiempo",
+    "seconds": "{{t}} s",
+    "speed": "Velocidad de reproducción",
+    "speedOption": "{{n}}x"
+  },
+  "video": {
+    "title": "Video de reproducción",
+    "unavailable": "Video no disponible en este navegador",
+    "integrity": "falló la verificación de integridad",
+    "state": {
+      "idle": "sin cargar",
+      "loading": "cargando",
+      "playing": "reproduciendo",
+      "unavailable": "no disponible",
+      "integrity-failed": "bloqueado"
+    }
+  },
+  "charts": {
+    "chartTitle": "Gráfico de {{name}}",
+    "interval": "intervalo de la diferencia",
+    "values": "línea base y alternativa",
+    "discordant": "pares discordantes",
+    "estimate": "estimación con su intervalo",
+    "position": "posición",
+    "noData": "sin datos",
+    "runCharts": "Gráficos de esta corrida ({{count}})",
+    "runChartsTitle": "Gráficos de las corridas publicadas",
+    "notTheKpi": "Este gráfico muestra {{row}}, tal como se publicó. El valor de {{kpi}} lo mide una corrida que aún no está publicada.",
+    "runHeading": "{{method}} ({{tool}}, corrida del {{date}})",
+    "kpisNotRun": "KPIs aún no ejecutados"
+  },
+  "case": {
+    "back": "Todos los casos",
+    "tabs": "Vistas del caso",
+    "tabLoading": "Cargando esta vista",
+    "tab": {
+      "scene": "Escena",
+      "simulate": "Simular (en vivo)",
+      "replay": "Repetición del estudio",
+      "charts": "Gráficos",
+      "context": "Contexto"
+    },
+    "simulatePending": "Los motores en el navegador de este caso ({{engines}}) aún no están publicados, así que aquí no se calcula nada.",
+    "replayPending": "Aún no se ha publicado ninguna ejecución precalculada de este caso.",
+    "chartsPending": "Aún no se ha publicado ningún resultado de este caso, así que no hay nada que graficar."
+  },
+  "builtWith": {
+    "title": "Construido con",
+    "nvidia": "NVIDIA",
+    "used": "usado en el resultado publicado",
+    "planned": "planificado, aún sin ejecutar",
+    "usedSentence": "Usado en el resultado publicado.",
+    "plannedSentence": "Planificado, aún sin ejecutar.",
+    "plannedListSentence": "Planificado, aún sin ejecutar: {{parts}}.",
+    "counts": "{{used}} usados, {{planned}} planificados",
+    "none": "Sin elementos",
+    "group": {
+      "omniverse": "Herramientas Omniverse y NVIDIA",
+      "frameworks": "Frameworks y modelos",
+      "methods": "Métodos",
+      "data": "Datos"
+    }
+  },
+  "attribution": {
+    "scene": "Dibujado en el navegador con",
+    "simulate": "Calculado en vivo con",
+    "chart": "Graficado desde resultados de",
+    "kpi": "Medido con",
+    "result": "Calculado con",
+    "detection": "Detectado con"
+  },
+  "results": {
+    "title": "Resultados publicados",
+    "failed": "Evaluación fallida: no es un modelo que funcione.",
+    "partial": "Procedencia parcial: las notas de la corrida dicen qué falta.",
+    "run": "Abrir el registro de la corrida"
+  },
+  "c1wb": {
+    "title": "Sección del talud",
+    "intro": "Edite la sección del muro y lea el factor de seguridad y la probabilidad de falla mientras la cambia. Los insumos de resistencia son ilustrativos y SIN VERIFICAR: no hay datos de macizo rocoso de la mina.",
+    "section": "Sección del muro",
+    "sectionOption": "Sección {{k}}",
+    "model": "Modelo de resistencia",
+    "modelMc": "Mohr-Coulomb (c′ y φ′ editables)",
+    "modelHb": "Hoek-Brown (insumos de la corrida publicada)",
+    "label": {
+      "cohesion": "Cohesión c′ (kPa)",
+      "friction": "Ángulo de fricción φ′ (°)",
+      "unit-weight": "Peso unitario γ (kN/m³)",
+      "ru": "Razón de presión de poros r_u",
+      "slices": "Dovelas n_s",
+      "samples": "Muestras N",
+      "gsi": "GSI",
+      "mi": "Constante de roca intacta m_i",
+      "sci": "Resistencia intacta σci (MPa)",
+      "d": "Perturbación D"
+    },
+    "range": "Rango válido {{range}} {{unit}}. Se mantuvo la última sección válida.",
+    "disclaimer": "Educativo, no es software de diseño",
+    "fosBishop": "Factor de seguridad (Bishop)",
+    "fosSpencer": "Factor de seguridad (Spencer)",
+    "noSurface": "sin superficie de falla válida",
+    "circle": "Círculo crítico: centro ({{x}} m, {{z}} m), radio {{r}} m; {{rejected}} de {{total}} círculos rechazados.",
+    "theta": "Ángulo entre dovelas de Spencer {{theta}}°.",
+    "pofLabel": "PoF sobre las 64 superficies más críticas del caso medio",
+    "pofLive": "Probabilidad de falla (en vivo)",
+    "pofBaked": "Probabilidad de falla (precalculada, K = 1,024)",
+    "pofBakedNone": "no calculada para estos insumos",
+    "pofBakedNote": "Precalculada: N = {{n}}, K = {{k}}, {{slices}} dovelas, sin Spencer; existe solo para los insumos de la corrida publicada.",
+    "pofDiff": "En vivo menos precalculada",
+    "pofDiffUnit": "puntos porcentuales",
+    "pofInterval": "Intervalo de Wilson al 95 %",
+    "pofSettings": "N = {{n}} muestras, K = 64 superficies candidatas, semilla {{seed}}. La dispersión de los insumos de resistencia es ilustrativa, SIN VERIFICAR.",
+    "run": "Calcular PoF",
+    "running": "calculando: {{done}} de {{total}} muestras",
+    "stale": "Los insumos cambiaron después de esta PoF: pulse Calcular PoF.",
+    "pofHint": "Se calcula en el navegador; el modelo Hoek-Brown es más lento (minutos con N = 2,000), por eso se calcula a pedido.",
+    "acceptance": "Niveles de aceptación",
+    "acceptanceNote": "Insumos configurables, vacíos hasta que los ingrese. El nivel de aceptación de una mina lo decide su dueño; aquí ninguno se afirma como un hecho.",
+    "unverified": "SIN VERIFICAR",
+    "configurable": "configurable",
+    "acc": {
+      "bench": "banco",
+      "inter-ramp": "inter-rampa",
+      "overall": "global"
+    },
+    "accName": {
+      "fos": "Aceptación FS ({{scale}})",
+      "pof": "Aceptación PoF ({{scale}})"
+    },
+    "accRange": {
+      "fos": "Rango válido (0, 10].",
+      "pof": "Rango válido [0, 100] %."
+    },
+    "lane": "Carril en vivo",
+    "laneLive": "EN VIVO",
+    "lanePre": "PRECALCULADO",
+    "laneMeasured": "medido aquí: mediana de la solución de sección {{solve}} ms (umbral 50 ms), mediana de PoF {{pof}} s (umbral 1 s)",
+    "laneWaiting": "midiendo",
+    "parity": "Paridad confirmada contra la referencia de equilibrio límite en Python en las tres secciones publicadas (motor {{version}}, error máximo {{ratio}} de la tolerancia).",
+    "unavailable": "Los gráficos de sección de la corrida publicada no están disponibles, así que aquí no se calcula nada.",
+    "figure": "Sección {{k}}: terreno, cara analizada y superficie de falla crítica",
+    "axisX": "Distancia a lo largo de la sección (m)",
+    "axisZ": "Elevación (m)",
+    "error": "El solucionador rechazó esta sección: {{message}}",
+    "loading": "cargando las secciones publicadas",
+    "resultAbove": {
+      "fos": "el FS está en este nivel o sobre él",
+      "pof": "la PoF está en este nivel o sobre él"
+    },
+    "resultBelow": {
+      "fos": "el FS está bajo este nivel",
+      "pof": "la PoF está bajo este nivel"
+    }
+  },
+  "overview": {
+    "title": "Los doce casos",
+    "lead": "Elija un caso a la izquierda o en esta tabla. Cada uno muestra lo que está listo según las ejecuciones publicadas.",
+    "caption": "Los doce casos con su estado",
+    "case": "Caso",
+    "name": "Nombre",
+    "category": "Categoría",
+    "status": "Estado",
+    "latest": "Última ejecución",
+    "open": "Abrir",
+    "catalogueSummary": "Catálogo, matriz de cobertura y matriz de herramientas"
+  },
+  "gallery": {
+    "title": "Galería anotada: {{count}} miniaturas",
+    "producer": "Renderizado con {{producer}}.",
+    "honesty": "Sintético calibrado, no validado con datos reales; sim-a-real no medido. Los cuadros son renders de un solo rajo procedural; el conjunto no tiene ninguna imagen real.",
+    "noInstance": "Sin instancias en el conjunto de datos: {{classes}}.",
+    "arm": "brazo {{arm}}",
+    "alt": "{{count}} miniaturas anotadas de la clase {{class}}, brazo {{arm}}: el cuadro renderizado con sus cajas etiquetadas",
+    "caption": "{{class}}: {{count}} miniaturas"
+  },
+  "overlay": {
+    "frame": "Cuadro {{n}} de {{count}}",
+    "previous": "Cuadro anterior",
+    "next": "Cuadro siguiente",
+    "masks": "Máscaras",
+    "truth": "Verdad de terreno",
+    "score": "Puntaje desde {{value}}",
+    "scoreLabel": "Umbral de puntaje",
+    "run": "Ejecutar en su navegador",
+    "running": "Ejecutando en su navegador",
+    "counts": "{{predictions}} predicciones mostradas, {{truth}} objetos de verdad de terreno en este cuadro.",
+    "drawn": "{{count}} cajas predichas dibujadas en el cuadro {{n}}",
+    "engineFailed": "El modelo no pudo ejecutarse aquí: {{detail}}",
+    "failed": "el modelo no pudo ejecutarse",
+    "agreement": "Concordancia de las cajas en vivo con las registradas: {{percent}} %."
+  },
+  "showcase": {
+    "models": "Resultados de modelos",
+    "controls": "Controles",
+    "layers": "Capas",
+    "layer": {
+      "fleet": "Vehículos",
+      "particles": "Partículas",
+      "field": "Campo",
+      "points": "Puntos"
+    },
+    "viewport": "Vista 3D",
+    "render": "Render",
+    "charts": "Gráficos",
+    "live": "Modelo en vivo",
+    "howComputed": "Cómo se calculó"
+  },
+  "knowledgeCase": {
+    "title": "Cómo se calculó",
+    "lead": "Todo lo que la App deja fuera de este caso: las corridas publicadas y sus números, las capas que aún faltan, los motores con su carril y su paridad, los artefactos con su procedencia, las fuentes y los comandos que lo reproducen.",
+    "openApp": "Abrir este caso en la App"
+  }
+}
