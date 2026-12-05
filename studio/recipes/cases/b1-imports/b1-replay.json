@@ -1,0 +1,81 @@
+{
+ "job": "b1-replay",
+ "kind": "cpu",
+ "case": "B1",
+ "recipe": "cases/b1.yaml",
+ "slug": "b1-replay",
+ "seed": 0,
+ "label": "calibrated synthetic, not validated against real data; one seeded scenario of the B1 traffic sweep (seed 0, 50 % autonomous trucks, 8 light vehicles) replayed: positions of the traced time-stepped traffic layer, rule-based agents",
+ "producer_paths": [
+  "pipeline/src/pitstudio_pipeline/haulage",
+  "src/pitstudio/haulage",
+  "pipeline/src/pitstudio_pipeline/chartkit.py",
+  "studio/recipes/cases/b1.yaml"
+ ],
+ "notes": [
+  "28 vehicles (20 trucks, 8 light vehicles) over 30 simulated minutes after the warm-up hour, 2 frames per second; class 0 manned truck, 1 autonomous truck, 2 light vehicle; near_miss 1 for both vehicles of an encounter under 3 s time to collision.",
+  "Tracing does not change the scenario: near misses 190, collisions 188 and encounters 1262 with and without the trace. Not a supersession of the sweep run: its chart files cannot be reproduced byte for byte from the stored sweep folders."
+ ],
+ "stages": [
+  {
+   "id": "s05_synthesize",
+   "variant": "mixed-traffic-replay",
+   "tool": "minehaulsim",
+   "outputs": [
+    {
+     "name": "b1-replay.json",
+     "from": "b1-replay.json",
+     "kind": "table",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b1-replay-record",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "required_fields": [
+      "frames",
+      "vehicles",
+      "counts_plain",
+      "counts_traced"
+     ]
+    },
+    {
+     "name": "replay-manifest.json",
+     "from": "replay-manifest.json",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b1-replay-manifest",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; Replay: seed 0, 50 % autonomous trucks, 8 light vehicles, positions of the traced time-stepped layer every 0.5 s, z from the nearest road vertex."
+    },
+    {
+     "name": "shards/shard-000.json",
+     "from": "shards/shard-000.json",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b1-replay-shard-000-header",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; Replay: seed 0, 50 % autonomous trucks, 8 light vehicles, positions of the traced time-stepped layer every 0.5 s, z from the nearest road vertex."
+    },
+    {
+     "name": "shards/shard-000.bin",
+     "from": "shards/shard-000.bin",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b1-replay-shard-000",
+     "media_type": "application/octet-stream",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; Replay: seed 0, 50 % autonomous trucks, 8 light vehicles, positions of the traced time-stepped layer every 0.5 s, z from the nearest road vertex."
+    }
+   ]
+  }
+ ]
+}
