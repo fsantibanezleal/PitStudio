@@ -91,7 +91,7 @@ def main(argv: list[str] | None = None) -> int:
     finally:
         shutil.rmtree(a.work, ignore_errors=True)
     pin = load_pin(None)
-    extra = energy_path(params["truck"], float(params["rr_pct"]), constants=params.get("constants"))
+    extra = energy_path(params["scenario"]["truck"], float(params["scenario"]["rr_pct"]), constants=params.get("constants"))
     replay = build_replay(
         bundle,
         result.cyclelog,

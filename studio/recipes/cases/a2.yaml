@@ -34,6 +34,16 @@ stages:
           terrain_grid: processed/scene/a1-bingham-v3/st10_terrain/terrain/grid.zarr
           cell_m: 10.0               # the 1 m terrain model averaged to 10 m cells
           g_max_sweep: [0.06, 0.08, 0.10, 0.12, 0.15, 0.20, 0.25]
+      # the truck replay of FR-007-49 (python -m pitstudio_pipeline.haulage.a2_replay): the A1 shift (12 trucks, nearest dispatch, seed 0) over the 30 min after
+      # the warm-up hour, with the energy each drivetrain has drawn along the route travelled (the truck and rolling resistance above)
+      replay:
+        seed: 0
+        dispatcher: nearest
+        fleet: 12
+        start_s: 3600.0
+        window_s: 1800.0
+        fps: 2.0
+        scenario: {horizon_s: 28800.0, warmup_s: 3600.0, truck_class: CAT_793F, loader_class: SHOVEL_45, rolling_resistance_pct: 2.5, speed_limit_kmh: {ramp: 30.0, bench_road: 40.0}, simplify_epsilon_m: 5.0, loaders: {n46: 0, n56: 0, n66: 1}, dumps: [n0, n1]}
     resources: {gpu: none, disk_gib_est: 0.1, cpu: 1}
     determinism: bitwise
     timeout_s: 1800
@@ -47,3 +57,6 @@ stages:
       - {path: charts/a2-route-length-vs-gmax.json, schema: contract-chart-series, publish: true}
       - {path: charts/a2-route-table.json, schema: contract-chart-series, publish: true}
       - {path: charts/a2-assumptions.json, schema: contract-chart-series, publish: true}
+      - {path: replay-manifest.json, schema: replay-manifest, publish: true}
+      - {path: shards/shard-000.json, schema: replay-shard-header, publish: true}
+      - {path: shards/shard-000.bin, schema: replay-shard, publish: true}
