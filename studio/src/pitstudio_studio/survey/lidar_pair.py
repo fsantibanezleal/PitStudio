@@ -18,6 +18,7 @@ import argparse
 import copy
 import hashlib
 import json
+import re
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
@@ -306,7 +307,7 @@ def _shards(out_dir, recipe, summary, producer, ground, after, offset, sigma, t6
         sample_n=int(spec["sample_n"]),
         seed=int(spec["seed"]),
         offset_m=offset,
-        solver={"name": "pdal", "version": str(ground.report["pdal_version"]).split()[-1]},
+        solver={"name": "pdal", "version": re.search(r"[0-9]+[.][0-9]+[.][0-9]+", str(ground.report["pdal_version"])).group(0)},
     )
     fp, ol = res["footprint"], res["outline"]
     columns = [
