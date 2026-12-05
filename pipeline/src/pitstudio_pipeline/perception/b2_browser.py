@@ -262,8 +262,8 @@ def build_bundle(
 
     from pitstudio_pipeline.perception import honesty
 
-    if evaluation.get("fixture") is not False:
-        raise ValueError("the evaluation is a fixture or does not say it is real: no metric is published from a fixture index")
+    if evaluation.get("fixture"):
+        raise ValueError("the evaluation comes from a fixture index: no metric is published from a fixture")
     if live_model.get("fixture"):
         raise ValueError("the live model is a fixture (pretrained checkpoint): fixtures are never published")
     if int(live_model["bytes"]) > LANE_GATE_BYTES:

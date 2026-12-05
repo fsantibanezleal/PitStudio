@@ -153,3 +153,9 @@ def test_a_fixture_evaluation_a_missing_model_a_big_model_and_a_wrong_frame_coun
 def test_pretrained_fixture_predictions_are_refused_by_provenance(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="fixture"):
         _bundle(tmp_path, live_model={"file": "d-fine-n-fp16.onnx", "sha256": "a" * 64, "bytes": 8_000_000, "precision": "fp16", "fixture": True})
+
+
+def test_a_real_report_has_no_fixture_key_and_is_accepted(tmp_path: Path) -> None:
+    real = _evaluation()
+    del real["fixture"]  # s50_evaluate writes the key only for a fixture index
+    assert _bundle(tmp_path, evaluation=real)["frames"] == 3
