@@ -215,6 +215,121 @@ def export_stage(run_dir: Path, data: Path, out: Path) -> dict[str, Any]:
     return record
 
 
+def build_photo_bundle(
+    out: Path,
+    images: np.ndarray,
+    labels: np.ndarray,
+    scores: np.ndarray,
+    *,
+    files: Sequence[int],
+    meta: dict[str, Any],
+) -> dict[str, Any]:
+    """Stage the files of the D1 browser run for the held-out photos: lossless photos, the instance label maps of the model and of the manual
+    reference (16-bit PNG, 0 = none), and the per-photo table (foreground IoU, instance counts, x50 and x80 of both in pixels of the tile).
+
+    This writes derived images of the Mendeley photos: it is a staging step, and nothing here publishes them (FR-012-38 says the repository
+    and the web build hold metrics only; the owner decides whether the photos and masks are published, with their attribution).
+    """
+    from PIL import Image
+
+    from pitstudio_pipeline.fragmentation import psd
+    from pitstudio_pipeline.fragmentation.fold_report import SIZE_BASIS
+    from pitstudio_pipeline.fragmentation.guard import ATTRIBUTION  # the dataset card's text, verbatim
+    from pitstudio_pipeline.fragmentation.labels import decode_instances
+    from pitstudio_pipeline.fragmentation.metrics import foreground_iou
+
+    n = len(files)
+    if images.shape[0] != n or labels.shape[0] != n or scores.shape[0] != n:
+        raise ValueError(f"{n} files but {images.shape[0]} photos, {labels.shape[0]} label maps and {scores.shape[0]} score maps")
+    if labels.shape[1:] != images.shape[1:3] or scores.shape != (n, 3, *images.shape[1:3]):
+        raise ValueError(f"shape mismatch: photos {images.shape}, labels {labels.shape}, scores {scores.shape}")
+    out = Path(out)
+    (out / "photos").mkdir(parents=True, exist_ok=True)
+    (out / "masks").mkdir(parents=True, exist_ok=True)
+    rows = []
+    for k, f in enumerate(files, start=1):
+        Image.fromarray(np.ascontiguousarray(images[k - 1])).save(out / f"photos/photo-{k:02d}.webp", "WEBP", lossless=True)
+        instances, foreground = decode_instances(scores[k - 1])
+        truth = np.asarray(labels[k - 1]).astype(np.int32)
+        Image.fromarray(instances.astype(np.uint16)).save(out / f"masks/pred-{k:02d}.png")
+        Image.fromarray(truth.astype(np.uint16)).save(out / f"masks/gt-{k:02d}.png")
+        _, fit_pred = psd.fit_instances(psd.instance_areas(instances.astype(np.int64)))
+        _, fit_gt = psd.fit_instances(psd.instance_areas(truth.astype(np.int64)))
+        x50, x80, g50, g80 = fit_pred.x50, x80_of(fit_pred), fit_gt.x50, x80_of(fit_gt)
+        rows.append(
+            {
+                "id": k,
+                "file": int(f),
+                "photo": f"photos/photo-{k:02d}.webp",
+                "mask_pred": f"masks/pred-{k:02d}.png",
+                "mask_gt": f"masks/gt-{k:02d}.png",
+                "fg_iou": float(foreground_iou(foreground, truth > 0)),
+                "instances": int(instances.max()),
+                "gt_instances": int(truth.max()),
+                "x50_px": x50,
+                "x80_px": x80,
+                "gt_x50_px": g50,
+                "gt_x80_px": g80,
+                "x50_rel_error": None if x50 is None or g50 is None else abs(x50 - g50) / g50,
+            }
+        )
+    mean_iou = float(np.mean([r["fg_iou"] for r in rows]))
+    errors = [r["x50_rel_error"] for r in rows if r["x50_rel_error"] is not None]
+    index = {
+        **meta,
+        "kind": "d1-held-out-photos",
+        "attribution": ATTRIBUTION,
+        "size_basis": SIZE_BASIS,
+        "split": "held-out scene group of the checkpoint: photos its model never trained on (not even for validation)",
+        "mean_fg_iou": mean_iou,
+        "photos": rows,
+    }
+    (out / "photos-index.json").write_text(json.dumps(index, indent=1, sort_keys=True), encoding="utf-8")
+    summary = {
+        "headline": [
+            {
+                "name": "Foreground IoU on the held-out photos",
+                "value": mean_iou,
+                "unit": "foreground IoU",
+                "note": f"{n} held-out photos of the scene group the checkpoint never trained on; Mendeley Data 78ht3pjsr4, CC BY 4.0",
+            },
+            {
+                "name": "Relative error of x50 against the manual reference",
+                "value": float(np.mean(errors)) if errors else None,
+                "unit": "relative error",
+                "note": f"mean over the {len(errors)} photos with a fragment-size fit on both; pixels of the 512 x 512 tile, the pixel scale is not recorded",
+            },
+        ],
+        "extra": {"photos": n, "model": meta.get("model"), "fold": meta.get("fold")},
+    }
+    (out / "results-summary.json").write_text(json.dumps(summary, indent=1, sort_keys=True), encoding="utf-8")
+    return {"photos": n, "mean_fg_iou": mean_iou}
+
+
+def photos_stage(run_dir: Path, data: Path, export_dir: Path, out: Path) -> dict[str, Any]:
+    """Run the shipped (weight-only int8) model on the held-out photos of its fold, by ONNX Runtime CPU, and stage the photo bundle."""
+    run_dir, export_dir = Path(run_dir), Path(export_dir)
+    record = json.loads((export_dir / "d1-browser-export.json").read_text(encoding="utf-8"))
+    if record["layer2"]["verdict"] != "pass":
+        raise ValueError(f"the int8 file was rejected by the layer-2 gate: {record['layer2']['reason']}")
+    files = record["held_out_files"]
+    images, labels = _load_real(Path(data))
+    held = [np.asarray(images[f - 1]) for f in files]
+    scores = _scores(_session(Path(record["int8"]["path"])), held)
+    meta = {
+        "fold": record["fold"],
+        "chosen_by": record["chosen_by"],
+        "model": Path(record["int8"]["path"]).name,
+        "model_sha256": record["int8"]["sha256"],
+        "model_bytes": record["int8"]["bytes"],
+        "precision": "int8 weights (per output channel), fp32 activations",
+        "fp32_fg_iou": record["layer2"]["fp32_fg_iou"],
+        "int8_fg_iou": record["layer2"]["int8_fg_iou"],
+        "mask_iou_vs_fp32": record["layer2"]["mask_iou"],
+    }
+    return build_photo_bundle(out, np.stack(held), np.stack([np.asarray(labels[f - 1]) for f in files]), scores, files=files, meta=meta)
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -222,10 +337,17 @@ def main(argv: Sequence[str] | None = None) -> int:
     e.add_argument("--run-dir", required=True)
     e.add_argument("--data", required=True)
     e.add_argument("--out", required=True)
+    ph = sub.add_parser("photos", help="stage the held-out photos, label maps and per-photo table (derived images: staging only)")
+    ph.add_argument("--run-dir", required=True)
+    ph.add_argument("--data", required=True)
+    ph.add_argument("--export", required=True)
+    ph.add_argument("--out", required=True)
     args = ap.parse_args(argv)
     if args.cmd == "export":
         record = export_stage(Path(args.run_dir), Path(args.data), Path(args.out))
         print(json.dumps({k: record[k] for k in ("fold", "chosen_by")}))
+    elif args.cmd == "photos":
+        print(json.dumps(photos_stage(Path(args.run_dir), Path(args.data), Path(args.export), Path(args.out))))
     return 0
 
 
