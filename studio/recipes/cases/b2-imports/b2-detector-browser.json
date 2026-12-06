@@ -14,7 +14,8 @@
  "notes": [
   "Produced on the CPU by pitstudio_pipeline.perception.b2_browser (export, then bundle) from the evaluation job 9b and its predictions (job 9a) and the trained D-FINE-N checkpoint of job 96; no GPU time is used here.",
   "Boxes, ground truth and the recorded predictions are in the pixels of the shipped 640 x 640 letterboxed frame; the frames are lossless WebP, equal to the pixels the detector reads.",
-  "The bundle is refused for a fixture evaluation, a pretrained checkpoint, an fp16 file rejected by the layer-2 gate or a model file over 25,000,000 bytes (b2_browser.check_export_record, build_bundle)."
+  "The bundle is refused for a fixture evaluation, a pretrained checkpoint, an fp16 file rejected by the layer-2 gate or a model file over 25,000,000 bytes (b2_browser.check_export_record, build_bundle).",
+  "Republished after job 9b: D-FINE-N is the best detector it evaluated (9a failed for D-FINE-S, 98r failed), the live browser model is the fp32 file served from web/public/models; supersedes 20261205T172821Z-b2-detector-browser."
  ],
  "stages": [
   {
