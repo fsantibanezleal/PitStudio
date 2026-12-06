@@ -21,7 +21,8 @@ const MODEL = { artefact: "d-fine-n-fp32-test", sha256: sha(modelBytes), bytes: 
 function channel() {
   const main: { onmessage?: (e: { data: unknown }) => void } = {};
   const side: { onmessage?: (e: { data: unknown }) => void } = {};
-  const deliver = (to: typeof main, data: unknown) => setTimeout(() => to.onmessage?.({ data: structuredClone(data) }), 0);
+  const deliver = (to: typeof main, data: unknown) =>
+    setTimeout(() => to.onmessage?.({ data: structuredClone(data) }), 0);
   let terminated = false;
   const worker: WorkerLike & { terminated: () => boolean } = {
     postMessage: (data: unknown) => {
@@ -138,7 +139,9 @@ describe("the engines in a module worker (FR-018-36)", () => {
     backend.stage({ frame: frame() });
     const res = await host.request(request());
     expect(res.kind).toBe("output");
-    const detections = (res as unknown as { result: { detections: Array<{ label: string; box_xyxy_px: number[] }> } }).result.detections;
+    const detections = (
+      res as unknown as { result: { detections: Array<{ label: string; box_xyxy_px: number[] }> } }
+    ).result.detections;
     expect(detections.map((d) => d.label)).toEqual(["haul_truck"]);
     expect(detections[0]?.box_xyxy_px).toEqual([10, 20, 110, 220]);
     expect(probe.runs).toBe(1);
