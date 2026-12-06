@@ -1,0 +1,91 @@
+{
+ "arm": "S",
+ "honesty_label": "calibrated synthetic — not validated against real data",
+ "model": "d-fine-n",
+ "models_map50": [
+  {
+   "arm": "S",
+   "interval": {
+    "lower": 0.8963297222574562,
+    "upper": 0.9125843692149818
+   },
+   "map50": 0.9044221774050111,
+   "model": "d-fine-n"
+  }
+ ],
+ "protocol": "pycocotools box AP, IoU 0.50 and 0.50:0.95, pit family, held-out test split",
+ "rows": [
+  {
+   "ap50": 0.9795518048418941,
+   "ap50_95": 0.8746656617661234,
+   "ap50_95_interval": {
+    "lower": 0.8670590431811539,
+    "upper": 0.8836091386299436
+   },
+   "ap50_interval": {
+    "lower": 0.9775365697173128,
+    "upper": 0.9888419616485262
+   },
+   "class": "haul_truck",
+   "honesty_label": "calibrated synthetic — not validated against real data",
+   "sim_to_real": "not measured",
+   "support": 2109
+  },
+  {
+   "ap50": 0.9684070787523202,
+   "ap50_95": 0.80710421445555,
+   "ap50_95_interval": {
+    "lower": 0.7866828626328126,
+    "upper": 0.8264288707517277
+   },
+   "ap50_interval": {
+    "lower": 0.9500847978669489,
+    "upper": 0.9797018614487516
+   },
+   "class": "shovel",
+   "honesty_label": "calibrated synthetic — not validated against real data",
+   "sim_to_real": "not measured",
+   "support": 502
+  },
+  {
+   "ap50": 0.9046249930960999,
+   "ap50_95": 0.6796529321565722,
+   "ap50_95_interval": {
+    "lower": 0.6599398071326842,
+    "upper": 0.6998082994269027
+   },
+   "ap50_interval": {
+    "lower": 0.8876803015341035,
+    "upper": 0.9223251812002015
+   },
+   "class": "light_vehicle",
+   "honesty_label": "calibrated synthetic — not validated against real data",
+   "sim_to_real": "not measured",
+   "support": 1008
+  },
+  {
+   "ap50": 0.76510483292973,
+   "ap50_95": 0.49331688426345305,
+   "ap50_95_interval": {
+    "lower": 0.4733176676100029,
+    "upper": 0.5136482605028662
+   },
+   "ap50_interval": {
+    "lower": 0.7403457439880824,
+    "upper": 0.7883846378452664
+   },
+   "class": "person",
+   "honesty_label": "calibrated synthetic — not validated against real data",
+   "sim_to_real": "not measured",
+   "support": 1238
+  },
+  {
+   "class": "boulder",
+   "honesty_label": "calibrated synthetic — not validated against real data",
+   "sim_to_real": "not measured",
+   "support": 0
+  }
+ ],
+ "sim_to_real": "not measured",
+ "test_data": "synthetic held-out"
+}
