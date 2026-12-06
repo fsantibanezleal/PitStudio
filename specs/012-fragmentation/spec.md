@@ -108,7 +108,7 @@ Story index (for traceability):
 | FR-012-35 | Ubiquitous | The train-versus-test check shall run the FR-012-33 procedure between synthetic training tiles and synthetic held-out tiles (≥ 240 each, groups = pile seed). | pipeline |
 | FR-012-36 | Ubiquitous | The duplicate scan shall flag every pair, among all synthetic tiles and all 960 real files, with equal SHA-256, a 64-bit perceptual-hash Hamming distance ≤ 4, or a DINOv2 cosine similarity ≥ 0.95, and shall stop with `split-leak` if a flag links a real test original to a training or validation file of another group. | unit + pipeline |
 | FR-012-37 | Unwanted | If a two-sample test receives fewer than 100 samples in a class, a single class, or a non-finite embedding, then it shall refuse with `c2st-invalid` and the reason. | unit (hostile) |
-| FR-012-38 | Ubiquitous | The repository and the web build shall contain only metrics derived from the Mendeley images, never an image, mask, crop or thumbnail of them: CI shall fail if any committed or built file has a SHA-256 in the list of the 1,920 member hashes, and every displayed Mendeley-derived metric shall carry the attribution text of the dataset card verbatim. | CI + contract |
+| FR-012-38 | Ubiquitous | The repository and the web build shall contain only metrics derived from the Mendeley images, except the held-out photos and their masks of one published D1 browser run, each shown with the attribution text of the dataset card verbatim on its frame; nothing of the training split shall be published, CI shall fail if any committed or built file has a SHA-256 in the list of the 1,920 member hashes (a re-encoded photo is not a member file), and every displayed Mendeley-derived metric shall carry the attribution text of the dataset card verbatim. | CI + contract |
 | FR-012-39 | Unwanted | If Isaac Sim is not passing in the capability report (no synthetic renders), then `s50_evaluate` shall mark TSTR, the synthetic x50 results, both comparisons involving the TSTR model and the C2ST "not run", and shall publish TRTR and watershed results only with the label "TRTR only — synthetic arm not run". | unit (fake GPU) |
 | FR-012-40 | Unwanted | If the Mendeley archive is unavailable or fails its SHA-256 check, then `s50_evaluate` shall mark TRTR, TSTR, the real comparison and the C2ST "not run", and the D1 baked data shall state "synthetic-only U-Net claim; no measured sim-to-real". | unit |
 | FR-012-41 | Ubiquitous | The D1 design grid (DC-012-05: x50, x80, % oversize, PPV and flyrock radius over the recipe's design inputs) shall be computed by calling `minephys.blasting`, with no re-implementation of those models in PitStudio, and shall record the `minephys` version. | unit + reference implementation |
@@ -263,6 +263,6 @@ F_j ≥ q. x50 uses q = 0.5, x80 q = 0.8.
 ### ADDED Requirements
 (none — new feature)
 ### MODIFIED Requirements
-(none)
+- FR-012-38 (2026-12-05, track M1 addendum): the Mendeley set is CC BY 4.0 (`redistributable`, dataset card line 107); "metrics only" was a repository choice, not a licence term. The web build may carry the held-out photos and masks of one published D1 browser run with the attribution verbatim; the training split and every member file stay out, and the hash guard is unchanged. Test-change request of 2026-12-05 in specs/test-change-requests.md.
 ### REMOVED Requirements
 (none)
