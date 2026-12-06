@@ -94,6 +94,19 @@ await build({
     lib: { entry: join(HERE, "browser-entry.ts"), formats: ["es"], fileName: "ml-check" },
   },
 });
+await build({
+  root: WEB,
+  configFile: false,
+  logLevel: "warn",
+  resolve: { tsconfigPaths: true },
+  build: {
+    outDir: join(scratch, "dist-worker"),
+    emptyOutDir: true,
+    minify: true,
+    lib: { entry: join(HERE, "..", "worker.ts"), formats: ["es"], fileName: "ml-worker" },
+  },
+});
+const workerBundle = readFileSync(join(scratch, "dist-worker", "ml-worker.js"));
 const bundle = readFileSync(join(scratch, "dist", "ml-check.js"));
 
 const server = spawn(process.execPath, ["scripts/serve-static.mjs"], {
@@ -129,6 +142,8 @@ try {
       const name = new URL(route.request().url()).pathname.replace(/^.*__mlcheck\//, "");
       requests.push(name);
       if (name === "ml-check.js") return route.fulfill({ body: bundle, contentType: "text/javascript" });
+      if (name === "ml-worker.js")
+        return route.fulfill({ body: workerBundle, contentType: "text/javascript" });
       if (name === "model.onnx")
         return route.fulfill({ body: model, contentType: "application/octet-stream" });
       if (name.startsWith("ort/") && runtimeFiles.has(name.slice(4))) {
@@ -161,6 +176,7 @@ try {
       refs,
       runtimeBase: `${origin}/__mlcheck/ort/`,
       modelUrl: `${origin}/__mlcheck/model.onnx`,
+      workerUrl: `${origin}/__mlcheck/ml-worker.js`,
       model: { artefact: `${engine}-prodcheck`, sha256: sha, bytes: model.byteLength },
       variant: arg("variant", "d-fine-n-fp32"),
       threshold: 0.3,

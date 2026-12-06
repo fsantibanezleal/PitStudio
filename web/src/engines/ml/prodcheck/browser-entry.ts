@@ -5,13 +5,16 @@
 import { createDetectorAdapter, createUnetAdapter, type FrameRef } from "../../../features/models/adapters";
 import { loadRgbFromUrl } from "../../../features/models/loadFrame";
 import { createEngineHost } from "../../host/host";
-import { createMlBackend, ML_ENGINE_VERSION, type MlBackend, type RawOutput } from "../backend";
-import { loadOrt, type ModelRef } from "../ort";
+import { ML_ENGINE_VERSION, type MlBackend, type RawOutput } from "../backend";
+import type { ModelRef } from "../ort";
+import { createWorkerBackend } from "../workerBackend";
 import { compareDetections } from "./compare";
 
 interface CheckConfig {
   runtimeBase: string;
   modelUrl: string;
+  /** The module worker that hosts the engine (FR-018-36). */
+  workerUrl: string;
   model: ModelRef;
   variant?: "d-fine-n-fp32" | "d-fine-n-fp16" | "d-fine-s-int8";
   threshold?: number;
@@ -23,9 +26,10 @@ interface CheckConfig {
 function setup(engine: "detector" | "unet", cfg: CheckConfig) {
   const progress: Array<[number, number]> = [];
   const raws: Array<RawOutput | undefined> = [];
-  const backend = createMlBackend(engine, {
-    catalogue: { urlOf: (id) => (id === cfg.model.artefact ? cfg.modelUrl : undefined) },
-    runtime: () => loadOrt({ runtimeBase: cfg.runtimeBase }),
+  const backend = createWorkerBackend(engine, {
+    worker: new Worker(cfg.workerUrl, { type: "module" }),
+    runtimeBase: cfg.runtimeBase,
+    catalogue: { [cfg.model.artefact]: cfg.modelUrl },
     onProgress: (r, t) => progress.push([r, t]),
   });
   const wrapped: MlBackend = {
@@ -58,6 +62,7 @@ const environment = () => ({
   sharedArrayBuffer: typeof SharedArrayBuffer,
   userAgent: navigator.userAgent,
   webgpu: "gpu" in navigator,
+  worker: typeof Worker,
 });
 
 (window as unknown as { mlCheck: unknown }).mlCheck = {
