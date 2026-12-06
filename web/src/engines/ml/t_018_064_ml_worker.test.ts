@@ -107,7 +107,6 @@ function wire(opts: { served?: Uint8Array; hang?: boolean } = {}) {
           }
           return new Response((opts.served ?? modelBytes).slice());
         },
-        ...(init.progress ? { onProgress: init.progress } : {}),
       }),
   });
   const backend = createWorkerBackend("detector", {
