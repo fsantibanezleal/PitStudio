@@ -35,7 +35,7 @@ const errorOf = (error: unknown) => ({
   message: error instanceof Error ? error.message : String(error),
 });
 
-function transferables(raw: RawOutput | undefined): Transferable[] {
+export function transferables(raw: RawOutput | undefined): Transferable[] {
   if (!raw) return [];
   const list: Transferable[] = [raw.boxes.buffer, raw.labels.buffer, raw.scores.buffer];
   if (raw.decoded)
@@ -45,7 +45,8 @@ function transferables(raw: RawOutput | undefined): Transferable[] {
       raw.decoded.scores.buffer,
       raw.decoded.classMap.buffer,
     );
-  return list.filter((b): b is ArrayBuffer => b instanceof ArrayBuffer);
+  // a buffer shared by two views (the U-Net scores are the decoded scores) may be listed once only
+  return [...new Set(list)].filter((b): b is ArrayBuffer => b instanceof ArrayBuffer);
 }
 
 /** Starts answering the messages of the main thread on `scope`. */

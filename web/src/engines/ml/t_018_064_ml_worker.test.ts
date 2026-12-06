@@ -11,7 +11,7 @@ import { createEngineHost } from "~/engines/host/host";
 import { createMlBackend, ML_ENGINE_VERSION } from "~/engines/ml/backend";
 import { DownloadAborted, type OrtLike, type SessionLike, type TensorLike } from "~/engines/ml/ort";
 import { createWorkerBackend, type WorkerLike } from "~/engines/ml/workerBackend";
-import { attachMlWorker, type WorkerScope } from "~/engines/ml/workerHost";
+import { attachMlWorker, transferables, type WorkerScope } from "~/engines/ml/workerHost";
 
 const sha = (b: Uint8Array) => createHash("sha256").update(b).digest("hex");
 const modelBytes = Uint8Array.from({ length: 640 }, (_, i) => (i * 13 + 5) & 255);
@@ -208,5 +208,28 @@ describe("the engines in a module worker (FR-018-36)", () => {
     setTimeout(() => backend.terminate(), 10);
     await expect(pending).rejects.toThrow();
     expect(worker.terminated()).toBe(true);
+  });
+});
+
+describe("the transfer list of a raw answer (found by the production path in Chromium)", () => {
+  it("lists a buffer once even when two views share it, so that postMessage does not throw a duplicate-buffer error", () => {
+    const scores = new Float32Array(12);
+    const raw = {
+      boxes: new Float32Array(0),
+      labels: new BigInt64Array(0),
+      scores,
+      decoded: {
+        labels: new Int32Array(4),
+        foreground: new Uint8Array(4),
+        scores,
+        classMap: new Uint8Array(4),
+        instanceCount: 0,
+        status: "no-fit" as const,
+      },
+    };
+    const list = transferables(raw);
+    expect(new Set(list).size).toBe(list.length);
+    expect(list).toContain(scores.buffer);
+    expect(() => structuredClone(raw, { transfer: list })).not.toThrow();
   });
 });
