@@ -226,7 +226,8 @@ def parity_entry(record: Mapping[str, Any], *, engine_version: str, browsers: Se
     if vectors < GOLDEN_MIN:
         raise BrowserModelError(f"a golden set holds at least {GOLDEN_MIN} inputs, got {vectors}")
     tol = _TOLERANCE[str(engine)]
-    err = dict(record["max_error"])
+    # the report schema closes max_error to its own metrics (abs, rel, abs_px, top1_agreement, mismatches)
+    err = {k: v for k, v in dict(record["max_error"]).items() if k in ("abs", "rel", "abs_px", "top1_agreement", "mismatches")}
     worst = float(err["abs_px"] if engine == "detector" else err["abs"])
     limit = float(tol["max_abs_px"] if engine == "detector" else tol["max_abs"])
     ok = worst <= limit and float(err["top1_agreement"]) >= float(tol["top1_agreement_min"]) and int(err.get("mismatches", 0)) == 0

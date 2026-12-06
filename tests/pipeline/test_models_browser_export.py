@@ -269,3 +269,17 @@ def test_model_manifest_lists_every_file_with_its_size_and_hash_and_refuses_a_bi
         fh.truncate(bm.LANE_GATE_BYTES + 1)
     with pytest.raises(bm.BrowserModelError, match="25000000"):
         bm.write_model_manifest(tmp_path, [{"id": "big", "path": "big.onnx"}])
+
+
+def test_parity_entry_drops_the_metrics_the_report_schema_does_not_know() -> None:
+    from pitstudio_pipeline._contracts import schema_errors
+
+    record = {
+        "engine": "detector",
+        "vectors": 200,
+        "max_error": {"abs_px": 0.0002, "abs_score": 7e-5, "top1_agreement": 1.0, "mismatches": 0},
+        "tolerance": {"class": "detector-wasm", "max_abs_px": 0.5, "top1_agreement_min": 0.995},
+    }
+    entry = bm.parity_entry(record, engine_version="1.0.0", browsers=["chromium"])
+    assert "abs_score" not in entry["max_error"]
+    assert schema_errors("parity-report.schema.json", _report_of(entry)) == []
