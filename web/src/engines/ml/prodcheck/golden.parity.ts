@@ -4,7 +4,7 @@
 // written as a parity record (the entry of the parity report, DC-018-05, plus the model and the runtime) to PARITY_OUT.
 //
 // Environment: PARITY_ENGINE (detector | unet), PARITY_GOLDEN (bundle manifest .json), PARITY_MODEL (.onnx), PARITY_OUT (record .json),
-// PARITY_LIMIT (optional: first N inputs only), PARITY_VARIANT (detector request label, default d-fine-n-fp16).
+// PARITY_LIMIT (optional: first N inputs only), PARITY_VARIANT (detector request label, default d-fine-n-fp32).
 import { createHash } from "node:crypto";
 import { readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
@@ -97,7 +97,7 @@ it(`golden parity of ${process.env.PARITY_ENGINE ?? "(no engine)"} on the WASM p
         function: "detect",
         args: {
           model: ref,
-          variant: process.env.PARITY_VARIANT ?? "d-fine-n-fp16",
+          variant: process.env.PARITY_VARIANT ?? "d-fine-n-fp32",
           frame: { dtype: "uint8", shape: { rows: 640, cols: 640, channels: 3 }, byte_length: frameBytes },
           score_threshold: 0.3,
         },

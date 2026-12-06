@@ -13,7 +13,7 @@ interface CheckConfig {
   runtimeBase: string;
   modelUrl: string;
   model: ModelRef;
-  variant?: "d-fine-n-fp16" | "d-fine-s-int8";
+  variant?: "d-fine-n-fp32" | "d-fine-n-fp16" | "d-fine-s-int8";
   threshold?: number;
   images: FrameRef[];
   /** Reference rows of the images (ONNX Runtime CPU): 300 rows each. */
@@ -67,7 +67,7 @@ const environment = () => ({
       backend,
       host,
       model: cfg.model,
-      variant: cfg.variant ?? "d-fine-n-fp16",
+      variant: cfg.variant ?? "d-fine-n-fp32",
       loadFrame: (url) => loadRgbFromUrl(url),
       threshold: cfg.threshold ?? 0.3,
     });

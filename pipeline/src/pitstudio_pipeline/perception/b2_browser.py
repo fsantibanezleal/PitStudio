@@ -542,8 +542,6 @@ def export_stage(checkpoint: Path, data: Path, out: Path) -> dict[str, Any]:
 
 def bundle_stage(data: Path, models: Path, export_dir: Path, out: Path, *, n: int = 24, seed: int = 20261203, threshold: float = 0.3) -> dict[str, Any]:
     """Build the files of the B2 browser run from the evaluation job, its predictions and the exported fp16 file (after `export_stage`)."""
-    import shutil
-
     from pitstudio_pipeline.perception.loader import read_index
 
     record = json.loads((Path(export_dir) / "export-record.json").read_text(encoding="utf-8"))
@@ -566,12 +564,13 @@ def bundle_stage(data: Path, models: Path, export_dir: Path, out: Path, *, n: in
         winner = ("d-fine-n", "S")
     chosen = select_frames(frame_candidates(records, root), n=n, seed=seed)
     frames = np.stack([frame_pixels(root / by_id[c["record_id"]]["image"]["path"]) for c in chosen])
-    outputs = detector_reference(Path(record["fp16"]["path"]), frames)
+    # the live browser file is the fp32 D-FINE-N (the fp16 file failed the golden parity); its ONNX Runtime CPU boxes are the live reference
+    outputs = detector_reference(Path(record["fp32"]["path"]), frames)
     live: list[dict[str, Any]] = []
     for k in range(len(chosen)):
         live.extend(results_from_graph(k + 1, outputs["labels"][k], outputs["boxes"][k], outputs["scores"][k], threshold=0.05))
     first = by_id[chosen[0]["record_id"]]
-    live_model = {"file": "d-fine-n-fp16.onnx", "sha256": record["fp16"]["sha256"], "bytes": record["fp16"]["bytes"], "precision": "fp16", "fixture": False}
+    live_model = {"file": "d-fine-n-fp32.onnx", "sha256": record["fp32"]["sha256"], "bytes": record["fp32"]["bytes"], "precision": "fp32", "fixture": False}
     manifest = build_bundle(
         out=Path(out),
         records=records,
@@ -585,7 +584,6 @@ def bundle_stage(data: Path, models: Path, export_dir: Path, out: Path, *, n: in
         threshold=threshold,
         live_model=live_model,
     )
-    shutil.copyfile(record["fp16"]["path"], Path(out) / "d-fine-n-fp16.onnx")
     return {**manifest, "winner": winner}
 
 

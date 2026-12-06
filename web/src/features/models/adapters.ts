@@ -175,7 +175,7 @@ export interface DetectorAdapterOptions {
   backend: MlBackend;
   host: Host;
   model: ModelRef;
-  variant: "d-fine-n-fp16" | "d-fine-s-int8";
+  variant: "d-fine-n-fp32" | "d-fine-n-fp16" | "d-fine-s-int8";
   loadFrame: (url: string) => Promise<DecodedImage>;
   threshold: number;
   /** The recorded predictions of the frame (COCO results in frame pixels), for the agreement. */

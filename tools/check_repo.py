@@ -39,6 +39,9 @@ def hits(name: str, rx: re.Pattern[str], line: str) -> bool:
     return not accounts or any(a not in PLACEHOLDER_ACCOUNTS for a in accounts)
 
 
+MODEL_ASSET_MAX_BYTES = 25_000_000
+
+
 def main() -> int:
     out = subprocess.run(["git", "-C", str(ROOT), "ls-files"], capture_output=True, text=True).stdout
     errs: list[str] = []
@@ -49,8 +52,10 @@ def main() -> int:
         if not p.is_file() or p.resolve() == SELF:
             continue
         size = p.stat().st_size
-        if size > 10 * 1024 * 1024:
-            errs.append(f"large file {rel} ({size / 1e6:.1f} MB > 10 MB)")
+        # model assets of the browser engines sit under web/public/models/ and may be as large as the lane gate allows (FR-018-65)
+        limit = MODEL_ASSET_MAX_BYTES if rel.startswith("web/public/models/") else 10 * 1024 * 1024
+        if size > limit:
+            errs.append(f"large file {rel} ({size / 1e6:.1f} MB > {limit / 1e6:.1f} MB)")
             continue
         raw = p.read_bytes()
         if b"\x00" in raw[:4096]:

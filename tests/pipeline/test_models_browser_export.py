@@ -13,6 +13,7 @@ export, the arithmetic of the normalisation `(i / 255 - mean) / std` written out
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
 
 import numpy as np
@@ -251,3 +252,20 @@ def test_parity_entry_refuses_fewer_than_200_vectors_for_a_model_and_an_unknown_
         bm.parity_entry(record, engine_version="1.0.0", browsers=["chromium"])
     with pytest.raises(bm.BrowserModelError, match="engine"):
         bm.parity_entry({**record, "engine": "gns", "vectors": 200}, engine_version="1.0.0", browsers=["chromium"])
+
+
+def test_model_manifest_lists_every_file_with_its_size_and_hash_and_refuses_a_big_file_or_a_repeated_id(tmp_path: Path) -> None:
+    (tmp_path / "ort").mkdir()
+    (tmp_path / "a.onnx").write_bytes(b"abc" * 100)
+    (tmp_path / "ort" / "r.wasm").write_bytes(b"w" * 50)
+    got = bm.write_model_manifest(tmp_path, [{"id": "a-model", "path": "a.onnx", "engine": "detector"}, {"id": "ort-wasm", "path": "ort/r.wasm", "engine": "runtime"}])
+    on_disk = json.loads((tmp_path / "manifest.json").read_text())
+    assert on_disk == json.loads(json.dumps(got)) and on_disk["kind"] == "model-assets"
+    a = on_disk["artefacts"][0]
+    assert a["bytes"] == 300 and a["sha256"] == hashlib.sha256(b"abc" * 100).hexdigest() and a["engine"] == "detector"
+    with pytest.raises(bm.BrowserModelError, match="twice"):
+        bm.write_model_manifest(tmp_path, [{"id": "x", "path": "a.onnx"}, {"id": "x", "path": "a.onnx"}])
+    with (tmp_path / "big.onnx").open("wb") as fh:
+        fh.truncate(bm.LANE_GATE_BYTES + 1)
+    with pytest.raises(bm.BrowserModelError, match="25000000"):
+        bm.write_model_manifest(tmp_path, [{"id": "big", "path": "big.onnx"}])

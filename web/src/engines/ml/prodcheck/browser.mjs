@@ -5,7 +5,7 @@
 // Mendeley photo never goes into the build (FR-012-38).
 //
 //   node src/engines/ml/prodcheck/browser.mjs --engine detector|unet --golden BUNDLE.json --model FILE.onnx --site <web dir with build/client> --out RECORD.json
-//        [--n 2] [--variant d-fine-n-fp16] [--port 4180] [--scratch DIR]
+//        [--n 2] [--variant d-fine-n-fp32] [--port 4180] [--scratch DIR]
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -162,7 +162,7 @@ try {
       runtimeBase: `${origin}/__mlcheck/ort/`,
       modelUrl: `${origin}/__mlcheck/model.onnx`,
       model: { artefact: `${engine}-prodcheck`, sha256: sha, bytes: model.byteLength },
-      variant: arg("variant", "d-fine-n-fp16"),
+      variant: arg("variant", "d-fine-n-fp32"),
       threshold: 0.3,
       images,
     };

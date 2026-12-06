@@ -241,6 +241,28 @@ def parity_entry(record: Mapping[str, Any], *, engine_version: str, browsers: Se
     }
 
 
+def write_model_manifest(folder: Path, entries: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    """`manifest.json` of a folder of site model assets (web/public/models): one record per file with its bytes and SHA-256, read from the file.
+
+    `entries` are `{id, path (relative to the folder), engine, kind, ...}`; a file over the lane gate (FR-018-65) is refused and so is a duplicated id.
+    """
+    folder = Path(folder)
+    artefacts: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for e in entries:
+        if e["id"] in seen:
+            raise BrowserModelError(f"the artefact id {e['id']!r} is listed twice")
+        seen.add(e["id"])
+        path = folder / e["path"]
+        size = path.stat().st_size
+        if size > LANE_GATE_BYTES:
+            raise BrowserModelError(f"{e['path']} is {size} bytes, over the lane gate of {LANE_GATE_BYTES} bytes")
+        artefacts.append({**dict(e), "bytes": size, "sha256": sha256_of(path)})
+    manifest = {"kind": "model-assets", "schema_version": "1.0", "artefacts": artefacts}
+    (folder / "manifest.json").write_text(json.dumps(manifest, indent=1, sort_keys=True) + chr(10), encoding="utf-8")
+    return manifest
+
+
 def export_detector(checkpoint: Path, path: Path) -> dict[str, Any]:
     """The D-FINE graph of a checkpoint (FR-009-35: post-processor and top-300 inside, no NMS), checked and size-gated."""
     import onnx

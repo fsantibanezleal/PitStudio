@@ -158,9 +158,10 @@
         "variant": {
           "enum": [
             "d-fine-n-fp16",
+            "d-fine-n-fp32",
             "d-fine-s-int8"
           ],
-          "description": "Live detector file (FR-009-37)."
+          "description": "Live detector file (FR-009-37): the fp32 file is the live WASM path, fp16 failed the golden parity at 2.25 px."
         },
         "frame": {
           "type": "object",
