@@ -2,8 +2,6 @@ import { lazy, Suspense, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useSearchParams } from "react-router";
 import { Attribution, BuiltWithUsed, CaseProvider, toolInfos, useCaseView } from "~/cases/BuiltWithView";
-import { ChartsTab } from "~/cases/ChartsTab";
-import { C1GeotechPanel } from "~/cases/c1/Workbench";
 import styles from "~/cases/cases.module.css";
 import { useWebManifest } from "~/cases/manifest";
 import { type CaseEntry, type CaseId, type Lang, pick } from "~/cases/types";
