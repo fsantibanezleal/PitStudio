@@ -1,0 +1,38 @@
+{
+  "document": "replay-manifest",
+  "schema_version": "1.0",
+  "kind": "particle",
+  "units": "m",
+  "bbox_m": {
+    "min": [
+      -2500.0,
+      -6100.0,
+      -534.77
+    ],
+    "max": [
+      2300.0,
+      1900.0,
+      994.88
+    ]
+  },
+  "fps": 0.0016666666666666668,
+  "frames": 37,
+  "items": 24000,
+  "solver": {
+    "name": "warp",
+    "version": "1.17.0"
+  },
+  "seed": 0,
+  "shards": [
+    {
+      "header": "c2-s1-reference-000.json",
+      "payload": "c2-s1-reference-000.bin",
+      "bytes": 3552000,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "frames": {
+        "start": 0,
+        "count": 37
+      }
+    }
+  ]
+}

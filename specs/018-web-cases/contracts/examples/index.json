@@ -1031,6 +1031,43 @@
       "rule": "FR-018-64",
       "pointer": "",
       "keyword": "required"
+    },
+    {
+      "file": "replay-shard.valid-manifest-field.json",
+      "schema": "replay-shard.schema.json",
+      "target": "#",
+      "valid": true,
+      "note": "replay manifest of a field replay: Float32 tiles, no code type, schema_version 1.1"
+    },
+    {
+      "file": "replay-shard.hostile-manifest-field-old-version.json",
+      "schema": "replay-shard.schema.json",
+      "target": "#",
+      "valid": false,
+      "class": "field manifest below schema version 1.1",
+      "rule": "DC-018-03",
+      "pointer": "/schema_version",
+      "keyword": "pattern"
+    },
+    {
+      "file": "replay-shard.hostile-manifest-code-type-missing.json",
+      "schema": "replay-shard.schema.json",
+      "target": "#",
+      "valid": false,
+      "class": "item manifest without a code type",
+      "rule": "DC-018-03",
+      "pointer": "",
+      "keyword": "required"
+    },
+    {
+      "file": "replay-shard.hostile-manifest-field-code-type.json",
+      "schema": "replay-shard.schema.json",
+      "target": "#",
+      "valid": false,
+      "class": "field manifest that declares a code type",
+      "rule": "DC-018-03",
+      "pointer": "",
+      "keyword": "not"
     }
   ],
   "not_schema_checkable": [
