@@ -5114,6 +5114,26 @@
       ],
       "tests": []
     },
+    "FR-005-58": {
+      "spec": "005-physics",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-005-100"
+      ],
+      "tests": []
+    },
+    "FR-005-59": {
+      "spec": "005-physics",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-005-101"
+      ],
+      "tests": []
+    },
     "P-005-01": {
       "spec": "005-physics",
       "retired": false,
@@ -6750,6 +6770,26 @@
       "phase": "clarified",
       "tasks": [
         "T-007-094"
+      ],
+      "tests": []
+    },
+    "FR-007-49": {
+      "spec": "007-haulage-dispatch",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-007-095"
+      ],
+      "tests": []
+    },
+    "FR-007-50": {
+      "spec": "007-haulage-dispatch",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-007-096"
       ],
       "tests": []
     },
@@ -11913,7 +11953,8 @@
         "T-012-014"
       ],
       "tests": [
-        "tests/unit/test_t_012_014_label_scheme.py"
+        "tests/unit/test_t_012_014_label_scheme.py",
+        "web/src/engines/ml/t_018_060_unet.test.ts"
       ]
     },
     "FR-012-20": {
@@ -11925,7 +11966,8 @@
         "T-012-015"
       ],
       "tests": [
-        "tests/unit/test_t_012_015_unet_loss.py"
+        "tests/unit/test_t_012_015_unet_loss.py",
+        "web/src/engines/ml/t_018_060_unet.test.ts"
       ]
     },
     "FR-012-21": {
@@ -14843,7 +14885,8 @@
         "T-015-102",
         "T-015-104",
         "T-015-105",
-        "T-015-106"
+        "T-015-106",
+        "T-015-107"
       ],
       "tests": []
     },
@@ -15650,6 +15693,18 @@
       ],
       "tests": [
         "tests/pipeline/test_t_015_106_terrain_cache.py"
+      ]
+    },
+    "FR-015-62": {
+      "spec": "015-vlm",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-015-107"
+      ],
+      "tests": [
+        "tests/pipeline/test_t_015_107_vqa_finish.py"
       ]
     },
     "P-015-01": {
@@ -16582,6 +16637,39 @@
         "tests/unit/test_t_016_092_fixture_propagation.py"
       ]
     },
+    "FR-016-41": {
+      "spec": "016-export-acceleration",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-016-100",
+        "T-017-109",
+        "T-017-110"
+      ],
+      "tests": []
+    },
+    "FR-016-42": {
+      "spec": "016-export-acceleration",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-016-100",
+        "T-017-110"
+      ],
+      "tests": []
+    },
+    "FR-016-43": {
+      "spec": "016-export-acceleration",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-016-100"
+      ],
+      "tests": []
+    },
     "P-016-01": {
       "spec": "016-export-acceleration",
       "retired": false,
@@ -16938,7 +17026,8 @@
         "T-017-031",
         "T-017-032",
         "T-017-033",
-        "T-017-034"
+        "T-017-034",
+        "T-017-109"
       ],
       "tests": []
     },
@@ -16962,7 +17051,8 @@
         "T-017-105",
         "T-017-106",
         "T-017-107",
-        "T-017-108"
+        "T-017-108",
+        "T-017-110"
       ],
       "tests": []
     },
@@ -17695,6 +17785,26 @@
         "tests/pipeline/test_t_017_108_stable_clip_plausibility.py"
       ]
     },
+    "FR-017-56": {
+      "spec": "017-planning-survey",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-017-109"
+      ],
+      "tests": []
+    },
+    "FR-017-57": {
+      "spec": "017-planning-survey",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-017-110"
+      ],
+      "tests": []
+    },
     "P-017-01": {
       "spec": "017-planning-survey",
       "retired": false,
@@ -18174,6 +18284,7 @@
         "T-018-033",
         "T-018-034",
         "T-018-119",
+        "T-018-124",
         "T-018-089"
       ],
       "tests": []
@@ -18271,7 +18382,12 @@
         "T-018-114",
         "T-018-116",
         "T-018-117",
-        "T-018-118"
+        "T-018-118",
+        "T-018-120",
+        "T-018-121",
+        "T-018-122",
+        "T-018-125",
+        "T-018-123"
       ],
       "tests": []
     },
@@ -18409,7 +18525,8 @@
       "phase": "clarified",
       "tasks": [
         "T-018-030",
-        "T-018-118"
+        "T-018-118",
+        "T-018-122"
       ],
       "tests": [
         "web/src/cases/t_018_118_case_lead.test.tsx",
@@ -18423,7 +18540,8 @@
       "phase": "clarified",
       "tasks": [
         "T-018-030",
-        "T-018-118"
+        "T-018-118",
+        "T-018-122"
       ],
       "tests": [
         "web/src/cases/t_018_118_case_lead.test.tsx",
@@ -18701,6 +18819,7 @@
         "T-018-014"
       ],
       "tests": [
+        "web/src/engines/ml/t_018_060_ort.test.ts",
         "web/e2e/t_018_014_runtime_loading.spec.ts"
       ]
     },
@@ -18725,6 +18844,7 @@
         "T-018-014"
       ],
       "tests": [
+        "web/src/engines/ml/t_018_060_ort.test.ts",
         "web/e2e/t_018_014_runtime_loading.spec.ts"
       ]
     },
@@ -18737,6 +18857,7 @@
         "T-018-015"
       ],
       "tests": [
+        "web/src/engines/ml/t_018_064_ml_worker.test.ts",
         "web/e2e/t_018_015_long_tasks.spec.ts"
       ]
     },
@@ -18749,6 +18870,9 @@
         "T-018-014"
       ],
       "tests": [
+        "web/src/engines/ml/t_018_060_ort.test.ts",
+        "web/src/engines/ml/t_018_061_ml_backend.test.ts",
+        "web/src/engines/ml/t_018_064_ml_worker.test.ts",
         "web/e2e/t_018_014_runtime_loading.spec.ts"
       ]
     },
@@ -18774,7 +18898,10 @@
         "T-018-012"
       ],
       "tests": [
-        "web/src/engines/host/t_018_012_protocol.test.ts"
+        "web/src/engines/host/t_018_012_protocol.test.ts",
+        "web/src/engines/ml/t_018_060_ort.test.ts",
+        "web/src/engines/ml/t_018_061_ml_backend.test.ts",
+        "web/src/engines/ml/t_018_064_ml_worker.test.ts"
       ]
     },
     "FR-018-40": {
@@ -18824,7 +18951,8 @@
         "T-018-013"
       ],
       "tests": [
-        "web/src/assets/t_018_013_loader_shard.test.ts"
+        "web/src/assets/t_018_013_loader_shard.test.ts",
+        "web/src/engines/ml/t_018_061_ml_backend.test.ts"
       ]
     },
     "FR-018-44": {
@@ -18860,7 +18988,8 @@
         "T-018-012"
       ],
       "tests": [
-        "web/src/engines/host/t_018_012_protocol.test.ts"
+        "web/src/engines/host/t_018_012_protocol.test.ts",
+        "web/src/engines/ml/t_018_064_ml_worker.test.ts"
       ]
     },
     "FR-018-47": {
@@ -19009,6 +19138,10 @@
         "T-018-060"
       ],
       "tests": [
+        "tests/pipeline/test_models_browser_d1.py",
+        "tests/pipeline/test_models_browser_export.py",
+        "web/src/engines/ml/t_018_060_ort.test.ts",
+        "web/src/engines/ml/t_018_061_ml_backend.test.ts",
         "web/e2e/gpu/t_018_060_onnx_webgpu.spec.ts",
         "web/e2e/parity/t_018_060_onnx_wasm.spec.ts"
       ]
@@ -19022,6 +19155,10 @@
         "T-018-063"
       ],
       "tests": [
+        "tests/pipeline/test_models_browser_bundle.py",
+        "tests/pipeline/test_models_browser_golden.py",
+        "tests/pipeline/test_models_browser_run.py",
+        "web/src/engines/ml/t_018_061_ml_backend.test.ts",
         "web/src/engines/ml/t_018_063_detector.test.ts",
         "web/e2e/parity/t_018_063_detector.spec.ts"
       ]
@@ -19195,7 +19332,8 @@
       "phase": "clarified",
       "tasks": [
         "T-018-095",
-        "T-018-118"
+        "T-018-118",
+        "T-018-122"
       ],
       "tests": []
     },
@@ -19364,7 +19502,9 @@
       "retired": false,
       "draft": true,
       "phase": "clarified",
-      "tasks": [],
+      "tasks": [
+        "T-018-120"
+      ],
       "tests": [
         "web/src/cases/t_018_115_app_structure.test.tsx",
         "web/src/shell/t_018_115_paths.test.ts"
@@ -19376,7 +19516,8 @@
       "draft": true,
       "phase": "clarified",
       "tasks": [
-        "T-018-115"
+        "T-018-115",
+        "T-018-120"
       ],
       "tests": [
         "web/src/cases/t_018_115_app_structure.test.tsx",
@@ -19413,7 +19554,8 @@
       "draft": true,
       "phase": "clarified",
       "tasks": [
-        "T-018-118"
+        "T-018-118",
+        "T-018-122"
       ],
       "tests": [
         "web/src/cases/t_018_118_case_lead.test.tsx"
@@ -19438,11 +19580,52 @@
       "draft": true,
       "phase": "clarified",
       "tasks": [
-        "T-018-119"
+        "T-018-119",
+        "T-018-124"
       ],
       "tests": [
         "web/src/sim/t_018_119_replay_clock.test.tsx",
         "web/e2e/t_018_119_replay_clock.spec.ts"
+      ]
+    },
+    "FR-018-97": {
+      "spec": "018-web-cases",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-018-120"
+      ],
+      "tests": [
+        "web/src/routes/t_018_120_prerender_routes.test.tsx"
+      ]
+    },
+    "FR-018-98": {
+      "spec": "018-web-cases",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-018-121"
+      ],
+      "tests": [
+        "web/src/cases/t_018_121_readiness.test.tsx",
+        "web/e2e/t_018_021_case_rail.spec.ts",
+        "web/e2e/t_018_122_showcase.spec.ts"
+      ]
+    },
+    "FR-018-99": {
+      "spec": "018-web-cases",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-018-124"
+      ],
+      "tests": [
+        "web/src/sim/t_018_124_replay_data_hook.test.tsx",
+        "web/src/terrain/t_018_124_shard_layers.test.tsx",
+        "web/e2e/t_018_124_layers.spec.ts"
       ]
     },
     "P-018-01": {
@@ -23710,6 +23893,12 @@
     "T-005-094": [
       "FR-005-57"
     ],
+    "T-005-100": [
+      "FR-005-58"
+    ],
+    "T-005-101": [
+      "FR-005-59"
+    ],
     "T-005-090": [],
     "T-005-091": [],
     "T-006-001": [
@@ -24006,6 +24195,12 @@
     "T-007-094": [
       "FR-007-48",
       "FR-016-19"
+    ],
+    "T-007-095": [
+      "FR-007-49"
+    ],
+    "T-007-096": [
+      "FR-007-50"
     ],
     "T-008-001": [
       "DC-008-02",
@@ -25650,6 +25845,10 @@
       "US-015-1",
       "FR-015-61"
     ],
+    "T-015-107": [
+      "US-015-1",
+      "FR-015-62"
+    ],
     "T-015-090": [],
     "T-015-091": [],
     "T-016-000": [],
@@ -25788,6 +25987,11 @@
     ],
     "T-016-092": [
       "FR-016-40"
+    ],
+    "T-016-100": [
+      "FR-016-41",
+      "FR-016-42",
+      "FR-016-43"
     ],
     "T-016-090": [],
     "T-016-091": [],
@@ -26011,6 +26215,17 @@
       "US-017-4",
       "FR-017-55",
       "FR-017-33"
+    ],
+    "T-017-109": [
+      "US-017-3",
+      "FR-017-56",
+      "FR-016-41"
+    ],
+    "T-017-110": [
+      "US-017-4",
+      "FR-017-57",
+      "FR-016-41",
+      "FR-016-42"
     ],
     "T-017-090": [],
     "T-017-091": [],
@@ -26399,6 +26614,34 @@
       "FR-018-95",
       "FR-018-96",
       "FR-018-22"
+    ],
+    "T-018-120": [
+      "US-018-7",
+      "FR-018-97",
+      "FR-018-90",
+      "FR-018-91"
+    ],
+    "T-018-121": [
+      "US-018-7",
+      "FR-018-98"
+    ],
+    "T-018-124": [
+      "US-018-2",
+      "FR-018-99",
+      "FR-018-96"
+    ],
+    "T-018-122": [
+      "US-018-7",
+      "FR-018-94",
+      "FR-018-72",
+      "FR-018-11",
+      "FR-018-12"
+    ],
+    "T-018-125": [
+      "US-018-7"
+    ],
+    "T-018-123": [
+      "US-018-7"
     ],
     "T-018-088": [
       "US-018-3",

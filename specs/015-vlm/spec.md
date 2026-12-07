@@ -147,6 +147,7 @@ spec 009.
 | FR-015-59 | Ubiquitous | The enriched geometry shall be checked against the rendered depth: the agreement of a frame is the share of its background pixels (stride 16, finite depth, inside the grid) whose back-projected height is within 1.0 m (one DEM cell) of the terrain grid, and the check passes at an agreement of 0.90 or more. | unit (analytical plane) |
 | FR-015-60 | State | While `processed/perception_enriched/frame_state` exists, the VLM stages shall read their frame states and the files they reference from `processed/perception_enriched` and compute the ground truth with the enriched truth (ray-distance depth, types 2 and 5 not asked); the exclusions file stays the one of the verified dataset; without the folder they read the verified dataset and its default truth. | unit |
 | FR-015-61 | Ubiquitous | The enriched truth shall read and verify a terrain grid file once per path and digest and reuse it for every frame that references it, because the real dataset has one grid of 65 MB for 19,828 frames. | unit |
+| FR-015-62 | Ubiquitous | The error rate and the stage-failure test shall accept the answers as the stage reads them back from its append-only cache (mappings with a `status`) as well as result objects; and the summary of a finished question stage (`summary.json`, `constant-rows.json`) shall be written by one function from the saved query set and the saved answers, so that it can be rebuilt on the CPU when only that step failed. | unit |
 
 ## 4. Correctness properties
 
