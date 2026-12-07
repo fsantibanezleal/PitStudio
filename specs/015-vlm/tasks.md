@@ -68,6 +68,7 @@ only on the reference machine under the GPU lock, never in CI; nothing in CI nee
 - [ ] T-015-105 [US-015-1] (FR-015-60) the stages read the enriched frame states and truth when the enrichment folder exists — test: tests/pipeline/test_t_015_105_enriched_paths.py
 - [ ] T-015-106 [US-015-1] (FR-015-61) the enriched truth reads a shared terrain grid once — test: tests/pipeline/test_t_015_106_terrain_cache.py
 - [ ] T-015-107 [US-015-1] (FR-015-62) the summary step reads saved answers and can be redone without the model — test: tests/pipeline/test_t_015_107_vqa_finish.py
+- [ ] T-015-108 [US-015-5] (FR-015-63) the sheet of sampled captioned frames — test: tests/pipeline/test_t_015_108_caption_sheet.py
 
 ## Phase 9 — Polish and review
 - [ ] T-015-090 mutation run on `src/pitstudio/reason/`; record the score (numerical core ≥ 0.80)

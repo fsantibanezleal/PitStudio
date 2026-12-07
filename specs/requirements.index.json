@@ -12135,6 +12135,7 @@
         "T-012-040"
       ],
       "tests": [
+        "tests/property/test_d1_c2st_coverage.py",
         "tests/unit/test_t_012_040_c2st.py"
       ]
     },
@@ -12503,6 +12504,7 @@
         "T-012-040"
       ],
       "tests": [
+        "tests/property/test_d1_c2st_coverage.py",
         "tests/property/test_t_012_040_c2st_gaussian.py"
       ]
     },
@@ -14941,7 +14943,8 @@
       "tasks": [
         "T-015-050",
         "T-015-051",
-        "T-015-100"
+        "T-015-100",
+        "T-015-108"
       ],
       "tests": []
     },
@@ -15705,6 +15708,18 @@
       ],
       "tests": [
         "tests/pipeline/test_t_015_107_vqa_finish.py"
+      ]
+    },
+    "FR-015-63": {
+      "spec": "015-vlm",
+      "retired": false,
+      "draft": true,
+      "phase": "clarified",
+      "tasks": [
+        "T-015-108"
+      ],
+      "tests": [
+        "tests/pipeline/test_t_015_108_caption_sheet.py"
       ]
     },
     "P-015-01": {
@@ -25848,6 +25863,10 @@
     "T-015-107": [
       "US-015-1",
       "FR-015-62"
+    ],
+    "T-015-108": [
+      "US-015-5",
+      "FR-015-63"
     ],
     "T-015-090": [],
     "T-015-091": [],

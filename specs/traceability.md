@@ -735,7 +735,7 @@
 | FR-012-30 | 012-fragmentation | draft | T-012-017 | tests/unit/test_t_012_017_iou_ratio.py |
 | FR-012-31 | 012-fragmentation | draft | T-012-032 | tests/unit/test_t_012_032_x50_comparison.py, tests/unit/test_t_012_062_fold_report.py |
 | FR-012-32 | 012-fragmentation | draft | T-012-032 | tests/unit/test_d1_report.py, tests/unit/test_t_012_032_x50_comparison.py |
-| FR-012-33 | 012-fragmentation | draft | T-012-040 | tests/unit/test_t_012_040_c2st.py |
+| FR-012-33 | 012-fragmentation | draft | T-012-040 | tests/property/test_d1_c2st_coverage.py, tests/unit/test_t_012_040_c2st.py |
 | FR-012-34 | 012-fragmentation | draft | T-012-040 | tests/property/test_t_012_040_c2st_gaussian.py |
 | FR-012-35 | 012-fragmentation | draft | T-012-040 | tests/property/test_t_012_040_c2st_gaussian.py |
 | FR-012-36 | 012-fragmentation | draft | T-012-041 | tests/unit/test_t_012_041_duplicates.py |
@@ -905,6 +905,7 @@
 | FR-015-60 | 015-vlm | draft | T-015-105 | tests/pipeline/test_t_015_105_enriched_paths.py |
 | FR-015-61 | 015-vlm | draft | T-015-106 | tests/pipeline/test_t_015_106_terrain_cache.py |
 | FR-015-62 | 015-vlm | draft | T-015-107 | tests/pipeline/test_t_015_107_vqa_finish.py |
+| FR-015-63 | 015-vlm | draft | T-015-108 | tests/pipeline/test_t_015_108_caption_sheet.py |
 | FR-016-01 | 016-export-acceleration | draft | T-016-010 | tests/unit/test_t_016_010_onnx_export.py |
 | FR-016-02 | 016-export-acceleration | draft | T-016-010 | tests/unit/test_t_016_010_onnx_export.py |
 | FR-016-03 | 016-export-acceleration | draft | T-016-011 | tests/unit/test_t_016_011_onnx_file_guards.py, tests/unit/test_t_016_040_engine_builds.py |
@@ -1487,7 +1488,7 @@
 | P-012-12 | 012-fragmentation | draft | T-012-020 | tests/property/test_t_012_020_pile_bound.py |
 | P-012-13 | 012-fragmentation | draft | T-012-030 | tests/unit/test_t_012_030_psd_fit.py |
 | P-012-14 | 012-fragmentation | draft | T-012-040 | tests/unit/test_t_012_040_c2st.py |
-| P-012-15 | 012-fragmentation | draft | T-012-040 | tests/property/test_t_012_040_c2st_gaussian.py |
+| P-012-15 | 012-fragmentation | draft | T-012-040 | tests/property/test_d1_c2st_coverage.py, tests/property/test_t_012_040_c2st_gaussian.py |
 | P-012-16 | 012-fragmentation | draft | T-012-015 | tests/unit/test_t_012_015_unet_loss.py |
 | P-012-17 | 012-fragmentation | draft | T-012-023 | tests/metamorphic/test_t_012_020_pile_metamorphic.py, tests/unit/test_t_012_023_synthetic_truth.py |
 | P-012-18 | 012-fragmentation | draft | T-012-032 | tests/unit/test_t_012_032_x50_comparison.py |
@@ -1836,7 +1837,7 @@
 | US-015-2 | 015-vlm | draft | T-015-020, T-015-021, T-015-070, T-015-071 | - |
 | US-015-3 | 015-vlm | draft | T-015-010, T-015-011, T-015-012, T-015-013, T-015-014, T-015-015, T-015-016, T-015-017, T-015-061, T-015-103 | - |
 | US-015-4 | 015-vlm | draft | T-015-040, T-015-041 | - |
-| US-015-5 | 015-vlm | draft | T-015-050, T-015-051, T-015-100 | - |
+| US-015-5 | 015-vlm | draft | T-015-050, T-015-051, T-015-100, T-015-108 | - |
 | US-016-1 | 016-export-acceleration | draft | T-016-010, T-016-011, T-016-012, T-016-013, T-016-014 | - |
 | US-016-2 | 016-export-acceleration | draft | T-016-020, T-016-021 | - |
 | US-016-3 | 016-export-acceleration | draft | T-016-040, T-016-041, T-016-042, T-016-043, T-016-044, T-016-045 | - |
