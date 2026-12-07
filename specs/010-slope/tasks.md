@@ -66,7 +66,7 @@ Order: C1 is part of the first vertical slice (with A1); phases 1–4 and 6 come
 - [ ] T-010-095 (FR-010-46) fixture propagation through the forecaster stages — test: tests/unit/test_t_010_095_fixture_propagation.py
 - [ ] T-010-096 (FR-010-47) partial strata: reported with provenance, no pooled claim — test: tests/pipeline/test_t_010_096_partial_strata.py
 - [ ] T-010-097 (FR-010-48) stale series fail `input-stale` — test: tests/unit/test_t_010_097_input_stale.py
-- [ ] T-010-122 (FR-010-49, FR-010-36) the C1 radar run writes the line-of-sight field of the wall sector at the scans as a field replay — test: tests/pipeline/test_t_010_122_c1_radar_frames.py
+- [x] T-010-122 (FR-010-49, FR-010-36) the C1 radar run writes the line-of-sight field of the wall sector at the scans as a field replay — test: tests/pipeline/test_t_010_122_c1_radar_frames.py
 
 ## Phase 7 — Polish and independent review
 - [ ] T-010-090 mutation run on `src/pitstudio/slope/`; record the score (numerical-core threshold)

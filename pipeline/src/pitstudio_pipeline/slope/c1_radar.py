@@ -48,6 +48,7 @@ from typing import Any
 import numpy as np
 from jsonschema import Draft202012Validator
 
+from pitstudio.export.replay_shards import Replay, build_field_replay, check_shard, write_field_manifest, write_replay
 from pitstudio.slope import evaluate as ev
 from pitstudio.slope import events, radar
 from pitstudio_pipeline.slope import c1_charts, data, s50, sections
@@ -398,6 +399,100 @@ def sector_map(
         "los_mm": [float(v) for v in w * c * (omega[-1] - omega[0])],
         "ambiguous": [bool(v) for v in w * np.abs(c) * step >= wavelength_mm / 4.0],
         "max_increment_mm": step,
+    }
+
+
+SITE_ORIGIN_M = (
+    402500.0,
+    4486500.0,
+)  # the site frame of the A1 scene (UTM 12N easting, northing), as the other replays
+SITE_Z0_M = 1800.0
+FRAME_EVERY_SCANS = 3  # a frame every 18 minutes of event time: 368 frames of the 61 x 61 sector in two tiles
+
+
+def sector_frames(
+    doc: Mapping[str, Any],
+    sector: Sector,
+    psi_deg: float,
+    *,
+    wavelength_mm: float,
+    scan_min: float,
+    range_m: float,
+    every_scans: int,
+) -> dict[str, Any]:
+    """The noise-free LOS displacement (mm) of every wall pixel at every ``every_scans``-th scan counted back from the last (FR-010-49): the
+    closed form of ``sector_map`` at each scan (weight x cos(angle) x (omega(scan) - omega(first scan))), never between two scans."""
+    t, omega, rpos, w, c, step = _ambiguity(doc, sector, psi_deg, wavelength_mm, scan_min, range_m)
+    if not (isinstance(every_scans, int) and 0 < every_scans < len(t)):
+        raise ValueError(f"every_scans must be a whole number of scans between 1 and {len(t) - 1}")
+    idx = np.arange(len(t) - 1, -1, -every_scans)[::-1]
+    return {
+        "scan_index": [int(k) for k in idx],
+        "t_h": [float(t[k]) for k in idx],
+        "los_mm": np.outer(omega[idx] - omega[0], w * c),
+        "ambiguous": w * np.abs(c) * step >= wavelength_mm / 4.0,
+        "radar_position_m": [float(v) for v in rpos],
+    }
+
+
+def frames_replay(
+    frames: Mapping[str, Any],
+    sector: Sector,
+    *,
+    site_origin_m: Sequence[float],
+    z0_m: float,
+    scan_min: float,
+    every_scans: int,
+) -> Replay:
+    """The field tile of the frames in the site frame: channels ``los`` (m, positive away from the radar) and ``ambiguous``; NaN for a pixel
+    that is not a wall pixel; rows ascend in y (the sector grid counts its rows from the north edge, so they are reversed) (FR-010-49)."""
+    los = np.asarray(frames["los_mm"], dtype=float) / 1000.0
+    n_frames = los.shape[0]
+    cube = np.full((n_frames, sector.ny, sector.nx, 2), np.nan, dtype=np.float32)
+    r, c = sector.grid_index[:, 0], sector.grid_index[:, 1]
+    cube[:, r, c, 0] = los
+    cube[:, r, c, 1] = np.asarray(frames["ambiguous"], dtype=float)[None, :]
+    cube = cube[:, ::-1]
+    ox, oy = float(site_origin_m[0]), float(site_origin_m[1])
+    z = sector.positions[:, 2]
+    bbox = {
+        "min": [sector.extent["x0"] - ox, sector.extent["y0"] - oy, float(z.min()) - z0_m],
+        "max": [sector.extent["x1"] - ox, sector.extent["y1"] - oy, float(z.max()) - z0_m],
+    }
+    return build_field_replay(
+        "field", cube, [("los", "m"), ("ambiguous", "1")], fps=1.0 / (every_scans * scan_min * 60.0), bbox_m=bbox
+    )
+
+
+def write_frames(
+    doc: Mapping[str, Any], sector: Sector, out: Path, *, psi_deg: float = 45.0, every_scans: int = FRAME_EVERY_SCANS
+) -> dict[str, Any]:
+    """Writes ``shards/c1-los-<n>.json|bin`` and ``replay-manifest.json`` under ``out``; returns what the run states."""
+    frames = sector_frames(
+        doc, sector, psi_deg, wavelength_mm=WAVELENGTH_MM, scan_min=SCAN_MIN, range_m=RANGE_M, every_scans=every_scans
+    )
+    rep = frames_replay(
+        frames, sector, site_origin_m=SITE_ORIGIN_M, z0_m=SITE_Z0_M, scan_min=SCAN_MIN, every_scans=every_scans
+    )
+    for header, payload in rep.shards:
+        check_shard(header, payload)
+    write_replay(rep, out, stem="c1-los")
+    write_field_manifest(
+        out,
+        [f"shards/c1-los-{n:03d}.json" for n in range(len(rep.shards))],
+        solver={"name": "pitstudio-slope-radar", "version": "1.0"},
+        seed=int(doc["seed"]),
+    )
+    return {
+        "psi_deg": float(psi_deg),
+        "event_id": doc["event_id"],
+        "frames": len(frames["scan_index"]),
+        "every_scans": every_scans,
+        "scan_min": SCAN_MIN,
+        "fps": rep.shards[0][0]["fps"],
+        "tiles": len(rep.shards),
+        "site_origin_m": list(SITE_ORIGIN_M),
+        "z0_m": SITE_Z0_M,
     }
 
 
@@ -811,6 +906,7 @@ def run(dem_window: Path, onnx_dir: Path, out: Path, *, stratum: str, count: int
         "zero_shot": "not run: the zero-shot Chronos-Bolt arm has no ONNX file (FR-010-30: baked forecasts only)",
         "seconds": round(time.monotonic() - t0, 1),
     }
+    result["frames"] = write_frames(map_doc, sector, out)
     _write(out / "radar-results.json", result)
     print(f"done in {result['seconds']} s: {len(rows)} S4b rows", flush=True)
 
@@ -843,6 +939,14 @@ def assemble(data_dir: Path, out_dir: Path, specs_dir: Path, schema: Path) -> li
             raise ValueError(f"{chart['id']}: {problems[:2]}")
         _write(run / "charts" / f"{chart['id']}.json", chart)
     _write(run / "radar-results.json", result)
+    shard_files = (
+        sorted(p.relative_to(data_dir).as_posix() for p in (data_dir / "shards").glob("c1-los-*"))
+        if (data_dir / "shards").is_dir()
+        else []
+    )
+    for rel in [*shard_files, *(["replay-manifest.json"] if shard_files else [])]:
+        (run / rel).parent.mkdir(parents=True, exist_ok=True)
+        (run / rel).write_bytes((data_dir / rel).read_bytes())
     rows = result["s4b_rows"]
     peak = result["maps"]["45"]
     summary = {
@@ -913,7 +1017,22 @@ def assemble(data_dir: Path, out_dir: Path, specs_dir: Path, schema: Path) -> li
             **common,
         }
     )
+    attribution = "Synthetic radar series: a seeded Voight event moves a Gaussian wall patch of the 3DEP 2018 DEM sector (USGS, public domain); line of sight of a radar at 45 degrees, 1,000 m from the peak pixel, wavelength 17.4 mm (illustrative); noise-free, one frame every 18 minutes of event time, never between scans."
+    outputs.extend(
+        {
+            "name": rel,
+            "from": rel,
+            "kind": "shard",
+            "publish": True,
+            "id": f"{SLUG}-{rel.replace('/', '-').replace('.', '-')}",
+            "media_type": "application/octet-stream" if rel.endswith(".bin") else "application/json",
+            "attribution": attribution,
+            **common,
+        }
+        for rel in [*shard_files, *(["replay-manifest.json"] if shard_files else [])]
+    )
     spec = {
+        "supersedes": "20261201T025350Z-c1-radar-los",
         "job": SLUG,
         "kind": "cpu",
         "case": "C1",
