@@ -31,7 +31,7 @@ from typing import Any
 import numpy as np
 import warp as wp
 
-from pitstudio.export.replay_shards import Replay, build_field_replay, check_shard, write_replay
+from pitstudio.export.replay_shards import Replay, build_field_replay, check_shard, write_field_manifest, write_replay
 from pitstudio_studio.physics.swe import Breach, SweParams, SweSimulation
 
 MAX_CHART_BYTES = 524_288
@@ -659,6 +659,13 @@ def _write_replays(
         for header, payload in rep.shards:
             check_shard(header, payload)
         write_replay(rep, out_dir, stem=f"c2-{sid}")
+        write_field_manifest(
+            out_dir,
+            [f"shards/c2-{sid}-{n:03d}.json" for n in range(len(rep.shards))],
+            solver={"name": "warp", "version": wp.config.version},
+            seed=0,
+            name="replay-manifest.json" if len(_replay_ids(recipe, scenarios)) == 1 else f"replay-manifest-{sid}.json",
+        )
         rows.append(
             {
                 "id": sid,

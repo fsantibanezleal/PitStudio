@@ -28,6 +28,7 @@ from pitstudio.export.replay_shards import (
     build_item_replay,
     check_replay,
     check_shard,
+    write_field_manifest,
     write_replay,
 )
 from pitstudio.survey.difference import Surface, _inside_grid, difference
@@ -115,6 +116,13 @@ def write_e2_shards(
     for header, payload in field.shards:
         check_shard(header, payload)
     write_replay(field, out_dir, stem="e2-dz")
+    write_field_manifest(
+        out_dir,
+        [f"shards/e2-dz-{n:03d}.json" for n in range(len(field.shards))],
+        solver={"name": "pitstudio-survey", "version": "1.0"},
+        seed=0,
+        name="replay-manifest-dz.json",
+    )
 
     import laspy
 

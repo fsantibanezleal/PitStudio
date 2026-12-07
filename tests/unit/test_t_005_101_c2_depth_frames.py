@@ -135,7 +135,9 @@ def test_run_c2_writes_the_shards_of_the_listed_scenarios_only(tmp_path):
     rep = summary["replay"]
     assert [r["id"] for r in rep] == ["a"] and rep[0]["frames"] == 8 and rep[0]["depth_threshold_m"] == 0.05
     assert rep[0]["shards"][0]["bytes"] == len(payload)
-    assert not (out / "replay-manifest.json").exists()
+    manifest = json.loads((out / "replay-manifest.json").read_text(encoding="utf-8"))  # the field manifest of schema 1.1
+    assert manifest["kind"] == "field" and manifest["frames"] == 8 and manifest["shards"][0]["header"] == "shards/c2-a-000.json"
+    rs.check_replay(manifest, [(header, payload)])
 
 
 def test_a_replay_of_an_unknown_scenario_or_without_an_origin_is_refused(tmp_path):
