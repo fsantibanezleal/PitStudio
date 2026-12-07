@@ -102,7 +102,7 @@ start with the requirement ID followed by " · " (for example `it("FR-018-39 · 
 - [ ] T-018-124 [US-018-2] (FR-018-99, FR-018-96) the particle, field and point layers of the 3D view driven by the clock, the generic replay loader and its legend — test: web/src/terrain/t_018_124_shard_layers.test.tsx
 - [ ] T-018-122 [US-018-7] (FR-018-101, FR-018-94, FR-018-72, FR-018-11, FR-018-12) the case view is a showcase: question, viewport with its controls, model results, render, charts, compact Built with and one link to Knowledge; no placeholder and an attribution line on every visual, EN and ES — test: web/src/features/showcase/t_018_122_showcase_view.test.tsx
 - [ ] T-018-125 [US-018-7] (FR-018-103) the frame viewer of the trained-model results: boxes with class and score, masks, ground truth in a second style, a score threshold and the `onRunInBrowser` slot — test: web/src/features/showcase/t_018_125_frame_viewer.test.tsx
-- [ ] T-018-130 (DC-018-03, FR-016-42) the replay manifest may list field shards: kind `field`, schema_version 1.1, no code type; the item kinds still need a code type — test: tests/contract/test_t_018_003_replay_shard_schema.py
+- [x] T-018-130 (DC-018-03, FR-016-42) the replay manifest may list field shards: kind `field`, schema_version 1.1, no code type; the item kinds still need a code type — test: tests/contract/test_t_018_003_replay_shard_schema.py
 - [ ] T-018-123 [US-018-7] (FR-018-102) the Knowledge page of each case, "How this was computed": the published runs, the missing layers, the KPI table, tier, engines with lane and parity, replay artefacts, context, Built with in full and Reproduce — test: web/src/knowledge/t_018_123_case_knowledge.test.tsx
 
 ## Phase 9 — Gates, polish and independent review

@@ -229,6 +229,46 @@ min: number
 max: number
 })
 export type Sha256 = string
+/**
+ * replay manifest listing the shards of one replay (FR-005-45) Schema version 1.1 (2026-12-07, DC-018-03 amendment, ADR-0039): a manifest may list field shards (kind field, schema_version 1.1 or later, no code_type).
+ */
+export type ReplayManifest = {
+/**
+ * editor hint; ignored by consumers
+ */
+$schema?: string
+document: "replay-manifest"
+schema_version: SchemaVersion
+/**
+ * the kind of the shards: item replays (particle, pose, point) are raw16 and declare code_type; a field replay lists Float32 or png16 tiles
+ */
+kind: ("particle" | "pose" | "point" | "field")
+/**
+ * length unit of positions and of the bounding box
+ */
+units: "m"
+bbox_m: BboxM
+fps: Fps
+/**
+ * frame count
+ */
+frames: number
+/**
+ * particle (or pose, point) count per frame; one frame of three 16-bit channels fits one shard
+ */
+items: number
+code_type?: CodeType
+solver: {
+name: Slug
+version: Version
+}
+seed: number
+/**
+ * @minItems 1
+ * @maxItems 1000
+ */
+shards: [ShardEntry, ...(ShardEntry)[]]
+}
 export type Slug = string
 export type Version = string
 
@@ -268,43 +308,6 @@ path: string
  */
 bytes: number
 sha256: Sha256
-}
-/**
- * replay manifest listing the shards of one replay (FR-005-45)
- */
-export interface ReplayManifest {
-/**
- * editor hint; ignored by consumers
- */
-$schema?: string
-document: "replay-manifest"
-schema_version: SchemaVersion
-kind: ("particle" | "pose" | "point")
-/**
- * length unit of positions and of the bounding box
- */
-units: "m"
-bbox_m: BboxM
-fps: Fps
-/**
- * frame count
- */
-frames: number
-/**
- * particle (or pose, point) count per frame; one frame of three 16-bit channels fits one shard
- */
-items: number
-code_type: CodeType
-solver: {
-name: Slug
-version: Version
-}
-seed: number
-/**
- * @minItems 1
- * @maxItems 1000
- */
-shards: [ShardEntry, ...(ShardEntry)[]]
 }
 export interface ShardEntry {
 /**

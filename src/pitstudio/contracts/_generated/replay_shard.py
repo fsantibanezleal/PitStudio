@@ -179,7 +179,7 @@ class Solver(BaseModel):
 
 class ReplayManifest(BaseModel):
     """
-    replay manifest listing the shards of one replay (FR-005-45)
+    replay manifest listing the shards of one replay (FR-005-45) Schema version 1.1 (2026-12-07, DC-018-03 amendment, ADR-0039): a manifest may list field shards (kind field, schema_version 1.1 or later, no code_type).
     """
 
     model_config = ConfigDict(
@@ -195,7 +195,12 @@ class ReplayManifest(BaseModel):
     ] = None
     document: Literal["replay-manifest"]
     schema_version: SchemaVersion
-    kind: Literal["particle", "pose", "point"]
+    kind: Annotated[
+        Literal["particle", "pose", "point", "field"],
+        Field(
+            description="the kind of the shards: item replays (particle, pose, point) are raw16 and declare code_type; a field replay lists Float32 or png16 tiles"
+        ),
+    ]
     units: Annotated[
         Literal["m"],
         Field(description="length unit of positions and of the bounding box"),
@@ -211,7 +216,7 @@ class ReplayManifest(BaseModel):
             le=1666666,
         ),
     ]
-    code_type: CodeType
+    code_type: CodeType | None = None
     solver: Solver
     seed: Annotated[int, Field(ge=0, le=9223372036854775807)]
     shards: Annotated[list[ShardEntry], Field(max_length=1000, min_length=1)]

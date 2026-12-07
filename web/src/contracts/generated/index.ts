@@ -64,7 +64,7 @@ export type { PitStudioMachineProfile, StoreDefault, EnvVar, BinaryId, SeriesFie
 export type { ReleaseUrl, ArchiveBytes, CosmosRevision, ReasonLanePins, BinariesArchive, CudartArchive, ModelFiles, FilePin, PromptPin } from "./reason-pins";
 export type { StageInput, Resources, Probe, Determinism, PitStudioRecipe, Recipe, JobRequest } from "./recipe";
 export type { ReleaseAssetUploadList } from "./release-assets";
-export type { PitStudioReplayShardHeaderAndReplayManifest, ShardHeader, CodeType, Fps, Channel, CodeRange, FrameRange, BboxM, ReplayManifest, ShardEntry } from "./replay-shard";
+export type { PitStudioReplayShardHeaderAndReplayManifest, ShardHeader, CodeType, Fps, Channel, ReplayManifest, CodeRange, FrameRange, BboxM, ShardEntry } from "./replay-shard";
 export type { ResultsBundle, CriterionStatus, PairedRow, Label, DiffInterval, McnemarRow, AccelRow, ComparisonBundle, SingleEventRow, EstimateRow, EstimateInterval, AccelerationBundle, Conditions, Latency } from "./results";
 export type { Position, EdgeId, HaulRoadNetwork, Edge } from "./road-network";
 export type { PrimPath, SceneDigest, LodDigest, Prim } from "./scene-digest";

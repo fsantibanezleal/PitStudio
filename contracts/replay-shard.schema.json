@@ -515,7 +515,7 @@
     },
     "replay_manifest": {
       "type": "object",
-      "description": "replay manifest listing the shards of one replay (FR-005-45)",
+      "description": "replay manifest listing the shards of one replay (FR-005-45) Schema version 1.1 (2026-12-07, DC-018-03 amendment, ADR-0039): a manifest may list field shards (kind field, schema_version 1.1 or later, no code_type).",
       "additionalProperties": false,
       "required": [
         "document",
@@ -526,7 +526,6 @@
         "fps",
         "frames",
         "items",
-        "code_type",
         "solver",
         "seed",
         "shards"
@@ -547,8 +546,10 @@
           "enum": [
             "particle",
             "pose",
-            "point"
-          ]
+            "point",
+            "field"
+          ],
+          "description": "the kind of the shards: item replays (particle, pose, point) are raw16 and declare code_type; a field replay lists Float32 or png16 tiles"
         },
         "units": {
           "const": "m",
@@ -604,7 +605,38 @@
             "$ref": "#/$defs/shard_entry"
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "field"
+              }
+            },
+            "required": [
+              "kind"
+            ]
+          },
+          "then": {
+            "properties": {
+              "schema_version": {
+                "pattern": "^1\\.[1-9][0-9]*$"
+              }
+            },
+            "not": {
+              "required": [
+                "code_type"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "code_type"
+            ]
+          }
+        }
+      ]
     }
   }
 }
