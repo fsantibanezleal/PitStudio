@@ -7,11 +7,9 @@
  "seed": 0,
  "label": "calibrated synthetic, not validated against real data; class-representative equipment: the positions of 16 trucks over 30 simulated minutes of one seeded minehaulsim shift under the two-stage LP, interpolated along the road segments between the recorded cycle events",
  "producer_paths": [
+  "pipeline/src/pitstudio_pipeline/dispatch/a1_policy_replay.py",
   "pipeline/src/pitstudio_pipeline/haulage/replay_shard.py",
-  "pipeline/src/pitstudio_pipeline/haulage/adapter.py",
-  "pipeline/src/pitstudio_pipeline/haulage/engine_pin.json",
-  "studio/recipes/cases/a1-replay.yaml",
-  "pipeline/src/pitstudio_pipeline/dispatch/a1_policy_replay.py"
+  "pipeline/src/pitstudio_pipeline/haulage/adapter.py"
  ],
  "notes": [
   "Produced on the CPU by pitstudio_pipeline.dispatch.a1_policy_replay (dispatcher lp, 16 trucks, seed 0, window 3600 s to 5400 s, 2 frames per second); the replay beside it shows the other dispatcher on the same seed and fleet.",
