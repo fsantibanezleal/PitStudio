@@ -186,15 +186,20 @@ class ServerDriver:
         return [self.ask(r) for r in requests]
 
 
+def _status(result: Any) -> Any:
+    """The status of a result object or of a row read back from the answer cache (a mapping)."""
+    return result["status"] if isinstance(result, dict) else result.status
+
+
 def error_rate(results: Sequence[Any]) -> float:
     """Share of results whose status is "error"; ValueError for no results."""
     if len(results) == 0:
         raise ValueError("n = 0: no results")
-    return sum(1 for r in results if r.status == "error") / len(results)
+    return sum(1 for r in results if _status(r) == "error") / len(results)
 
 
 def stage_failed(results: Sequence[Any]) -> bool:
     """A stage with more than 2 % errored queries fails (integer arithmetic: errors * 50 > n)."""
     if len(results) == 0:
         raise ValueError("n = 0: no results")
-    return sum(1 for r in results if r.status == "error") * 50 > len(results)
+    return sum(1 for r in results if _status(r) == "error") * 50 > len(results)

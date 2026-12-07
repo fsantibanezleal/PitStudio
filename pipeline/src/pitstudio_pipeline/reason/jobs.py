@@ -463,7 +463,6 @@ def body_vqa(p: Paths, pins: Mapping[str, Any], rt: runtime.VerifiedRuntime, gua
     if states["cosmos"]["status"] != "available":
         summary["cosmos"] = {"status": "not_run", "reason": states["cosmos"].get("reason", COSMOS_WAITING)}
     summary["provenance"] = _provenance(p, pins, rt)
-    errors: list[Any] = []
     with serving(p, pins, rt, "qwen", guard) as qwen:
         res = vqa.run_task_a(
             doc,
@@ -477,28 +476,63 @@ def body_vqa(p: Paths, pins: Mapping[str, Any], rt: runtime.VerifiedRuntime, gua
             image_root=p.image_root,
         )
         summary["qwen-base"] = {"records": res["n_records"], "fixture": res["fixture"]}
-        errors = list(qwen.done.values())
-    summary["qwen_error_rate"] = error_rate(errors) if errors else None
-    summary["stage_failed"] = stage_failed(errors) if errors else False
+    return finish_vqa(
+        p.out,
+        provenance=summary["provenance"],
+        cosmos=summary.get("cosmos"),
+        detections_present=p.detections.is_dir(),
+        extra={
+            "arms": summary["arms"],
+            "rejected_frames": summary["rejected_frames"],
+            "qwen-base": summary["qwen-base"],
+        },
+    )
+
+
+def finish_vqa(
+    out: Path,
+    *,
+    provenance: Mapping[str, Any],
+    cosmos: Mapping[str, Any] | None,
+    detections_present: bool,
+    extra: Mapping[str, Any] | None = None,
+) -> int:
+    """The summary of a finished question stage, from its saved query set and answers (FR-015-62).
+
+    Writes `constant-rows.json` (the constant arm scored on every query) and `summary.json`; returns 6 when more than
+    2 % of the answers errored. It needs no model and no GPU, so it also redoes a summary step that failed."""
+    doc = json.loads((out / "queries.json").read_text(encoding="utf-8"))
+    qs = doc["queries"]
+    answers = [
+        json.loads(line)
+        for line in (out / "qwen.answers.jsonl").read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    per_type = {t: sum(1 for q in qs if q["type"] == t) for t in range(1, 7)}
+    summary: dict[str, Any] = {
+        "n_queries": len(qs),
+        "shortfall_by_type": {str(t): queries.FULL_PER_TYPE - n for t, n in per_type.items()},
+        **(extra or {}),
+    }
+    if cosmos is not None:
+        summary["cosmos"] = dict(cosmos)
+    summary["provenance"] = dict(provenance)
+    summary["qwen_error_rate"] = error_rate(answers) if answers else None
+    summary["stage_failed"] = stage_failed(answers) if answers else False
     const = [
-        {
-            "truth": q["truth"],
-            "parsed": constant_answer(q["type"]),
-            "condition": q["condition"],
-            "type": q["type"],
-        }
-        for q in build.queries
+        {"truth": q["truth"], "parsed": constant_answer(q["type"]), "condition": q["condition"], "type": q["type"]}
+        for q in qs
     ]
     rows = []
     for t in sorted({r["type"] for r in const}):
         mine = [r for r in const if r["type"] == t]
         rows.append(stats.score_row(mine, arm="constant", qtype=t, seed=SEED))
-    (p.out / "constant-rows.json").write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
-    if p.detections.is_dir():
+    (out / "constant-rows.json").write_text(json.dumps(rows, indent=1) + NEWLINE, encoding="utf-8")
+    if detections_present:
         summary["detector-rule"] = "inputs present: run the rule with the D-FINE detections of spec 009"
     else:
-        summary["detector-rule"] = f"not_run: no detections in {p.detections}"
-    (p.out / "summary.json").write_text(json.dumps(summary, indent=1, default=str) + "\n", encoding="utf-8")
+        summary["detector-rule"] = "not_run: no D-FINE detections of spec 009 exist for these frames"
+    (out / "summary.json").write_text(json.dumps(summary, indent=1, default=str) + NEWLINE, encoding="utf-8")
     return 6 if summary["stage_failed"] else 0
 
 
