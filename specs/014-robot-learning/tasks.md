@@ -76,6 +76,8 @@ and are locked after `[red]` (`python tools/lock_tests.py specs/014-robot-learni
 
 - [ ] T-014-071 [US-014-2] (FR-014-15, FR-014-16, FR-014-10) IL-2 task joints resolved by name from the loaded asset (a missing name fails at build with its name) and a terrain lookup that never indexes outside the profile (the first GPU run died in a gather: tip radius + 3 m of look-ahead reaches the 15 m end of the profile) — test: tests/unit/test_t_014_071_il2_joint_ids_and_surface.py
 
+- [ ] T-014-072 [US-014-1] (FR-014-32, FR-014-35, FR-007-48) IL-1 evaluation pose traces to a pose replay of the truck on its ramp (policy and baseline items of the same seeds, task frame mapped to the site frame, held pose after the end of an episode) — test: tests/pipeline/test_t_014_072_il1_replay.py
+
 ## Phase — availability states (ADR-0040)
 
 - [ ] T-014-092 (FR-014-48) fixture propagation through the IL stages — test: tests/unit/test_t_014_092_fixture_propagation.py
