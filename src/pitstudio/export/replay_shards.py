@@ -9,7 +9,7 @@ refused: nothing is quantised that has no value.
 Field tiles (`field`): a block (frames, rows, cols, channels) written as little-endian Float32 in frame, row, column, channel order, rows
 ascending in y from the south edge of `bbox_m` and columns ascending in x from its west edge (cell centres at bbox min + (i + 0.5) x cell
 size). A cell with no value holds NaN, the Float32 no-data value; it is never quantised, and an infinite value is refused. The replay
-manifest of DC-005-04 lists particle, pose and point only, so a field replay has no manifest and its tiles are found by their headers.
+manifest of DC-005-04 lists a field replay from schema version 1.1 (kind `field`, no code type): `write_field_manifest` writes it from the tiles on disk.
 
 Every payload is at most 10 x 10^6 bytes (FR-016-19); a longer block splits by frames.
 """
@@ -308,3 +308,63 @@ def write_replay(replay: Replay, out_dir: Path, stem: str = "shard") -> list[str
         )
         written.insert(0, "replay-manifest.json")
     return written
+
+
+def write_field_manifest(
+    out_dir: Path, headers: list[str], *, solver: dict[str, str], seed: int, name: str = "replay-manifest.json"
+) -> dict[str, Any]:
+    """Writes the replay manifest of field tiles already on disk (FR-016-44): kind `field`, schema_version 1.1, no code type.
+
+    `headers` are tile header paths relative to `out_dir`, in frame order; each payload lies beside its header as the header says."""
+    out_dir = Path(out_dir)
+    if not headers:
+        raise ShardError("no tile to list")
+    entries: list[dict[str, Any]] = []
+    first: dict[str, Any] | None = None
+    at = 0
+    for rel in headers:
+        header = json.loads((out_dir / rel).read_text(encoding="utf-8"))
+        if header.get("kind") != "field":
+            raise ShardError(
+                f"{rel} is not a field tile (kind {header.get('kind')!r}): a field manifest lists field tiles"
+            )
+        payload_path = (out_dir / rel).parent / header["payload"]["path"]
+        if not payload_path.is_file():
+            raise ShardError(f"the payload of {rel} is missing")
+        payload = payload_path.read_bytes()
+        check_shard(header, payload)
+        first = first or header
+        if header["frames"]["start"] != at:
+            raise ShardError(
+                f"the frames are not contiguous: {rel} starts at {header['frames']['start']}, expected {at}"
+            )
+        for key in ("fps", "items", "bbox_m"):
+            if header[key] != first[key]:
+                raise ShardError(f"the tiles disagree on {key}")
+        at += header["frames"]["count"]
+        rel_dir = Path(rel).parent.as_posix()
+        entries.append(
+            {
+                "header": rel,
+                "payload": f"{rel_dir}/{header['payload']['path']}" if rel_dir != "." else header["payload"]["path"],
+                "bytes": len(payload),
+                "sha256": hashlib.sha256(payload).hexdigest(),
+                "frames": dict(header["frames"]),
+            }
+        )
+    assert first is not None
+    manifest = {
+        "document": "replay-manifest",
+        "schema_version": "1.1",
+        "kind": "field",
+        "units": "m",
+        "bbox_m": first["bbox_m"],
+        "fps": first["fps"],
+        "frames": at,
+        "items": first["items"],
+        "solver": dict(solver),
+        "seed": int(seed),
+        "shards": entries,
+    }
+    (out_dir / name).write_text(json.dumps(manifest, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
+    return manifest
