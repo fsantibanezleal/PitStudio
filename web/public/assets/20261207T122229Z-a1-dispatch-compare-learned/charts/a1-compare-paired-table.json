@@ -1,0 +1,553 @@
+{
+ "caption": {
+  "en": "Throughput difference, dispatcher minus baseline, on the same 30 test seeds with the paired-t 95 % interval; better only where it excludes 0 (FR-000-05).",
+  "es": "Diferencia de rendimiento, despacho menos base, en las mismas 30 semillas de prueba, intervalo t pareado de 95 %; mejor solo si excluye 0 (FR-000-05)."
+ },
+ "case": "A1",
+ "chart_type": "table",
+ "id": "a1-compare-paired-table",
+ "kind": "chart-series",
+ "producer": {
+  "label": "calibrated synthetic \u2014 not validated against real data; known DES cycle-time bias, see the run summary",
+  "method": "paired comparison of seven dispatchers on the same pre-registered seeds in the reference discrete-event haulage simulation (traffic mode, engine profile)",
+  "tool": "minehaulsim-pytorch",
+  "version": "0.12.1+mp0.0.0+gcabb880+torch2.14.1"
+ },
+ "schema_version": "1.0",
+ "serves": [
+  "FR-018-16",
+  "FR-007-29",
+  "SC-007-01",
+  "SC-007-02"
+ ],
+ "status": "ok",
+ "table": {
+  "columns": [
+   {
+    "id": "fleet",
+    "label": {
+     "en": "Trucks",
+     "es": "Camiones"
+    },
+    "type": "number",
+    "unit": "1"
+   },
+   {
+    "id": "learned",
+    "label": {
+     "en": "Dispatcher",
+     "es": "Despacho"
+    },
+    "type": "text"
+   },
+   {
+    "id": "baseline",
+    "label": {
+     "en": "Against",
+     "es": "Contra"
+    },
+    "type": "text"
+   },
+   {
+    "id": "diff",
+    "label": {
+     "en": "Mean difference",
+     "es": "Diferencia media"
+    },
+    "type": "number",
+    "unit": "t/h"
+   },
+   {
+    "id": "low",
+    "label": {
+     "en": "95 % interval, low",
+     "es": "Intervalo de 95 %, inferior"
+    },
+    "type": "number",
+    "unit": "t/h"
+   },
+   {
+    "id": "high",
+    "label": {
+     "en": "95 % interval, high",
+     "es": "Intervalo de 95 %, superior"
+    },
+    "type": "number",
+    "unit": "t/h"
+   },
+   {
+    "id": "pairs",
+    "label": {
+     "en": "Paired seeds",
+     "es": "Semillas pareadas"
+    },
+    "type": "number",
+    "unit": "1"
+   },
+   {
+    "id": "verdict",
+    "label": {
+     "en": "Verdict",
+     "es": "Veredicto"
+    },
+    "type": "text"
+   }
+  ],
+  "rows": [
+   [
+    8,
+    "Two-stage LP",
+    "SPTF",
+    -16.446,
+    -36.314,
+    3.4229,
+    30,
+    "no significant difference"
+   ],
+   [
+    8,
+    "Nearest",
+    "SPTF",
+    -1453.6,
+    -1476.3,
+    -1430.9,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    8,
+    "Shortest queue",
+    "SPTF",
+    -413.44,
+    -433.25,
+    -393.62,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    8,
+    "Fixed",
+    "SPTF",
+    -388.8,
+    -407.47,
+    -370.12,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    16,
+    "Two-stage LP",
+    "SPTF",
+    128.05,
+    107.52,
+    148.57,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ],
+   [
+    16,
+    "Nearest",
+    "SPTF",
+    -4206.8,
+    -4227.8,
+    -4185.8,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    16,
+    "Shortest queue",
+    "SPTF",
+    -2.0573,
+    -28.735,
+    24.62,
+    30,
+    "no significant difference"
+   ],
+   [
+    16,
+    "Fixed",
+    "SPTF",
+    -299.35,
+    -324.82,
+    -273.88,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    24,
+    "Two-stage LP",
+    "SPTF",
+    16.389,
+    -18.133,
+    50.91,
+    30,
+    "no significant difference"
+   ],
+   [
+    24,
+    "Nearest",
+    "SPTF",
+    -6158.0,
+    -6180.0,
+    -6136.0,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    24,
+    "Shortest queue",
+    "SPTF",
+    -174.51,
+    -195.33,
+    -153.68,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    24,
+    "Fixed",
+    "SPTF",
+    -414.17,
+    -434.04,
+    -394.3,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    8,
+    "PPO, shared MLP (M4)",
+    "Fixed",
+    270.28,
+    248.22,
+    292.33,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ],
+   [
+    8,
+    "PPO, shared MLP (M4)",
+    "Nearest",
+    1335.1,
+    1310.1,
+    1360.1,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ],
+   [
+    8,
+    "PPO, shared MLP (M4)",
+    "SPTF",
+    -118.52,
+    -142.14,
+    -94.891,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    8,
+    "PPO, shared MLP (M4)",
+    "Shortest queue",
+    294.92,
+    272.09,
+    317.75,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ],
+   [
+    8,
+    "PPO, shared MLP (M4)",
+    "Two-stage LP",
+    -102.07,
+    -122.57,
+    -81.579,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    8,
+    "Attention policy (M5)",
+    "Fixed",
+    -32.385,
+    -47.758,
+    -17.012,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    8,
+    "Attention policy (M5)",
+    "Nearest",
+    1032.4,
+    1006.4,
+    1058.5,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ],
+   [
+    8,
+    "Attention policy (M5)",
+    "SPTF",
+    -421.18,
+    -442.3,
+    -400.06,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    8,
+    "Attention policy (M5)",
+    "Shortest queue",
+    -7.7451,
+    -20.713,
+    5.2231,
+    30,
+    "no significant difference"
+   ],
+   [
+    8,
+    "Attention policy (M5)",
+    "Two-stage LP",
+    -404.73,
+    -428.14,
+    -381.32,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    8,
+    "Attention policy (M5)",
+    "PPO, shared MLP (M4)",
+    -302.66,
+    -324.56,
+    -280.77,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    16,
+    "PPO, shared MLP (M4)",
+    "Fixed",
+    234.6,
+    211.25,
+    257.96,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ],
+   [
+    16,
+    "PPO, shared MLP (M4)",
+    "Nearest",
+    4142.0,
+    4113.6,
+    4170.5,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ],
+   [
+    16,
+    "PPO, shared MLP (M4)",
+    "SPTF",
+    -64.747,
+    -89.977,
+    -39.517,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    16,
+    "PPO, shared MLP (M4)",
+    "Shortest queue",
+    -62.69,
+    -84.841,
+    -40.539,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    16,
+    "PPO, shared MLP (M4)",
+    "Two-stage LP",
+    -192.79,
+    -213.06,
+    -172.52,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    16,
+    "Attention policy (M5)",
+    "Fixed",
+    324.01,
+    296.15,
+    351.88,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ],
+   [
+    16,
+    "Attention policy (M5)",
+    "Nearest",
+    4231.4,
+    4204.3,
+    4258.6,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ],
+   [
+    16,
+    "Attention policy (M5)",
+    "SPTF",
+    24.663,
+    0.7849,
+    48.542,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ],
+   [
+    16,
+    "Attention policy (M5)",
+    "Shortest queue",
+    26.721,
+    6.0862,
+    47.355,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ],
+   [
+    16,
+    "Attention policy (M5)",
+    "Two-stage LP",
+    -103.38,
+    -124.4,
+    -82.368,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    16,
+    "Attention policy (M5)",
+    "PPO, shared MLP (M4)",
+    89.41,
+    61.508,
+    117.31,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ],
+   [
+    24,
+    "PPO, shared MLP (M4)",
+    "Fixed",
+    249.0,
+    227.21,
+    270.79,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ],
+   [
+    24,
+    "PPO, shared MLP (M4)",
+    "Nearest",
+    5992.8,
+    5966.3,
+    6019.3,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ],
+   [
+    24,
+    "PPO, shared MLP (M4)",
+    "SPTF",
+    -165.17,
+    -186.12,
+    -144.22,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    24,
+    "PPO, shared MLP (M4)",
+    "Shortest queue",
+    9.3388,
+    -12.661,
+    31.338,
+    30,
+    "no significant difference"
+   ],
+   [
+    24,
+    "PPO, shared MLP (M4)",
+    "Two-stage LP",
+    -181.56,
+    -220.77,
+    -142.35,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    24,
+    "Attention policy (M5)",
+    "Fixed",
+    386.27,
+    369.07,
+    403.47,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ],
+   [
+    24,
+    "Attention policy (M5)",
+    "Nearest",
+    6130.1,
+    6105.9,
+    6154.2,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ],
+   [
+    24,
+    "Attention policy (M5)",
+    "SPTF",
+    -27.897,
+    -42.72,
+    -13.075,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    24,
+    "Attention policy (M5)",
+    "Shortest queue",
+    146.61,
+    128.67,
+    164.56,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ],
+   [
+    24,
+    "Attention policy (M5)",
+    "Two-stage LP",
+    -44.286,
+    -74.923,
+    -13.649,
+    30,
+    "worse (the paired 95 % interval excludes 0)"
+   ],
+   [
+    24,
+    "Attention policy (M5)",
+    "PPO, shared MLP (M4)",
+    137.27,
+    117.51,
+    157.03,
+    30,
+    "better (the paired 95 % interval excludes 0)"
+   ]
+  ]
+ },
+ "title": {
+  "en": "Dispatchers against SPTF and learned dispatch against the baselines, paired by seed",
+  "es": "Despachos contra SPTF y despacho aprendido contra las bases, pareado por semilla"
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "kind": "run",
+ "schema_version": "1.0",
+ "run_id": "20261207T122249Z-a1-replay-lp",
+ "recipe": {
+  "id": "a1-replay",
+  "path": "cases/a1-replay.yaml",
+  "sha256": "5383f7284df485e9e2c32fe04058597b4d9d18067363a59e5b22f08a51e23d10"
+ },
+ "git_sha": "b28e8f272d524769b7a0610ae6dae10e2d992264",
+ "git_dirty": false,
+ "runner_version": "0.1.0",
+ "created": "2026-12-07T12:22:49Z",
+ "profile": "imported",
+ "seed": 0,
+ "published": true,
+ "launcher": "uv",
+ "gpu": null,
+ "stages": [
+  {
+   "key": {
+    "id": "s05_synthesize",
+    "variant": "des-fleet-replay"
+   },
+   "tool": "minehaulsim",
+   "env": {
+    "name": "external",
+    "python": null,
+    "lock_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "versions": {}
+   },
+   "cache_key": "17ec50a69f6d3f52bb0d988a073d0570145518d620cffec6e78e5cb1e8d07448",
+   "cache": "miss",
+   "status": "succeeded",
+   "exit_code": 0,
+   "error_class": null,
+   "attempts": [
+    {
+     "n": 1,
+     "error_class": null,
+     "duration_s": 0.0
+    }
+   ],
+   "params": {},
+   "seed": 0,
+   "determinism": {
+    "class": "none",
+    "rerun_check": "not-applicable"
+   },
+   "performance": "public",
+   "wall_s": 0.0,
+   "telemetry": null,
+   "thermal_flag": false,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "replay-manifest.json",
+     "sha256": "e37ea4e24f3a7069965f1fed3b343a1d7d661f703ee649e6055dd8bd48ff7af9",
+     "bytes": 659
+    },
+    {
+     "name": "shards/shard-000.json",
+     "sha256": "0feb7c2f11a5d7e561a45d6b4934da24facd5e7c81ad1415ad3ff2763b2051fb",
+     "bytes": 934
+    },
+    {
+     "name": "shards/shard-000.bin",
+     "sha256": "b66a8950587a39373daa911735353b161d47c89c7647497c08b91a56369592d2",
+     "bytes": 460928
+    }
+   ]
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "a1-replay-lp-manifest",
+   "run_id": "20261207T122249Z-a1-replay-lp",
+   "git_sha": "b28e8f272d524769b7a0610ae6dae10e2d992264",
+   "path": "assets/20261207T122249Z-a1-replay-lp/replay-manifest.json",
+   "bytes": 659,
+   "sha256": "e37ea4e24f3a7069965f1fed3b343a1d7d661f703ee649e6055dd8bd48ff7af9",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "des-fleet-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys. Replay: the positions are the recorded cycle log of the shift interpolated at uniform speed along the road segments."
+  },
+  {
+   "id": "a1-replay-lp-shard-000-header",
+   "run_id": "20261207T122249Z-a1-replay-lp",
+   "git_sha": "b28e8f272d524769b7a0610ae6dae10e2d992264",
+   "path": "assets/20261207T122249Z-a1-replay-lp/shards/shard-000.json",
+   "bytes": 934,
+   "sha256": "0feb7c2f11a5d7e561a45d6b4934da24facd5e7c81ad1415ad3ff2763b2051fb",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "des-fleet-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys. Replay: the positions are the recorded cycle log of the shift interpolated at uniform speed along the road segments."
+  },
+  {
+   "id": "a1-replay-lp-shard-000",
+   "run_id": "20261207T122249Z-a1-replay-lp",
+   "git_sha": "b28e8f272d524769b7a0610ae6dae10e2d992264",
+   "path": "assets/20261207T122249Z-a1-replay-lp/shards/shard-000.bin",
+   "bytes": 460928,
+   "sha256": "b66a8950587a39373daa911735353b161d47c89c7647497c08b91a56369592d2",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "des-fleet-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys. Replay: the positions are the recorded cycle log of the shift interpolated at uniform speed along the road segments."
+  }
+ ],
+ "notes": [
+  "produced on the CPU, on this machine, with minehaulsim, outside the runner",
+  "job a1-replay-lp",
+  "no GPU time and no timing are recorded",
+  "calibrated synthetic, not validated against real data; class-representative equipment: the positions of 16 trucks over 30 simulated minutes of one seeded minehaulsim shift under the two-stage LP, interpolated along the road segments between the recorded cycle events",
+  "producer paths: pipeline/src/pitstudio_pipeline/dispatch/a1_policy_replay.py, pipeline/src/pitstudio_pipeline/haulage/replay_shard.py, pipeline/src/pitstudio_pipeline/haulage/adapter.py; git sha b28e8f272d524769b7a0610ae6dae10e2d992264; unmodified",
+  "git_sha is the checkout that imported the run, not the code that produced it; launcher uv is recorded for the contract, the stages were not launched by the runner",
+  "Produced on the CPU by pitstudio_pipeline.dispatch.a1_policy_replay (dispatcher lp, 16 trucks, seed 0, window 3600 s to 5400 s, 2 frames per second); the replay beside it shows the other dispatcher on the same seed and fleet.",
+  "A position is the recorded cycle log interpolated at uniform speed along the shortest route over the road segments; the speed profile inside one leg is not recorded.",
+  "Speed limits, rolling resistance and the loader and dump layout are illustrative and UNVERIFIED."
+ ]
+}

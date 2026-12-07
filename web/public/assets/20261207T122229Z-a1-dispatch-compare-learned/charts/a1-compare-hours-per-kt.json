@@ -5,9 +5,9 @@
  },
  "case": "A1",
  "chart_type": "line",
- "id": "a1-compare-queue",
+ "id": "a1-compare-hours-per-kt",
  "kind": "chart-series",
- "kpi": "queue_time",
+ "kpi": "cost_per_tonne",
  "producer": {
   "label": "calibrated synthetic \u2014 not validated against real data; known DES cycle-time bias, see the run summary",
   "method": "paired comparison of seven dispatchers on the same pre-registered seeds in the reference discrete-event haulage simulation (traffic mode, engine profile)",
@@ -22,9 +22,9 @@
     "es": "Intervalo de 95 % sobre 30 semillas pareadas (t de Student)"
    },
    "hi": [
-    0.241928,
-    3.38826,
-    7.01639
+    1.8877,
+    2.26604,
+    2.69691
    ],
    "id": "fixed",
    "label": {
@@ -32,9 +32,9 @@
     "es": "Fijo"
    },
    "lo": [
-    0.186769,
-    3.26878,
-    6.8365
+    1.87655,
+    2.25036,
+    2.67901
    ],
    "n": 30,
    "x": [
@@ -43,9 +43,9 @@
     24.0
    ],
    "y": [
-    0.214348,
-    3.32852,
-    6.92644
+    1.88212,
+    2.2582,
+    2.68796
    ]
   },
   {
@@ -54,9 +54,9 @@
     "es": "Intervalo de 95 % sobre 30 semillas pareadas (t de Student)"
    },
    "hi": [
-    16.1717,
-    49.4326,
-    79.2259
+    2.53307,
+    5.07635,
+    7.59137
    ],
    "id": "nearest",
    "label": {
@@ -64,9 +64,9 @@
     "es": "Mas cercano"
    },
    "lo": [
-    15.6969,
-    48.5317,
-    77.9625
+    2.49139,
+    4.99594,
+    7.48211
    ],
    "n": 30,
    "x": [
@@ -75,9 +75,9 @@
     24.0
    ],
    "y": [
-    15.9343,
-    48.9822,
-    78.5942
+    2.51223,
+    5.03615,
+    7.53674
    ]
   },
   {
@@ -86,9 +86,9 @@
     "es": "Intervalo de 95 % sobre 30 semillas pareadas (t de Student)"
    },
    "hi": [
-    1.0407,
-    2.4827,
-    4.88827
+    1.73207,
+    2.17351,
+    2.57634
    ],
    "id": "sptf",
    "label": {
@@ -96,9 +96,9 @@
     "es": "SPTF"
    },
    "lo": [
-    0.967307,
-    2.39396,
-    4.74237
+    1.71698,
+    2.15977,
+    2.5612
    ],
    "n": 30,
    "x": [
@@ -107,9 +107,9 @@
     24.0
    ],
    "y": [
-    1.00401,
-    2.43833,
-    4.81532
+    1.72453,
+    2.16664,
+    2.56877
    ]
   },
   {
@@ -118,9 +118,9 @@
     "es": "Intervalo de 95 % sobre 30 semillas pareadas (t de Student)"
    },
    "hi": [
-    0.281024,
-    1.84368,
-    5.81106
+    1.90064,
+    2.1742,
+    2.627
    ],
    "id": "sq",
    "label": {
@@ -128,9 +128,9 @@
     "es": "Cola mas corta"
    },
    "lo": [
-    0.231583,
-    1.75051,
-    5.64509
+    1.88573,
+    2.16029,
+    2.60845
    ],
    "n": 30,
    "x": [
@@ -139,9 +139,9 @@
     24.0
    ],
    "y": [
-    0.256304,
-    1.7971,
-    5.72808
+    1.89319,
+    2.16724,
+    2.61773
    ]
   },
   {
@@ -150,9 +150,9 @@
     "es": "Intervalo de 95 % sobre 30 semillas pareadas (t de Student)"
    },
    "hi": [
-    1.03425,
-    0.910241,
-    4.76376
+    1.73863,
+    2.13442,
+    2.57816
    ],
    "id": "lp",
    "label": {
@@ -160,9 +160,9 @@
     "es": "LP de dos etapas"
    },
    "lo": [
-    0.88896,
-    0.814846,
-    4.44455
+    1.72274,
+    2.12486,
+    2.55106
    ],
    "n": 30,
    "x": [
@@ -171,9 +171,73 @@
     24.0
    ],
    "y": [
-    0.961606,
-    0.862543,
-    4.60415
+    1.73068,
+    2.12964,
+    2.56461
+   ]
+  },
+  {
+   "band_label": {
+    "en": "95 % interval over 30 paired seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 30 semillas pareadas (t de Student)"
+   },
+   "hi": [
+    1.77777,
+    2.19372,
+    2.6214
+   ],
+   "id": "ppo",
+   "label": {
+    "en": "PPO, shared MLP (M4)",
+    "es": "PPO, MLP compartida (M4)"
+   },
+   "lo": [
+    1.76173,
+    2.17797,
+    2.6085
+   ],
+   "n": 30,
+   "x": [
+    8.0,
+    16.0,
+    24.0
+   ],
+   "y": [
+    1.76975,
+    2.18584,
+    2.61495
+   ]
+  },
+  {
+   "band_label": {
+    "en": "95 % interval over 30 paired seeds (Student t)",
+    "es": "Intervalo de 95 % sobre 30 semillas pareadas (t de Student)"
+   },
+   "hi": [
+    1.90387,
+    2.16552,
+    2.58369
+   ],
+   "id": "attention",
+   "label": {
+    "en": "Attention policy (M5)",
+    "es": "Politica de atencion (M5)"
+   },
+   "lo": [
+    1.88943,
+    2.15327,
+    2.56921
+   ],
+   "n": 30,
+   "x": [
+    8.0,
+    16.0,
+    24.0
+   ],
+   "y": [
+    1.89665,
+    2.15939,
+    2.57645
    ]
   }
  ],
@@ -185,8 +249,8 @@
  ],
  "status": "ok",
  "title": {
-  "en": "Queue time at the loaders of seven dispatchers",
-  "es": "Tiempo en cola en las palas de siete despachos"
+  "en": "Truck-hours per kilotonne of seven dispatchers",
+  "es": "Horas-camion por kilotonelada de siete despachos"
  },
  "x_axis": {
   "label": {
@@ -197,9 +261,9 @@
  },
  "y_axis": {
   "label": {
-   "en": "Mean queue time at the loaders",
-   "es": "Tiempo medio en cola en las palas"
+   "en": "Truck-hours per kt",
+   "es": "Horas-camion por kt"
   },
-  "unit": "min"
+  "unit": "h/kt"
  }
 }

@@ -115,11 +115,6 @@
    "sha256": "085dffcea539048d223ab0e2afa6bf5c43769a754948239a5173dfc64ff4dec2"
   },
   {
-   "run_id": "20261201T193509Z-a1-dispatch-compare",
-   "manifest": "20261201T193509Z-a1-dispatch-compare/manifest.json",
-   "sha256": "9c8598cec40fe1183081aae70ee6465ad1cc814fdf9d27783878be5460cda3c1"
-  },
-  {
    "run_id": "20261202T171255Z-d1-tstr-evaluation",
    "manifest": "20261202T171255Z-d1-tstr-evaluation/manifest.json",
    "sha256": "16f840cc5459a6ed586fab1d7fdddbced90b01dba10f654e66ef535c37370de2"
@@ -168,6 +163,21 @@
    "run_id": "20261206T020227Z-b2-detector-browser",
    "manifest": "20261206T020227Z-b2-detector-browser/manifest.json",
    "sha256": "6082c4b932027d48ea41ef4993870da008e2bbf78b5d5c6ae3d19ff0313af832"
+  },
+  {
+   "run_id": "20261207T122229Z-a1-dispatch-compare-learned",
+   "manifest": "20261207T122229Z-a1-dispatch-compare-learned/manifest.json",
+   "sha256": "07c1f69bb148c28e812911593ee76bd537a965d198bf7140757c7ba3fb75c875"
+  },
+  {
+   "run_id": "20261207T122249Z-a1-replay-lp",
+   "manifest": "20261207T122249Z-a1-replay-lp/manifest.json",
+   "sha256": "5f41b2d30992ccb6210bacf4576027d4f97ac6b749b62d0b10b05ee246e0f219"
+  },
+  {
+   "run_id": "20261207T122251Z-a1-replay-attention",
+   "manifest": "20261207T122251Z-a1-replay-attention/manifest.json",
+   "sha256": "a2be18d45cdf5a36f5b83ac23ae2c5efdd4fd48e81883398b03c150125ee4a88"
   }
  ],
  "artefacts": [
@@ -6786,162 +6796,6 @@
    "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys. Replay: the positions are the recorded cycle log of the shift interpolated at uniform speed along the road segments."
   },
   {
-   "id": "a1-dispatch-compare-results",
-   "run_id": "20261201T193509Z-a1-dispatch-compare",
-   "git_sha": "6b752890e8036179d337031cfe2e6c7a3c689f87",
-   "path": "assets/20261201T193509Z-a1-dispatch-compare/results-summary.json",
-   "bytes": 5491,
-   "sha256": "6641b1c3e1609d4db6e0171ddf75564ccb34daf1b9bb8d422dfbb1a81c2691ac",
-   "kind": "table",
-   "producer": {
-    "tool": "minehaulsim",
-    "stage": {
-     "id": "s50_evaluate"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "A1"
-   ],
-   "media_type": "application/json",
-   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
-  },
-  {
-   "id": "a1-compare-throughput",
-   "run_id": "20261201T193509Z-a1-dispatch-compare",
-   "git_sha": "6b752890e8036179d337031cfe2e6c7a3c689f87",
-   "path": "assets/20261201T193509Z-a1-dispatch-compare/charts/a1-compare-throughput.json",
-   "bytes": 3731,
-   "sha256": "15cb73a10a9eecbc6577105a90a8faa36e618cf2a3199edcef7830601dc517b9",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "minehaulsim",
-    "stage": {
-     "id": "s50_evaluate"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "A1"
-   ],
-   "media_type": "application/json",
-   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
-  },
-  {
-   "id": "a1-compare-queue",
-   "run_id": "20261201T193509Z-a1-dispatch-compare",
-   "git_sha": "6b752890e8036179d337031cfe2e6c7a3c689f87",
-   "path": "assets/20261201T193509Z-a1-dispatch-compare/charts/a1-compare-queue.json",
-   "bytes": 3761,
-   "sha256": "2c9febd792768ef9398805440008e97a7301b6b58cc4751a3aca29c03f4d17a6",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "minehaulsim",
-    "stage": {
-     "id": "s50_evaluate"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "A1"
-   ],
-   "media_type": "application/json",
-   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
-  },
-  {
-   "id": "a1-compare-hours-per-kt",
-   "run_id": "20261201T193509Z-a1-dispatch-compare",
-   "git_sha": "6b752890e8036179d337031cfe2e6c7a3c689f87",
-   "path": "assets/20261201T193509Z-a1-dispatch-compare/charts/a1-compare-hours-per-kt.json",
-   "bytes": 3736,
-   "sha256": "8836c3b980f1d0283533c6def0611c6c4413290785416e2b3438cb03d0dd6f12",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "minehaulsim",
-    "stage": {
-     "id": "s50_evaluate"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "A1"
-   ],
-   "media_type": "application/json",
-   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
-  },
-  {
-   "id": "a1-compare-paired-table",
-   "run_id": "20261201T193509Z-a1-dispatch-compare",
-   "git_sha": "6b752890e8036179d337031cfe2e6c7a3c689f87",
-   "path": "assets/20261201T193509Z-a1-dispatch-compare/charts/a1-compare-paired-table.json",
-   "bytes": 4004,
-   "sha256": "de05cee396810c5dd13dfc5316967e1727e69f6a7e1d456d1cdfec50e8584e59",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "minehaulsim",
-    "stage": {
-     "id": "s50_evaluate"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "A1"
-   ],
-   "media_type": "application/json",
-   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
-  },
-  {
-   "id": "a1-env-fidelity",
-   "run_id": "20261201T193509Z-a1-dispatch-compare",
-   "git_sha": "6b752890e8036179d337031cfe2e6c7a3c689f87",
-   "path": "assets/20261201T193509Z-a1-dispatch-compare/charts/a1-env-fidelity.json",
-   "bytes": 4478,
-   "sha256": "97d03a09d76c5022c6e924f0b8c5c7a45ea22949964aaad5c060bcf52add19d0",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "minehaulsim",
-    "stage": {
-     "id": "s50_evaluate"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "own",
-   "spdx": "CC-BY-4.0",
-   "asset_host": "git",
-   "cases": [
-    "A1"
-   ],
-   "media_type": "application/json",
-   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
-  },
-  {
    "id": "d1-tstr-evaluation-results",
    "run_id": "20261202T171255Z-d1-tstr-evaluation",
    "git_sha": "f83ee9049457d3e7adacf7333d4ed36f8d7a4b90",
@@ -12025,6 +11879,454 @@
    ],
    "media_type": "image/webp",
    "attribution": "Frames: rendered by PitStudio with NVIDIA Isaac Sim 6.1.0.0 and Replicator (omni.replicator.core 1.13.36) from a procedural pit scene built on USGS 3DEP terrain (public domain); textures: ambientCG and Poly Haven (CC0-1.0); people: procedural mannequins of the PitStudio scene (no third-party character licence). Synthetic held-out frames, sim-to-real not measured; detector: D-FINE (Apache-2.0) fine-tuned by PitStudio."
+  },
+  {
+   "id": "a1-dispatch-compare-results",
+   "run_id": "20261207T122229Z-a1-dispatch-compare-learned",
+   "git_sha": "221cea05fedf329d7076c36fe7b78aac8af2e059",
+   "path": "assets/20261207T122229Z-a1-dispatch-compare-learned/results-summary.json",
+   "bytes": 17224,
+   "sha256": "0990934420928d7da372e37aa6e027da9d23fd0fb7d6ec7556fdd92d99c43561",
+   "kind": "table",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
+  },
+  {
+   "id": "a1-compare-throughput",
+   "run_id": "20261207T122229Z-a1-dispatch-compare-learned",
+   "git_sha": "221cea05fedf329d7076c36fe7b78aac8af2e059",
+   "path": "assets/20261207T122229Z-a1-dispatch-compare-learned/charts/a1-compare-throughput.json",
+   "bytes": 4721,
+   "sha256": "8fb75888c2e5b0fcf7b395807724ab78e912ab0d3eeef0a35a95fc296da288f7",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
+  },
+  {
+   "id": "a1-compare-queue",
+   "run_id": "20261207T122229Z-a1-dispatch-compare-learned",
+   "git_sha": "221cea05fedf329d7076c36fe7b78aac8af2e059",
+   "path": "assets/20261207T122229Z-a1-dispatch-compare-learned/charts/a1-compare-queue.json",
+   "bytes": 4757,
+   "sha256": "302124ed25cac078ef7fce8cf576b6c480ed3d5ef181039b7659f847ec42ba84",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
+  },
+  {
+   "id": "a1-compare-hours-per-kt",
+   "run_id": "20261207T122229Z-a1-dispatch-compare-learned",
+   "git_sha": "221cea05fedf329d7076c36fe7b78aac8af2e059",
+   "path": "assets/20261207T122229Z-a1-dispatch-compare-learned/charts/a1-compare-hours-per-kt.json",
+   "bytes": 4726,
+   "sha256": "3bafe6058a0fd7258a68543c13eb86a56a3e0cb20ebea44ed3a542711906a67b",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
+  },
+  {
+   "id": "a1-compare-paired-table",
+   "run_id": "20261207T122229Z-a1-dispatch-compare-learned",
+   "git_sha": "221cea05fedf329d7076c36fe7b78aac8af2e059",
+   "path": "assets/20261207T122229Z-a1-dispatch-compare-learned/charts/a1-compare-paired-table.json",
+   "bytes": 9259,
+   "sha256": "1730878b33d8e45eee659bc00febb373b6f28debd88c6c3bc4f38a73f27f10ad",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
+  },
+  {
+   "id": "a1-env-fidelity",
+   "run_id": "20261207T122229Z-a1-dispatch-compare-learned",
+   "git_sha": "221cea05fedf329d7076c36fe7b78aac8af2e059",
+   "path": "assets/20261207T122229Z-a1-dispatch-compare-learned/charts/a1-env-fidelity.json",
+   "bytes": 4478,
+   "sha256": "97d03a09d76c5022c6e924f0b8c5c7a45ea22949964aaad5c060bcf52add19d0",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
+  },
+  {
+   "id": "a1-train-curves",
+   "run_id": "20261207T122229Z-a1-dispatch-compare-learned",
+   "git_sha": "221cea05fedf329d7076c36fe7b78aac8af2e059",
+   "path": "assets/20261207T122229Z-a1-dispatch-compare-learned/charts/a1-train-curves.json",
+   "bytes": 22099,
+   "sha256": "8cf49924dc54113eca114fb91daddf1cbb3379d311c25806077eb1a37f8e524f",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy."
+  },
+  {
+   "id": "a1-policy-ppo-policy",
+   "run_id": "20261207T122229Z-a1-dispatch-compare-learned",
+   "git_sha": "221cea05fedf329d7076c36fe7b78aac8af2e059",
+   "path": "assets/20261207T122229Z-a1-dispatch-compare-learned/policies/ppo/policy.onnx",
+   "bytes": 32323,
+   "sha256": "8a82c34b0bccc2e31b393cd6eff5a3513b6eff730f6d3df64eb92cd95cf3a01b",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy. Policy trained with PyTorch PPO on the vectorised haul-cycle environment (GPU queue job), exported to ONNX with ONNX Runtime CPU parity checked on 200 environment states; the browser WASM parity (FR-007-32) is not yet run."
+  },
+  {
+   "id": "a1-policy-ppo-policy-io",
+   "run_id": "20261207T122229Z-a1-dispatch-compare-learned",
+   "git_sha": "221cea05fedf329d7076c36fe7b78aac8af2e059",
+   "path": "assets/20261207T122229Z-a1-dispatch-compare-learned/policies/ppo/policy-io.json",
+   "bytes": 4580,
+   "sha256": "0682f5b0bec72f2b8fdc56ea3c647cf956722936bf57a68f2de0be7794f2728d",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy. Policy trained with PyTorch PPO on the vectorised haul-cycle environment (GPU queue job), exported to ONNX with ONNX Runtime CPU parity checked on 200 environment states; the browser WASM parity (FR-007-32) is not yet run."
+  },
+  {
+   "id": "a1-policy-attention-policy",
+   "run_id": "20261207T122229Z-a1-dispatch-compare-learned",
+   "git_sha": "221cea05fedf329d7076c36fe7b78aac8af2e059",
+   "path": "assets/20261207T122229Z-a1-dispatch-compare-learned/policies/attention/policy.onnx",
+   "bytes": 268748,
+   "sha256": "5338dcfd1c119e711571dda3212c0c0782840a9ddce688c79560871eefd40cc0",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy. Policy trained with PyTorch PPO on the vectorised haul-cycle environment (GPU queue job), exported to ONNX with ONNX Runtime CPU parity checked on 200 environment states; the browser WASM parity (FR-007-32) is not yet run."
+  },
+  {
+   "id": "a1-policy-attention-policy-io",
+   "run_id": "20261207T122229Z-a1-dispatch-compare-learned",
+   "git_sha": "221cea05fedf329d7076c36fe7b78aac8af2e059",
+   "path": "assets/20261207T122229Z-a1-dispatch-compare-learned/policies/attention/policy-io.json",
+   "bytes": 4598,
+   "sha256": "f2ed7030ea61e7b1b2e4a034bbfa3c9937a65539ad139bd3f088910cade38793",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s50_evaluate"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, traffic mode, engine variate profile; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); dispatchers: the engine's own rules, a two-stage LP solved with HiGHS (highspy, MIT) and, where present, PPO policies trained with PyTorch and run with ONNX Runtime; paired statistics: scipy. Policy trained with PyTorch PPO on the vectorised haul-cycle environment (GPU queue job), exported to ONNX with ONNX Runtime CPU parity checked on 200 environment states; the browser WASM parity (FR-007-32) is not yet run."
+  },
+  {
+   "id": "a1-replay-lp-manifest",
+   "run_id": "20261207T122249Z-a1-replay-lp",
+   "git_sha": "b28e8f272d524769b7a0610ae6dae10e2d992264",
+   "path": "assets/20261207T122249Z-a1-replay-lp/replay-manifest.json",
+   "bytes": 659,
+   "sha256": "e37ea4e24f3a7069965f1fed3b343a1d7d661f703ee649e6055dd8bd48ff7af9",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "des-fleet-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys. Replay: the positions are the recorded cycle log of the shift interpolated at uniform speed along the road segments."
+  },
+  {
+   "id": "a1-replay-lp-shard-000-header",
+   "run_id": "20261207T122249Z-a1-replay-lp",
+   "git_sha": "b28e8f272d524769b7a0610ae6dae10e2d992264",
+   "path": "assets/20261207T122249Z-a1-replay-lp/shards/shard-000.json",
+   "bytes": 934,
+   "sha256": "0feb7c2f11a5d7e561a45d6b4934da24facd5e7c81ad1415ad3ff2763b2051fb",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "des-fleet-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys. Replay: the positions are the recorded cycle log of the shift interpolated at uniform speed along the road segments."
+  },
+  {
+   "id": "a1-replay-lp-shard-000",
+   "run_id": "20261207T122249Z-a1-replay-lp",
+   "git_sha": "b28e8f272d524769b7a0610ae6dae10e2d992264",
+   "path": "assets/20261207T122249Z-a1-replay-lp/shards/shard-000.bin",
+   "bytes": 460928,
+   "sha256": "b66a8950587a39373daa911735353b161d47c89c7647497c08b91a56369592d2",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "des-fleet-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys. Replay: the positions are the recorded cycle log of the shift interpolated at uniform speed along the road segments."
+  },
+  {
+   "id": "a1-replay-attention-manifest",
+   "run_id": "20261207T122251Z-a1-replay-attention",
+   "git_sha": "b28e8f272d524769b7a0610ae6dae10e2d992264",
+   "path": "assets/20261207T122251Z-a1-replay-attention/replay-manifest.json",
+   "bytes": 661,
+   "sha256": "865350634917cc5401e13493277da5710fd05437a7d1a0e59062475724099207",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "des-fleet-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys. Replay: the positions are the recorded cycle log of the shift interpolated at uniform speed along the road segments."
+  },
+  {
+   "id": "a1-replay-attention-shard-000-header",
+   "run_id": "20261207T122251Z-a1-replay-attention",
+   "git_sha": "b28e8f272d524769b7a0610ae6dae10e2d992264",
+   "path": "assets/20261207T122251Z-a1-replay-attention/shards/shard-000.json",
+   "bytes": 938,
+   "sha256": "fa858de07b8375e28551db5338811ef2ec704053a9845fc45847629622add75f",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "des-fleet-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys. Replay: the positions are the recorded cycle log of the shift interpolated at uniform speed along the road segments."
+  },
+  {
+   "id": "a1-replay-attention-shard-000",
+   "run_id": "20261207T122251Z-a1-replay-attention",
+   "git_sha": "b28e8f272d524769b7a0610ae6dae10e2d992264",
+   "path": "assets/20261207T122251Z-a1-replay-attention/shards/shard-000.bin",
+   "bytes": 460928,
+   "sha256": "4d01d358fc342796508ca9d6c75b866902550116d049d9974b4f01a84ab136d1",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "des-fleet-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A1"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys. Replay: the positions are the recorded cycle log of the shift interpolated at uniform speed along the road segments."
   }
  ]
 }

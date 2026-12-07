@@ -1,0 +1,663 @@
+{
+ "extra": {
+  "assumptions": [
+   "the policies were trained on a vectorised environment with free-flow legs, FCFS queues and decisions at a 10 s tick, with no traffic layer; they are judged on the reference DES in traffic mode, where decisions are immediate and trucks queue on the road: the gap between the two is reported in the fidelity table, not corrected",
+   "the DES observation of a learned policy estimates what the engine does not expose: a truck's remaining travel time is its free-flow ETA at departure, a loading truck's time left is the loader's time to free, a dumping truck's time left is the nominal dump time minus the time since arrival",
+   "the two-stage LP uses queue-free round trips of the reference router, loader and dump rates of the engine's nominal service times and re-solves only when a truck or a loader breaks or is repaired (none do here)",
+   "the engine's truck and loader classes are class-representative public-specification magnitudes, not OEM-exact; speed limits and rolling resistance are illustrative and UNVERIFIED",
+   "Known DES bias: simulated truck cycle times tend to underestimate short hauls and overestimate long hauls; no real haul telemetry exists to correct it."
+  ],
+  "comparisons": [
+   {
+    "baseline": "fixed",
+    "ci95": {
+     "high_t_per_h": 292.33106895235267,
+     "low_t_per_h": 248.22486191674565
+    },
+    "fleet_size": 8,
+    "learned": "ppo",
+    "mean_diff_t_per_h": 270.2779654345492,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "learned-better"
+   },
+   {
+    "baseline": "nearest",
+    "ci95": {
+     "high_t_per_h": 1360.0641623082427,
+     "low_t_per_h": 1310.0842096995518
+    },
+    "fleet_size": 8,
+    "learned": "ppo",
+    "mean_diff_t_per_h": 1335.0741860038972,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "learned-better"
+   },
+   {
+    "baseline": "sptf",
+    "ci95": {
+     "high_t_per_h": -94.89121889321524,
+     "low_t_per_h": -142.14364276018767
+    },
+    "fleet_size": 8,
+    "learned": "ppo",
+    "mean_diff_t_per_h": -118.51743082670146,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "baseline-better"
+   },
+   {
+    "baseline": "sq",
+    "ci95": {
+     "high_t_per_h": 317.7497730270094,
+     "low_t_per_h": 272.0854034987773
+    },
+    "fleet_size": 8,
+    "learned": "ppo",
+    "mean_diff_t_per_h": 294.91758826289333,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "learned-better"
+   },
+   {
+    "baseline": "lp",
+    "ci95": {
+     "high_t_per_h": -81.57853006510733,
+     "low_t_per_h": -122.56525316606137
+    },
+    "fleet_size": 8,
+    "learned": "ppo",
+    "mean_diff_t_per_h": -102.07189161558435,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "baseline-better"
+   },
+   {
+    "baseline": "fixed",
+    "ci95": {
+     "high_t_per_h": -17.01165773082934,
+     "low_t_per_h": -47.75784682798299
+    },
+    "fleet_size": 8,
+    "learned": "attention",
+    "mean_diff_t_per_h": -32.384752279406165,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "baseline-better"
+   },
+   {
+    "baseline": "nearest",
+    "ci95": {
+     "high_t_per_h": 1058.4587579292445,
+     "low_t_per_h": 1006.3641786506398
+    },
+    "fleet_size": 8,
+    "learned": "attention",
+    "mean_diff_t_per_h": 1032.4114682899421,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "learned-better"
+   },
+   {
+    "baseline": "sptf",
+    "ci95": {
+     "high_t_per_h": -400.05686238857436,
+     "low_t_per_h": -442.3034346927393
+    },
+    "fleet_size": 8,
+    "learned": "attention",
+    "mean_diff_t_per_h": -421.18014854065683,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "baseline-better"
+   },
+   {
+    "baseline": "sq",
+    "ci95": {
+     "high_t_per_h": 5.223063844341803,
+     "low_t_per_h": -20.71332274646577
+    },
+    "fleet_size": 8,
+    "learned": "attention",
+    "mean_diff_t_per_h": -7.745129451061985,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "no-significant-difference"
+   },
+   {
+    "baseline": "lp",
+    "ci95": {
+     "high_t_per_h": -381.32430434618067,
+     "low_t_per_h": -428.1449143128987
+    },
+    "fleet_size": 8,
+    "learned": "attention",
+    "mean_diff_t_per_h": -404.7346093295397,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "baseline-better"
+   },
+   {
+    "baseline": "ppo",
+    "ci95": {
+     "high_t_per_h": -280.7672852706087,
+     "low_t_per_h": -324.55815015730207
+    },
+    "fleet_size": 8,
+    "learned": "attention",
+    "mean_diff_t_per_h": -302.6627177139554,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "baseline-better"
+   },
+   {
+    "baseline": "fixed",
+    "ci95": {
+     "high_t_per_h": 257.9550804150165,
+     "low_t_per_h": 211.252952291949
+    },
+    "fleet_size": 16,
+    "learned": "ppo",
+    "mean_diff_t_per_h": 234.60401635348273,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "learned-better"
+   },
+   {
+    "baseline": "nearest",
+    "ci95": {
+     "high_t_per_h": 4170.4858975615725,
+     "low_t_per_h": 4113.573221507327
+    },
+    "fleet_size": 16,
+    "learned": "ppo",
+    "mean_diff_t_per_h": 4142.02955953445,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "learned-better"
+   },
+   {
+    "baseline": "sptf",
+    "ci95": {
+     "high_t_per_h": -39.5170429392168,
+     "low_t_per_h": -89.97713294599811
+    },
+    "fleet_size": 16,
+    "learned": "ppo",
+    "mean_diff_t_per_h": -64.74708794260745,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "baseline-better"
+   },
+   {
+    "baseline": "sq",
+    "ci95": {
+     "high_t_per_h": -40.538897847920424,
+     "low_t_per_h": -84.8407308196576
+    },
+    "fleet_size": 16,
+    "learned": "ppo",
+    "mean_diff_t_per_h": -62.68981433378901,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "baseline-better"
+   },
+   {
+    "baseline": "lp",
+    "ci95": {
+     "high_t_per_h": -172.52344063563828,
+     "low_t_per_h": -213.06161229643078
+    },
+    "fleet_size": 16,
+    "learned": "ppo",
+    "mean_diff_t_per_h": -192.79252646603453,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "baseline-better"
+   },
+   {
+    "baseline": "fixed",
+    "ci95": {
+     "high_t_per_h": 351.8814595543353,
+     "low_t_per_h": 296.1475597488255
+    },
+    "fleet_size": 16,
+    "learned": "attention",
+    "mean_diff_t_per_h": 324.0145096515804,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "learned-better"
+   },
+   {
+    "baseline": "nearest",
+    "ci95": {
+     "high_t_per_h": 4258.561733954007,
+     "low_t_per_h": 4204.318371711087
+    },
+    "fleet_size": 16,
+    "learned": "attention",
+    "mean_diff_t_per_h": 4231.440052832547,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "learned-better"
+   },
+   {
+    "baseline": "sptf",
+    "ci95": {
+     "high_t_per_h": 48.541910690409225,
+     "low_t_per_h": 0.7849000205710972
+    },
+    "fleet_size": 16,
+    "learned": "attention",
+    "mean_diff_t_per_h": 24.66340535549016,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "learned-better"
+   },
+   {
+    "baseline": "sq",
+    "ci95": {
+     "high_t_per_h": 47.35517168457792,
+     "low_t_per_h": 6.0861862440392756
+    },
+    "fleet_size": 16,
+    "learned": "attention",
+    "mean_diff_t_per_h": 26.720678964308597,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "learned-better"
+   },
+   {
+    "baseline": "lp",
+    "ci95": {
+     "high_t_per_h": -82.36762062711747,
+     "low_t_per_h": -124.3964457087564
+    },
+    "fleet_size": 16,
+    "learned": "attention",
+    "mean_diff_t_per_h": -103.38203316793694,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "baseline-better"
+   },
+   {
+    "baseline": "ppo",
+    "ci95": {
+     "high_t_per_h": 117.31285364161671,
+     "low_t_per_h": 61.5081329545785
+    },
+    "fleet_size": 16,
+    "learned": "attention",
+    "mean_diff_t_per_h": 89.4104932980976,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "learned-better"
+   },
+   {
+    "baseline": "fixed",
+    "ci95": {
+     "high_t_per_h": 270.78736170492556,
+     "low_t_per_h": 227.21207393128452
+    },
+    "fleet_size": 24,
+    "learned": "ppo",
+    "mean_diff_t_per_h": 248.99971781810504,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "learned-better"
+   },
+   {
+    "baseline": "nearest",
+    "ci95": {
+     "high_t_per_h": 6019.283511486934,
+     "low_t_per_h": 5966.33146311844
+    },
+    "fleet_size": 24,
+    "learned": "ppo",
+    "mean_diff_t_per_h": 5992.807487302687,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "learned-better"
+   },
+   {
+    "baseline": "sptf",
+    "ci95": {
+     "high_t_per_h": -144.22275064190072,
+     "low_t_per_h": -186.11589940945558
+    },
+    "fleet_size": 24,
+    "learned": "ppo",
+    "mean_diff_t_per_h": -165.16932502567815,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "baseline-better"
+   },
+   {
+    "baseline": "sq",
+    "ci95": {
+     "high_t_per_h": 31.338156703921957,
+     "low_t_per_h": -12.660622705543997
+    },
+    "fleet_size": 24,
+    "learned": "ppo",
+    "mean_diff_t_per_h": 9.33876699918898,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "no-significant-difference"
+   },
+   {
+    "baseline": "lp",
+    "ci95": {
+     "high_t_per_h": -142.347099702509,
+     "low_t_per_h": -220.76900024099427
+    },
+    "fleet_size": 24,
+    "learned": "ppo",
+    "mean_diff_t_per_h": -181.55804997175164,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "baseline-better"
+   },
+   {
+    "baseline": "fixed",
+    "ci95": {
+     "high_t_per_h": 403.471567767562,
+     "low_t_per_h": 369.0718945733707
+    },
+    "fleet_size": 24,
+    "learned": "attention",
+    "mean_diff_t_per_h": 386.27173117046635,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "learned-better"
+   },
+   {
+    "baseline": "nearest",
+    "ci95": {
+     "high_t_per_h": 6154.211381737408,
+     "low_t_per_h": 6105.947619572684
+    },
+    "fleet_size": 24,
+    "learned": "attention",
+    "mean_diff_t_per_h": 6130.079500655046,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "learned-better"
+   },
+   {
+    "baseline": "sptf",
+    "ci95": {
+     "high_t_per_h": -13.07472877029443,
+     "low_t_per_h": -42.71989457633924
+    },
+    "fleet_size": 24,
+    "learned": "attention",
+    "mean_diff_t_per_h": -27.897311673316835,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "baseline-better"
+   },
+   {
+    "baseline": "sq",
+    "ci95": {
+     "high_t_per_h": 164.55550932380885,
+     "low_t_per_h": 128.66605137929173
+    },
+    "fleet_size": 24,
+    "learned": "attention",
+    "mean_diff_t_per_h": 146.6107803515503,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "learned-better"
+   },
+   {
+    "baseline": "lp",
+    "ci95": {
+     "high_t_per_h": -13.649496139763446,
+     "low_t_per_h": -74.9225770990172
+    },
+    "fleet_size": 24,
+    "learned": "attention",
+    "mean_diff_t_per_h": -44.28603661939032,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "baseline-better"
+   },
+   {
+    "baseline": "ppo",
+    "ci95": {
+     "high_t_per_h": 157.02903794434835,
+     "low_t_per_h": 117.51498876037428
+    },
+    "fleet_size": 24,
+    "learned": "attention",
+    "mean_diff_t_per_h": 137.2720133523613,
+    "n_pairs": 30,
+    "status": "complete",
+    "verdict": "learned-better"
+   }
+  ],
+  "cost_per_tonne": "not computed: no truck or loader hourly rate was supplied and none has a source (FR-007-08); truck-hours per kilotonne is shown instead",
+  "dispatchers": [
+   "fixed",
+   "nearest",
+   "sptf",
+   "sq",
+   "lp",
+   "ppo",
+   "attention"
+  ],
+  "engine": "minehaulsim 0.12.1",
+  "fleet_sizes": [
+   8,
+   16,
+   24
+  ],
+  "mode": "traffic",
+  "seeds": 30,
+  "test_seeds": "the first 8 bytes of SHA-256('pitstudio/a1/test/' + i) shifted right by one bit, i = 0 to 29, committed in studio/recipes/cases/a1.yaml before any training run",
+  "variate_profile": "engine"
+ },
+ "headline": [
+  {
+   "kpi": "throughput",
+   "name": "Highest mean throughput of the 7 dispatchers at 24 trucks",
+   "note": "Two-stage LP, 24 trucks, 30 paired seeds, 8 h shift; 95 % half-width 49 t/h; Attention policy (M5) against SPTF at 8 trucks: worse (the paired 95 % interval excludes 0) (-421 t/h, 95 % [-442, -400]); PPO, shared MLP (M4) against SPTF at 8 trucks: worse (the paired 95 % interval excludes 0) (-119 t/h, 95 % [-142, -95]); Attention policy (M5) against SPTF at 16 trucks: better (the paired 95 % interval excludes 0) (+25 t/h, 95 % [+1, +49]); PPO, shared MLP (M4) against SPTF at 16 trucks: worse (the paired 95 % interval excludes 0) (-65 t/h, 95 % [-90, -40]); Attention policy (M5) against SPTF at 24 trucks: worse (the paired 95 % interval excludes 0) (-28 t/h, 95 % [-43, -13]); PPO, shared MLP (M4) against SPTF at 24 trucks: worse (the paired 95 % interval excludes 0) (-165 t/h, 95 % [-186, -144]); Two-stage LP against SPTF at 8 trucks: no significant difference (-16 t/h, 95 % [-36, +3]); Two-stage LP against SPTF at 16 trucks: better (the paired 95 % interval excludes 0) (+128 t/h, 95 % [+108, +149]); Two-stage LP against SPTF at 24 trucks: no significant difference (+16 t/h, 95 % [-18, +51]); calibrated synthetic, not validated against real data",
+   "unit": "t/h",
+   "value": 9359.9
+  },
+  {
+   "kpi": "queue_time",
+   "name": "Mean queue time at the loaders of that dispatcher at 24 trucks",
+   "note": "Two-stage LP, 24 trucks, 30 paired seeds, 8 h shift",
+   "unit": "min",
+   "value": 4.604
+  },
+  {
+   "kpi": "match_factor",
+   "name": "Match factor of that dispatcher at 24 trucks",
+   "note": "Two-stage LP, 24 trucks, 30 paired seeds, 8 h shift; 1 means balanced",
+   "unit": "1",
+   "value": 1.238
+  }
+ ],
+ "label": "calibrated synthetic \u2014 not validated against real data. Known DES bias: simulated truck cycle times tend to underestimate short hauls and overestimate long hauls; no real haul telemetry exists to correct it.",
+ "methods": [
+  "M3",
+  "M4",
+  "M5"
+ ],
+ "rows": [
+  {
+   "dispatcher": "fixed",
+   "match_factor": 0.41233,
+   "queue_min": 0.21435,
+   "seeds": 30,
+   "throughput_tph": 4250.77,
+   "trucks": 8
+  },
+  {
+   "dispatcher": "fixed",
+   "match_factor": 0.82626,
+   "queue_min": 3.3285,
+   "seeds": 30,
+   "throughput_tph": 7085.88,
+   "trucks": 16
+  },
+  {
+   "dispatcher": "fixed",
+   "match_factor": 1.2381,
+   "queue_min": 6.9264,
+   "seeds": 30,
+   "throughput_tph": 8929.39,
+   "trucks": 24
+  },
+  {
+   "dispatcher": "nearest",
+   "match_factor": 0.4121,
+   "queue_min": 15.934,
+   "seeds": 30,
+   "throughput_tph": 3185.98,
+   "trucks": 8
+  },
+  {
+   "dispatcher": "nearest",
+   "match_factor": 0.82444,
+   "queue_min": 48.982,
+   "seeds": 30,
+   "throughput_tph": 3178.45,
+   "trucks": 16
+  },
+  {
+   "dispatcher": "nearest",
+   "match_factor": 1.2395,
+   "queue_min": 78.594,
+   "seeds": 30,
+   "throughput_tph": 3185.58,
+   "trucks": 24
+  },
+  {
+   "dispatcher": "sptf",
+   "match_factor": 0.41265,
+   "queue_min": 1.004,
+   "seeds": 30,
+   "throughput_tph": 4639.57,
+   "trucks": 8
+  },
+  {
+   "dispatcher": "sptf",
+   "match_factor": 0.82578,
+   "queue_min": 2.4383,
+   "seeds": 30,
+   "throughput_tph": 7385.23,
+   "trucks": 16
+  },
+  {
+   "dispatcher": "sptf",
+   "match_factor": 1.2384,
+   "queue_min": 4.8153,
+   "seeds": 30,
+   "throughput_tph": 9343.55,
+   "trucks": 24
+  },
+  {
+   "dispatcher": "sq",
+   "match_factor": 0.41231,
+   "queue_min": 0.2563,
+   "seeds": 30,
+   "throughput_tph": 4226.13,
+   "trucks": 8
+  },
+  {
+   "dispatcher": "sq",
+   "match_factor": 0.82585,
+   "queue_min": 1.7971,
+   "seeds": 30,
+   "throughput_tph": 7383.17,
+   "trucks": 16
+  },
+  {
+   "dispatcher": "sq",
+   "match_factor": 1.2385,
+   "queue_min": 5.7281,
+   "seeds": 30,
+   "throughput_tph": 9169.05,
+   "trucks": 24
+  },
+  {
+   "dispatcher": "lp",
+   "match_factor": 0.41275,
+   "queue_min": 0.96161,
+   "seeds": 30,
+   "throughput_tph": 4623.12,
+   "trucks": 8
+  },
+  {
+   "dispatcher": "lp",
+   "match_factor": 0.82562,
+   "queue_min": 0.86254,
+   "seeds": 30,
+   "throughput_tph": 7513.28,
+   "trucks": 16
+  },
+  {
+   "dispatcher": "lp",
+   "match_factor": 1.2384,
+   "queue_min": 4.6042,
+   "seeds": 30,
+   "throughput_tph": 9359.94,
+   "trucks": 24
+  },
+  {
+   "dispatcher": "ppo",
+   "match_factor": 0.41275,
+   "queue_min": 0.66498,
+   "seeds": 30,
+   "throughput_tph": 4521.05,
+   "trucks": 8
+  },
+  {
+   "dispatcher": "ppo",
+   "match_factor": 0.82602,
+   "queue_min": 2.3152,
+   "seeds": 30,
+   "throughput_tph": 7320.48,
+   "trucks": 16
+  },
+  {
+   "dispatcher": "ppo",
+   "match_factor": 1.2388,
+   "queue_min": 5.7198,
+   "seeds": 30,
+   "throughput_tph": 9178.38,
+   "trucks": 24
+  },
+  {
+   "dispatcher": "attention",
+   "match_factor": 0.41231,
+   "queue_min": 0.24761,
+   "seeds": 30,
+   "throughput_tph": 4218.39,
+   "trucks": 8
+  },
+  {
+   "dispatcher": "attention",
+   "match_factor": 0.82567,
+   "queue_min": 1.6821,
+   "seeds": 30,
+   "throughput_tph": 7409.89,
+   "trucks": 16
+  },
+  {
+   "dispatcher": "attention",
+   "match_factor": 1.2385,
+   "queue_min": 4.9327,
+   "seeds": 30,
+   "throughput_tph": 9315.66,
+   "trucks": 24
+  }
+ ],
+ "title": "Learned dispatch against classical rules and the two-stage LP on the Bingham pit haulage simulation, paired on the same seeds",
+ "verdict": "ok"
+}
