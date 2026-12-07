@@ -35,6 +35,7 @@ from isaaclab.utils import configclass
 from isaaclab_newton.physics import MJWarpSolverCfg, NewtonCfg
 
 from pitstudio_isaaclab import cores, runtime
+from pitstudio_isaaclab.joints import resolve_joint_ids
 
 runtime.ensure_repo_src()
 
@@ -159,7 +160,7 @@ class ExcavatorDigEnv(DirectRLEnv):
         self.cutting = torch.zeros(b, dtype=torch.bool, device=dev)
         self.state: dict[str, torch.Tensor] = {}
         self._reset_ids: torch.Tensor | None = None
-        self.joint_ids, _ = self.robot.find_joints(list(JOINTS))
+        self.joint_ids = resolve_joint_ids(self.robot.joint_names, JOINTS)  # by name, in the order of JOINTS; a missing name fails here, before any CUDA work
         self.bucket_id, _ = self.robot.find_bodies(["bucket"])
         self.sign = torch.tensor(SIGN, dtype=f32, device=dev)
         steps = TRACE_STEPS
@@ -195,8 +196,10 @@ class ExcavatorDigEnv(DirectRLEnv):
         return torch.stack([(jx * dq).sum(1), (jz * dq).sum(1)], dim=1)
 
     def _surface(self, r: torch.Tensor, heights: torch.Tensor) -> torch.Tensor:
-        x = (r / DX).clamp(0.0, NH - 1.0 - 1e-6)
-        i = x.floor().long()
+        # cells 0..NH-1 at x = k DX: the radius is held at both ends (the 3 m look-ahead of a tip beyond 12 m reaches the last cell edge, where
+        # the old clamp of NH - 1 - 1e-6 rounds to NH - 1 in float32 and i + 1 left the profile); a non-finite radius reads cell 0
+        x = torch.nan_to_num(r / DX, nan=0.0, posinf=NH - 1.0, neginf=0.0).clamp(0.0, NH - 1.0)
+        i = x.floor().long().clamp(max=NH - 2)
         f = x - i
         h0 = torch.gather(heights, 1, i[:, None])[:, 0]
         h1 = torch.gather(heights, 1, (i + 1)[:, None])[:, 0]
