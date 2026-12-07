@@ -43,7 +43,7 @@ def geojson() -> dict:
 def scenario(horizon_s: float = 3600.0, warmup_s: float = 600.0) -> dict:
     return {
         "horizon_s": horizon_s, "warmup_s": warmup_s, "truck_class": "CAT_793F", "loader_class": "SHOVEL_45", "rolling_resistance_pct": 2.5,
-        "speed_limit_kmh": {"ramp": 30.0, "bench-road": 40.0}, "simplify_epsilon_m": 2.0, "loaders": {"n2": 0, "n4": 1}, "dumps": ["n0", "n5"],
+        "speed_limit_kmh": {"ramp": 30.0, "bench_road": 40.0}, "simplify_epsilon_m": 2.0, "loaders": {"n2": 0, "n4": 1}, "dumps": ["n0", "n5"],
     }  # fmt: skip
 
 
