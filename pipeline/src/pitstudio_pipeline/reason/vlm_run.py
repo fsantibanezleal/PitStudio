@@ -627,7 +627,13 @@ def main(argv: Sequence[str] | None = None) -> int:
     repo = Path(__file__).resolve().parents[4]
     sha = a.git_sha or _git_sha(repo)
     for path in build_run(
-        vqa_dir=a.vqa, captions_dir=a.captions, out=a.out, repo_root=repo, git_sha=sha, generated=a.generated
+        vqa_dir=a.vqa,
+        captions_dir=a.captions,
+        out=a.out,
+        repo_root=repo,
+        git_sha=sha,
+        generated=a.generated,
+        image_root=a.image_root,
     ):
         print(path.relative_to(a.out).as_posix())
     return 0

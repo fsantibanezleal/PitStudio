@@ -32,3 +32,4 @@ stages:
       - {path: charts/b2-vlm-task-a-conditions.json, schema: contract-chart-series, publish: true}
       - {path: charts/b2-vlm-captions.json, schema: contract-chart-series, publish: true}
       - {path: charts/b2-vlm-status.json, schema: contract-chart-series, publish: true}
+      - {path: captions-sample.json, schema: json, publish: true}

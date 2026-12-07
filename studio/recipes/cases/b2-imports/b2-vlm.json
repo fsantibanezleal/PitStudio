@@ -13,11 +13,12 @@
   "studio/reason"
  ],
  "notes": [
-  "Built on the CPU by pitstudio_pipeline.reason.vlm_run from the outputs of the GPU queue jobs a2-vlm-1-vqa-qwen and a2-vlm-2-captions-qwen (answers and captions of the Qwen3-VL control); no GPU time is used here.",
-  "The frames are the 19,828 frame states of the verified B2 dataset without its 172 excluded frames; task C captions a seeded stratified draw of 2,000 of them; the truth of every answer is computed from the frame states.",
-  "Cosmos Reason 2 is not run (the model hub answers 403 for this account), the detector rule has no detections and task B has no pair producer: each is a not-run row with its reason in the metrics and the status table.",
-  "Frame states are the enriched ones (processed/perception_enriched): the uniform dust field of the recorded fog, the carved design surface as terrain grid, depth converted to ray distance; types 2 (no berm-off variant) and 5 (no blind-zone geometry) are not asked.",
-  "Enrichment agreement with the rendered depth: 55 of 60 sampled frames reach 0.90 of background pixels within 1.0 m of the terrain grid (median 0.969, minimum 0.768)."
+  "Built on the CPU by pitstudio_pipeline.reason.vlm_run from the outputs of the GPU queue jobs a2-vlm-1-vqa-qwen and a2-vlm-2-captions-qwen (answers and captions of the Qwen3-VL control, 2026-12-06); no GPU time is used here.",
+  "a2-vlm-1 answered all 2,972 queries (0 errors) and failed only in its summary step (a dict read as an object); the scores are recomputed on the CPU from its saved answers and records, the model was not run again (FR-015-62).",
+  "Frames: the 19,828 frame states of the verified B2 dataset without its 172 exclusions, enriched without re-rendering (uniform fog as dust field, carved pit surface as terrain, ray distance); types 2 and 5 are not asked, with their reasons.",
+  "Enrichment agreement with the rendered depth: 55 of 60 sampled frames reach 0.90 of background pixels within 1.0 m of the terrain grid (median 0.969, minimum 0.768).",
+  "Task C captions a seeded stratified draw of 2,000 frames; the sheet shows 12 of them on their frames, drawn by condition and frame id only, never by whether the caption hallucinated.",
+  "Cosmos Reason 2 is not run (licence), the detector rule has no detections and task B has no pair producer: each is a not-run row with its reason in the metrics and the status table."
  ],
  "stages": [
   {
@@ -107,6 +108,30 @@
      "budget_class": "studio-showcase",
      "publish": true,
      "id": "b2-vlm-status",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: synthetic renders of a procedural pit (NVIDIA Isaac Sim 6.1.0.0, Replicator) on USGS 3DEP terrain (public domain). Answers: Qwen/Qwen3-VL-2B-Instruct (Apache-2.0), zero-shot, Q8_0 through llama.cpp b11381. Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "captions-sample.webp",
+     "from": "captions-sample.webp",
+     "kind": "image",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-vlm-captions-sample",
+     "media_type": "image/webp",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Frames: synthetic renders of a procedural pit (NVIDIA Isaac Sim 6.1.0.0, Replicator) on USGS 3DEP terrain (public domain). Answers: Qwen/Qwen3-VL-2B-Instruct (Apache-2.0), zero-shot, Q8_0 through llama.cpp b11381. Synthetic, sim-to-real not measured."
+    },
+    {
+     "name": "captions-sample.json",
+     "from": "captions-sample.json",
+     "kind": "text",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "b2-vlm-captions-sample-index",
      "media_type": "application/json",
      "licence_class": "own",
      "spdx": "CC-BY-4.0",
