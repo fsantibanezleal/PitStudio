@@ -98,7 +98,6 @@ tests/unit/test_t_009_093_coco_polygon_consistency.py
 tests/unit/test_t_009_094_coco_file_name_paths.py
 tests/unit/test_t_009_096_report_duplicate_row.py
 tests/unit/test_t_009_099_input_stale.py
-tests/unit/test_t_016_101_field_manifest.py
 tests/unit/test_t_017_011_sweeps.py
 tests/unit/test_t_017_046_reconstruction.py
 tests/unit/test_t_017_048_tool_guards.py
