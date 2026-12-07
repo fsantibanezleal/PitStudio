@@ -48,6 +48,7 @@ and are locked after `[red]` (`python tools/lock_tests.py specs/016-export-accel
 
 ## Phase — replay shards of physics frames (the showcase redefinition of 2026-12-02, track P1)
 - [x] T-016-100 (FR-016-41, FR-016-42, FR-016-43) the replay writer: raw16 pose, particle and point shards, Float32 field tiles, the replay check — test: tests/unit/test_t_016_100_replay_shards.py
+- [ ] T-016-101 (FR-016-44, FR-016-42) the field replay manifest written from the tiles on disk — test: tests/unit/test_t_016_101_field_manifest.py
 
 ## Phase 8 — Polish and hostile review
 - [ ] T-016-090 mutation run on the comparator, statistics, energy, lane, budget and stream modules; record the score (≥ 0.80 numerical core)
