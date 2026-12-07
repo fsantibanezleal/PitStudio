@@ -136,7 +136,7 @@ class OvrtxBackend:
         frames = session.renderer.step(set(session.products.values()), DT)
         out: dict[str, dict[str, Any]] = {}
         for sensor in session.sensors:
-            raw = self._grab(session, frames.get(session.products[sensor["id"]]), sensor["id"])
+            raw = self._grab(session, self._product(frames, session.products[sensor["id"]]), sensor["id"])
             out[sensor["id"]] = getattr(self, f"_{sensor['kind']}")(sensor, raw, _xform(sensor, pose))
         return out
 
@@ -258,6 +258,14 @@ class OvrtxBackend:
             f"uint[] {state}:fireTimeNs = [{', '.join('0' for _ in range(channels))}]",
         ]
         return "".join(f"        {line}\n" for line in lines)
+
+    @staticmethod
+    def _product(frames: Any, path: str) -> Any:
+        """The result of one render product; the renderer's result set is indexable only, an absent one is `None`."""
+        try:
+            return frames[path]
+        except (KeyError, IndexError):
+            return None
 
     # -- output copy ----------------------------------------------------------------------------------------------
     @staticmethod

@@ -88,6 +88,33 @@ def test_a_step_names_the_dead_product_and_the_step(fake_ovrtx, monkeypatch):
     assert session.products[radar["id"]] in text and "step 3" in text and radar["id"] in text
 
 
+class _IndexOnly:
+    """What the renderer returns (`RenderProductSetOutputs`, job a1-b1-sensors-4-probe): indexing, no `.get`, no `in`."""
+
+    def __init__(self, items: dict) -> None:
+        self._items = items
+
+    def __getitem__(self, key):
+        return self._items[key]
+
+
+def test_the_step_result_is_read_by_indexing_only_as_the_renderer_object_allows(fake_ovrtx, monkeypatch):
+    lidar = kit.recipe("valid")["sensors"][0]
+    be = adapter._backend()
+    session = be.open("/scene/root.usda", [lidar])
+    adapter.FakeRenderer.script = staticmethod(lambda product: adapter._lidar_vars(12, valid=9))
+
+    def step(self, products, dt, **_):
+        self.steps.append(sorted(products))
+        return _IndexOnly({p: adapter._Product(adapter.FakeRenderer.script(p)) for p in products})
+
+    monkeypatch.setattr(adapter.FakeRenderer, "step", step)
+    assert be.step(session, POSE)["rotary-64"]["valid_count"] == 9
+    monkeypatch.setattr(adapter.FakeRenderer, "step", lambda self, products, dt, **_: _IndexOnly({}))
+    with pytest.raises(RuntimeError, match=session.products[lidar["id"]]):
+        be.step(session, POSE)
+
+
 def test_a_product_missing_from_the_step_result_is_named_too(fake_ovrtx, monkeypatch):
     radar = kit.recipe("valid-s4a")["sensors"][0]
     be = adapter._backend()
