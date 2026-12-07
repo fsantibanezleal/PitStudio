@@ -1,0 +1,48 @@
+{
+ "bbox_m": {
+  "max": [
+   -649.0,
+   588.6699999999255,
+   240.30591308591738
+  ],
+  "min": [
+   -893.0,
+   344.6699999999255,
+   -37.23278564458042
+  ]
+ },
+ "document": "replay-manifest",
+ "fps": 0.000925925925925926,
+ "frames": 368,
+ "items": 3721,
+ "kind": "field",
+ "schema_version": "1.1",
+ "seed": 2000503,
+ "shards": [
+  {
+   "bytes": 9972280,
+   "frames": {
+    "count": 335,
+    "start": 0
+   },
+   "header": "shards/c1-los-000.json",
+   "payload": "shards/c1-los-000.bin",
+   "sha256": "e5f66e1f49848c16172ca8dacc1d46715e21142c78cc46f297c18ccb1e16730f"
+  },
+  {
+   "bytes": 982344,
+   "frames": {
+    "count": 33,
+    "start": 335
+   },
+   "header": "shards/c1-los-001.json",
+   "payload": "shards/c1-los-001.bin",
+   "sha256": "a47e75db4f71542731a1ea3f5b7bdf6e568f68f76f8df780d574f653ed9dfcbb"
+  }
+ ],
+ "solver": {
+  "name": "pitstudio-slope-radar",
+  "version": "1.0"
+ },
+ "units": "m"
+}

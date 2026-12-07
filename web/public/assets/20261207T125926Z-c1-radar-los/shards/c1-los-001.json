@@ -1,0 +1,47 @@
+{
+ "bbox_m": {
+  "max": [
+   -649.0,
+   588.6699999999255,
+   240.30591308591738
+  ],
+  "min": [
+   -893.0,
+   344.6699999999255,
+   -37.23278564458042
+  ]
+ },
+ "channels": [
+  {
+   "max": 0.41532567143440247,
+   "min": -0.012580192647874355,
+   "name": "los",
+   "unit": "m"
+  },
+  {
+   "max": 1.0,
+   "min": 0.0,
+   "name": "ambiguous",
+   "unit": "1"
+  }
+ ],
+ "document": "replay-shard-header",
+ "encoding": "float32",
+ "fps": 0.000925925925925926,
+ "frames": {
+  "count": 33,
+  "start": 335
+ },
+ "grid": {
+  "height": 61,
+  "width": 61
+ },
+ "items": 3721,
+ "kind": "field",
+ "payload": {
+  "bytes": 982344,
+  "path": "c1-los-001.bin",
+  "sha256": "a47e75db4f71542731a1ea3f5b7bdf6e568f68f76f8df780d574f653ed9dfcbb"
+ },
+ "schema_version": "1.0"
+}
