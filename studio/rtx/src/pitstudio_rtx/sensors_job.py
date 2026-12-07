@@ -4,7 +4,10 @@
 One step is one lane run (`st53_sensors`) on the pit scene of the data root, or the lidar probe:
 
 - `probe`: renders every lidar configuration of the B1 S1 recipe once on a probe scene (a ground plane and a 2 m cube at
-  20 m), writes `lidar-envelope.json` (DC-013-02, counts only) and stops when a configuration fails (FR-013-05, FR-013-06);
+  20 m), writes `lidar-envelope.json` (DC-013-02, counts only) and stops when a configuration fails (FR-013-05, FR-013-06).
+  A solid-state unit that returns nothing is retried with the window modes of `ovrtx_modes`; the radar is rendered on the
+  probe scene rung by rung (each rung in its own process, so a device-memory failure cannot take the job down) until one
+  returns detections. Both outcomes are written to `sensor-modes.json` and applied to every later step;
 - `s1-<target>`: the two S1 lidars approaching one target (150 m to 10 m); `s4a-<target>`: the S4a radar over the same poses;
 - `doppler`: the S4a validation sweep (80 m to 20 m at 11.11 m/s, FR-013-23) and its measured median radial velocity;
 - `s3`: the fixed crusher camera; `s2`: the drone survey grid.
@@ -34,7 +37,7 @@ import numpy as np
 
 from pitstudio import sensors  # noqa: F401  (the repository src folder must be on PYTHONPATH)
 from pitstudio.sensors import b1_scenario as sc
-from pitstudio_rtx import lane
+from pitstudio_rtx import lane, ovrtx_modes
 from pitstudio_rtx.backend import SensorBackend, create_backend
 from pitstudio_rtx.render.gpu import GpuError, assert_cuda_visible, gpu_session, load_guard_module
 
@@ -107,12 +110,50 @@ def node_xy(geojson: Mapping[str, Any], node: str) -> np.ndarray:
     raise JobError(f"the road network has no node {node}")
 
 
+MODES_FILE = "sensor-modes.json"
+RADAR_UNIT_STEPS = 3  # frames of one radar rung: the first allocates the data cube, the others show it is stable
+RADAR_UNIT_TIMEOUT_S = 900
+
+
+def load_modes(folder: str | Path) -> dict[str, Any]:
+    """The probe's `sensor-modes.json` (lidar window modes, realised radar), or `{}` before the probe has run."""
+    path = Path(folder) / MODES_FILE
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def save_modes(folder: str | Path, update: Mapping[str, Mapping[str, Any]]) -> dict[str, Any]:
+    """Merge `{"lidar": {id: ...}}` and `{"radar": {id: ...}}` entries into the folder's modes file."""
+    doc = load_modes(folder)
+    for kind, entries in update.items():
+        doc.setdefault(kind, {}).update(entries)
+    Path(folder).mkdir(parents=True, exist_ok=True)
+    text = json.dumps(doc, indent=1, sort_keys=True) + "\n"
+    (Path(folder) / MODES_FILE).write_text(text, encoding="utf-8", newline="\n")
+    return doc
+
+
+def lidar_modes(modes: Mapping[str, Any]) -> dict[str, str]:
+    """Sensor id to accepted window mode, for the backend."""
+    return {k: v["mode"] for k, v in (modes.get("lidar") or {}).items() if v.get("mode")}
+
+
+def apply_realised(recipe: Mapping[str, Any], modes: Mapping[str, Any] | None) -> dict[str, Any]:
+    """A copy of the recipe whose radars carry the resolutions the probe realised on this GPU."""
+    out = json.loads(json.dumps(recipe))
+    realised = (modes or {}).get("radar") or {}
+    out["sensors"] = [
+        realised[s["id"]]["realised"] if s["kind"] == "radar" and s["id"] in realised else s for s in out["sensors"]
+    ]
+    return out
+
+
 class Plan:
     """What every step needs, read once from the scene of the data root (nothing is rendered here)."""
 
-    def __init__(self, data_root: str | Path, *, pilot: bool = False) -> None:
+    def __init__(self, data_root: str | Path, *, pilot: bool = False, modes: Mapping[str, Any] | None = None) -> None:
         self.paths = _scene_paths(data_root)
         self.pilot = pilot
+        self.modes = dict(modes or {})
         self.geojson = json.loads(self.paths["roads"].read_text(encoding="utf-8"))
         self.grid = sc.load_grid(self.paths["grid"])
         self.road = road_polyline(self.geojson)
@@ -168,7 +209,9 @@ class Plan:
             }
         else:
             raise JobError(f"unknown step {step!r}")
-        recipe = sc.sensor_recipe("S4a" if step == "doppler" else scenario, poses=f"traces/{step}.parquet")
+        recipe = apply_realised(
+            sc.sensor_recipe("S4a" if step == "doppler" else scenario, poses=f"traces/{step}.parquet"), self.modes
+        )
         inputs = {recipe["poses"]: poses, "scene/scenario.usda": layer}
         return recipe, inputs, gt
 
@@ -183,6 +226,10 @@ class _Ticking:
 
     def __init__(self, inner: SensorBackend, tick: Callable[[], None]) -> None:
         self.inner, self.tick = inner, tick
+
+    @property
+    def modes(self) -> dict[str, str] | None:
+        return getattr(self.inner, "modes", None)
 
     def describe(self) -> Any:
         return self.inner.describe()
@@ -213,21 +260,170 @@ def probe(
     warm = int(backend.describe().capabilities.get("warmup_frames", 0))
     pose = {"frame": 0, "t_s": 0.0, "world_from_platform": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
     results = []
+    window_modes: dict[str, Any] = {}
+    modes = getattr(backend, "modes", None)  # the ovrtx adapter has window modes; the fake backend has none
     for config in configs:
         sensor = next(s for s in recipe["sensors"] if all(s[k] == v for k, v in config.items()))
-        session = backend.open(scene.as_posix(), [sensor])
-        try:
-            for _ in range(warm):
-                tick()
-                backend.step(session, pose)
-            tick()
-            frame = backend.step(session, pose)[sensor["id"]]
-        finally:
-            backend.close(session)
-        results.append({**config, "valid_points": int(frame["valid_count"])})
+        solid = modes is not None and sensor["scan_type"] == "solid-state"
+        variants: tuple[str | None, ...] = ovrtx_modes.SOLID_STATE_MODES if solid else (None,)
+        tried, points = [], 0
+        for variant in variants:
+            if variant is not None:
+                modes[sensor["id"]] = variant
+            frame = _probe_frame(backend, scene.as_posix(), sensor, warm, pose, tick)
+            n = int(frame["valid_count"])
+            accepted = n > 0 and (variant is None or _frame_in_window(frame, sensor, pose))
+            tried.append({"mode": variant, "valid_points": n, "accepted": accepted})
+            if accepted:
+                points = n
+                break
+        if solid:
+            accepted_mode = next((t["mode"] for t in tried if t["accepted"]), None)
+            if accepted_mode is None:
+                modes.pop(sensor["id"], None)
+            window_modes[sensor["id"]] = {"mode": accepted_mode, "tried": tried}
+        results.append({**config, "valid_points": points})
+    if window_modes:
+        save_modes(out, {"lidar": window_modes})
     doc = probe_ovrtx.build_envelope(results, lock_path=lock_path)
     probe_ovrtx.write_envelope(doc, out / "lidar-envelope.json")
     return doc
+
+
+def _probe_frame(
+    backend: SensorBackend,
+    scene: str,
+    sensor: Mapping[str, Any],
+    warm: int,
+    pose: Mapping[str, Any],
+    tick: Callable[[], None],
+) -> dict[str, Any]:
+    session = backend.open(scene, [dict(sensor)])
+    try:
+        for _ in range(warm):
+            tick()
+            backend.step(session, pose)
+        tick()
+        return backend.step(session, pose)[sensor["id"]]
+    finally:
+        backend.close(session)
+
+
+def _frame_in_window(frame: Mapping[str, Any], sensor: Mapping[str, Any], pose: Mapping[str, Any]) -> bool:
+    """True when the valid returns of the probe frame lie inside the unit's azimuth window and span most of it."""
+    xyz = np.column_stack([np.asarray(frame[k], dtype=np.float64) for k in "xyz"])
+    if "flags" in frame:
+        xyz = xyz[(np.asarray(frame["flags"]) & 0x40) != 0]
+    world = np.asarray(pose["world_from_platform"], dtype=np.float64).reshape(4, 4) @ lane.mount_matrix(sensor)
+    return ovrtx_modes.covers_window(ovrtx_modes.azimuth_deg(xyz, world), *sensor["azimuth_fan_deg"])
+
+
+def fit_radar(
+    sensor: Mapping[str, Any],
+    scene: str | Path,
+    out: Path,
+    run_unit: Callable[[dict[str, Any]], dict[str, Any]],
+    tick: Callable[[], None] = lambda: None,
+) -> dict[str, Any]:
+    """Render the radar on the probe scene rung by rung until one returns detections; record every attempt.
+
+    The data cube of the radar is derived from its resolutions, and the finest rung (the recipe) ran the 16 GB GPU out of
+    device memory. Each rung runs through `run_unit` (a separate process in the job), so a failure never ends the job.
+    Only statuses, detection counts and the cube estimate of the recipe numbers are kept: no memory or timing figure (FR-013-32).
+    """
+    tried: list[dict[str, Any]] = []
+    rungs = len(ovrtx_modes.RADAR_RUNGS)
+    for rung in range(rungs):
+        realised = ovrtx_modes.radar_rung(sensor, rung)
+        tick()
+        result = run_unit({"rung": rung, "sensor": realised, "scene": str(scene), "steps": RADAR_UNIT_STEPS})
+        tried.append(
+            {
+                "rung": rung,
+                "range_resolution_m": realised["range_resolution_m"],
+                "velocity_resolution_m_per_s": realised["velocity_resolution_m_per_s"],
+                "azimuth_resolution_deg": realised["azimuth_resolution_deg"],
+                "elevation_resolution_deg": realised["elevation_resolution_deg"],
+                "estimated_cube_cells": ovrtx_modes.radar_cube_cells(realised),
+                "status": result["status"],
+                "detections": result.get("detections"),
+                "error": result.get("error"),
+            }
+        )
+        if result["status"] == "ok":
+            break
+    else:
+        raise JobError(
+            f"no radar rung rendered for {sensor['id']}: " + "; ".join(f"rung {t['rung']}: {t['error']}" for t in tried)
+        )
+    if rung == 0:
+        note = f"radar {sensor['id']} rendered as requested (rung 0)"
+    else:
+        note = (
+            f"radar {sensor['id']} rendered with coarser resolutions than requested (rung {rung} of {rungs - 1}: "
+            f"range {realised['range_resolution_m']} m, velocity {realised['velocity_resolution_m_per_s']} m/s, azimuth "
+            f"{realised['azimuth_resolution_deg']} deg, elevation {realised['elevation_resolution_deg']} deg) because "
+            "the finer rungs returned no result on this GPU (device memory)"
+        )
+    doc = {"rung": rung, "requested": dict(sensor), "realised": realised, "tried": tried, "note": note}
+    save_modes(out, {"radar": {sensor["id"]: doc}})
+    return doc
+
+
+def radar_unit(spec_path: Path, result_path: Path) -> None:
+    """Child process of `fit_radar`: render the rung's radar a few frames and write what happened (never raises)."""
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    sensor = spec["sensor"]
+    result: dict[str, Any] = {"status": "failed", "detections": 0, "error": None}
+    try:
+        backend = create_backend("ovrtx")
+        session = backend.open(spec["scene"], [sensor])
+        try:
+            pose = {"frame": 0, "t_s": 0.0, "world_from_platform": [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]}
+            for _ in range(int(spec["steps"])):
+                frame = backend.step(session, pose)[sensor["id"]]
+            result["detections"] = len(frame["x"])
+            result["status"] = "ok" if result["detections"] > 0 else "failed"
+            result["error"] = None if result["detections"] > 0 else "the radar returned no detection on the probe scene"
+        finally:
+            backend.close(session)
+    except Exception as exc:  # a renderer failure of any kind is the answer of this rung
+        result["error"] = f"{type(exc).__name__}: {exc}"
+    result_path.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
+
+
+def subprocess_unit(
+    work: Path, env: Mapping[str, str], timeout_s: int = RADAR_UNIT_TIMEOUT_S
+) -> Callable[[dict[str, Any]], dict[str, Any]]:
+    """A `run_unit` that runs one rung in a fresh interpreter (the GPU lock is held by this process)."""
+
+    def run_unit(spec: dict[str, Any]) -> dict[str, Any]:
+        work.mkdir(parents=True, exist_ok=True)
+        spec_path = work / f"radar-rung-{spec['rung']}.json"
+        result_path = work / f"radar-rung-{spec['rung']}.result.json"
+        result_path.unlink(missing_ok=True)
+        spec_path.write_text(json.dumps(spec), encoding="utf-8")
+        module = "pitstudio_rtx.sensors_job"
+        command = [
+            sys.executable,
+            "-m",
+            module,
+            "--out",
+            str(work),
+            "--unit",
+            str(spec_path),
+            "--unit-result",
+            str(result_path),
+        ]
+        try:
+            code = f"exited {subprocess.run(command, env=dict(env), timeout=timeout_s, check=False).returncode}"
+        except subprocess.TimeoutExpired:
+            code = f"timed out after {timeout_s} s"
+        if result_path.exists():
+            return json.loads(result_path.read_text(encoding="utf-8"))
+        return {"status": "failed", "detections": 0, "error": f"the rung process {code} without a result"}
+
+    return run_unit
 
 
 def run_step(
@@ -344,6 +540,8 @@ def _parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="python -m pitstudio_rtx.sensors_job", description=__doc__)
     p.add_argument("--step", action="append", help="a step (repeat for several); default all of the render job")
     p.add_argument("--out", type=Path, required=True, help="output folder; one folder per step inside")
+    p.add_argument("--unit", type=Path, help="internal: render the radar rung of this spec file in this process")
+    p.add_argument("--unit-result", type=Path, help="internal: where --unit writes its result")
     p.add_argument("--envelope", type=Path, help="lidar envelope (default: <out>/probe/lidar-envelope.json)")
     p.add_argument(
         "--rerun", metavar="STEP", help="after the steps, render this lidar step again and compare (FR-013-34)"
@@ -378,7 +576,12 @@ def dry_run(
     with tempfile.TemporaryDirectory(prefix="b1-dry-", dir=os.environ.get("TEMP")) as tmp:
         for step in step_names:
             if step == "probe":
-                print("step probe: 2 lidar configurations on the probe scene")
+                rungs = len(ovrtx_modes.RADAR_RUNGS)
+                print(
+                    f"step probe: 2 lidar configurations on the probe scene, then the radar fit ({rungs} rungs, one process each)"
+                )
+                for fitted in plan.modes.get("radar", {}).values():
+                    print(f"  radar already fitted: {fitted['note']}")
                 continue
             recipe, inputs, _ = plan.step_inputs(step, Path(tmp) / step)
             lane.validate_recipe("st53_sensors", recipe, list(inputs))
@@ -391,6 +594,9 @@ def dry_run(
 
 def main(argv: Sequence[str] | None = None, *, env: Mapping[str, str] | None = None) -> int:
     args = _parser().parse_args(argv)
+    if args.unit is not None:
+        radar_unit(args.unit, args.unit_result)
+        return 0
     env = os.environ if env is None else env
     data_root, lock = env.get("PITSTUDIO_DATA"), env.get("PITSTUDIO_GPU_LOCK")
     if not data_root:
@@ -405,7 +611,8 @@ def main(argv: Sequence[str] | None = None, *, env: Mapping[str, str] | None = N
         print(f"error: unknown step(s) {', '.join(unknown)}; expected {', '.join(steps(False))}", file=sys.stderr)
         return 2
     try:
-        plan = Plan(data_root, pilot=args.pilot)
+        probe_dir = args.envelope.parent if args.envelope else args.out / "probe"  # where the probe wrote its modes
+        plan = Plan(data_root, pilot=args.pilot, modes=load_modes(probe_dir))
         if args.dry_run:
             dry_run(wanted, plan, args.out, Path(lock) if lock else None, env=env)
             return 0
@@ -414,16 +621,26 @@ def main(argv: Sequence[str] | None = None, *, env: Mapping[str, str] | None = N
         work = Path(env.get("PITSTUDIO_TMP") or tempfile.gettempdir()) / "b1-sensors-work"
         try:
             with gpu_session(lock) as session:  # type: ignore[arg-type]
-                backend = create_backend("ovrtx")
+                backend = create_backend("ovrtx", modes=lidar_modes(plan.modes))
                 for step in wanted:
                     envelope = args.envelope or (args.out / "probe" / "lidar-envelope.json")
                     if step == "probe":
-                        if not (args.out / "probe" / "lidar-envelope.json").exists():
-                            doc = probe(_Ticking(backend, session.tick), args.out / "probe", lock_path, session.tick)
+                        folder = probe_dir
+                        if not (folder / "lidar-envelope.json").exists():
+                            doc = probe(_Ticking(backend, session.tick), folder, lock_path, session.tick)
                             print(
                                 "probe:",
                                 [(c["scan_type"], c["status"], c["valid_points"]) for c in doc["configurations"]],
                             )
+                        radar = sc.sensor_recipe("S4a", poses="traces/probe.parquet")["sensors"][0]
+                        if radar["id"] not in (load_modes(folder).get("radar") or {}):
+                            unit = subprocess_unit(folder / "units", env)
+                            print(
+                                "radar:",
+                                fit_radar(radar, folder / "probe-scene.usda", folder, unit, session.tick)["note"],
+                            )
+                        plan.modes = load_modes(folder)
+                        backend.modes.update(lidar_modes(plan.modes))
                         continue
                     outcome = run_step(
                         step, plan, args.out, backend=backend, envelope=envelope, work=work, tick=session.tick

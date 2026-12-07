@@ -33,7 +33,8 @@ from typing import Any
 
 import numpy as np
 
-from pitstudio_rtx.backend import BackendInfo, check_runtime_isolation
+from pitstudio_rtx import ovrtx_modes
+from pitstudio_rtx.backend import BackendInfo, RenderProductError, check_runtime_isolation
 from pitstudio_rtx.lane import mount_matrix
 
 DT = 1.0 / 60.0
@@ -90,15 +91,18 @@ class _Session:
     def __init__(self, renderer: Any, scene: str, sensors: list[dict[str, Any]], device: Any) -> None:
         self.renderer, self.scene, self.sensors, self.device = renderer, scene, sensors, device
         self.products = {s["id"]: f"/Render/Products/{_name(s['id'])}" for s in sensors}
+        self.steps = 0  # renderer steps taken by this session, warm-up included
 
 
 class OvrtxBackend:
     """The `ovrtx` sensor backend: one Kit-less renderer per session, S1 to S4a (rain is Isaac-only, FR-013-30)."""
 
-    def __init__(self, **options: Any) -> None:
+    def __init__(self, modes: Mapping[str, str] | None = None, **options: Any) -> None:
         unknown = sorted(options)
         if unknown:
             raise TypeError(f"unexpected options: {', '.join(unknown)}")
+        # sensor id -> solid-state window mode (`ovrtx_modes.SOLID_STATE_MODES`), set by the probe; none means native
+        self.modes: dict[str, str] = dict(modes or {})
 
     def describe(self) -> BackendInfo:
         versions: dict[str, str] = {}
@@ -128,12 +132,12 @@ class OvrtxBackend:
     def step(self, session: _Session, pose: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
         # The sensor layer is re-authored per pose: the attribute write path did not move a live renderer (job 41).
         session.renderer.open_usd_from_string(self._layer(session, pose))
+        session.steps += 1
         frames = session.renderer.step(set(session.products.values()), DT)
         out: dict[str, dict[str, Any]] = {}
         for sensor in session.sensors:
-            raw = self._grab(session, frames[session.products[sensor["id"]]])
-            origin = _xform(sensor, pose)[:3, 3]
-            out[sensor["id"]] = getattr(self, f"_{sensor['kind']}")(sensor, raw, origin)
+            raw = self._grab(session, frames.get(session.products[sensor["id"]]), sensor["id"])
+            out[sensor["id"]] = getattr(self, f"_{sensor['kind']}")(sensor, raw, _xform(sensor, pose))
         return out
 
     def close(self, session: _Session) -> None:
@@ -148,7 +152,7 @@ class OvrtxBackend:
             head = f'        def {schema} "{name}"' + (
                 f'\n        (\n            prepend apiSchemas = ["{api}"]\n        )' if api else ""
             )
-            body = f"{self._attrs(sensor)}        {_xform_text(_xform(sensor, pose))}\n"
+            body = f"{self._attrs(sensor, self.modes.get(sensor['id']))}        {_xform_text(_xform(sensor, pose))}\n"
             prims.append(head + "\n        {\n" + body + "        }")
             ordered = []
             for var, tokens in self._vars(sensor, name):
@@ -194,7 +198,7 @@ class OvrtxBackend:
         return [((f"{name}_{product}", product), ()) for product in sensor["outputs"]]
 
     @staticmethod
-    def _attrs(sensor: Mapping[str, Any]) -> str:
+    def _attrs(sensor: Mapping[str, Any], mode: str | None = None) -> str:
         kind = sensor["kind"]
         if kind == "camera":
             return (
@@ -216,6 +220,7 @@ class OvrtxBackend:
                     f"float {p}:scan:s001:rangeResM = {_f(sensor['range_resolution_m'])}",
                     f"float {p}:scan:s001:boreAzResDeg = {_f(sensor['azimuth_resolution_deg'])}",
                     f"float {p}:scan:s001:boreElResDeg = {_f(sensor['elevation_resolution_deg'])}",
+                    f"float {p}:scan:s001:velResMps = {_f(sensor['velocity_resolution_m_per_s'])}",
                 )
             )
         p = "omni:sensor:Core"
@@ -223,10 +228,17 @@ class OvrtxBackend:
         channels = int(sensor["channels"])
         fan = np.linspace(lo, hi, channels) if channels > 1 else np.array([(lo + hi) / 2.0])
         az_lo, az_hi = sensor["azimuth_fan_deg"]
+        solid = (
+            sensor["scan_type"] == "solid-state" and mode != "rotary-clip"
+        )  # rotary-clip: a full circle, clipped in `_lidar`
+        if mode == "wrapped":  # the renderer documents the window in [0, 360): -60..60 becomes 300..60
+            az_lo, az_hi = az_lo % 360.0, az_hi % 360.0
+        elif mode == "rotary-clip":
+            az_lo, az_hi = -180.0, 180.0
         state = f"{p}:emitterState:s001"
         lines = [
             f"double2 omni:sensor:frameRate = ({_f(sensor.get('frame_rate_hz', 10.0))}, 1)",
-            f'token {p}:scanType = "{"SOLID_STATE" if sensor["scan_type"] == "solid-state" else "ROTARY"}"',
+            f'token {p}:scanType = "{"SOLID_STATE" if solid else "ROTARY"}"',
             f"uint {p}:numberOfChannels = {channels}",
             f"uint {p}:numberOfEmitters = {channels}",
             f"uint {p}:maxReturns = {int(sensor['max_returns'])}",
@@ -249,8 +261,13 @@ class OvrtxBackend:
 
     # -- output copy ----------------------------------------------------------------------------------------------
     @staticmethod
-    def _grab(session: _Session, product: Any) -> dict[str, Any]:
+    def _grab(session: _Session, product: Any, sensor_id: str) -> dict[str, Any]:
         """Copy every render variable of the last frame to host arrays, keyed by the variable's name."""
+        if product is None or not getattr(product, "frames", None):
+            raise RenderProductError(
+                f"render product {session.products[sensor_id]!r} (sensor {sensor_id}) "
+                f"returned no result at step {session.steps}"
+            )
         raw: dict[str, Any] = {}
         for path, var in product.frames[-1].render_vars.items():
             with var.map(device=session.device) as mapped:
@@ -277,12 +294,17 @@ class OvrtxBackend:
         arr = np.asarray(cloud[name])
         return arr[:, :count].T if name == "Coordinates" else arr[:count]
 
-    def _lidar(self, sensor: Mapping[str, Any], raw: Mapping[str, Any], origin: np.ndarray) -> dict[str, Any]:
+    def _lidar(self, sensor: Mapping[str, Any], raw: Mapping[str, Any], world: np.ndarray) -> dict[str, Any]:
+        origin = world[:3, 3]
         cloud = self._cloud(raw, sensor)
         count = int(np.asarray(cloud["Counts"]).reshape(-1)[0])
         xyz = self._tensor(cloud, "Coordinates", count).astype(np.float32)
         flags = self._tensor(cloud, "Flags", count).astype(np.uint8)
         object_id = np.asarray(cloud["ObjectId"])[:count] if "ObjectId" in cloud else np.zeros(count, dtype=np.uint32)
+        keep = np.ones(count, dtype=bool)
+        if self.modes.get(sensor["id"]) == "rotary-clip":  # a solid-state unit is the rotary scan clipped to its window
+            keep = ovrtx_modes.in_window(ovrtx_modes.azimuth_deg(xyz, world), *sensor["azimuth_fan_deg"])
+            xyz, flags, object_id = xyz[keep], flags[keep], object_id[keep]
         valid = int(((flags & VALID) != 0).sum())
         return {
             "kind": "lidar",
@@ -292,18 +314,18 @@ class OvrtxBackend:
             "y": xyz[:, 1],
             "z": xyz[:, 2],
             "range_m": np.linalg.norm(xyz.astype(np.float64) - origin, axis=1).astype(np.float32),
-            "intensity": self._tensor(cloud, "Intensity", count).astype(np.float32),
+            "intensity": self._tensor(cloud, "Intensity", count).astype(np.float32)[keep],
             "flags": flags,
             "material_class": np.zeros(
-                count, dtype=np.uint8
+                int(keep.sum()), dtype=np.uint8
             ),  # diffuse: the post stage labels classes from the ground truth
             "object_id": (object_id[:, 0] if object_id.ndim == 2 else object_id).astype(np.uint32),
-            "beam": self._tensor(cloud, "ChannelId", count).astype(np.uint32),
-            "echo": self._tensor(cloud, "EchoId", count).astype(np.uint8),
+            "beam": self._tensor(cloud, "ChannelId", count).astype(np.uint32)[keep],
+            "echo": self._tensor(cloud, "EchoId", count).astype(np.uint8)[keep],
         }
 
-    def _radar(self, sensor: Mapping[str, Any], raw: Mapping[str, Any], origin: np.ndarray) -> dict[str, Any]:
-        del origin
+    def _radar(self, sensor: Mapping[str, Any], raw: Mapping[str, Any], world: np.ndarray) -> dict[str, Any]:
+        del world
         cloud = self._cloud(raw, sensor)
         count = int(np.asarray(cloud["Counts"]).reshape(-1)[0])
         xyz = self._tensor(cloud, "Coordinates", count).astype(np.float32)
@@ -318,8 +340,8 @@ class OvrtxBackend:
             "object_id": np.zeros(count, dtype=np.uint32),  # the radar product carries no object id tensor
         }
 
-    def _camera(self, sensor: Mapping[str, Any], raw: Mapping[str, Any], origin: np.ndarray) -> dict[str, Any]:
-        del origin
+    def _camera(self, sensor: Mapping[str, Any], raw: Mapping[str, Any], world: np.ndarray) -> dict[str, Any]:
+        del world
         out: dict[str, Any] = {"kind": "camera"}
         for product in sensor["outputs"]:
             field, dtype = CAMERA_VARS[product]

@@ -23,6 +23,10 @@ class RuntimeIsolationError(RuntimeError):
     """The requested renderer cannot start because a conflicting runtime is already loaded in this process."""
 
 
+class RenderProductError(RuntimeError):
+    """A render product returned no result for a step: the message names the product, the sensor and the step."""
+
+
 @dataclass(frozen=True)
 class BackendInfo:
     """What a backend is: its name, the versions of its runtime and its capabilities (`warmup_frames`, ...)."""

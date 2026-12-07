@@ -29,7 +29,7 @@ from typing import Any
 
 import numpy as np
 
-from pitstudio_rtx.backend import RuntimeIsolationError, SensorBackend, create_backend
+from pitstudio_rtx.backend import RenderProductError, RuntimeIsolationError, SensorBackend, create_backend
 from pitstudio_rtx.shards import ShardWriter, image_record
 
 STAGES = ("st53_sensors", "st57_rain_lidar")
@@ -572,15 +572,23 @@ def _render(
         session = be.open(_scene(inputs), sensors)
         try:
             for _ in range(warmup):
-                be.step(session, poses[0])  # rendered and discarded: no guard, no shard
+                _step(be, session, poses[0])  # rendered and discarded: no guard, no shard
             for pose in poses:
-                outputs = be.step(session, pose)
+                outputs = _step(be, session, pose)
                 for sensor in params["sensors"]:
                     _record(writer, sensor, outputs.get(sensor["id"]), frame, rate, pose)
                 frame += 1
         finally:
             be.close(session)
     return writer.finish()
+
+
+def _step(be: SensorBackend, session: Any, pose: Mapping[str, Any]) -> dict[str, dict[str, Any]]:
+    """One backend step; a render product without a result fails the stage, so no sequence is published with a hole."""
+    try:
+        return be.step(session, pose)
+    except RenderProductError as exc:
+        raise _Failure("backend-output-invalid", str(exc)) from exc
 
 
 def _record(
