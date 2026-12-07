@@ -12,7 +12,8 @@ IL-1 baseline: pure pursuit + PID with fixed gains (``il1_cores.BaselineGains``,
 IL-2 baseline: ``ScriptedDig`` with parameters tuned once on the 20 tune seeds and frozen (SHA-256 recorded) before the evaluation seeds run.
 
 Output files in ``--out``: ``arm_policy.npz`` and ``arm_baseline.npz`` (one row per seed), ``goldens.npz`` (observations drawn from the policy rollouts,
-at least 200), ``policy_meta.json`` and, for IL-2, ``scripted_dig.json``; the last stdout line is one JSON object with the paths and the counts.
+at least 200), ``policy_meta.json`` and, for IL-2, ``scripted_dig.json``; with ``--trace`` (IL-1) also ``trace_policy.npz`` and ``trace_baseline.npz``
+(pose, alive, seeds, payload and the task frame of every environment at every control step, the input of ``il1_replay``); the last stdout line is one JSON object with the paths and the counts.
 """
 
 from __future__ import annotations
@@ -69,6 +70,17 @@ def _sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def _grab_pose(env: Any, pose: np.ndarray, alive: np.ndarray, k: int) -> None:
+    """Frame ``k`` of the pose trace: x, y, z of the chassis centre, yaw and speed in the task frame, and which environments still play their first episode."""
+    kin = env._kinematics()
+    pose[k, :, 0] = kin["pos"][:, 0].cpu().numpy()
+    pose[k, :, 1] = kin["pos"][:, 1].cpu().numpy()
+    pose[k, :, 2] = kin["z"].cpu().numpy()
+    pose[k, :, 3] = kin["yaw"].cpu().numpy()
+    pose[k, :, 4] = kin["speed"].cpu().numpy()
+    alive[k] = (~env.record_filled).cpu().numpy()
+
+
 def _il1_arms(args: argparse.Namespace, params: dict[str, Any], out: Path, device: str) -> dict[str, Any]:
     import torch
     from isaaclab.app import launch_simulation
@@ -83,6 +95,8 @@ def _il1_arms(args: argparse.Namespace, params: dict[str, Any], out: Path, devic
     gains = il1_cores.BaselineGains(wheelbase=float(ctx.machine["wheelbase_m"]), max_steer_rate=float(np.radians(ctx.machine["max_steer_rate_deg_per_s"])), dt=0.05)
     goldens: list[Any] = []
     result: dict[str, Any] = {}
+    trace = bool(getattr(args, "trace", False))
+    steps_max = args.max_steps or MAX_STEPS_IL1
     with launch_simulation(cfg, argparse.Namespace(device=device, headless=True)):
         env = il1_env.HaulTruckRampEnv(cfg)
         for arm in ("policy", "baseline"):
@@ -90,8 +104,12 @@ def _il1_arms(args: argparse.Namespace, params: dict[str, Any], out: Path, devic
             env.record_filled[:] = False
             env.stats[:] = 0.0  # the reset must not record the episodes of the previous arm
             obs, _ = env.reset()
+            if trace:
+                pose_buf = np.zeros((steps_max + 1, n, 5), dtype=np.float32)
+                alive_buf = np.zeros((steps_max + 1, n), dtype=bool)
+                _grab_pose(env, pose_buf, alive_buf, 0)
             integral = torch.zeros(n, device=env.device)
-            for step in range(args.max_steps or MAX_STEPS_IL1):
+            for step in range(steps_max):
                 o = obs["policy"]
                 if arm == "policy":
                     with torch.no_grad():
@@ -101,6 +119,8 @@ def _il1_arms(args: argparse.Namespace, params: dict[str, Any], out: Path, devic
                 else:
                     act, integral = il1_cores.pure_pursuit_pid_action(o[:, 5:25].reshape(n, 10, 2), o[:, 0], env.v_lim, env.steer, integral, gains)
                 obs, _rew, term, trunc, _ = env.step(act)
+                if trace:
+                    _grab_pose(env, pose_buf, alive_buf, step + 1)
                 integral = torch.where(term | trunc, torch.zeros_like(integral), integral)
                 if bool(env.record_filled.all()):
                     break
@@ -110,6 +130,14 @@ def _il1_arms(args: argparse.Namespace, params: dict[str, Any], out: Path, devic
             seeds = ctx.table.seeds[rows]
             np.savez(out / f"arm_{arm}.npz", record=rec, filled=filled, seeds=seeds, light_vehicles=ctx.table.n_lv[rows], payload=ctx.table.payload[rows], columns=np.array(il1_env.COLS), reasons=np.array(il1_env.REASONS))
             result[arm] = {"episodes": int(filled.sum()), "steps": step + 1}
+            if trace:
+                route = ctx.extras["route"]
+                env_rows = np.arange(n) % ctx.table.seeds.shape[0]  # evaluation mode: environment i plays table row i, finished or not
+                np.savez(
+                    out / f"trace_{arm}.npz", pose=pose_buf[: step + 2], alive=alive_buf[: step + 2], seeds=ctx.table.seeds[env_rows], payload=ctx.table.payload[env_rows],
+                    frame_origin=np.asarray(route["frame_origin_site_m"], dtype=np.float64), frame_heading=np.array(float(route["frame_heading_rad"])),
+                    cg_height=np.array(float(ctx.machine["cg_height_m"])), dt=np.array(float(env.step_dt)),
+                )  # fmt: skip
     obs_all = torch.cat(goldens, dim=0).numpy().astype(np.float32)
     np.savez(out / "goldens.npz", observations=obs_all)
     result["goldens"] = int(obs_all.shape[0])
@@ -299,6 +327,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--device", default="cuda:0")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--trace", action="store_true", help="IL-1 only: also write trace_<arm>.npz, the pose of every environment at every control step (for the replay)")
     parser.add_argument("--max-steps", type=int, default=None, help="CPU smoke only")
     parser.add_argument("--smoke-grid", type=int, default=None, help="CPU smoke only: use the first N scripted-dig candidates")
     args = parser.parse_args(argv)
