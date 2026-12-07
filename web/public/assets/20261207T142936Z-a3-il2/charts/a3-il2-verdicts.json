@@ -1,0 +1,115 @@
+{
+ "caption": {
+  "en": "One verdict per metric, no composite verdict.",
+  "es": "Un veredicto por metrica, sin veredicto compuesto."
+ },
+ "case": "A3",
+ "chart_type": "table",
+ "id": "a3-il2-verdicts",
+ "kind": "chart-series",
+ "producer": {
+  "label": "Simulation only, against a classical controller on the same simulator; no field claim; calibrated synthetic, not validated against real data",
+  "method": "M21 robot learning: rsl_rl PPO against a classical controller on paired seeds, Isaac Lab on Newton (MuJoCo-Warp)",
+  "tool": "isaaclab",
+  "version": "17.0.2"
+ },
+ "schema_version": "1.0",
+ "serves": [
+  "FR-014-32",
+  "FR-014-35",
+  "FR-014-36",
+  "SC-014-06",
+  "SC-014-07",
+  "SC-014-09"
+ ],
+ "status": "ok",
+ "table": {
+  "columns": [
+   {
+    "id": "metric",
+    "label": {
+     "en": "Metric",
+     "es": "Metrica"
+    },
+    "type": "text"
+   },
+   {
+    "id": "policy",
+    "label": {
+     "en": "Policy (mean or rate)",
+     "es": "Politica (media o tasa)"
+    },
+    "type": "number",
+    "unit": "-"
+   },
+   {
+    "id": "baseline",
+    "label": {
+     "en": "Baseline (mean or rate)",
+     "es": "Referencia (media o tasa)"
+    },
+    "type": "number",
+    "unit": "-"
+   },
+   {
+    "id": "diff",
+    "label": {
+     "en": "Paired difference (policy better is positive)",
+     "es": "Diferencia pareada (positivo: mejor la politica)"
+    },
+    "type": "number",
+    "unit": "-"
+   },
+   {
+    "id": "lo",
+    "label": {
+     "en": "95 % lower",
+     "es": "95 % inferior"
+    },
+    "type": "number",
+    "unit": "-"
+   },
+   {
+    "id": "hi",
+    "label": {
+     "en": "95 % upper",
+     "es": "95 % superior"
+    },
+    "type": "number",
+    "unit": "-"
+   },
+   {
+    "id": "verdict",
+    "label": {
+     "en": "Verdict by the decision rule",
+     "es": "Veredicto por la regla de decision"
+    },
+    "type": "text"
+   }
+  ],
+  "rows": [
+   [
+    "Fill factor >= 0.8",
+    1.0,
+    0.99,
+    1.0,
+    0.025000000000000022,
+    1.0,
+    "no significant difference"
+   ],
+   [
+    "Productivity (1/s)",
+    1.638173434476464,
+    0.8236596225055048,
+    0.8145138119709594,
+    0.7482540778390114,
+    0.8807735461029074,
+    "better"
+   ]
+  ]
+ },
+ "title": {
+  "en": "IL-2 against the scripted dig: one verdict per metric",
+  "es": "IL-2 frente a la excavacion con guion: un veredicto por metrica"
+ }
+}

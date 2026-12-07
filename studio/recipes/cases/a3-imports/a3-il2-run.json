@@ -1,5 +1,12 @@
 {
- "job": "a3-il2",
+ "job": "a1-il-6-il2-eval",
+ "gpu_hours": {
+  "file": "results-summary.json",
+  "path": [
+   "extra",
+   "training"
+  ]
+ },
  "kind": "gpu",
  "case": "A3",
  "recipe": "cases/a3-il2.yaml",
@@ -14,8 +21,11 @@
   "src/pitstudio/robots"
  ],
  "notes": [
-  "Produced by the queue jobs a1-il-2-il2-train and a1-il-4-il2-eval; the run folder is Data/Data/pitstudio/interim/il/a3-il2.",
-  "The FEE to MPM gap is a chart with status not-run."
+  "Produced by the queue jobs a1-il-5-il2-train and a1-il-6-il2-eval (requeues of a1-il-2-il2-train and a1-il-4-il2-eval, which failed on 2026-12-06); the run folder is Data/Data/pitstudio/interim/il/a3-il2.",
+  "The FEE to MPM gap is a chart with status not-run.",
+  "Imported from a copy of the run folder in which only extra.export.onnx of results-summary.json was rewritten to Data/Models/pitstudio/robots/il2/policy/il2.onnx (privacy rule); every other value is as the job wrote it.",
+  "The GPU-hours of the run are those of the training job (1.62 h); the evaluation rollout took 0.093 h more.",
+  "The learned policy ends its simulated dig after 0.67 s on average (the scripted dig after 3.1 s), far below a real excavator cycle: read the productivity gap as a property of this simulation, not of a machine."
  ],
  "stages": [
   {

@@ -1,5 +1,6 @@
 {
- "job": "a2-il1",
+ "job": "a1-il-3-il1-eval",
+ "gpu_hours": {"file": "results-summary.json", "path": ["extra", "training"]},
  "kind": "gpu",
  "case": "A2",
  "recipe": "cases/a2-il1.yaml",
@@ -15,7 +16,9 @@
  ],
  "notes": [
   "Produced by the queue jobs a1-il-1-il1-train and a1-il-3-il1-eval; the run folder is Data/Data/pitstudio/interim/il/a2-il1.",
-  "The sim-to-sim gap against the twin is a chart with status not-run."
+  "The sim-to-sim gap against the twin is a chart with status not-run.",
+  "Imported from a copy of the run folder in which only extra.export.onnx of results-summary.json was rewritten from the absolute path of the exported file to Data/Models/pitstudio/robots/il1/policy/il1.onnx (the publish privacy rule); every other value, the charts included, is as the job wrote it.",
+  "The GPU-hours of the run are those of the training job (0.82 h); the evaluation rollout took 0.057 h more (extra.evaluation.rollout_gpu_hours in the summary)."
  ],
  "stages": [
   {

@@ -1,5 +1,5 @@
 # Case A3, IL-2 excavator dig policy (spec 014, method M21; plan A3-U6): rsl_rl PPO on Isaac Lab / Newton with the FEE soil against a scripted dig.
-# GPU work runs only through the queue jobs a1-il-2-il2-train and a1-il-4-il2-eval; the run is imported and published afterwards with a3-imports/a3-il2-run.json.
+# GPU work runs only through the queue jobs a1-il-5-il2-train and a1-il-6-il2-eval (requeues of the failed a1-il-2-il2-train and a1-il-4-il2-eval); the run is imported and published afterwards with a3-imports/a3-il2-run.json.
 # The FEE to MPM gap is not run (the coupled rigid-MPM smoke has not been run). Machine: class-representative magnitudes, not a measured machine.
 id: a3-il2
 case: A3
@@ -17,8 +17,8 @@ stages:
     task_file: studio/isaaclab/tasks/il2.json
     machine_file: studio/isaaclab/machines/excavator-110t-class.json
     queue_jobs:
-    - a1-il-2-il2-train
-    - a1-il-4-il2-eval
+    - a1-il-5-il2-train
+    - a1-il-6-il2-eval
   resources:
     gpu: gpu0.compute
     disk_gib_est: 0.5

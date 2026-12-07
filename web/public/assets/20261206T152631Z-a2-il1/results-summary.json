@@ -1,0 +1,237 @@
+{
+ "extra": {
+  "acceptance": {
+   "failed_check": null,
+   "fixture": false,
+   "rows": [
+    {
+     "comparison": ">=",
+     "id": "SC-014-01",
+     "interval": [
+      0.0,
+      0.03699349820698568
+     ],
+     "met": false,
+     "metric": "route success rate",
+     "observed": 0.0,
+     "threshold": 0.95
+    },
+    {
+     "comparison": "<=",
+     "id": "SC-014-02",
+     "interval": null,
+     "met": true,
+     "metric": "pooled RMS lateral error (m)",
+     "observed": 0.43517155498188015,
+     "threshold": 0.5
+    },
+    {
+     "comparison": ">=",
+     "id": "SC-014-03",
+     "interval": [
+      0.929988209271456,
+      0.9944980324498376
+     ],
+     "met": false,
+     "metric": "episodes with minimum TTC >= 3 s",
+     "observed": 0.98,
+     "threshold": 0.99
+    },
+    {
+     "id": "SC-014-05",
+     "interval": null,
+     "metric": "IL-1 sim-to-sim gap (RMS lateral error)",
+     "reported": false,
+     "state": "missing"
+    }
+   ],
+   "status": "complete"
+  },
+  "evaluation": {
+   "baseline_sha256": "6a8afea1a4483dafa15c8ea90cb5f81f3f72ff246d77c097cf3a425f64e8f6b5",
+   "checkpoint": "model_1500.pt",
+   "checkpoint_sha256": "21d2fb3056b09d2297be173bb7849cc9b2f9c98564f841484fd0d1a53d76327a",
+   "deterministic_actions": true,
+   "episodes": 100,
+   "paired_seeds": true,
+   "rollout_gpu_hours": 0.0570004375833216
+  },
+  "export": {
+   "bytes": 331969,
+   "handoff_sha256": "5edec37a7849a9b690ca27f628abb78087ef42ec8d298298fc4c7842ec96806e",
+   "onnx": "Data/Models/pitstudio/robots/il1/policy/il1.onnx",
+   "parity": {
+    "atol": 1e-05,
+    "count": 4016,
+    "max_abs": 2.6702880859375e-05,
+    "ok": true,
+    "rtol": 0.001
+   },
+   "sha256": "301c7900e8dc7d4bcaf85d788b0cf04416dee0241a4da150a418bd571b447618"
+  },
+  "machine": "haul-truck-cat793f-class",
+  "machine_note": "class-representative magnitudes, not a measured machine (provenance class derived)",
+  "not_run": [
+   "sim-to-sim gap against the twin (SC-014-05)"
+  ],
+  "report": {
+   "baseline": {
+    "collision_rate": 0.38,
+    "energy_mean_kwh_per_t_km": 0.3978434857981028,
+    "frac_within_v_lim_mean": 0.9996054702437717,
+    "fraction_min_ttc_ge_3s": 0.48,
+    "min_ttc_mean_clipped_s": 10.15654529716121,
+    "n": 100,
+    "pooled_rms_lateral_error_m": 0.09034358925205216,
+    "success_rate": 0.61,
+    "success_wilson": [
+     0.5120301704584073,
+     0.6998312599360558
+    ]
+   },
+   "failed_check": null,
+   "fixture": false,
+   "policy": {
+    "collision_rate": 0.05,
+    "energy_mean_kwh_per_t_km": 0.4157179759573703,
+    "frac_within_v_lim_mean": 1.0,
+    "fraction_min_ttc_ge_3s": 0.98,
+    "min_ttc_mean_clipped_s": 21.49547986328602,
+    "n": 100,
+    "pooled_rms_lateral_error_m": 0.43517155498188015,
+    "success_rate": 0.0,
+    "success_wilson": [
+     0.0,
+     0.03699349820698568
+    ]
+   },
+   "status": "complete",
+   "verdicts": {
+    "energy": {
+     "ci": [
+      -0.13221091108738514,
+      0.09646193076885018
+     ],
+     "kind": "continuous",
+     "mean_difference": -0.017874490159267484,
+     "n": 100,
+     "verdict": "no significant difference"
+    },
+    "min_ttc": {
+     "ci": [
+      9.166133281814195,
+      13.51173585043542
+     ],
+     "kind": "continuous",
+     "mean_difference": 11.338934566124808,
+     "n": 100,
+     "verdict": "better"
+    },
+    "rms_lateral_error": {
+     "ci": [
+      -0.6918729917987144,
+      -0.5183219136041403
+     ],
+     "kind": "continuous",
+     "mean_difference": -0.6050974527014273,
+     "n": 100,
+     "verdict": "worse"
+    },
+    "success": {
+     "b": 0,
+     "c": 61,
+     "ci": [
+      0.0,
+      0.05868122393229261
+     ],
+     "kind": "binary",
+     "verdict": "worse"
+    }
+   }
+  },
+  "training": {
+   "approximations": [
+    "light vehicles are kinematic footprints, not physics bodies; contact is footprint overlap",
+    "contact of a non-wheel truck link with the terrain is approximated by a chassis tilt beyond 35 degrees from the road plane"
+   ],
+   "gpu_hours": 0.8209248859722316,
+   "num_envs": 2048,
+   "oom_fallback": null,
+   "performance": "local-only",
+   "state": {
+    "iteration": 1500,
+    "normaliser_count": 73728000,
+    "optimiser_steps": 30000
+   },
+   "stopped_by_budget": false,
+   "task_config_sha256": "c563dc50de723c2fb2e4692cabfeca9373faf7befd27bc3d87d693bc52847b89",
+   "telemetry": {
+    "max_mem_used_mb": 3577.5,
+    "source": "torch.cuda.mem_get_info, device total minus free, polled every iteration"
+   },
+   "versions": {
+    "cuda": "12.8",
+    "isaaclab": "17.0.2",
+    "isaaclab_newton": "5.4.1",
+    "isaaclab_rl": "0.16.3",
+    "isaaclab_tasks": "18.0.1",
+    "mujoco": "3.11.0",
+    "mujoco_warp": "3.11.0",
+    "newton": "1.5.2",
+    "rsl_rl_lib": "5.4.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "warp_lang": "1.16.0"
+   }
+  }
+ },
+ "headline": [],
+ "label": "Simulation only, against a classical controller on the same simulator; no field claim; calibrated synthetic, not validated against real data",
+ "methods": [
+  "M21"
+ ],
+ "rows": [
+  {
+   "comparison": ">=",
+   "id": "SC-014-01",
+   "interval": [
+    0.0,
+    0.03699349820698568
+   ],
+   "met": false,
+   "metric": "route success rate",
+   "observed": 0.0,
+   "threshold": 0.95
+  },
+  {
+   "comparison": "<=",
+   "id": "SC-014-02",
+   "interval": null,
+   "met": true,
+   "metric": "pooled RMS lateral error (m)",
+   "observed": 0.43517155498188015,
+   "threshold": 0.5
+  },
+  {
+   "comparison": ">=",
+   "id": "SC-014-03",
+   "interval": [
+    0.929988209271456,
+    0.9944980324498376
+   ],
+   "met": false,
+   "metric": "episodes with minimum TTC >= 3 s",
+   "observed": 0.98,
+   "threshold": 0.99
+  },
+  {
+   "id": "SC-014-05",
+   "interval": null,
+   "metric": "IL-1 sim-to-sim gap (RMS lateral error)",
+   "reported": false,
+   "state": "missing"
+  }
+ ],
+ "title": "IL-1 haul-truck driving policy on a ramp of the Bingham pit design against pure pursuit + PID",
+ "verdict": "ok"
+}

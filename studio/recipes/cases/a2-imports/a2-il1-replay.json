@@ -1,0 +1,66 @@
+{
+ "job": "a1-il-7-il1-trace",
+ "gpu_hours": {"file": "policy_meta.json", "path": ["gpu_hours"]},
+ "kind": "gpu",
+ "case": "A2",
+ "recipe": "cases/a2-il1-replay.yaml",
+ "slug": "a2-il1-replay",
+ "seed": 1000000,
+ "label": "Simulation only; the learned policy against pure pursuit + PID on the same eight evaluation seeds; a rerun of the evaluation (the GPU is not bit-for-bit repeatable); no field claim; calibrated synthetic, not validated against real data",
+ "producer_paths": [
+  "studio/isaaclab/src/pitstudio_isaaclab",
+  "studio/isaaclab/tasks",
+  "studio/isaaclab/machines",
+  "pipeline/src/pitstudio_pipeline/haulage/replay_shard.py",
+  "src/pitstudio/robots"
+ ],
+ "notes": [
+  "Produced by the queue job a1-il-7-il1-trace (rollout --trace, then pitstudio_isaaclab.il1_replay on the CPU): items 0 to 7 are the learned policy on evaluation seeds 1,000,000 to 1,000,007, items 8 to 15 pure pursuit + PID on the same seeds; channels x, y, z, loaded, yaw, speed, active, policy.",
+  "Rerun of the evaluation of the published run 20261206T152631Z-a2-il1: the GPU is not bit-for-bit repeatable, 92 of the 100 policy episodes and 97 of the 100 baseline episodes end for the same reason as in the published tables, so a replayed episode can differ from its table row.",
+  "An episode that ended holds its last pose with active 0; z is the chassis centre height minus the centre-of-gravity height. Machine and speed limits are class-representative and UNVERIFIED."
+ ],
+ "stages": [
+  {
+   "id": "st60_il_train",
+   "tool": "isaac-lab",
+   "outputs": [
+    {
+     "name": "replay-manifest.json",
+     "from": "replay-manifest.json",
+     "kind": "shard",
+     "publish": true,
+     "id": "a2-il1-replay-manifest",
+     "media_type": "application/json",
+     "budget_class": "studio-showcase",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine. Replay: the chassis pose of the evaluation rollout at 20 Hz, mapped from the task frame of the ramp window to the road-network frame."
+    },
+    {
+     "name": "shards/shard-000.json",
+     "from": "shards/shard-000.json",
+     "kind": "shard",
+     "publish": true,
+     "id": "a2-il1-replay-shard-000-header",
+     "media_type": "application/json",
+     "budget_class": "studio-showcase",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine. Replay: the chassis pose of the evaluation rollout at 20 Hz, mapped from the task frame of the ramp window to the road-network frame."
+    },
+    {
+     "name": "shards/shard-000.bin",
+     "from": "shards/shard-000.bin",
+     "kind": "shard",
+     "publish": true,
+     "id": "a2-il1-replay-shard-000",
+     "media_type": "application/octet-stream",
+     "budget_class": "studio-showcase",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine. Replay: the chassis pose of the evaluation rollout at 20 Hz, mapped from the task frame of the ramp window to the road-network frame."
+    }
+   ]
+  }
+ ]
+}

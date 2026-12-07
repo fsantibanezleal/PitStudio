@@ -178,6 +178,21 @@
    "run_id": "20261207T125926Z-c1-radar-los",
    "manifest": "20261207T125926Z-c1-radar-los/manifest.json",
    "sha256": "4c3f457c331f4968cf0e1c554b40008cc59f38e70e214ee474759911f81954ce"
+  },
+  {
+   "run_id": "20261206T152631Z-a2-il1",
+   "manifest": "20261206T152631Z-a2-il1/manifest.json",
+   "sha256": "9b97135459a9b315b60e754743c9cda157b1656d0ec785de94dff17dccc8be18"
+  },
+  {
+   "run_id": "20261207T143326Z-a2-il1-replay",
+   "manifest": "20261207T143326Z-a2-il1-replay/manifest.json",
+   "sha256": "628c317ffa4f9b1d2f7775671bdb607747fa7c010f5d6d1d7615d18cfa46202b"
+  },
+  {
+   "run_id": "20261207T142936Z-a3-il2",
+   "manifest": "20261207T142936Z-a3-il2/manifest.json",
+   "sha256": "d795fc91bc5936065d07c455b89fcdd784a85b3e1cd9303564e7577ecabae773"
   }
  ],
  "artefacts": [
@@ -12511,6 +12526,474 @@
    ],
    "media_type": "application/json",
    "attribution": "Synthetic radar series: a seeded Voight event moves a Gaussian wall patch of the 3DEP 2018 DEM sector (USGS, public domain); line of sight of a radar at 45 degrees, 1,000 m from the peak pixel, wavelength 17.4 mm (illustrative); noise-free, one frame every 18 minutes of event time, never between scans."
+  },
+  {
+   "id": "a2-il1-results",
+   "run_id": "20261206T152631Z-a2-il1",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261206T152631Z-a2-il1/results-summary.json",
+   "bytes": 5908,
+   "sha256": "77eeb28a7f5c41af8627350e0376142cd691742297b860cadb6972dd3ba27aa4",
+   "kind": "table",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a2-il1-success",
+   "run_id": "20261206T152631Z-a2-il1",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261206T152631Z-a2-il1/charts/a2-il1-success.json",
+   "bytes": 1769,
+   "sha256": "82ae798647d37d3be04da42a8e8ee08358ca6f4aa7e97faac68d085e176d3513",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a2-il1-rms-lateral",
+   "run_id": "20261206T152631Z-a2-il1",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261206T152631Z-a2-il1/charts/a2-il1-rms-lateral.json",
+   "bytes": 1490,
+   "sha256": "03454ff44629cd01092c9c4f76a549a4ac35db49f435d6487d386d6f6c104f17",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a2-il1-min-ttc",
+   "run_id": "20261206T152631Z-a2-il1",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261206T152631Z-a2-il1/charts/a2-il1-min-ttc.json",
+   "bytes": 6598,
+   "sha256": "b60a3714fa3f5687d6c350a602c9559cabc869ff538139183d3b6be222fc1a19",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a2-il1-energy",
+   "run_id": "20261206T152631Z-a2-il1",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261206T152631Z-a2-il1/charts/a2-il1-energy.json",
+   "bytes": 1864,
+   "sha256": "93d8d72eea29fd0e3259da56707a107b748ed35a52e53a4d9ca74bc6df6667a2",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a2-il1-verdicts",
+   "run_id": "20261206T152631Z-a2-il1",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261206T152631Z-a2-il1/charts/a2-il1-verdicts.json",
+   "bytes": 2688,
+   "sha256": "283c51242c34ae172547ca9e27dfabb2c24b2f6baa563a20d3ca511a0a7dbc33",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a2-il1-acceptance",
+   "run_id": "20261206T152631Z-a2-il1",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261206T152631Z-a2-il1/charts/a2-il1-acceptance.json",
+   "bytes": 2455,
+   "sha256": "9eb6f8a8bc7dd15e8db8c9615424135d6b758b1ae4acfc1e23f4e4f34662411e",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a2-il1-sim-to-sim",
+   "run_id": "20261206T152631Z-a2-il1",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261206T152631Z-a2-il1/charts/a2-il1-sim-to-sim.json",
+   "bytes": 872,
+   "sha256": "076baa2075dd149619715057a10f7a795c8dd21e102fda88dc422d7ed4d1b1dd",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a2-il1-replay-manifest",
+   "run_id": "20261207T143326Z-a2-il1-replay",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T143326Z-a2-il1-replay/replay-manifest.json",
+   "bytes": 682,
+   "sha256": "d542caa8fa4574f343c3e43b7a51a325c2fd8ee55f9f2493e4d7b5024ea3e536",
+   "kind": "shard",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine. Replay: the chassis pose of the evaluation rollout at 20 Hz, mapped from the task frame of the ramp window to the road-network frame."
+  },
+  {
+   "id": "a2-il1-replay-shard-000-header",
+   "run_id": "20261207T143326Z-a2-il1-replay",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T143326Z-a2-il1-replay/shards/shard-000.json",
+   "bytes": 1331,
+   "sha256": "7c5add67621b343ef1bacb0f4ae20a42f2c12d31ffb45362c55ff9c0521216c6",
+   "kind": "shard",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine. Replay: the chassis pose of the evaluation rollout at 20 Hz, mapped from the task frame of the ramp window to the road-network frame."
+  },
+  {
+   "id": "a2-il1-replay-shard-000",
+   "run_id": "20261207T143326Z-a2-il1-replay",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T143326Z-a2-il1-replay/shards/shard-000.bin",
+   "bytes": 877824,
+   "sha256": "4c17890e035d00721562be698d66ece1683dd7f3c6b78485a63aa5cb62caf82f",
+   "kind": "shard",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine. Replay: the chassis pose of the evaluation rollout at 20 Hz, mapped from the task frame of the ramp window to the road-network frame."
+  },
+  {
+   "id": "a3-il2-results",
+   "run_id": "20261207T142936Z-a3-il2",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T142936Z-a3-il2/results-summary.json",
+   "bytes": 5000,
+   "sha256": "350299f4a4f06d50fd044aaf06fa3465ef90703cdaf2ba440ab5f4fe846d8f7d",
+   "kind": "table",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a3-il2-fill",
+   "run_id": "20261207T142936Z-a3-il2",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T142936Z-a3-il2/charts/a3-il2-fill.json",
+   "bytes": 1895,
+   "sha256": "ea7e0a7199d11f6209e87695d515f41635a4dde205968f30aabb706479a0ebce",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a3-il2-cycle",
+   "run_id": "20261207T142936Z-a3-il2",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T142936Z-a3-il2/charts/a3-il2-cycle.json",
+   "bytes": 1852,
+   "sha256": "7371c01595886c5122aa9690244fcdeb7fc2b7d67ea391a595f46fc83cd6c54c",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a3-il2-productivity",
+   "run_id": "20261207T142936Z-a3-il2",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T142936Z-a3-il2/charts/a3-il2-productivity.json",
+   "bytes": 8259,
+   "sha256": "eae239693f9fc336b401e1167d8e0ac990171ad005a6e3ca6e6b102f9b192d82",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a3-il2-verdicts",
+   "run_id": "20261207T142936Z-a3-il2",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T142936Z-a3-il2/charts/a3-il2-verdicts.json",
+   "bytes": 2331,
+   "sha256": "5ab1474f3934bd5141d3f79897d6669e32b2f37037b3f92ca2444e387197a8bf",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a3-il2-acceptance",
+   "run_id": "20261207T142936Z-a3-il2",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T142936Z-a3-il2/charts/a3-il2-acceptance.json",
+   "bytes": 2283,
+   "sha256": "d03a0dcc8d866e954b3153bb2018c6df84f8524e0b07b9e3361d665121f4b50e",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a3-il2-fee-mpm",
+   "run_id": "20261207T142936Z-a3-il2",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T142936Z-a3-il2/charts/a3-il2-fee-mpm.json",
+   "bytes": 898,
+   "sha256": "4600b00cfa32fcc3e398b83fa05f538648fc39371fdd2b655ed09e520f70ae79",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
   }
  ]
 }

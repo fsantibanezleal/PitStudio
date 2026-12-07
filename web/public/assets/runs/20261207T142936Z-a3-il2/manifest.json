@@ -1,0 +1,288 @@
+{
+ "kind": "run",
+ "schema_version": "1.0",
+ "run_id": "20261207T142936Z-a3-il2",
+ "recipe": {
+  "id": "a3-il2",
+  "path": "cases/a3-il2.yaml",
+  "sha256": "4af2451aff99e8baebb70bc3be480eb301fc2dccf265e032d1de52b28fccdcc7"
+ },
+ "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+ "git_dirty": false,
+ "runner_version": "0.1.0",
+ "created": "2026-12-07T14:29:36Z",
+ "profile": "imported",
+ "seed": 1000000,
+ "published": true,
+ "launcher": "uv",
+ "gpu": null,
+ "stages": [
+  {
+   "key": {
+    "id": "st60_il_train"
+   },
+   "tool": "isaac-lab",
+   "env": {
+    "name": "external",
+    "python": null,
+    "lock_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "versions": {}
+   },
+   "cache_key": "47154b21f49851c1528eeb85b2d372b522386f314803ee275062d089812270a0",
+   "cache": "miss",
+   "status": "succeeded",
+   "exit_code": 0,
+   "error_class": null,
+   "attempts": [
+    {
+     "n": 1,
+     "error_class": null
+    }
+   ],
+   "params": {},
+   "seed": 1000000,
+   "determinism": {
+    "class": "none",
+    "rerun_check": "not-applicable"
+   },
+   "performance": "local-only",
+   "telemetry": "measured locally, not published (licence)",
+   "thermal_flag": false,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "results-summary.json",
+     "sha256": "350299f4a4f06d50fd044aaf06fa3465ef90703cdaf2ba440ab5f4fe846d8f7d",
+     "bytes": 5000
+    },
+    {
+     "name": "charts/a3-il2-fill.json",
+     "sha256": "ea7e0a7199d11f6209e87695d515f41635a4dde205968f30aabb706479a0ebce",
+     "bytes": 1895
+    },
+    {
+     "name": "charts/a3-il2-cycle.json",
+     "sha256": "7371c01595886c5122aa9690244fcdeb7fc2b7d67ea391a595f46fc83cd6c54c",
+     "bytes": 1852
+    },
+    {
+     "name": "charts/a3-il2-productivity.json",
+     "sha256": "eae239693f9fc336b401e1167d8e0ac990171ad005a6e3ca6e6b102f9b192d82",
+     "bytes": 8259
+    },
+    {
+     "name": "charts/a3-il2-verdicts.json",
+     "sha256": "5ab1474f3934bd5141d3f79897d6669e32b2f37037b3f92ca2444e387197a8bf",
+     "bytes": 2331
+    },
+    {
+     "name": "charts/a3-il2-acceptance.json",
+     "sha256": "d03a0dcc8d866e954b3153bb2018c6df84f8524e0b07b9e3361d665121f4b50e",
+     "bytes": 2283
+    },
+    {
+     "name": "charts/a3-il2-fee-mpm.json",
+     "sha256": "4600b00cfa32fcc3e398b83fa05f538648fc39371fdd2b655ed09e520f70ae79",
+     "bytes": 898
+    }
+   ]
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "a3-il2-results",
+   "run_id": "20261207T142936Z-a3-il2",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T142936Z-a3-il2/results-summary.json",
+   "bytes": 5000,
+   "sha256": "350299f4a4f06d50fd044aaf06fa3465ef90703cdaf2ba440ab5f4fe846d8f7d",
+   "kind": "table",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a3-il2-fill",
+   "run_id": "20261207T142936Z-a3-il2",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T142936Z-a3-il2/charts/a3-il2-fill.json",
+   "bytes": 1895,
+   "sha256": "ea7e0a7199d11f6209e87695d515f41635a4dde205968f30aabb706479a0ebce",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a3-il2-cycle",
+   "run_id": "20261207T142936Z-a3-il2",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T142936Z-a3-il2/charts/a3-il2-cycle.json",
+   "bytes": 1852,
+   "sha256": "7371c01595886c5122aa9690244fcdeb7fc2b7d67ea391a595f46fc83cd6c54c",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a3-il2-productivity",
+   "run_id": "20261207T142936Z-a3-il2",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T142936Z-a3-il2/charts/a3-il2-productivity.json",
+   "bytes": 8259,
+   "sha256": "eae239693f9fc336b401e1167d8e0ac990171ad005a6e3ca6e6b102f9b192d82",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a3-il2-verdicts",
+   "run_id": "20261207T142936Z-a3-il2",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T142936Z-a3-il2/charts/a3-il2-verdicts.json",
+   "bytes": 2331,
+   "sha256": "5ab1474f3934bd5141d3f79897d6669e32b2f37037b3f92ca2444e387197a8bf",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a3-il2-acceptance",
+   "run_id": "20261207T142936Z-a3-il2",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T142936Z-a3-il2/charts/a3-il2-acceptance.json",
+   "bytes": 2283,
+   "sha256": "d03a0dcc8d866e954b3153bb2018c6df84f8524e0b07b9e3361d665121f4b50e",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  },
+  {
+   "id": "a3-il2-fee-mpm",
+   "run_id": "20261207T142936Z-a3-il2",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T142936Z-a3-il2/charts/a3-il2-fee-mpm.json",
+   "bytes": 898,
+   "sha256": "4600b00cfa32fcc3e398b83fa05f538648fc39371fdd2b655ed09e520f70ae79",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+  }
+ ],
+ "notes": [
+  "produced by the GPU queue, outside the runner",
+  "job a1-il-6-il2-eval; script sha256 b531dcfdaaf4a690e507820a735783baa6a4153ed94662771c75810110bbd237; log sha256 ca8699f889964525f3650aef4af3e6604e0d21fcda8d747550d5a717e4cb62fd",
+  "started 2026-12-07T14:23:24Z; ended 2026-12-07T14:29:36Z; GPU-hours 1.6227",
+  "Simulation only, against a classical controller on the same simulator; no field claim; calibrated synthetic, not validated against real data",
+  "producer paths: studio/isaaclab/src/pitstudio_isaaclab, studio/isaaclab/tasks, studio/isaaclab/machines, pipeline/src/pitstudio_pipeline/evaluate/il_run.py, src/pitstudio/robots; git sha c959b522b2f3365d49b99a14e4a06e7ac66a39a1; unmodified",
+  "git_sha is the checkout that imported the run, not the code that produced it; launcher uv is recorded for the contract, the stages were not launched by the runner",
+  "Produced by the queue jobs a1-il-5-il2-train and a1-il-6-il2-eval (requeues of a1-il-2-il2-train and a1-il-4-il2-eval, which failed on 2026-12-06); the run folder is Data/Data/pitstudio/interim/il/a3-il2.",
+  "The FEE to MPM gap is a chart with status not-run.",
+  "Imported from a copy of the run folder in which only extra.export.onnx of results-summary.json was rewritten to Data/Models/pitstudio/robots/il2/policy/il2.onnx (privacy rule); every other value is as the job wrote it.",
+  "The GPU-hours of the run are those of the training job (1.62 h); the evaluation rollout took 0.093 h more.",
+  "The learned policy ends its simulated dig after 0.67 s on average (the scripted dig after 3.1 s), far below a real excavator cycle: read the productivity gap as a property of this simulation, not of a machine."
+ ]
+}
