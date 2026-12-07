@@ -62,6 +62,7 @@ pipeline:   # torch, onnx, onnxruntime, polars, scipy ... (pipeline/pyproject.to
   - tests/unit/test_t_017_011_*.py   # the D2 sweeps and Sobol indices import pitstudio_pipeline.mine_to_mill (scipy Sobol)
   - tests/unit/test_t_017_063_*.py   # the D2 run imports pitstudio_pipeline (chart kit, sweeps, Sobol indices)
   - tests/property/test_t_012_*.py
+  - tests/property/test_d1_*.py
   - tests/metamorphic/test_t_012_*.py
   - tests/contract/test_t_012_042_*.py   # the metrics-only guard imports pitstudio_pipeline (FR-012-38)
   - tests/contract/test_t_012_050_*.py   # the int8 export: torch, onnx, onnxruntime (FR-012-42)

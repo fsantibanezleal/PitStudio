@@ -154,15 +154,52 @@ def cluster_bootstrap_interval(
     return [float(lo), float(hi)]
 
 
+def refit_bootstrap_interval(
+    x: np.ndarray, y: np.ndarray, groups: np.ndarray, y_fold: np.ndarray, *, family: str, resamples: int, seed: int, level: float = 0.95
+) -> list[float]:
+    """Percentile interval of the AUC when the whole cross-validation is repeated on groups resampled with replacement.
+
+    The pooled out-of-fold AUC has a sampling spread larger than the one a bootstrap of fixed scores sees (the fold models
+    share 75 % of their training data, so their errors are correlated: sd 0.0095 against 0.0063 at n = 4,000 per class under
+    the null). Refitting the folds inside every resample puts that variability into the interval. A group drawn twice stays
+    one group, so it is never split between a training and a test fold.
+    """
+    unique, inverse = np.unique(groups, return_inverse=True)
+    members = [np.flatnonzero(inverse == k) for k in range(unique.size)]
+    rng = np.random.default_rng(seed)
+    aucs = []
+    for _ in range(resamples):
+        draw = rng.integers(0, unique.size, size=unique.size)
+        idx = np.concatenate([members[k] for k in draw])
+        gid = np.concatenate([np.full(len(members[k]), k) for k in draw])
+        if len(np.unique(y[idx])) < 2:
+            continue
+        scores = oof_scores(x[idx], y[idx], gid, family=family, seed=seed, y_fold=y_fold[idx])
+        aucs.append(roc_auc_score(y[idx], scores))
+    lo, hi = np.percentile(aucs, [100.0 * (1.0 - level) / 2.0, 100.0 * (1.0 + level) / 2.0])
+    return [float(lo), float(hi)]
+
+
 def two_sample_test(
-    x_a: Any, x_b: Any, groups_a: Any, groups_b: Any, *, family: str, resamples: int = 1000, seed: int = SEED
+    x_a: Any, x_b: Any, groups_a: Any, groups_b: Any, *, family: str, resamples: int = 1000, seed: int = SEED, interval: str = "oof"
 ) -> dict[str, Any]:
-    """Out-of-fold AUC of a classifier separating sample a (label 0) from sample b (label 1) and its cluster interval."""
+    """Out-of-fold AUC of a classifier separating sample a (label 0) from sample b (label 1) and its cluster interval.
+
+    `interval="oof"` bootstraps the pooled out-of-fold scores (fast, narrower than the cross-validation variability);
+    `interval="refit"` repeats the cross-validation inside every resample (`refit_bootstrap_interval`), the method of the
+    D1 report.
+    """
+    if interval not in ("oof", "refit"):
+        raise ValueError(f"interval must be oof or refit, got {interval!r}")
     x, y, groups, y_fold = _prepare(x_a, x_b, groups_a, groups_b)
     scores = oof_scores(x, y, groups, family=family, seed=seed, y_fold=y_fold)
     return {
         "auc": float(roc_auc_score(y, scores)),
-        "interval": cluster_bootstrap_interval(scores, y, groups, resamples=resamples, seed=seed),
+        "interval": (
+            refit_bootstrap_interval(x, y, groups, y_fold, family=family, resamples=resamples, seed=seed)
+            if interval == "refit"
+            else cluster_bootstrap_interval(scores, y, groups, resamples=resamples, seed=seed)
+        ),
         "n_a": int((y == 0).sum()),
         "n_b": int((y == 1).sum()),
     }
@@ -190,6 +227,8 @@ def run_c2st(
     resamples: int = 1000,
     seed: int = SEED,
     synthetic_real_flags: int = 0,
+    interval: str = "refit",
+    mlp_resamples: int = 100,
 ) -> dict[str, Any]:
     """The `c2st` section of DC-012-03 (without its `embedding` block) from the embeddings of the five tile sets."""
     real, shifted = np.asarray(emb_real), np.asarray(emb_real_shifted)
@@ -199,9 +238,10 @@ def run_c2st(
     half_a, half_b = split_halves(gr, seed=seed)
     families = []
     for family in FAMILIES:
-        main = two_sample_test(emb_syn, emb_real, groups_syn, gr, family=family, resamples=resamples, seed=seed)
+        n_boot = resamples if family == "logistic" else min(resamples, mlp_resamples)  # the MLP refit is 100 times dearer
+        main = two_sample_test(emb_syn, emb_real, groups_syn, gr, family=family, resamples=n_boot, seed=seed, interval=interval)
         baseline = two_sample_test(
-            real[half_a], real[half_b], gr[half_a], gr[half_b], family=family, resamples=resamples, seed=seed
+            real[half_a], real[half_b], gr[half_a], gr[half_b], family=family, resamples=n_boot, seed=seed, interval=interval
         )
         shift = two_sample_test(shifted[half_a], real[half_b], gr[half_a], gr[half_b], family=family, resamples=resamples, seed=seed)
         tvt = two_sample_test(emb_syn, emb_syn_held, groups_syn, groups_syn_held, family=family, resamples=resamples, seed=seed)

@@ -32,6 +32,16 @@ SIZE_PER_PILE_BYTES = 4 * 6_000_000  # four views, full size (the tiles of the f
 FREE_MARGIN_BYTES = 20 * 1024**3
 
 
+SATURATED_PIXEL = 250
+SATURATED_FRACTION = 0.40  # more blown-out pixels than this is an exposure failure (block 1 of the first render: 102 piles at 0.48 to 0.77)
+
+
+def saturated_fraction(rgb: np.ndarray) -> float:
+    """Fraction of pixels with a grey level of at least 250 (same rule as `d1_dataset.saturated_fraction`)."""
+    grey = np.asarray(rgb, dtype=np.float64) @ np.array([0.299, 0.587, 0.114])
+    return float((grey >= SATURATED_PIXEL).mean())
+
+
 def parse_seeds(text: str) -> list[int]:
     """`A:B` is the seeds A ... B - 1; `A,B,C` lists them."""
     if ":" in text:
@@ -114,6 +124,9 @@ def run(
             for seed in list(pending):
                 t0 = time.perf_counter()
                 views = renderer.render_pile(root / "piles" / str(seed))
+                blown = [k for k, (rgb, _, _) in enumerate(views) if saturated_fraction(rgb) > SATURATED_FRACTION]
+                if blown:
+                    raise RuntimeError(f"pile {seed}: views {blown} are blown out (more than {SATURATED_FRACTION:.0%} of the pixels at 250 or above): exposure failure, nothing written")
                 write_views(root, seed, views, renderer_name)
                 pending.remove(seed)
                 rendered += 1

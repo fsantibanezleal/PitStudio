@@ -22,7 +22,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
-from pitstudio_pipeline.fragmentation import pileio, synthetic
+from pitstudio_pipeline.fragmentation import pileio, synthetic  # noqa: F401
 
 
 def parse_seeds(text: str) -> list[int]:
@@ -71,6 +71,37 @@ def prepare(root: Path, seeds: Sequence[int], workers: int = 1) -> None:
 
 def finalize(root: Path, seeds: Sequence[int], workers: int = 1) -> None:
     _map(_finalize_one, root, seeds, workers)
+
+
+SATURATED_PIXEL = 250  # 8-bit grey level at or above which a pixel counts as blown out
+SATURATED_FRACTION = 0.40  # a view with more blown-out pixels than this is an exposure failure, not a bright scene
+
+
+def saturated_fraction(rgb: "np.ndarray") -> float:
+    """Fraction of pixels whose grey level is at least 250 (a blown-out render: nearly white sky, ground and rocks)."""
+    import numpy as np
+
+    grey = np.asarray(rgb, dtype=np.float64) @ np.array([0.299, 0.587, 0.114])
+    return float((grey >= SATURATED_PIXEL).mean())
+
+
+def saturated_piles(root: Path, seeds: Sequence[int], threshold: float = SATURATED_FRACTION) -> list[int]:
+    """Piles with a rendered view over the blown-out limit (the four views are read: the failure is per process, not per view)."""
+    bad = []
+    for seed in seeds:
+        if any(saturated_fraction(pileio.read_full(root, seed, k)[0]) > threshold for k in range(pileio.VIEWS_PER_PILE)):
+            bad.append(seed)
+    return bad
+
+
+def reset_piles(root: Path, seeds: Sequence[int]) -> None:
+    """Delete the render, the tiles, the table and the records of `seeds` (a pile is prepared again by nobody: only rendered)."""
+    import shutil
+
+    for seed in seeds:
+        shutil.rmtree(Path(root) / "renders" / str(seed), ignore_errors=True)
+        for name in ("records.json", "fragments.parquet", "fragments.json"):
+            (pileio.pile_dir(root, seed) / name).unlink(missing_ok=True)
 
 
 def _size_on_disk(root: Path) -> int:
@@ -131,7 +162,7 @@ def verify(root: Path, seeds: Sequence[int]) -> dict[str, Any]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("prepare", "finalize", "verify"))
+    parser.add_argument("stage", choices=("prepare", "finalize", "verify", "saturated", "reset"))
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--seeds", type=parse_seeds, required=True)
     parser.add_argument("--workers", type=int, default=max(1, (os.cpu_count() or 2) // 2))
@@ -139,6 +170,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.stage == "prepare":
         prepare(args.root, args.seeds, args.workers)
         print(f"[d1-dataset] prepared {len(args.seeds)} piles below {args.root.name}")
+    elif args.stage == "saturated":
+        print(",".join(str(x) for x in saturated_piles(args.root, args.seeds)))
+    elif args.stage == "reset":
+        reset_piles(args.root, args.seeds)
+        print(f"[d1-dataset] reset {len(args.seeds)} piles")
     elif args.stage == "finalize":
         finalize(args.root, args.seeds, args.workers)
         print(f"[d1-dataset] finalized {len(args.seeds)} piles")

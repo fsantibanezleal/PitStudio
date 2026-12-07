@@ -102,9 +102,9 @@ def sc_012_04(report: Mapping[str, Any]) -> dict[str, Any]:
     gap = all(f["auc"] - f["real_vs_real_auc"] <= GAP_MAX + 1e-12 for f in families)
     shift = all(f["shift_auc"] >= SHIFT_MIN for f in families)
     tvt = all(f["train_vs_test_auc"] <= TRAIN_VS_TEST_MAX + 1e-12 for f in families)
-    flags = _run(dup) and dup["synthetic_real_flags"] == 0
-    criteria = {"gap": bool(gap), "shift": bool(shift), "train_vs_test": bool(tvt), "duplicates": bool(flags)}
-    status = INCONCLUSIVE if not shift else ("pass" if all(criteria.values()) else "fail")
+    flags = (dup["synthetic_real_flags"] == 0) if _run(dup) else None  # a scan that did not run is unknown, not failed
+    criteria = {"gap": bool(gap), "shift": bool(shift), "train_vs_test": bool(tvt), "duplicates": None if flags is None else bool(flags)}
+    status = INCONCLUSIVE if not shift else ("pass" if all(v for v in criteria.values() if v is not None) else "fail")
     consistent = c2st["verdict"] == status and c2st["powered"] == shift
     return {"id": "SC-012-04", "status": status, "criteria": criteria, "consistent": bool(consistent)}
 

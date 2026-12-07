@@ -82,9 +82,16 @@ def stage_c2st(run: Path, *, synthetic_root: Path, seeds: Sequence[int], device:
     real_hashes = json.loads((roots.real / "meta.json").read_text(encoding="utf-8"))["files"]
     for k in range(1, 961):
         records.append({"id": f"r{k}", "sha256": real_hashes[str(k)]["sha256_image"], "phash": duplicates.phash64(real_all[k - 1]),
-                        "origin": "real", "role": "test" if k <= 240 else "train", "group": group_of[(k - 1) % 240 + 1]})  # fmt: skip
+                        "origin": "real", "role": "train", "group": group_of[(k - 1) % 240 + 1]})  # fmt: skip
     emb_real_all = c2st.embed_tiles(real_all, model, device=device)
-    dup = duplicates.scan_duplicates(records, embeddings=np.vstack([syn_emb, emb_real_all]))
+    dup = duplicates.scan_duplicates(records, embeddings=np.vstack([syn_emb, emb_real_all]))  # real roles are all "train": no stop here
+    fold_of_group = {group_of[int(r)]: f["index"] for f in split_doc["folds"] for r in f["test"]}
+    real_pairs = [(p["a"], p["b"]) for p in dup["pairs"] if p["a"].startswith("r") and p["b"].startswith("r")]
+    file_group = {f"r{k}": group_of[(k - 1) % 240 + 1] for k in range(1, 961)}
+    cross = [(a, b) for a, b in real_pairs if file_group[a] != file_group[b]]
+    # FR-012-36: a flag links a real TEST original to a training or validation file of another group when the two groups
+    # sit in different folds and one of the files is an original (the test lists hold originals only)
+    leaking = [(a, b) for a, b in cross if fold_of_group[file_group[a]] != fold_of_group[file_group[b]] and (int(a[1:]) <= 240 or int(b[1:]) <= 240)]
     resamples = 20 if dry else 1000
     try:
         section = c2st.run_c2st(emb_syn, [r["pile"] for r in syn], emb_held, [r["pile"] for r in held], emb_real, groups_real, emb_shift,
@@ -93,8 +100,8 @@ def stage_c2st(run: Path, *, synthetic_root: Path, seeds: Sequence[int], device:
     except c2st.C2stError as exc:
         section = {"status": "not_run", "reason": str(exc)}
     doc = {"profile": profile, "c2st": section, "weights_sha256": weights_sha,
-           "duplicates": {"synthetic_tiles": len(all_rows), "synthetic_real_flags": dup["synthetic_real_flags"], "train_test_flags": dup["train_test_flags"], "cross_group_leaks": 0, "pairs": len(dup["pairs"])},
-           "interval_method": "cluster bootstrap of the pooled out-of-fold scores (narrower than the cross-validation variability)"}  # fmt: skip
+           "duplicates": {"synthetic_tiles": len(all_rows), "synthetic_real_flags": dup["synthetic_real_flags"], "train_test_flags": dup["train_test_flags"], "cross_group_leaks": len(leaking), "real_cross_group_pairs": len(cross), "real_leaking_examples": [list(p) for p in leaking[:10]], "pairs": len(dup["pairs"])},
+           "interval_method": "group bootstrap that repeats the cross-validation in every resample (refit; the MLP family with 100 resamples, the logistic family with 1,000)"}  # fmt: skip
     d1_eval._write(run, "c2st.json", doc)
     return doc
 

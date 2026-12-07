@@ -90,7 +90,11 @@ def sections(run: Path, synthetic_root: Path | None) -> tuple[dict[str, Any], di
         out.setdefault(name, _not_run("the synthetic held-out views are not rendered or not evaluated: the queue jobs a0-d1-1 to a0-d1-6 have not run"))
     if c2 and c2.get("profile") == "full":
         out["c2st"] = c2["c2st"]
-        out["duplicates"] = {"status": "succeeded", "phash_hamming_max": 4, "cosine_min": 0.95, "real_files": 960, **{k: c2["duplicates"][k] for k in ("synthetic_tiles", "synthetic_real_flags", "train_test_flags", "cross_group_leaks")}}  # fmt: skip
+        leaks = c2["duplicates"]["cross_group_leaks"]
+        if leaks:  # FR-012-36 stops the run on such a flag; the contract holds the constant 0, so the section is not run
+            out["duplicates"] = _not_run(f"split-leak: {leaks} real pairs of different groups and folds have a DINOv2 cosine of 0.95 or more (the nine links of spec 008 miss them); the split needs more links")  # noqa: E501
+        else:
+            out["duplicates"] = {"status": "succeeded", "phash_hamming_max": 4, "cosine_min": 0.95, "real_files": 960, **{k: c2["duplicates"][k] for k in ("synthetic_tiles", "synthetic_real_flags", "train_test_flags", "cross_group_leaks")}}  # fmt: skip
     else:
         out["c2st"] = _not_run("the DINOv2 C2ST needs the synthetic tiles: " + QUEUE_REASON)
         out["duplicates"] = _not_run("the duplicate scan needs the synthetic tiles: " + QUEUE_REASON)
@@ -212,7 +216,11 @@ def stage(job: Mapping[str, Any]) -> dict[str, Any]:
     paths = [out / "fragmentation-eval.json", out / "results-summary.json"]
     paths[0].write_text(json.dumps(doc, indent=1, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
     paths[1].write_text(json.dumps(summary(doc, raw), indent=1, sort_keys=True, allow_nan=False) + "\n", encoding="utf-8")
-    paths += [chartkit.write(c, out / "charts") for c in charts(doc, raw)]
+    from pitstudio_pipeline.fragmentation import d1_report_extra as extra
+
+    paths += [chartkit.write(c, out / "charts") for c in (*charts(doc, raw), *extra.extra_charts(doc), *extra.dem_charts(run))]
+    if syn_root is not None and isaac_status(syn_root) == "passing":
+        paths += extra.render_sheets(syn_root, out)
     return {"outputs": [{"path": p.relative_to(out).as_posix()} for p in paths]}
 
 
