@@ -18,11 +18,12 @@ import argparse
 import json
 import subprocess
 import sys
+import textwrap
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from pitstudio.reason import _schemas, bench, config, gate, records, stats
+from pitstudio.reason import _schemas, bench, captions, config, gate, records, stats
 from pitstudio_pipeline import chartkit
 from pitstudio_pipeline.reason import runtime
 from pitstudio_pipeline.reason.enrich import NOT_ASKED
@@ -476,6 +477,7 @@ def build_run(
     generated: str,
     per_cell: int = 30,
     seed: int = SEED,
+    image_root: Path | None = None,
 ) -> list[Path]:
     """Write the published files of the VLM run below `out`; the paths written."""
     vqa_dir, captions_dir, out = Path(vqa_dir), Path(captions_dir), Path(out)
@@ -524,7 +526,87 @@ def build_run(
         _write(out / "vlm-records.json", doc),
     ]
     written += [chartkit.write(c, out / "charts") for c in _charts(task_a, task_c, summary["shortfall_by_type"], prov)]
+    if image_root is not None:
+        paths = {}
+        for r in cap_lines:
+            state = json.loads((Path(image_root) / "frame_state" / f"{r['frame_id']}.json").read_text(encoding="utf-8"))
+            paths[r["frame_id"]] = state["image"]["path"]
+        index = caption_sheet(
+            cap_lines, image_root=image_root, frames=paths, out=out, seed=seed, tile=(320, 180), band=96
+        )
+        index.update(
+            {
+                "label": LABEL,
+                "model": prov["model"],
+                "quantisation": prov["quantisation"],
+                "frames": "synthetic renders of the B2 pit",
+            }
+        )
+        written += [out / SHEET, _write(out / SHEET_INDEX, index)]
     return written
+
+
+SHEET = "captions-sample.webp"
+SHEET_INDEX = "captions-sample.json"
+SHEET_TILES = 12
+
+
+def caption_sheet(
+    lines: Sequence[Mapping[str, Any]],
+    *,
+    image_root: Path,
+    frames: Mapping[str, str],
+    out: Path,
+    seed: int,
+    n: int = SHEET_TILES,
+    tile: tuple[int, int] = (160, 90),
+    band: int = 60,
+    columns: int = 4,
+) -> dict[str, Any]:
+    """One sheet of a seeded sample of the control's captions on their own frames (FR-015-63) and its index.
+
+    The sample is stratified over the condition and looks at the frame id and the condition only."""
+    from PIL import Image, ImageDraw
+
+    mine = [r for r in lines if r["arm"] == "qwen-base"]
+    pool = [{"frame_id": r["frame_id"], "condition": r["condition"], "location": "haul_road"} for r in mine]
+    chosen = {f["frame_id"] for f in captions.sample_frames(pool, n, seed)}
+    picked = sorted((r for r in mine if r["frame_id"] in chosen), key=lambda r: r["frame_id"])
+    rows = -(-len(picked) // columns)
+    sheet = Image.new("RGB", (columns * tile[0], rows * (tile[1] + band)), (24, 24, 24))
+    draw = ImageDraw.Draw(sheet)
+    width_chars = max(12, tile[0] // 6)
+    for k, r in enumerate(picked):
+        try:
+            with Image.open(Path(image_root) / frames[r["frame_id"]]) as im:
+                thumb = im.convert("RGB").resize(tile)
+        except (OSError, KeyError) as exc:
+            raise VlmRunError(f"image of frame {r['frame_id']} cannot be read ({type(exc).__name__})") from None
+        x, y = (k % columns) * tile[0], (k // columns) * (tile[1] + band)
+        sheet.paste(thumb, (x, y))
+        flag = ",".join(r["hallucinated_classes"]) or "none"
+        text = [*textwrap.wrap(r["caption"], width_chars)[:4], f"{r['condition']} | not visible: {flag}"]
+        for j, line in enumerate(text[: band // 11]):
+            draw.text((x + 3, y + tile[1] + 2 + 11 * j), line, fill=(235, 235, 235))
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    sheet.save(out / SHEET, "WEBP", quality=88)
+    tiles = [
+        {
+            k: r[k]
+            for k in (
+                "frame_id",
+                "arm",
+                "condition",
+                "caption",
+                "mentioned_classes",
+                "visible_classes",
+                "hallucinated_classes",
+            )
+        }
+        for r in picked
+    ]
+    return {"sheet": SHEET, "tiles": tiles}
 
 
 def _git_sha(repo: Path) -> str:
@@ -540,6 +622,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--generated", required=True)
     ap.add_argument("--git-sha", default=None)
+    ap.add_argument("--image-root", type=Path, default=None)
     a = ap.parse_args(argv)
     repo = Path(__file__).resolve().parents[4]
     sha = a.git_sha or _git_sha(repo)
