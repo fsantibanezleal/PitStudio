@@ -1,0 +1,66 @@
+{
+ "job": "a1-fleet-replay",
+ "kind": "cpu",
+ "case": "A1",
+ "recipe": "cases/a1-replay.yaml",
+ "slug": "a1-fleet-replay",
+ "seed": 0,
+ "label": "calibrated synthetic, not validated against real data; class-representative equipment: the positions of 12 trucks over 30 simulated minutes of one seeded minehaulsim shift (nearest dispatch), interpolated along the road segments between the recorded cycle events",
+ "producer_paths": [
+  "pipeline/src/pitstudio_pipeline/haulage/replay_shard.py",
+  "pipeline/src/pitstudio_pipeline/haulage/adapter.py",
+  "pipeline/src/pitstudio_pipeline/haulage/engine_pin.json",
+  "studio/recipes/cases/a1-replay.yaml"
+ ],
+ "notes": [
+  "Produced on the CPU by pitstudio_pipeline.haulage.replay_shard (not by the GPU queue); no GPU time is used.",
+  "The shift is the seed 0 run of the fleet sweep of the same engine (12 trucks, nearest dispatch, 8 h, warm-up hour discarded); the window starts after the warm-up and lasts 30 min at 2 frames per second.",
+  "A position is the recorded cycle log (arrival at a loader, departure loaded, arrival at the dump, departure empty) interpolated at uniform speed along the shortest route over the road segments; the speed profile inside one leg is not recorded and is not shown.",
+  "Speed limits, rolling resistance and the loader and dump layout are illustrative and UNVERIFIED."
+ ],
+ "stages": [
+  {
+   "id": "s05_synthesize",
+   "variant": "des-fleet-replay",
+   "tool": "minehaulsim",
+   "outputs": [
+    {
+     "name": "replay-manifest.json",
+     "from": "replay-manifest.json",
+     "kind": "shard",
+     "publish": true,
+     "id": "a1-replay-manifest",
+     "media_type": "application/json",
+     "budget_class": "studio-showcase",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys. Replay: the positions are the recorded cycle log of the shift interpolated at uniform speed along the road segments."
+    },
+    {
+     "name": "shards/shard-000.json",
+     "from": "shards/shard-000.json",
+     "kind": "shard",
+     "publish": true,
+     "id": "a1-replay-shard-000-header",
+     "media_type": "application/json",
+     "budget_class": "studio-showcase",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys. Replay: the positions are the recorded cycle log of the shift interpolated at uniform speed along the road segments."
+    },
+    {
+     "name": "shards/shard-000.bin",
+     "from": "shards/shard-000.bin",
+     "kind": "shard",
+     "publish": true,
+     "id": "a1-replay-shard-000",
+     "media_type": "application/octet-stream",
+     "budget_class": "studio-showcase",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys. Replay: the positions are the recorded cycle log of the shift interpolated at uniform speed along the road segments."
+    }
+   ]
+  }
+ ]
+}

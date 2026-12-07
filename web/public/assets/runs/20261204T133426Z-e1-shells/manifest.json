@@ -1,0 +1,635 @@
+{
+ "kind": "run",
+ "schema_version": "1.0",
+ "run_id": "20261204T133426Z-e1-shells",
+ "recipe": {
+  "id": "e1-shells",
+  "path": "cases/e1.yaml",
+  "sha256": "1f1c93a13a559074049bd6c113bced99bda78b958464826a81b2deea4ed3135c"
+ },
+ "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+ "git_dirty": false,
+ "runner_version": "0.1.0",
+ "created": "2026-12-04T13:34:26Z",
+ "profile": "imported",
+ "seed": 3,
+ "published": true,
+ "launcher": "uv",
+ "gpu": null,
+ "stages": [
+  {
+   "key": {
+    "id": "s50_evaluate",
+    "variant": "shells"
+   },
+   "tool": "pitstudio",
+   "env": {
+    "name": "external",
+    "python": null,
+    "lock_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "versions": {}
+   },
+   "cache_key": "9ed0e229301f823fcfe5b90f00f2ee4a3ab368fec9ee74c8797f1c6c2b49b987",
+   "cache": "miss",
+   "status": "succeeded",
+   "exit_code": 0,
+   "error_class": null,
+   "attempts": [
+    {
+     "n": 1,
+     "error_class": null,
+     "duration_s": 0.0
+    }
+   ],
+   "params": {},
+   "seed": 3,
+   "determinism": {
+    "class": "none",
+    "rerun_check": "not-applicable"
+   },
+   "performance": "public",
+   "wall_s": 0.0,
+   "telemetry": null,
+   "thermal_flag": false,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "e1-shells.json",
+     "sha256": "3442cc6334262137b558eeb1d15dca88f1e83597b15c3f0b13e059028c10ee81",
+     "bytes": 535523
+    },
+    {
+     "name": "e1-run.json",
+     "sha256": "fd1e63188b179648d6e4ecbc0e8f27c7ae53457154f8bb8fabd033b77a0c2c1f",
+     "bytes": 18937
+    },
+    {
+     "name": "e1-value-vs-lambda.json",
+     "sha256": "5d22fa6772242b014d8c5e13035a899038c5a1d55e8d1d36f30ffc5805544b14",
+     "bytes": 2559
+    },
+    {
+     "name": "e1-strip-ratio-vs-lambda.json",
+     "sha256": "db04c95a3f3f1eeb20fc749e8350ffa6fb21f38cc8dede87f1078edf9dff59a0",
+     "bytes": 2355
+    },
+    {
+     "name": "e1-shell-table.json",
+     "sha256": "bd02cd036b85f258eb5c0698f13415651403a987a148b7528f99d76130c78a58",
+     "bytes": 5253
+    },
+    {
+     "name": "e1-pushbacks.json",
+     "sha256": "967d25573be0e2eff34d94cdce77fc07c685caf5996e2fc0433694cdac236e7f",
+     "bytes": 2017
+    },
+    {
+     "name": "e1-sections.json",
+     "sha256": "d5ecab715bb010b6cf6b6f97bffb9dd2f2d640a64783550567d03d2b5f68fcd5",
+     "bytes": 21140
+    },
+    {
+     "name": "e1-schedule-npv.json",
+     "sha256": "0e3d0d003ba13fcc6e7c49c32f2fd6dffee92d0771d0b0b6a8d022bf6f1828f9",
+     "bytes": 2006
+    },
+    {
+     "name": "e1-schedule-cash-flow.json",
+     "sha256": "8899acfb194f90c3e7326f8b4ac24d00d25581916dc0a296b345c082d8f892a7",
+     "bytes": 3767
+    },
+    {
+     "name": "e1-schedule-tonnage.json",
+     "sha256": "ff080e6f81cd9e68ec6136fabf751bbef976e7bc6363cac9f06c0305e3568c2e",
+     "bytes": 3547
+    },
+    {
+     "name": "e1-schedule-grade.json",
+     "sha256": "93ee1dd94f31684c20d7b0b215959adc09298a7d01b13c420dc6870c28827ee6",
+     "bytes": 1620
+    },
+    {
+     "name": "e1-schedule-pushbacks.json",
+     "sha256": "995c94a321d4591e4cccaed39768743443a77bff0c69a51f88a1ceb089e68efd",
+     "bytes": 5370
+    },
+    {
+     "name": "e1-schedule-haul-distance.json",
+     "sha256": "eb493f611137b959c4329108d8789440a4330ad19402768371283ea84800d955",
+     "bytes": 2077
+    },
+    {
+     "name": "e1-schedule-lift.json",
+     "sha256": "b6e7c4a87c96dfbbe4dd2babf8a9c5e7218717fcad1bf8030f32dd15af1a6adb",
+     "bytes": 1580
+    },
+    {
+     "name": "e1-schedule-table.json",
+     "sha256": "6adcdc58ded703965fc8b9b7975c1b6a2ec700febb392531688225272562138b",
+     "bytes": 5398
+    },
+    {
+     "name": "replay-manifest.json",
+     "sha256": "8a55eeae198351a69d462241a257a02d4aef1d9ae25e2096ce601e12c7c13920",
+     "bytes": 594
+    },
+    {
+     "name": "shards/e1-blocks-000.json",
+     "sha256": "4a6b4f97add942045506f65d49fb021bef369f94ba1b9294167c404169a8b621",
+     "bytes": 898
+    },
+    {
+     "name": "shards/e1-blocks-000.bin",
+     "sha256": "8d6f2306c880ec9fa4e7cc934c6fcfd728d824935ae93898dfb9223c059122fc",
+     "bytes": 432570
+    }
+   ]
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "e1-shells-document",
+   "run_id": "20261204T133426Z-e1-shells",
+   "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+   "path": "assets/20261204T133426Z-e1-shells/e1-shells.json",
+   "bytes": 535523,
+   "sha256": "3442cc6334262137b558eeb1d15dca88f1e83597b15c3f0b13e059028c10ee81",
+   "kind": "table",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-shells-run-summary",
+   "run_id": "20261204T133426Z-e1-shells",
+   "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+   "path": "assets/20261204T133426Z-e1-shells/e1-run.json",
+   "bytes": 18937,
+   "sha256": "fd1e63188b179648d6e4ecbc0e8f27c7ae53457154f8bb8fabd033b77a0c2c1f",
+   "kind": "table",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-value-vs-lambda",
+   "run_id": "20261204T133426Z-e1-shells",
+   "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+   "path": "assets/20261204T133426Z-e1-shells/e1-value-vs-lambda.json",
+   "bytes": 2559,
+   "sha256": "5d22fa6772242b014d8c5e13035a899038c5a1d55e8d1d36f30ffc5805544b14",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-strip-ratio-vs-lambda",
+   "run_id": "20261204T133426Z-e1-shells",
+   "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+   "path": "assets/20261204T133426Z-e1-shells/e1-strip-ratio-vs-lambda.json",
+   "bytes": 2355,
+   "sha256": "db04c95a3f3f1eeb20fc749e8350ffa6fb21f38cc8dede87f1078edf9dff59a0",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-shell-table",
+   "run_id": "20261204T133426Z-e1-shells",
+   "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+   "path": "assets/20261204T133426Z-e1-shells/e1-shell-table.json",
+   "bytes": 5253,
+   "sha256": "bd02cd036b85f258eb5c0698f13415651403a987a148b7528f99d76130c78a58",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-pushbacks",
+   "run_id": "20261204T133426Z-e1-shells",
+   "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+   "path": "assets/20261204T133426Z-e1-shells/e1-pushbacks.json",
+   "bytes": 2017,
+   "sha256": "967d25573be0e2eff34d94cdce77fc07c685caf5996e2fc0433694cdac236e7f",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-sections",
+   "run_id": "20261204T133426Z-e1-shells",
+   "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+   "path": "assets/20261204T133426Z-e1-shells/e1-sections.json",
+   "bytes": 21140,
+   "sha256": "d5ecab715bb010b6cf6b6f97bffb9dd2f2d640a64783550567d03d2b5f68fcd5",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-schedule-npv",
+   "run_id": "20261204T133426Z-e1-shells",
+   "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+   "path": "assets/20261204T133426Z-e1-shells/e1-schedule-npv.json",
+   "bytes": 2006,
+   "sha256": "0e3d0d003ba13fcc6e7c49c32f2fd6dffee92d0771d0b0b6a8d022bf6f1828f9",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-schedule-cash-flow",
+   "run_id": "20261204T133426Z-e1-shells",
+   "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+   "path": "assets/20261204T133426Z-e1-shells/e1-schedule-cash-flow.json",
+   "bytes": 3767,
+   "sha256": "8899acfb194f90c3e7326f8b4ac24d00d25581916dc0a296b345c082d8f892a7",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-schedule-tonnage",
+   "run_id": "20261204T133426Z-e1-shells",
+   "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+   "path": "assets/20261204T133426Z-e1-shells/e1-schedule-tonnage.json",
+   "bytes": 3547,
+   "sha256": "ff080e6f81cd9e68ec6136fabf751bbef976e7bc6363cac9f06c0305e3568c2e",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-schedule-grade",
+   "run_id": "20261204T133426Z-e1-shells",
+   "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+   "path": "assets/20261204T133426Z-e1-shells/e1-schedule-grade.json",
+   "bytes": 1620,
+   "sha256": "93ee1dd94f31684c20d7b0b215959adc09298a7d01b13c420dc6870c28827ee6",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-schedule-pushbacks",
+   "run_id": "20261204T133426Z-e1-shells",
+   "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+   "path": "assets/20261204T133426Z-e1-shells/e1-schedule-pushbacks.json",
+   "bytes": 5370,
+   "sha256": "995c94a321d4591e4cccaed39768743443a77bff0c69a51f88a1ceb089e68efd",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-schedule-haul-distance",
+   "run_id": "20261204T133426Z-e1-shells",
+   "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+   "path": "assets/20261204T133426Z-e1-shells/e1-schedule-haul-distance.json",
+   "bytes": 2077,
+   "sha256": "eb493f611137b959c4329108d8789440a4330ad19402768371283ea84800d955",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-schedule-lift",
+   "run_id": "20261204T133426Z-e1-shells",
+   "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+   "path": "assets/20261204T133426Z-e1-shells/e1-schedule-lift.json",
+   "bytes": 1580,
+   "sha256": "b6e7c4a87c96dfbbe4dd2babf8a9c5e7218717fcad1bf8030f32dd15af1a6adb",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-e1-schedule-table",
+   "run_id": "20261204T133426Z-e1-shells",
+   "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+   "path": "assets/20261204T133426Z-e1-shells/e1-schedule-table.json",
+   "bytes": 5398,
+   "sha256": "6adcdc58ded703965fc8b9b7975c1b6a2ec700febb392531688225272562138b",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "e1-blocks-replay-manifest",
+   "run_id": "20261204T133426Z-e1-shells",
+   "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+   "path": "assets/20261204T133426Z-e1-shells/replay-manifest.json",
+   "bytes": 594,
+   "sha256": "8a55eeae198351a69d462241a257a02d4aef1d9ae25e2096ce601e12c7c13920",
+   "kind": "shard",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Block model: oreblocks 0.5.2 seeded porphyry deposit (twin-porphyry-50x50x25-s3, synthetic); shells: minimum cut over 40 revenue factors (minephys); schedule: HiGHS 1.15.1 time-indexed MILP over the bench-phase units of the pushbacks; positions are block centroids in the block-model frame, period 0 means the unit is not mined within the 20 periods."
+  },
+  {
+   "id": "e1-blocks-shard-000-header",
+   "run_id": "20261204T133426Z-e1-shells",
+   "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+   "path": "assets/20261204T133426Z-e1-shells/shards/e1-blocks-000.json",
+   "bytes": 898,
+   "sha256": "4a6b4f97add942045506f65d49fb021bef369f94ba1b9294167c404169a8b621",
+   "kind": "shard",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Block model: oreblocks 0.5.2 seeded porphyry deposit (twin-porphyry-50x50x25-s3, synthetic); shells: minimum cut over 40 revenue factors (minephys); schedule: HiGHS 1.15.1 time-indexed MILP over the bench-phase units of the pushbacks; positions are block centroids in the block-model frame, period 0 means the unit is not mined within the 20 periods."
+  },
+  {
+   "id": "e1-blocks-shard-000",
+   "run_id": "20261204T133426Z-e1-shells",
+   "git_sha": "4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd",
+   "path": "assets/20261204T133426Z-e1-shells/shards/e1-blocks-000.bin",
+   "bytes": 432570,
+   "sha256": "8d6f2306c880ec9fa4e7cc934c6fcfd728d824935ae93898dfb9223c059122fc",
+   "kind": "shard",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "s50_evaluate",
+     "variant": "shells"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "E1"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "Block model: oreblocks 0.5.2 seeded porphyry deposit (twin-porphyry-50x50x25-s3, synthetic); shells: minimum cut over 40 revenue factors (minephys); schedule: HiGHS 1.15.1 time-indexed MILP over the bench-phase units of the pushbacks; positions are block centroids in the block-model frame, period 0 means the unit is not mined within the 20 periods."
+  }
+ ],
+ "notes": [
+  "produced on the CPU, on this machine, with pitstudio, outside the runner",
+  "job e1-shells",
+  "no GPU time and no timing are recorded",
+  "calibrated synthetic, not validated against a real deposit: a seeded oreblocks porphyry deposit of 62,500 blocks; the schedule is a scenario with declared capacities and discount rate, not a forecast",
+  "supersedes run 20261201T143814Z-e1-shells: its published files are removed when this run is published",
+  "producer paths: src/pitstudio/planning, pipeline/src/pitstudio_pipeline/planning, studio/recipes/cases/e1.yaml; git sha 4c033aeb16de0f173a2ae05eb6cfd82f60f2f0fd; unmodified",
+  "git_sha is the checkout that imported the run, not the code that produced it; launcher uv is recorded for the contract, the stages were not launched by the runner",
+  "Exact minimum-cut shells at 40 revenue factors, the pushback rule, the oracle comparison with the oreblocks stamped optimum, and the HiGHS life-of-mine schedule over the pushbacks (units, schedule and NPV in e1-shells.json, one DC-017-03 document).",
+  "Supersedes the shells-only run of 2026-12-01 02:15Z: the shells, pushbacks and charts of that run are reproduced unchanged and the schedule charts (NPV, cash flow, tonnage, grade, pushback sequence, in-pit haul distance and lift per period, table) are added.",
+  "The haul distance is a design distance on the road of the A1 pit design (Bingham) with the benches of the synthetic pit placed at the same depth below the rim; it is not a simulation.",
+  "Republished with the ultimate pit as one point shard (43,257 blocks, period mined, block value) in the block-model frame, not the Bingham frame; same configuration and seed, identical optimum (NPV 1,761,739,276 USD)."
+ ]
+}

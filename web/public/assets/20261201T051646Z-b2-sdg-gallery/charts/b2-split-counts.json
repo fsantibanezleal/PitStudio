@@ -1,0 +1,84 @@
+{
+ "caption": {
+  "en": "Frames of the dataset index after the split repair and the near-duplicate exclusions; the unstructured arm is training only. Synthetic.",
+  "es": "Cuadros del indice tras la reparacion de particiones y las exclusiones de casi duplicados; el brazo no estructurado solo entrena. Sintetico."
+ },
+ "case": "B2",
+ "categories": [
+  {
+   "id": "train",
+   "label": {
+    "en": "Train",
+    "es": "Train"
+   }
+  },
+  {
+   "id": "validation",
+   "label": {
+    "en": "Validation",
+    "es": "Validation"
+   }
+  },
+  {
+   "id": "test",
+   "label": {
+    "en": "Test",
+    "es": "Test"
+   }
+  }
+ ],
+ "chart_type": "bar",
+ "id": "b2-split-counts",
+ "kind": "chart-series",
+ "producer": {
+  "label": "calibrated synthetic \u2014 not validated against real data; sim-to-real not measured; counts of the dataset index",
+  "method": "Replicator (omni.replicator.core 1.13.36) domain-randomised rendering, structured and unstructured arms",
+  "tool": "isaac-sim-replicator",
+  "version": "6.1.0.0"
+ },
+ "schema_version": "1.0",
+ "series": [
+  {
+   "id": "structured",
+   "label": {
+    "en": "Structured randomisation",
+    "es": "Aleatorizacion estructurada"
+   },
+   "y": [
+    7876.0,
+    1029.0,
+    1045.0
+   ]
+  },
+  {
+   "id": "unstructured",
+   "label": {
+    "en": "Unstructured randomisation",
+    "es": "Aleatorizacion no estructurada"
+   },
+   "y": [
+    9878.0,
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "serves": [
+  "FR-009-02",
+  "FR-009-16",
+  "FR-009-64",
+  "FR-009-65"
+ ],
+ "status": "ok",
+ "title": {
+  "en": "Rendered frames by arm and split",
+  "es": "Cuadros renderizados por brazo y particion"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Frames",
+   "es": "Cuadros"
+  },
+  "unit": "frames"
+ }
+}

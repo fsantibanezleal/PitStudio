@@ -1,0 +1,86 @@
+{
+ "caption": {
+  "en": "Fill factor at dig completion or at the 30 s limit, mean over the 100 paired seeds with the Student-t 95 % interval of the mean. ",
+  "es": "Factor de llenado al terminar la excavacion o a los 30 s, media sobre las 100 semillas pareadas con el intervalo t de Student 95 % de la media. "
+ },
+ "case": "A3",
+ "categories": [
+  {
+   "id": "policy",
+   "label": {
+    "en": "IL-2 policy",
+    "es": "Politica IL-2"
+   }
+  },
+  {
+   "id": "baseline",
+   "label": {
+    "en": "scripted dig",
+    "es": "excavacion con guion"
+   }
+  }
+ ],
+ "chart_type": "bar",
+ "id": "a3-il2-fill",
+ "kind": "chart-series",
+ "producer": {
+  "label": "Simulation only, against a classical controller on the same simulator; no field claim; calibrated synthetic, not validated against real data",
+  "method": "M21 robot learning: rsl_rl PPO against a classical controller on paired seeds, Isaac Lab on Newton (MuJoCo-Warp)",
+  "tool": "isaaclab",
+  "version": "17.0.2"
+ },
+ "schema_version": "1.0",
+ "series": [
+  {
+   "band_label": {
+    "en": "95 % interval of the mean",
+    "es": "Intervalo 95 % de la media"
+   },
+   "hi": [
+    1.0709647769312565,
+    1.1435569370562344
+   ],
+   "id": "fill",
+   "label": {
+    "en": "Fill factor",
+    "es": "Factor de llenado"
+   },
+   "lo": [
+    1.039038115086108,
+    1.1162763344472142
+   ],
+   "n": 100,
+   "y": [
+    1.0550014460086823,
+    1.1299166357517243
+   ]
+  }
+ ],
+ "serves": [
+  "FR-014-32",
+  "FR-014-35",
+  "FR-014-36",
+  "SC-014-06",
+  "SC-014-07",
+  "SC-014-09"
+ ],
+ "status": "ok",
+ "title": {
+  "en": "IL-2 bucket fill factor against the scripted dig",
+  "es": "Factor de llenado de balde de IL-2 frente a la excavacion con guion"
+ },
+ "x_axis": {
+  "label": {
+   "en": "Controller",
+   "es": "Controlador"
+  },
+  "unit": "-"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Fill factor",
+   "es": "Factor de llenado"
+  },
+  "unit": "-"
+ }
+}

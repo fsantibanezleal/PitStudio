@@ -1,0 +1,749 @@
+{
+ "bench": {
+  "label": "our hardware, not a comparative benchmark",
+  "n_queries": 200,
+  "paths": [],
+  "performance": "public",
+  "reason": "the footprint bench measures the Cosmos paths and needs the Cosmos weights",
+  "status": "not_run"
+ },
+ "gate": {
+  "agree": null,
+  "agreement": null,
+  "n": 500,
+  "q8_0_path": "not_run",
+  "reason": "agreement gate not evaluable: it compares Cosmos Q8_0 with the Cosmos BF16 reference, and no Cosmos weights are available",
+  "status": "not_run",
+  "threshold": 0.95,
+  "wilson95": null
+ },
+ "generated": "2026-12-07",
+ "git_sha": "a1506bf1eced165a47454e3619fa6fe3405a98ed",
+ "notices": {
+  "cosmos": "Built on NVIDIA Cosmos",
+  "honesty": "Zero-shot 2B VLM; not a safety system."
+ },
+ "real_probe": {
+  "cohen_kappa": null,
+  "n_images": 0,
+  "rows": [],
+  "status": "not_measured"
+ },
+ "run_id": "20261207T000000Z-b2-vlm",
+ "schema_version": "1.0",
+ "task_a": {
+  "mcnemar": [],
+  "rows": [
+   {
+    "arm": "qwen-base",
+    "auroc": 0.928792866941015,
+    "balanced_accuracy": {
+     "hi": 0.8990740740740741,
+     "lo": 0.8611111111111112,
+     "value": 0.8805555555555555
+    },
+    "by_condition": [
+     {
+      "balanced_accuracy": 0.8699927233036202,
+      "condition": "day",
+      "n": 823
+     },
+     {
+      "balanced_accuracy": 0.920140612076096,
+      "condition": "dust",
+      "n": 257
+     }
+    ],
+    "error_rate": 0.0,
+    "f1": {
+     "hi": 0.9030521822301317,
+     "lo": 0.8684907325684025,
+     "value": 0.8861429832303619
+    },
+    "n": 1080,
+    "reasoning": false,
+    "status": "measured",
+    "type": 1,
+    "unparseable_rate": 0.0
+   },
+   {
+    "arm": "qwen-base",
+    "auroc": null,
+    "balanced_accuracy": {
+     "hi": 0.6678082191780823,
+     "lo": 0.5941780821917808,
+     "value": 0.6318493150684932
+    },
+    "by_condition": [
+     {
+      "balanced_accuracy": 0.6305710978197955,
+      "condition": "day",
+      "n": 361
+     },
+     {
+      "balanced_accuracy": 0.6181506849315068,
+      "condition": "dust",
+      "n": 223
+     }
+    ],
+    "error_rate": 0.0,
+    "f1": {
+     "hi": 0.6680599757742681,
+     "lo": 0.5919098395554302,
+     "value": 0.6308114372703345
+    },
+    "n": 584,
+    "reasoning": false,
+    "status": "measured",
+    "type": 3,
+    "unparseable_rate": 0.0
+   },
+   {
+    "arm": "qwen-base",
+    "auroc": 0.3832717759310557,
+    "balanced_accuracy": {
+     "hi": 0.5,
+     "lo": 0.5,
+     "value": 0.5
+    },
+    "by_condition": [
+     {
+      "balanced_accuracy": 0.5,
+      "condition": "day",
+      "n": 109
+     },
+     {
+      "balanced_accuracy": 0.5,
+      "condition": "dust",
+      "n": 119
+     }
+    ],
+    "error_rate": 0.0,
+    "f1": {
+     "hi": 0.6666666666666666,
+     "lo": 0.6666666666666666,
+     "value": 0.6666666666666666
+    },
+    "n": 228,
+    "reasoning": false,
+    "status": "measured",
+    "type": 4,
+    "unparseable_rate": 0.0
+   },
+   {
+    "arm": "qwen-base",
+    "auroc": 0.6140706447187929,
+    "balanced_accuracy": {
+     "hi": 0.6083333333333334,
+     "lo": 0.549074074074074,
+     "value": 0.5787037037037037
+    },
+    "by_condition": [
+     {
+      "balanced_accuracy": 0.5861678004535147,
+      "condition": "day",
+      "n": 828
+     },
+     {
+      "balanced_accuracy": 0.5704099821746881,
+      "condition": "dust",
+      "n": 252
+     }
+    ],
+    "error_rate": 0.0,
+    "f1": {
+     "hi": 0.627551133786848,
+     "lo": 0.567922874671341,
+     "value": 0.5984112974404237
+    },
+    "n": 1080,
+    "reasoning": false,
+    "status": "measured",
+    "type": 6,
+    "unparseable_rate": 0.0
+   },
+   {
+    "arm": "constant",
+    "auroc": null,
+    "balanced_accuracy": {
+     "hi": 0.5,
+     "lo": 0.5,
+     "value": 0.5
+    },
+    "by_condition": [
+     {
+      "balanced_accuracy": 0.5,
+      "condition": "day",
+      "n": 823
+     },
+     {
+      "balanced_accuracy": 0.5,
+      "condition": "dust",
+      "n": 257
+     }
+    ],
+    "error_rate": 0.0,
+    "f1": {
+     "hi": 0.0,
+     "lo": 0.0,
+     "value": 0.0
+    },
+    "n": 1080,
+    "reasoning": false,
+    "status": "measured",
+    "type": 1,
+    "unparseable_rate": 0.0
+   },
+   {
+    "arm": "constant",
+    "auroc": null,
+    "balanced_accuracy": {
+     "hi": 0.25,
+     "lo": 0.25,
+     "value": 0.25
+    },
+    "by_condition": [
+     {
+      "balanced_accuracy": 0.25,
+      "condition": "day",
+      "n": 361
+     },
+     {
+      "balanced_accuracy": 0.25,
+      "condition": "dust",
+      "n": 223
+     }
+    ],
+    "error_rate": 0.0,
+    "f1": {
+     "hi": 0.1,
+     "lo": 0.1,
+     "value": 0.1
+    },
+    "n": 584,
+    "reasoning": false,
+    "status": "measured",
+    "type": 3,
+    "unparseable_rate": 0.0
+   },
+   {
+    "arm": "constant",
+    "auroc": null,
+    "balanced_accuracy": {
+     "hi": 0.5,
+     "lo": 0.5,
+     "value": 0.5
+    },
+    "by_condition": [
+     {
+      "balanced_accuracy": 0.5,
+      "condition": "day",
+      "n": 109
+     },
+     {
+      "balanced_accuracy": 0.5,
+      "condition": "dust",
+      "n": 119
+     }
+    ],
+    "error_rate": 0.0,
+    "f1": {
+     "hi": 0.0,
+     "lo": 0.0,
+     "value": 0.0
+    },
+    "n": 228,
+    "reasoning": false,
+    "status": "measured",
+    "type": 4,
+    "unparseable_rate": 0.0
+   },
+   {
+    "arm": "constant",
+    "auroc": null,
+    "balanced_accuracy": {
+     "hi": 0.5,
+     "lo": 0.5,
+     "value": 0.5
+    },
+    "by_condition": [
+     {
+      "balanced_accuracy": 0.5,
+      "condition": "day",
+      "n": 828
+     },
+     {
+      "balanced_accuracy": 0.5,
+      "condition": "dust",
+      "n": 252
+     }
+    ],
+    "error_rate": 0.0,
+    "f1": {
+     "hi": 0.0,
+     "lo": 0.0,
+     "value": 0.0
+    },
+    "n": 1080,
+    "reasoning": false,
+    "status": "measured",
+    "type": 6,
+    "unparseable_rate": 0.0
+   },
+   {
+    "arm": "qwen-base",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "type not asked: the scene has one design with a windrow on every road edge: no frame has the berm off, so the answer 'no' cannot occur",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 2,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "constant",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "type not asked: the scene has one design with a windrow on every road edge: no frame has the berm off, so the answer 'no' cannot occur",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 2,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "qwen-base",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "type not asked: the truck asset carries no cab position or visibility geometry, so no blind-zone polygon follows from the recorded parameters",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 5,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "constant",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "type not asked: the truck asset carries no cab position or visibility geometry, so no blind-zone polygon follows from the recorded parameters",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 5,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "cosmos-q8_0",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 1,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "cosmos-q8_0",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "reasoning": true,
+    "status": "not_run",
+    "type": 1,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "cosmos-bf16",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 1,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "detector-rule",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "no D-FINE detections of spec 009 exist for these frames yet",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 1,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "cosmos-q8_0",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 2,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "cosmos-q8_0",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "reasoning": true,
+    "status": "not_run",
+    "type": 2,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "cosmos-bf16",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 2,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "detector-rule",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "the detector rule answers types 1, 3 and 5 only",
+    "reasoning": false,
+    "status": "not_applicable",
+    "type": 2,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "cosmos-q8_0",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 3,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "cosmos-q8_0",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "reasoning": true,
+    "status": "not_run",
+    "type": 3,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "cosmos-bf16",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 3,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "detector-rule",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "no D-FINE detections of spec 009 exist for these frames yet",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 3,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "cosmos-q8_0",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 4,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "cosmos-q8_0",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "reasoning": true,
+    "status": "not_run",
+    "type": 4,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "cosmos-bf16",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 4,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "detector-rule",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "the detector rule answers types 1, 3 and 5 only",
+    "reasoning": false,
+    "status": "not_applicable",
+    "type": 4,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "cosmos-q8_0",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 5,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "cosmos-q8_0",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "reasoning": true,
+    "status": "not_run",
+    "type": 5,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "cosmos-bf16",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 5,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "detector-rule",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "no D-FINE detections of spec 009 exist for these frames yet",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 5,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "cosmos-q8_0",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 6,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "cosmos-q8_0",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "reasoning": true,
+    "status": "not_run",
+    "type": 6,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "cosmos-bf16",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "reasoning": false,
+    "status": "not_run",
+    "type": 6,
+    "unparseable_rate": null
+   },
+   {
+    "arm": "detector-rule",
+    "auroc": null,
+    "balanced_accuracy": null,
+    "by_condition": [],
+    "error_rate": null,
+    "f1": null,
+    "n": 0,
+    "reason": "the detector rule answers types 1, 3 and 5 only",
+    "reasoning": false,
+    "status": "not_applicable",
+    "type": 6,
+    "unparseable_rate": null
+   }
+  ],
+  "status": "measured"
+ },
+ "task_b": {
+  "n_pairs": 100,
+  "reason": "plausibility pairs not built: the granular runs and their renders (the pair producers) do not exist yet",
+  "rows": [],
+  "status": "not_run"
+ },
+ "task_c": {
+  "rows": [
+   {
+    "arm": "qwen-base",
+    "chair_i": 0.3545531197301855,
+    "chair_s": 0.21282762096774194,
+    "condition_ba": {
+     "dust": 0.5023484541494115,
+     "night": null,
+     "rain": null
+    },
+    "n_captions": 2000,
+    "no_object_rate": 0.007,
+    "recall": 0.709288858003243,
+    "status": "measured"
+   },
+   {
+    "arm": "template-caption",
+    "chair_i": 0.0,
+    "chair_s": 0.0,
+    "condition_ba": {
+     "dust": 1.0,
+     "night": null,
+     "rain": null
+    },
+    "n_captions": 2000,
+    "no_object_rate": 0.0025,
+    "recall": 1.0,
+    "status": "measured"
+   },
+   {
+    "arm": "cosmos-q8_0",
+    "chair_i": null,
+    "chair_s": null,
+    "condition_ba": null,
+    "n_captions": 0,
+    "no_object_rate": null,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "recall": null,
+    "status": "not_run"
+   },
+   {
+    "arm": "cosmos-bf16",
+    "chair_i": null,
+    "chair_s": null,
+    "condition_ba": null,
+    "n_captions": 0,
+    "no_object_rate": null,
+    "reason": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+    "recall": null,
+    "status": "not_run"
+   }
+  ],
+  "status": "measured"
+ }
+}

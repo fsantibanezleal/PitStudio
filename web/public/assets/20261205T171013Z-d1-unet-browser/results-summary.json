@@ -1,0 +1,21 @@
+{
+ "extra": {
+  "fold": 4,
+  "model": "unet-trtr-fold4-int8w.onnx",
+  "photos": 45
+ },
+ "headline": [
+  {
+   "name": "Foreground IoU on the held-out photos",
+   "note": "45 held-out photos of the scene group the checkpoint never trained on; Mendeley Data 78ht3pjsr4, CC BY 4.0",
+   "unit": "foreground IoU",
+   "value": 0.8989107281411292
+  },
+  {
+   "name": "Relative error of x50 against the manual reference",
+   "note": "mean over the 45 photos with a fragment-size fit on both; pixels of the 512 x 512 tile, the pixel scale is not recorded",
+   "unit": "relative error",
+   "value": 0.2585431664410539
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "case": "A2",
+ "chart_type": "bar",
+ "id": "a2-il1-sim-to-sim",
+ "kind": "chart-series",
+ "not_run_reason": {
+  "en": "The twin runner was not run: no sim-to-sim gap is published (SC-014-05).",
+  "es": "El ejecutor del gemelo no se corrio: no se publica brecha sim-a-sim (SC-014-05)."
+ },
+ "producer": {
+  "label": "Simulation only, against a classical controller on the same simulator; no field claim; calibrated synthetic, not validated against real data",
+  "method": "M21 robot learning: rsl_rl PPO against a classical controller on paired seeds, Isaac Lab on Newton (MuJoCo-Warp)",
+  "tool": "isaaclab",
+  "version": "17.0.2"
+ },
+ "schema_version": "1.0",
+ "serves": [
+  "SC-014-05"
+ ],
+ "status": "not-run",
+ "title": {
+  "en": "IL-1 sim-to-sim gap against the dynamic bicycle twin",
+  "es": "Brecha sim-a-sim de IL-1 frente al gemelo de bicicleta dinamica"
+ }
+}

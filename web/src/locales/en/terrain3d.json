@@ -1,0 +1,44 @@
+{
+  "caption": "Bingham Canyon terrain tiles",
+  "status": {
+    "checking": "checking the published files",
+    "used": "used: published run {{run}}"
+  },
+  "summary": "3D view of the Bingham Canyon open pit: real USGS 3DEP elevation coloured by a USDA NAIP 2018 aerial photograph, drawn with {{renderer}}. Orbit with the pointer or the arrow keys, zoom with the wheel or the plus and minus keys.",
+  "renderer": {
+    "webgpu": "WebGPU",
+    "webgl2": "WebGL 2",
+    "pending": "a 3D renderer that is starting"
+  },
+  "canvasLabel": "Interactive 3D terrain of the Bingham Canyon pit",
+  "loading": "Loading the 3D view",
+  "controls": {
+    "reset": "Reset view",
+    "loadDetail": "Load higher detail ({{size}})",
+    "stopDetail": "Stop loading detail",
+    "hint": "Orbit: drag or arrow keys. Zoom: wheel, pinch, plus and minus keys."
+  },
+  "detail": {
+    "loading": "Loading higher detail: {{active}} tile(s) in progress",
+    "shown": "Higher detail loaded",
+    "stopped": "Higher detail stopped"
+  },
+  "chip": {
+    "title": "Terrain provenance"
+  },
+  "error": "The terrain tiles could not be read.",
+  "replay": {
+    "producer": "Replay of {{tool}} {{version}}, seed {{seed}}: {{count}} vehicles, positions interpolated at uniform speed between the recorded cycle events; markers enlarged; the equipment and road inputs are illustrative and UNVERIFIED.",
+    "idle": "Press Play, step or move the time slider to load it.",
+    "loading": "Loading the replay shards.",
+    "failed": "The replay could not be shown: {{detail}}.",
+    "producer_particle": "Replay of {{tool}} {{version}}, seed {{seed}}: {{count}} particles, frames recorded by the solver.",
+    "producer_field": "Replay of {{tool}} {{version}}, seed {{seed}}: {{count}} cells per frame, values recorded by the solver.",
+    "producer_point": "Replay of {{tool}} {{version}}, seed {{seed}}: {{count}} points."
+  },
+  "legend": {
+    "below": "Transparent below {{threshold}} {{unit}}",
+    "band": "Transparent within {{threshold}} {{unit}} of zero"
+  },
+  "ownFrame": "Drawn in its own coordinate frame ({{frame}}), not on the Bingham terrain."
+}

@@ -1,0 +1,163 @@
+{
+ "kind": "run",
+ "schema_version": "1.0",
+ "run_id": "20261207T143326Z-a2-il1-replay",
+ "recipe": {
+  "id": "a2-il1-replay",
+  "path": "cases/a2-il1-replay.yaml",
+  "sha256": "5645f73a6114f55f6376e128130f1d2bdf1c778b84c619c1b6d538071fc18c0f"
+ },
+ "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+ "git_dirty": false,
+ "runner_version": "0.1.0",
+ "created": "2026-12-07T14:33:26Z",
+ "profile": "imported",
+ "seed": 1000000,
+ "published": true,
+ "launcher": "uv",
+ "gpu": null,
+ "stages": [
+  {
+   "key": {
+    "id": "st60_il_train"
+   },
+   "tool": "isaac-lab",
+   "env": {
+    "name": "external",
+    "python": null,
+    "lock_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "versions": {}
+   },
+   "cache_key": "67993fd04c4fdabb32ec5e509b545be04f3f2b2779aa33ad811de76d75f1ac00",
+   "cache": "miss",
+   "status": "succeeded",
+   "exit_code": 0,
+   "error_class": null,
+   "attempts": [
+    {
+     "n": 1,
+     "error_class": null
+    }
+   ],
+   "params": {},
+   "seed": 1000000,
+   "determinism": {
+    "class": "none",
+    "rerun_check": "not-applicable"
+   },
+   "performance": "local-only",
+   "telemetry": "measured locally, not published (licence)",
+   "thermal_flag": false,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "replay-manifest.json",
+     "sha256": "d542caa8fa4574f343c3e43b7a51a325c2fd8ee55f9f2493e4d7b5024ea3e536",
+     "bytes": 682
+    },
+    {
+     "name": "shards/shard-000.json",
+     "sha256": "7c5add67621b343ef1bacb0f4ae20a42f2c12d31ffb45362c55ff9c0521216c6",
+     "bytes": 1331
+    },
+    {
+     "name": "shards/shard-000.bin",
+     "sha256": "4c17890e035d00721562be698d66ece1683dd7f3c6b78485a63aa5cb62caf82f",
+     "bytes": 877824
+    }
+   ]
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "a2-il1-replay-manifest",
+   "run_id": "20261207T143326Z-a2-il1-replay",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T143326Z-a2-il1-replay/replay-manifest.json",
+   "bytes": 682,
+   "sha256": "d542caa8fa4574f343c3e43b7a51a325c2fd8ee55f9f2493e4d7b5024ea3e536",
+   "kind": "shard",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine. Replay: the chassis pose of the evaluation rollout at 20 Hz, mapped from the task frame of the ramp window to the road-network frame."
+  },
+  {
+   "id": "a2-il1-replay-shard-000-header",
+   "run_id": "20261207T143326Z-a2-il1-replay",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T143326Z-a2-il1-replay/shards/shard-000.json",
+   "bytes": 1331,
+   "sha256": "7c5add67621b343ef1bacb0f4ae20a42f2c12d31ffb45362c55ff9c0521216c6",
+   "kind": "shard",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine. Replay: the chassis pose of the evaluation rollout at 20 Hz, mapped from the task frame of the ramp window to the road-network frame."
+  },
+  {
+   "id": "a2-il1-replay-shard-000",
+   "run_id": "20261207T143326Z-a2-il1-replay",
+   "git_sha": "c959b522b2f3365d49b99a14e4a06e7ac66a39a1",
+   "path": "assets/20261207T143326Z-a2-il1-replay/shards/shard-000.bin",
+   "bytes": 877824,
+   "sha256": "4c17890e035d00721562be698d66ece1683dd7f3c6b78485a63aa5cb62caf82f",
+   "kind": "shard",
+   "producer": {
+    "tool": "isaac-lab",
+    "stage": {
+     "id": "st60_il_train"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A2"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine. Replay: the chassis pose of the evaluation rollout at 20 Hz, mapped from the task frame of the ramp window to the road-network frame."
+  }
+ ],
+ "notes": [
+  "produced by the GPU queue, outside the runner",
+  "job a1-il-7-il1-trace; script sha256 a7e70d8a68c7bc1aebe961d28f8c3af368d141a6b6acf7c64d91bb74c5911636; log sha256 cd049d180d683ae503edf715acf9408680ebe2c322d9e28696a196a90c138e28",
+  "started 2026-12-07T14:33:26Z; ended 2026-12-07T14:33:26Z; GPU-hours 0.056",
+  "Simulation only; the learned policy against pure pursuit + PID on the same eight evaluation seeds; a rerun of the evaluation (the GPU is not bit-for-bit repeatable); no field claim; calibrated synthetic, not validated against real data",
+  "producer paths: studio/isaaclab/src/pitstudio_isaaclab, studio/isaaclab/tasks, studio/isaaclab/machines, pipeline/src/pitstudio_pipeline/haulage/replay_shard.py, src/pitstudio/robots; git sha c959b522b2f3365d49b99a14e4a06e7ac66a39a1; unmodified",
+  "git_sha is the checkout that imported the run, not the code that produced it; launcher uv is recorded for the contract, the stages were not launched by the runner",
+  "Produced by the queue job a1-il-7-il1-trace (rollout --trace, then pitstudio_isaaclab.il1_replay on the CPU): items 0 to 7 are the learned policy on evaluation seeds 1,000,000 to 1,000,007, items 8 to 15 pure pursuit + PID on the same seeds; channels x, y, z, loaded, yaw, speed, active, policy.",
+  "Rerun of the evaluation of the published run 20261206T152631Z-a2-il1: the GPU is not bit-for-bit repeatable, 92 of the 100 policy episodes and 97 of the 100 baseline episodes end for the same reason as in the published tables, so a replayed episode can differ from its table row.",
+  "An episode that ended holds its last pose with active 0; z is the chassis centre height minus the centre-of-gravity height. Machine and speed limits are class-representative and UNVERIFIED.",
+  "partial: start time missing"
+ ]
+}

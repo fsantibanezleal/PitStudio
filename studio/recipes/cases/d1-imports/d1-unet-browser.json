@@ -1,0 +1,772 @@
+{
+ "job": "d1-unet-browser",
+ "kind": "cpu",
+ "case": "D1",
+ "recipe": "cases/d1-browser.yaml",
+ "slug": "d1-unet-browser",
+ "seed": 20261004,
+ "label": "D1 U-Net (TRTR, scene-group fold 4, chosen by validation score) on its 45 held-out real photos (Mendeley Data 78ht3pjsr4, CC BY 4.0): masks, foreground IoU, x50 and x80 against the manual reference; 12 photos shipped with masks; int8-weight variant; sim-to-real not applicable (real photos)",
+ "producer_paths": [
+  "pipeline/src/pitstudio_pipeline/fragmentation/d1_browser.py",
+  "pipeline/src/pitstudio_pipeline/export/browser_models.py",
+  "studio/recipes/cases/d1-browser.yaml"
+ ],
+ "notes": [
+  "Produced on the CPU by pitstudio_pipeline.fragmentation.d1_browser (export, photos, publish_subset) from the TRTR scene-group checkpoints; no GPU time is used.",
+  "The photos are derived images of the Mendeley archive (re-encoded, never a member file): spec 012 FR-012-38 says the repository holds metrics only; this run ships 12 photos and their masks on the instruction of the coordinator (decision 3 of track M1) and needs a spec change request.",
+  "The ONNX file of the model (14.4 MB, int8 weights) is over the 10,485,759 bytes of a git-hosted artefact and is not part of this run; its SHA-256 is in photos-index.json."
+ ],
+ "stages": [
+  {
+   "id": "s50_evaluate",
+   "tool": "pitstudio",
+   "outputs": [
+    {
+     "name": "results-summary.json",
+     "from": "results-summary.json",
+     "kind": "table",
+     "id": "d1-browser-results",
+     "media_type": "application/json",
+     "required_fields": [
+      "headline",
+      "extra"
+     ],
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "photos-index.json",
+     "from": "photos-index.json",
+     "kind": "table",
+     "id": "d1-browser-photos-index",
+     "media_type": "application/json",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "parity-entry.json",
+     "from": "parity-entry.json",
+     "kind": "table",
+     "id": "d1-browser-parity-entry",
+     "media_type": "application/json",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "photos/photo-01.webp",
+     "from": "photos/photo-01.webp",
+     "kind": "image",
+     "id": "d1-browser-photo-01",
+     "media_type": "image/webp",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/pred-01.png",
+     "from": "masks/pred-01.png",
+     "kind": "image",
+     "id": "d1-browser-mask-pred-01",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/gt-01.png",
+     "from": "masks/gt-01.png",
+     "kind": "image",
+     "id": "d1-browser-mask-gt-01",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "photos/photo-02.webp",
+     "from": "photos/photo-02.webp",
+     "kind": "image",
+     "id": "d1-browser-photo-02",
+     "media_type": "image/webp",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/pred-02.png",
+     "from": "masks/pred-02.png",
+     "kind": "image",
+     "id": "d1-browser-mask-pred-02",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/gt-02.png",
+     "from": "masks/gt-02.png",
+     "kind": "image",
+     "id": "d1-browser-mask-gt-02",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "photos/photo-04.webp",
+     "from": "photos/photo-04.webp",
+     "kind": "image",
+     "id": "d1-browser-photo-04",
+     "media_type": "image/webp",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/pred-04.png",
+     "from": "masks/pred-04.png",
+     "kind": "image",
+     "id": "d1-browser-mask-pred-04",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/gt-04.png",
+     "from": "masks/gt-04.png",
+     "kind": "image",
+     "id": "d1-browser-mask-gt-04",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "photos/photo-15.webp",
+     "from": "photos/photo-15.webp",
+     "kind": "image",
+     "id": "d1-browser-photo-15",
+     "media_type": "image/webp",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/pred-15.png",
+     "from": "masks/pred-15.png",
+     "kind": "image",
+     "id": "d1-browser-mask-pred-15",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/gt-15.png",
+     "from": "masks/gt-15.png",
+     "kind": "image",
+     "id": "d1-browser-mask-gt-15",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "photos/photo-16.webp",
+     "from": "photos/photo-16.webp",
+     "kind": "image",
+     "id": "d1-browser-photo-16",
+     "media_type": "image/webp",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/pred-16.png",
+     "from": "masks/pred-16.png",
+     "kind": "image",
+     "id": "d1-browser-mask-pred-16",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/gt-16.png",
+     "from": "masks/gt-16.png",
+     "kind": "image",
+     "id": "d1-browser-mask-gt-16",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "photos/photo-25.webp",
+     "from": "photos/photo-25.webp",
+     "kind": "image",
+     "id": "d1-browser-photo-25",
+     "media_type": "image/webp",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/pred-25.png",
+     "from": "masks/pred-25.png",
+     "kind": "image",
+     "id": "d1-browser-mask-pred-25",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/gt-25.png",
+     "from": "masks/gt-25.png",
+     "kind": "image",
+     "id": "d1-browser-mask-gt-25",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "photos/photo-29.webp",
+     "from": "photos/photo-29.webp",
+     "kind": "image",
+     "id": "d1-browser-photo-29",
+     "media_type": "image/webp",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/pred-29.png",
+     "from": "masks/pred-29.png",
+     "kind": "image",
+     "id": "d1-browser-mask-pred-29",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/gt-29.png",
+     "from": "masks/gt-29.png",
+     "kind": "image",
+     "id": "d1-browser-mask-gt-29",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "photos/photo-32.webp",
+     "from": "photos/photo-32.webp",
+     "kind": "image",
+     "id": "d1-browser-photo-32",
+     "media_type": "image/webp",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/pred-32.png",
+     "from": "masks/pred-32.png",
+     "kind": "image",
+     "id": "d1-browser-mask-pred-32",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/gt-32.png",
+     "from": "masks/gt-32.png",
+     "kind": "image",
+     "id": "d1-browser-mask-gt-32",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "photos/photo-37.webp",
+     "from": "photos/photo-37.webp",
+     "kind": "image",
+     "id": "d1-browser-photo-37",
+     "media_type": "image/webp",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/pred-37.png",
+     "from": "masks/pred-37.png",
+     "kind": "image",
+     "id": "d1-browser-mask-pred-37",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/gt-37.png",
+     "from": "masks/gt-37.png",
+     "kind": "image",
+     "id": "d1-browser-mask-gt-37",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "photos/photo-39.webp",
+     "from": "photos/photo-39.webp",
+     "kind": "image",
+     "id": "d1-browser-photo-39",
+     "media_type": "image/webp",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/pred-39.png",
+     "from": "masks/pred-39.png",
+     "kind": "image",
+     "id": "d1-browser-mask-pred-39",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/gt-39.png",
+     "from": "masks/gt-39.png",
+     "kind": "image",
+     "id": "d1-browser-mask-gt-39",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "photos/photo-43.webp",
+     "from": "photos/photo-43.webp",
+     "kind": "image",
+     "id": "d1-browser-photo-43",
+     "media_type": "image/webp",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/pred-43.png",
+     "from": "masks/pred-43.png",
+     "kind": "image",
+     "id": "d1-browser-mask-pred-43",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/gt-43.png",
+     "from": "masks/gt-43.png",
+     "kind": "image",
+     "id": "d1-browser-mask-gt-43",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "photos/photo-45.webp",
+     "from": "photos/photo-45.webp",
+     "kind": "image",
+     "id": "d1-browser-photo-45",
+     "media_type": "image/webp",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/pred-45.png",
+     "from": "masks/pred-45.png",
+     "kind": "image",
+     "id": "d1-browser-mask-pred-45",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    },
+    {
+     "name": "masks/gt-45.png",
+     "from": "masks/gt-45.png",
+     "kind": "image",
+     "id": "d1-browser-mask-gt-45",
+     "media_type": "image/png",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4).",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

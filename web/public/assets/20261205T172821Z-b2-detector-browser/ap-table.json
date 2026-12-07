@@ -1,0 +1,56 @@
+{
+ "arm": "S",
+ "honesty_label": "calibrated synthetic — not validated against real data",
+ "model": "d-fine-n",
+ "models_map50": [
+  {
+   "arm": "S",
+   "interval": null,
+   "map50": 0.9042723250912041,
+   "model": "d-fine-n"
+  }
+ ],
+ "protocol": "pycocotools box AP, IoU 0.50 and 0.50:0.95, pit family, held-out test split",
+ "rows": [
+  {
+   "ap50": 0.9795549818578991,
+   "ap50_95": 0.8750668894524362,
+   "class": "haul_truck",
+   "honesty_label": "calibrated synthetic — not validated against real data",
+   "sim_to_real": "not measured",
+   "support": 2109
+  },
+  {
+   "ap50": 0.9679929985717313,
+   "ap50_95": 0.8071079517904911,
+   "class": "shovel",
+   "honesty_label": "calibrated synthetic — not validated against real data",
+   "sim_to_real": "not measured",
+   "support": 502
+  },
+  {
+   "ap50": 0.9044610405395691,
+   "ap50_95": 0.6798721640116976,
+   "class": "light_vehicle",
+   "honesty_label": "calibrated synthetic — not validated against real data",
+   "sim_to_real": "not measured",
+   "support": 1008
+  },
+  {
+   "ap50": 0.7650802793956172,
+   "ap50_95": 0.49346790120950956,
+   "class": "person",
+   "honesty_label": "calibrated synthetic — not validated against real data",
+   "sim_to_real": "not measured",
+   "support": 1238
+  },
+  {
+   "class": "boulder",
+   "honesty_label": "calibrated synthetic — not validated against real data",
+   "sim_to_real": "not measured",
+   "support": 0
+  }
+ ],
+ "sim_to_real": "not measured",
+ "test_data": "synthetic held-out"
+}

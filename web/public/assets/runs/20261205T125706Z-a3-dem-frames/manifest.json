@@ -1,0 +1,391 @@
+{
+ "kind": "run",
+ "schema_version": "1.0",
+ "run_id": "20261205T125706Z-a3-dem-frames",
+ "recipe": {
+  "id": "a3-dem-frames",
+  "path": "cases/a3-dem-frames.yaml",
+  "sha256": "b2a6679ae16c6f26b877e9f3b938c537d0a0f21383037156cdb14725b864824d"
+ },
+ "git_sha": "47ac99b4c0332210e20b4160587339e79303bb57",
+ "git_dirty": false,
+ "runner_version": "0.1.0",
+ "created": "2026-12-05T12:57:06Z",
+ "profile": "imported",
+ "seed": 10,
+ "published": true,
+ "launcher": "uv",
+ "gpu": null,
+ "stages": [
+  {
+   "key": {
+    "id": "st50_physics",
+    "variant": "dem-pour-frames"
+   },
+   "tool": "warp",
+   "env": {
+    "name": "external",
+    "python": null,
+    "lock_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "versions": {}
+   },
+   "cache_key": "b7743b447a992f1f881ff198f9a3ffc22a7cb77c890f3beb6caa4e4d8c618a02",
+   "cache": "miss",
+   "status": "succeeded",
+   "exit_code": 0,
+   "error_class": null,
+   "attempts": [
+    {
+     "n": 1,
+     "error_class": null,
+     "duration_s": 0.0
+    }
+   ],
+   "params": {},
+   "seed": 10,
+   "determinism": {
+    "class": "none",
+    "rerun_check": "not-applicable"
+   },
+   "performance": "public",
+   "wall_s": 0.0,
+   "telemetry": null,
+   "thermal_flag": false,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "record.json",
+     "sha256": "9cf6cb3083f1cf9a47cbc1c9758173fa1768aa1f96b9aabfc386f79cda6b6cc4",
+     "bytes": 1484
+    },
+    {
+     "name": "replay-manifest.json",
+     "sha256": "3f549de4152bbc2c4c6d43940bef6ed67f6a07707b68880eebef01d834b08ebf",
+     "bytes": 1421
+    },
+    {
+     "name": "shards/shard-000.json",
+     "sha256": "ca03bf5e17d77696b7ba94577ce47e33cd6009cc97d30887c5f9b1e5ca5795d6",
+     "bytes": 1002
+    },
+    {
+     "name": "shards/shard-000.bin",
+     "sha256": "84025059620c216820561514737faad5427fa2c7b74f9c5af78ef263267407ef",
+     "bytes": 9920000
+    },
+    {
+     "name": "shards/shard-001.json",
+     "sha256": "b683469857ab53649634d6285ac1ad78bc5458ec6462b324392f62b8ac448732",
+     "bytes": 1000
+    },
+    {
+     "name": "shards/shard-001.bin",
+     "sha256": "069961ee4edb46a493cce3ae09fd1985fcaedeaffe9915fbcd06b0d8cad0dd86",
+     "bytes": 9920000
+    },
+    {
+     "name": "shards/shard-002.json",
+     "sha256": "2ba9d97ea87093ca5c51905cf0933e65c9202ccf0cd1620c8f01865c56948b8d",
+     "bytes": 1000
+    },
+    {
+     "name": "shards/shard-002.bin",
+     "sha256": "ba7201ca85725cdead2e585d27afbe4e290ef1c1feabe00deb30cb328965bec8",
+     "bytes": 9920000
+    },
+    {
+     "name": "shards/shard-003.json",
+     "sha256": "314ab872666826c6429c06d8d3953205778eab71b0be2fcfda757748fde850b4",
+     "bytes": 1001
+    },
+    {
+     "name": "shards/shard-003.bin",
+     "sha256": "d526955f3455b4d09687793a7eefbfbe78906a903dd5a24c7f47c7825393eb64",
+     "bytes": 2720000
+    }
+   ]
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "a3-dem-frames-record",
+   "run_id": "20261205T125706Z-a3-dem-frames",
+   "git_sha": "47ac99b4c0332210e20b4160587339e79303bb57",
+   "path": "assets/20261205T125706Z-a3-dem-frames/record.json",
+   "bytes": 1484,
+   "sha256": "9cf6cb3083f1cf9a47cbc1c9758173fa1768aa1f96b9aabfc386f79cda6b6cc4",
+   "kind": "table",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "dem-pour-frames"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "a3-dem-frames-replay-manifest",
+   "run_id": "20261205T125706Z-a3-dem-frames",
+   "git_sha": "47ac99b4c0332210e20b4160587339e79303bb57",
+   "path": "assets/20261205T125706Z-a3-dem-frames/replay-manifest.json",
+   "bytes": 1421,
+   "sha256": "3f549de4152bbc2c4c6d43940bef6ed67f6a07707b68880eebef01d834b08ebf",
+   "kind": "shard",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "dem-pour-frames"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+  },
+  {
+   "id": "a3-dem-frames-shard-000-header",
+   "run_id": "20261205T125706Z-a3-dem-frames",
+   "git_sha": "47ac99b4c0332210e20b4160587339e79303bb57",
+   "path": "assets/20261205T125706Z-a3-dem-frames/shards/shard-000.json",
+   "bytes": 1002,
+   "sha256": "ca03bf5e17d77696b7ba94577ce47e33cd6009cc97d30887c5f9b1e5ca5795d6",
+   "kind": "shard",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "dem-pour-frames"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+  },
+  {
+   "id": "a3-dem-frames-shard-000",
+   "run_id": "20261205T125706Z-a3-dem-frames",
+   "git_sha": "47ac99b4c0332210e20b4160587339e79303bb57",
+   "path": "assets/20261205T125706Z-a3-dem-frames/shards/shard-000.bin",
+   "bytes": 9920000,
+   "sha256": "84025059620c216820561514737faad5427fa2c7b74f9c5af78ef263267407ef",
+   "kind": "shard",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "dem-pour-frames"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+  },
+  {
+   "id": "a3-dem-frames-shard-001-header",
+   "run_id": "20261205T125706Z-a3-dem-frames",
+   "git_sha": "47ac99b4c0332210e20b4160587339e79303bb57",
+   "path": "assets/20261205T125706Z-a3-dem-frames/shards/shard-001.json",
+   "bytes": 1000,
+   "sha256": "b683469857ab53649634d6285ac1ad78bc5458ec6462b324392f62b8ac448732",
+   "kind": "shard",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "dem-pour-frames"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+  },
+  {
+   "id": "a3-dem-frames-shard-001",
+   "run_id": "20261205T125706Z-a3-dem-frames",
+   "git_sha": "47ac99b4c0332210e20b4160587339e79303bb57",
+   "path": "assets/20261205T125706Z-a3-dem-frames/shards/shard-001.bin",
+   "bytes": 9920000,
+   "sha256": "069961ee4edb46a493cce3ae09fd1985fcaedeaffe9915fbcd06b0d8cad0dd86",
+   "kind": "shard",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "dem-pour-frames"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+  },
+  {
+   "id": "a3-dem-frames-shard-002-header",
+   "run_id": "20261205T125706Z-a3-dem-frames",
+   "git_sha": "47ac99b4c0332210e20b4160587339e79303bb57",
+   "path": "assets/20261205T125706Z-a3-dem-frames/shards/shard-002.json",
+   "bytes": 1000,
+   "sha256": "2ba9d97ea87093ca5c51905cf0933e65c9202ccf0cd1620c8f01865c56948b8d",
+   "kind": "shard",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "dem-pour-frames"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+  },
+  {
+   "id": "a3-dem-frames-shard-002",
+   "run_id": "20261205T125706Z-a3-dem-frames",
+   "git_sha": "47ac99b4c0332210e20b4160587339e79303bb57",
+   "path": "assets/20261205T125706Z-a3-dem-frames/shards/shard-002.bin",
+   "bytes": 9920000,
+   "sha256": "ba7201ca85725cdead2e585d27afbe4e290ef1c1feabe00deb30cb328965bec8",
+   "kind": "shard",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "dem-pour-frames"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+  },
+  {
+   "id": "a3-dem-frames-shard-003-header",
+   "run_id": "20261205T125706Z-a3-dem-frames",
+   "git_sha": "47ac99b4c0332210e20b4160587339e79303bb57",
+   "path": "assets/20261205T125706Z-a3-dem-frames/shards/shard-003.json",
+   "bytes": 1001,
+   "sha256": "314ab872666826c6429c06d8d3953205778eab71b0be2fcfda757748fde850b4",
+   "kind": "shard",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "dem-pour-frames"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+  },
+  {
+   "id": "a3-dem-frames-shard-003",
+   "run_id": "20261205T125706Z-a3-dem-frames",
+   "git_sha": "47ac99b4c0332210e20b4160587339e79303bb57",
+   "path": "assets/20261205T125706Z-a3-dem-frames/shards/shard-003.bin",
+   "bytes": 2720000,
+   "sha256": "d526955f3455b4d09687793a7eefbfbe78906a903dd5a24c7f47c7825393eb64",
+   "kind": "shard",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "dem-pour-frames"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "A3"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+  }
+ ],
+ "notes": [
+  "produced by the GPU queue, outside the runner",
+  "job 95s-a3-dem-frames; script sha256 missing; log sha256 missing",
+  "started 2026-12-05T12:57:06Z; ended 2026-12-05T12:57:06Z; GPU-hours 0.1138",
+  "synthetic: a DEM pour of 20,000 spheres of 0.01 m on a plate, reduced modulus, class-representative of a granular heap; not validated against a measured heap",
+  "producer paths: studio/src/pitstudio_studio/physics/dem/pour_frames.py, src/pitstudio/export/replay_shards.py, studio/recipes/cases/a3-dem-frames.yaml; git sha 47ac99b4c0332210e20b4160587339e79303bb57; unmodified",
+  "git_sha is the checkout that imported the run, not the code that produced it; launcher uv is recorded for the contract, the stages were not launched by the runner",
+  "The pour of the published repose configuration (seed 10, 20,000 particles) with 203 frames: repose angle 27.2201 degrees and 1,015,501 steps, equal to the published run.",
+  "Four particle shards of at most 9.92 MB; channels x, y, z in m (plate at z = 0) and alive; a particle not fed yet holds its feed position with alive 0.",
+  "partial: queue folder not given (PITSTUDIO_GPU_QUEUE): script, log and times missing"
+ ]
+}

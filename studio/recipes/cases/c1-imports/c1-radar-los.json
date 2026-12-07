@@ -1,0 +1,564 @@
+{
+ "case": "C1",
+ "job": "c1-radar-los",
+ "kind": "cpu",
+ "label": "synthetic radar series from a seeded event over the 3DEP 2018 DEM wall sector, not validated against real data",
+ "notes": [
+  "Produced on the CPU by pitstudio_pipeline.slope.c1_radar (not by the GPU queue); no GPU time is used.",
+  "The forecasts use the ONNX files of GPU job 33-slope-forecasters; the events are rebuilt from their seeds.",
+  "Radar wavelength 17.4 mm and the scan interval of 6 minutes are illustrative (spec 010 section 7), UNVERIFIED."
+ ],
+ "producer_paths": [
+  "pipeline/src/pitstudio_pipeline/slope",
+  "src/pitstudio/slope/radar.py",
+  "studio/recipes/cases/c1.yaml"
+ ],
+ "recipe": "cases/c1.yaml",
+ "seed": 20261007,
+ "slug": "c1-radar-los",
+ "stages": [
+  {
+   "id": "s50_evaluate",
+   "outputs": [
+    {
+     "budget_class": "studio-showcase",
+     "from": "charts/c1-radar-los-map-psi0.json",
+     "id": "c1-radar-los-map-psi0",
+     "inputs": [
+      {
+       "id": "usgs-3dep-bingham",
+       "kind": "source",
+       "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+      },
+      {
+       "id": "usgs-3dep-bingham-window",
+       "kind": "source",
+       "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+      },
+      {
+       "id": "c1-onnx-chronos-bolt-fine-tuned",
+       "kind": "source",
+       "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+      },
+      {
+       "id": "c1-onnx-patchtst",
+       "kind": "source",
+       "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+      },
+      {
+       "id": "c1-onnx-tcn",
+       "kind": "source",
+       "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+      }
+     ],
+     "kind": "chart-series",
+     "licence_class": "own",
+     "media_type": "application/json",
+     "name": "charts/c1-radar-los-map-psi0.json",
+     "publish": true,
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "budget_class": "studio-showcase",
+     "from": "charts/c1-radar-wrap-mask-psi0.json",
+     "id": "c1-radar-wrap-mask-psi0",
+     "inputs": [
+      {
+       "id": "usgs-3dep-bingham",
+       "kind": "source",
+       "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+      },
+      {
+       "id": "usgs-3dep-bingham-window",
+       "kind": "source",
+       "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+      },
+      {
+       "id": "c1-onnx-chronos-bolt-fine-tuned",
+       "kind": "source",
+       "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+      },
+      {
+       "id": "c1-onnx-patchtst",
+       "kind": "source",
+       "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+      },
+      {
+       "id": "c1-onnx-tcn",
+       "kind": "source",
+       "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+      }
+     ],
+     "kind": "chart-series",
+     "licence_class": "own",
+     "media_type": "application/json",
+     "name": "charts/c1-radar-wrap-mask-psi0.json",
+     "publish": true,
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "budget_class": "studio-showcase",
+     "from": "charts/c1-radar-los-map-psi45.json",
+     "id": "c1-radar-los-map-psi45",
+     "inputs": [
+      {
+       "id": "usgs-3dep-bingham",
+       "kind": "source",
+       "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+      },
+      {
+       "id": "usgs-3dep-bingham-window",
+       "kind": "source",
+       "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+      },
+      {
+       "id": "c1-onnx-chronos-bolt-fine-tuned",
+       "kind": "source",
+       "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+      },
+      {
+       "id": "c1-onnx-patchtst",
+       "kind": "source",
+       "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+      },
+      {
+       "id": "c1-onnx-tcn",
+       "kind": "source",
+       "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+      }
+     ],
+     "kind": "chart-series",
+     "licence_class": "own",
+     "media_type": "application/json",
+     "name": "charts/c1-radar-los-map-psi45.json",
+     "publish": true,
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "budget_class": "studio-showcase",
+     "from": "charts/c1-radar-wrap-mask-psi45.json",
+     "id": "c1-radar-wrap-mask-psi45",
+     "inputs": [
+      {
+       "id": "usgs-3dep-bingham",
+       "kind": "source",
+       "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+      },
+      {
+       "id": "usgs-3dep-bingham-window",
+       "kind": "source",
+       "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+      },
+      {
+       "id": "c1-onnx-chronos-bolt-fine-tuned",
+       "kind": "source",
+       "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+      },
+      {
+       "id": "c1-onnx-patchtst",
+       "kind": "source",
+       "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+      },
+      {
+       "id": "c1-onnx-tcn",
+       "kind": "source",
+       "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+      }
+     ],
+     "kind": "chart-series",
+     "licence_class": "own",
+     "media_type": "application/json",
+     "name": "charts/c1-radar-wrap-mask-psi45.json",
+     "publish": true,
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "budget_class": "studio-showcase",
+     "from": "charts/c1-radar-los-map-psi70.json",
+     "id": "c1-radar-los-map-psi70",
+     "inputs": [
+      {
+       "id": "usgs-3dep-bingham",
+       "kind": "source",
+       "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+      },
+      {
+       "id": "usgs-3dep-bingham-window",
+       "kind": "source",
+       "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+      },
+      {
+       "id": "c1-onnx-chronos-bolt-fine-tuned",
+       "kind": "source",
+       "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+      },
+      {
+       "id": "c1-onnx-patchtst",
+       "kind": "source",
+       "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+      },
+      {
+       "id": "c1-onnx-tcn",
+       "kind": "source",
+       "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+      }
+     ],
+     "kind": "chart-series",
+     "licence_class": "own",
+     "media_type": "application/json",
+     "name": "charts/c1-radar-los-map-psi70.json",
+     "publish": true,
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "budget_class": "studio-showcase",
+     "from": "charts/c1-radar-wrap-mask-psi70.json",
+     "id": "c1-radar-wrap-mask-psi70",
+     "inputs": [
+      {
+       "id": "usgs-3dep-bingham",
+       "kind": "source",
+       "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+      },
+      {
+       "id": "usgs-3dep-bingham-window",
+       "kind": "source",
+       "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+      },
+      {
+       "id": "c1-onnx-chronos-bolt-fine-tuned",
+       "kind": "source",
+       "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+      },
+      {
+       "id": "c1-onnx-patchtst",
+       "kind": "source",
+       "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+      },
+      {
+       "id": "c1-onnx-tcn",
+       "kind": "source",
+       "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+      }
+     ],
+     "kind": "chart-series",
+     "licence_class": "own",
+     "media_type": "application/json",
+     "name": "charts/c1-radar-wrap-mask-psi70.json",
+     "publish": true,
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "budget_class": "studio-showcase",
+     "from": "charts/c1-radar-los-series-psi0.json",
+     "id": "c1-radar-los-series-psi0",
+     "inputs": [
+      {
+       "id": "usgs-3dep-bingham",
+       "kind": "source",
+       "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+      },
+      {
+       "id": "usgs-3dep-bingham-window",
+       "kind": "source",
+       "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+      },
+      {
+       "id": "c1-onnx-chronos-bolt-fine-tuned",
+       "kind": "source",
+       "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+      },
+      {
+       "id": "c1-onnx-patchtst",
+       "kind": "source",
+       "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+      },
+      {
+       "id": "c1-onnx-tcn",
+       "kind": "source",
+       "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+      }
+     ],
+     "kind": "chart-series",
+     "licence_class": "own",
+     "media_type": "application/json",
+     "name": "charts/c1-radar-los-series-psi0.json",
+     "publish": true,
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "budget_class": "studio-showcase",
+     "from": "charts/c1-radar-los-series-psi45.json",
+     "id": "c1-radar-los-series-psi45",
+     "inputs": [
+      {
+       "id": "usgs-3dep-bingham",
+       "kind": "source",
+       "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+      },
+      {
+       "id": "usgs-3dep-bingham-window",
+       "kind": "source",
+       "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+      },
+      {
+       "id": "c1-onnx-chronos-bolt-fine-tuned",
+       "kind": "source",
+       "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+      },
+      {
+       "id": "c1-onnx-patchtst",
+       "kind": "source",
+       "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+      },
+      {
+       "id": "c1-onnx-tcn",
+       "kind": "source",
+       "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+      }
+     ],
+     "kind": "chart-series",
+     "licence_class": "own",
+     "media_type": "application/json",
+     "name": "charts/c1-radar-los-series-psi45.json",
+     "publish": true,
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "budget_class": "studio-showcase",
+     "from": "charts/c1-radar-los-series-psi70.json",
+     "id": "c1-radar-los-series-psi70",
+     "inputs": [
+      {
+       "id": "usgs-3dep-bingham",
+       "kind": "source",
+       "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+      },
+      {
+       "id": "usgs-3dep-bingham-window",
+       "kind": "source",
+       "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+      },
+      {
+       "id": "c1-onnx-chronos-bolt-fine-tuned",
+       "kind": "source",
+       "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+      },
+      {
+       "id": "c1-onnx-patchtst",
+       "kind": "source",
+       "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+      },
+      {
+       "id": "c1-onnx-tcn",
+       "kind": "source",
+       "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+      }
+     ],
+     "kind": "chart-series",
+     "licence_class": "own",
+     "media_type": "application/json",
+     "name": "charts/c1-radar-los-series-psi70.json",
+     "publish": true,
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "budget_class": "studio-showcase",
+     "from": "charts/c1-radar-s4b-cutoff-05.json",
+     "id": "c1-radar-s4b-cutoff-05",
+     "inputs": [
+      {
+       "id": "usgs-3dep-bingham",
+       "kind": "source",
+       "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+      },
+      {
+       "id": "usgs-3dep-bingham-window",
+       "kind": "source",
+       "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+      },
+      {
+       "id": "c1-onnx-chronos-bolt-fine-tuned",
+       "kind": "source",
+       "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+      },
+      {
+       "id": "c1-onnx-patchtst",
+       "kind": "source",
+       "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+      },
+      {
+       "id": "c1-onnx-tcn",
+       "kind": "source",
+       "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+      }
+     ],
+     "kind": "chart-series",
+     "licence_class": "own",
+     "media_type": "application/json",
+     "name": "charts/c1-radar-s4b-cutoff-05.json",
+     "publish": true,
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "budget_class": "studio-showcase",
+     "from": "charts/c1-radar-s4b-cutoff-08.json",
+     "id": "c1-radar-s4b-cutoff-08",
+     "inputs": [
+      {
+       "id": "usgs-3dep-bingham",
+       "kind": "source",
+       "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+      },
+      {
+       "id": "usgs-3dep-bingham-window",
+       "kind": "source",
+       "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+      },
+      {
+       "id": "c1-onnx-chronos-bolt-fine-tuned",
+       "kind": "source",
+       "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+      },
+      {
+       "id": "c1-onnx-patchtst",
+       "kind": "source",
+       "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+      },
+      {
+       "id": "c1-onnx-tcn",
+       "kind": "source",
+       "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+      }
+     ],
+     "kind": "chart-series",
+     "licence_class": "own",
+     "media_type": "application/json",
+     "name": "charts/c1-radar-s4b-cutoff-08.json",
+     "publish": true,
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "budget_class": "studio-showcase",
+     "from": "charts/c1-radar-s4b-table.json",
+     "id": "c1-radar-s4b-table",
+     "inputs": [
+      {
+       "id": "usgs-3dep-bingham",
+       "kind": "source",
+       "sha256": "0e0bc3634a053561fd8b7a176915091072bcd948afdb5d64cf6552bbf7413fc5"
+      },
+      {
+       "id": "usgs-3dep-bingham-window",
+       "kind": "source",
+       "sha256": "4d1e983925ad039925488ab6429ac03c164a593b5415aec63c17cc0e93ec024a"
+      },
+      {
+       "id": "c1-onnx-chronos-bolt-fine-tuned",
+       "kind": "source",
+       "sha256": "c3bb733e518912bca08c238f5cc0885daf1b1376fdb05b01bfd047c88e5b7f07"
+      },
+      {
+       "id": "c1-onnx-patchtst",
+       "kind": "source",
+       "sha256": "a6828219f8c7289f9b32496ed378f32ed21a558d99fe2f24b6336f477ede8f22"
+      },
+      {
+       "id": "c1-onnx-tcn",
+       "kind": "source",
+       "sha256": "eb554d9497904f199b286df30565c466b468f33c3f19ae2e123c3846266a8af5"
+      }
+     ],
+     "kind": "chart-series",
+     "licence_class": "own",
+     "media_type": "application/json",
+     "name": "charts/c1-radar-s4b-table.json",
+     "publish": true,
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "budget_class": "studio-showcase",
+     "from": "radar-results.json",
+     "kind": "table",
+     "licence_class": "own",
+     "name": "radar-results.json",
+     "publish": false,
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "budget_class": "studio-showcase",
+     "from": "results-summary.json",
+     "id": "c1-radar-los-results",
+     "kind": "table",
+     "licence_class": "own",
+     "media_type": "application/json",
+     "name": "results-summary.json",
+     "publish": true,
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "attribution": "Synthetic radar series: a seeded Voight event moves a Gaussian wall patch of the 3DEP 2018 DEM sector (USGS, public domain); line of sight of a radar at 45 degrees, 1,000 m from the peak pixel, wavelength 17.4 mm (illustrative); noise-free, one frame every 18 minutes of event time, never between scans.",
+     "budget_class": "studio-showcase",
+     "from": "shards/c1-los-000.bin",
+     "id": "c1-radar-los-shards-c1-los-000-bin",
+     "kind": "shard",
+     "licence_class": "own",
+     "media_type": "application/octet-stream",
+     "name": "shards/c1-los-000.bin",
+     "publish": true,
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "attribution": "Synthetic radar series: a seeded Voight event moves a Gaussian wall patch of the 3DEP 2018 DEM sector (USGS, public domain); line of sight of a radar at 45 degrees, 1,000 m from the peak pixel, wavelength 17.4 mm (illustrative); noise-free, one frame every 18 minutes of event time, never between scans.",
+     "budget_class": "studio-showcase",
+     "from": "shards/c1-los-000.json",
+     "id": "c1-radar-los-shards-c1-los-000-json",
+     "kind": "shard",
+     "licence_class": "own",
+     "media_type": "application/json",
+     "name": "shards/c1-los-000.json",
+     "publish": true,
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "attribution": "Synthetic radar series: a seeded Voight event moves a Gaussian wall patch of the 3DEP 2018 DEM sector (USGS, public domain); line of sight of a radar at 45 degrees, 1,000 m from the peak pixel, wavelength 17.4 mm (illustrative); noise-free, one frame every 18 minutes of event time, never between scans.",
+     "budget_class": "studio-showcase",
+     "from": "shards/c1-los-001.bin",
+     "id": "c1-radar-los-shards-c1-los-001-bin",
+     "kind": "shard",
+     "licence_class": "own",
+     "media_type": "application/octet-stream",
+     "name": "shards/c1-los-001.bin",
+     "publish": true,
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "attribution": "Synthetic radar series: a seeded Voight event moves a Gaussian wall patch of the 3DEP 2018 DEM sector (USGS, public domain); line of sight of a radar at 45 degrees, 1,000 m from the peak pixel, wavelength 17.4 mm (illustrative); noise-free, one frame every 18 minutes of event time, never between scans.",
+     "budget_class": "studio-showcase",
+     "from": "shards/c1-los-001.json",
+     "id": "c1-radar-los-shards-c1-los-001-json",
+     "kind": "shard",
+     "licence_class": "own",
+     "media_type": "application/json",
+     "name": "shards/c1-los-001.json",
+     "publish": true,
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "attribution": "Synthetic radar series: a seeded Voight event moves a Gaussian wall patch of the 3DEP 2018 DEM sector (USGS, public domain); line of sight of a radar at 45 degrees, 1,000 m from the peak pixel, wavelength 17.4 mm (illustrative); noise-free, one frame every 18 minutes of event time, never between scans.",
+     "budget_class": "studio-showcase",
+     "from": "replay-manifest.json",
+     "id": "c1-radar-los-replay-manifest-json",
+     "kind": "shard",
+     "licence_class": "own",
+     "media_type": "application/json",
+     "name": "replay-manifest.json",
+     "publish": true,
+     "spdx": "CC-BY-4.0"
+    }
+   ],
+   "tool": "pitstudio"
+  }
+ ],
+ "supersedes": "20261201T025350Z-c1-radar-los"
+}

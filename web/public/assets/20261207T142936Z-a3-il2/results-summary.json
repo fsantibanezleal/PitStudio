@@ -1,0 +1,205 @@
+{
+ "extra": {
+  "acceptance": {
+   "failed_check": null,
+   "fixture": false,
+   "rows": [
+    {
+     "comparison": ">=",
+     "id": "SC-014-06",
+     "interval": [
+      0.9630065017930143,
+      1.0
+     ],
+     "met": true,
+     "metric": "episodes with fill factor >= 0.8",
+     "observed": 1.0,
+     "threshold": 0.8
+    },
+    {
+     "comparison": "<=",
+     "id": "SC-014-07",
+     "interval": [
+      0.0,
+      0.03699349820698568
+     ],
+     "met": true,
+     "metric": "stalled episodes",
+     "observed": 0.0,
+     "threshold": 0.05
+    },
+    {
+     "id": "SC-014-08",
+     "interval": null,
+     "metric": "FEE to MPM fill gap",
+     "reported": false,
+     "state": "missing"
+    }
+   ],
+   "status": "complete"
+  },
+  "evaluation": {
+   "baseline_sha256": "837ac9bfa7dad46b31fe4f4eac719cea9aac9090e22d458bd1b038f2ed37dc03",
+   "checkpoint": "model_3000.pt",
+   "checkpoint_sha256": "27b7ad6f968482bdf9d4a1ad24a8bd99d24967f5745b88d89b711e7c87498f3a",
+   "deterministic_actions": true,
+   "episodes": 100,
+   "paired_seeds": true,
+   "rollout_gpu_hours": 0.09280545833333033
+  },
+  "export": {
+   "bytes": 316481,
+   "handoff_sha256": "87d899e62b06f201506c89634b614eca48db554e018ebe4628e896a8abf9e051",
+   "onnx": "Data/Models/pitstudio/robots/il2/policy/il2.onnx",
+   "parity": {
+    "atol": 1e-05,
+    "count": 500,
+    "max_abs": 2.6226043701171875e-06,
+    "ok": true,
+    "rtol": 0.001
+   },
+   "sha256": "c021ae8ae4c88948720c4da1ce71dda21510d81e939cb3a41c6c1f35dee44a76"
+  },
+  "machine": "excavator-110t-class",
+  "machine_note": "class-representative magnitudes, not a measured machine (provenance class derived)",
+  "not_run": [
+   "FEE to MPM gap (SC-014-08, FR-014-23)"
+  ],
+  "report": {
+   "baseline": {
+    "cycle_time_mean_s": 3.084000000000001,
+    "fraction_kf_ge_0_8": 0.99,
+    "fraction_kf_ge_0_8_wilson": [
+     0.9455138038212946,
+     0.9982325679358593
+    ],
+    "fraction_stalled": 0.0,
+    "fraction_stalled_wilson": [
+     0.0,
+     0.03699349820698568
+    ],
+    "kf_mean": 1.1299166357517243,
+    "lift_off_rate": 0.95,
+    "n": 100,
+    "productivity_mean_per_s": 0.8236596225055048
+   },
+   "failed_check": null,
+   "fixture": false,
+   "policy": {
+    "cycle_time_mean_s": 0.6649999999999998,
+    "fraction_kf_ge_0_8": 1.0,
+    "fraction_kf_ge_0_8_wilson": [
+     0.9630065017930143,
+     1.0
+    ],
+    "fraction_stalled": 0.0,
+    "fraction_stalled_wilson": [
+     0.0,
+     0.03699349820698568
+    ],
+    "kf_mean": 1.0550014460086823,
+    "lift_off_rate": 1.0,
+    "n": 100,
+    "productivity_mean_per_s": 1.638173434476464
+   },
+   "status": "complete",
+   "verdicts": {
+    "fill_ge_0_8": {
+     "b": 1,
+     "c": 0,
+     "ci": [
+      0.025000000000000022,
+      1.0
+     ],
+     "kind": "binary",
+     "verdict": "no significant difference"
+    },
+    "productivity": {
+     "ci": [
+      0.7482540778390114,
+      0.8807735461029074
+     ],
+     "kind": "continuous",
+     "mean_difference": 0.8145138119709594,
+     "n": 100,
+     "verdict": "better"
+    }
+   }
+  },
+  "training": {
+   "approximations": [
+    "light vehicles are kinematic footprints, not physics bodies; contact is footprint overlap",
+    "contact of a non-wheel truck link with the terrain is approximated by a chassis tilt beyond 35 degrees from the road plane"
+   ],
+   "gpu_hours": 1.6227291365555558,
+   "num_envs": 3072,
+   "oom_fallback": null,
+   "performance": "local-only",
+   "state": {
+    "iteration": 3000,
+    "normaliser_count": 221184000,
+    "optimiser_steps": 60000
+   },
+   "stopped_by_budget": false,
+   "task_config_sha256": "49922ce539976ee544abd83f9c9ea0072e1dd8892126f423bb71128189dae824",
+   "telemetry": {
+    "max_mem_used_mb": 1833.5,
+    "source": "torch.cuda.mem_get_info, device total minus free, polled every iteration"
+   },
+   "versions": {
+    "cuda": "12.8",
+    "isaaclab": "17.0.2",
+    "isaaclab_newton": "5.4.1",
+    "isaaclab_rl": "0.16.3",
+    "isaaclab_tasks": "18.0.1",
+    "mujoco": "3.11.0",
+    "mujoco_warp": "3.11.0",
+    "newton": "1.5.2",
+    "rsl_rl_lib": "5.4.1",
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "warp_lang": "1.16.0"
+   }
+  }
+ },
+ "headline": [],
+ "label": "Simulation only, against a classical controller on the same simulator; no field claim; calibrated synthetic, not validated against real data",
+ "methods": [
+  "M21"
+ ],
+ "rows": [
+  {
+   "comparison": ">=",
+   "id": "SC-014-06",
+   "interval": [
+    0.9630065017930143,
+    1.0
+   ],
+   "met": true,
+   "metric": "episodes with fill factor >= 0.8",
+   "observed": 1.0,
+   "threshold": 0.8
+  },
+  {
+   "comparison": "<=",
+   "id": "SC-014-07",
+   "interval": [
+    0.0,
+    0.03699349820698568
+   ],
+   "met": true,
+   "metric": "stalled episodes",
+   "observed": 0.0,
+   "threshold": 0.05
+  },
+  {
+   "id": "SC-014-08",
+   "interval": null,
+   "metric": "FEE to MPM fill gap",
+   "reported": false,
+   "state": "missing"
+  }
+ ],
+ "title": "IL-2 excavator dig policy in an FEE soil against a scripted dig",
+ "verdict": "ok"
+}

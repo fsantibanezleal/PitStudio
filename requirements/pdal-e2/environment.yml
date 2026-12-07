@@ -1,0 +1,12 @@
+# The environment that runs the PDAL ground filter of case E2 (FR-017-54), solved from conda-forge only on 2026-12-01.
+# PDAL has no Windows wheel on PyPI, so it lives in its own conda environment and is run as a command line process by
+# pitstudio_studio.survey.lidar_ground; no Python environment of the repository imports it. The exact solve is
+# pdal-e2.explicit.txt (every package URL with its digest); recreate it with
+#   micromamba create -p <env> --file requirements/pdal-e2/pdal-e2.explicit.txt
+name: pdal-e2
+channels:
+  - conda-forge
+dependencies:
+  - pdal=2.10.2
+  - python=3.12
+  - numpy

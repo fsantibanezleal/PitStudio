@@ -1,0 +1,121 @@
+{
+ "caption": {
+  "en": "Observed rates against the thresholds fixed before the run; the interval is reported alongside and decides nothing. ",
+  "es": "Tasas observadas frente a los umbrales fijados antes de la corrida; el intervalo se informa aparte y no decide nada. "
+ },
+ "case": "A2",
+ "chart_type": "table",
+ "id": "a2-il1-acceptance",
+ "kind": "chart-series",
+ "producer": {
+  "label": "Simulation only, against a classical controller on the same simulator; no field claim; calibrated synthetic, not validated against real data",
+  "method": "M21 robot learning: rsl_rl PPO against a classical controller on paired seeds, Isaac Lab on Newton (MuJoCo-Warp)",
+  "tool": "isaaclab",
+  "version": "17.0.2"
+ },
+ "schema_version": "1.0",
+ "serves": [
+  "FR-014-32",
+  "FR-014-33",
+  "FR-014-36",
+  "SC-014-01",
+  "SC-014-02",
+  "SC-014-03",
+  "SC-014-04"
+ ],
+ "status": "ok",
+ "table": {
+  "columns": [
+   {
+    "id": "criterion",
+    "label": {
+     "en": "Criterion",
+     "es": "Criterio"
+    },
+    "type": "text"
+   },
+   {
+    "id": "observed",
+    "label": {
+     "en": "Observed",
+     "es": "Observado"
+    },
+    "type": "number",
+    "unit": "-"
+   },
+   {
+    "id": "threshold",
+    "label": {
+     "en": "Pre-registered threshold",
+     "es": "Umbral preregistrado"
+    },
+    "type": "number",
+    "unit": "-"
+   },
+   {
+    "id": "met",
+    "label": {
+     "en": "Met",
+     "es": "Cumplido"
+    },
+    "type": "text"
+   },
+   {
+    "id": "lo",
+    "label": {
+     "en": "Interval low (reported alongside)",
+     "es": "Intervalo inferior (se informa aparte)"
+    },
+    "type": "number",
+    "unit": "-"
+   },
+   {
+    "id": "hi",
+    "label": {
+     "en": "Interval high",
+     "es": "Intervalo superior"
+    },
+    "type": "number",
+    "unit": "-"
+   }
+  ],
+  "rows": [
+   [
+    "SC-014-01 route success rate",
+    0.0,
+    0.95,
+    "no",
+    0.0,
+    0.03699349820698568
+   ],
+   [
+    "SC-014-02 pooled RMS lateral error (m)",
+    0.43517155498188015,
+    0.5,
+    "yes",
+    null,
+    null
+   ],
+   [
+    "SC-014-03 episodes with minimum TTC >= 3 s",
+    0.98,
+    0.99,
+    "no",
+    0.929988209271456,
+    0.9944980324498376
+   ],
+   [
+    "SC-014-05 IL-1 sim-to-sim gap (RMS lateral error)",
+    null,
+    null,
+    "not run",
+    null,
+    null
+   ]
+  ]
+ },
+ "title": {
+  "en": "Pre-registered acceptance criteria: observed against threshold",
+  "es": "Criterios de aceptacion preregistrados: observado frente al umbral"
+ }
+}

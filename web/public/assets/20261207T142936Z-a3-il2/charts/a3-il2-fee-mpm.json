@@ -1,0 +1,25 @@
+{
+ "case": "A3",
+ "chart_type": "bar",
+ "id": "a3-il2-fee-mpm",
+ "kind": "chart-series",
+ "not_run_reason": {
+  "en": "The coupled rigid-MPM smoke (T-014-063) was not run: IL-2b is not run and no FEE to MPM gap is published (FR-014-23).",
+  "es": "El ensayo acoplado rigido-MPM (T-014-063) no se corrio: IL-2b no se corrio y no se publica brecha FEE a MPM (FR-014-23)."
+ },
+ "producer": {
+  "label": "Simulation only, against a classical controller on the same simulator; no field claim; calibrated synthetic, not validated against real data",
+  "method": "M21 robot learning: rsl_rl PPO against a classical controller on paired seeds, Isaac Lab on Newton (MuJoCo-Warp)",
+  "tool": "isaaclab",
+  "version": "17.0.2"
+ },
+ "schema_version": "1.0",
+ "serves": [
+  "SC-014-08"
+ ],
+ "status": "not-run",
+ "title": {
+  "en": "IL-2 FEE to MPM fill gap",
+  "es": "Brecha de llenado FEE a MPM de IL-2"
+ }
+}

@@ -1,0 +1,60 @@
+{
+ "bbox_m": {
+  "max": [
+   944.8885349798693,
+   816.7955320677314,
+   0.0
+  ],
+  "min": [
+   -1364.7979115734981,
+   -883.6819021498846,
+   -449.9951461150319
+  ]
+ },
+ "channels": [
+  {
+   "max": 944.8885349798693,
+   "min": -1364.7979115734981,
+   "name": "x",
+   "unit": "m"
+  },
+  {
+   "max": 816.7955320677314,
+   "min": -883.6819021498846,
+   "name": "y",
+   "unit": "m"
+  },
+  {
+   "max": 0.0,
+   "min": -449.9951461150319,
+   "name": "z",
+   "unit": "m"
+  },
+  {
+   "max": 1.0,
+   "min": 0.0,
+   "name": "loaded",
+   "unit": "1"
+  }
+ ],
+ "code_range": {
+  "max": 65535,
+  "min": 0
+ },
+ "code_type": "uint16",
+ "document": "replay-shard-header",
+ "encoding": "raw16",
+ "fps": 2.0,
+ "frames": {
+  "count": 3601,
+  "start": 0
+ },
+ "items": 16,
+ "kind": "pose",
+ "payload": {
+  "bytes": 460928,
+  "path": "shard-000.bin",
+  "sha256": "4d01d358fc342796508ca9d6c75b866902550116d049d9974b4f01a84ab136d1"
+ },
+ "schema_version": "1.0"
+}

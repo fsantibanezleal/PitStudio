@@ -1,0 +1,307 @@
+{
+ "caption": {
+  "en": "Mean throughput of the four classical rules over 30 seeds: environment against the reference DES, fast mode gated at 3 %, traffic mode reported only.",
+  "es": "Rendimiento medio de las cuatro reglas clasicas en 30 semillas: entorno contra el DES de referencia, modo rapido con puerta de 3 %, modo trafico solo informado."
+ },
+ "case": "A1",
+ "chart_type": "table",
+ "id": "a1-env-fidelity",
+ "kind": "chart-series",
+ "producer": {
+  "label": "calibrated synthetic \u2014 not validated against real data; known DES cycle-time bias, see the run summary",
+  "method": "paired comparison of seven dispatchers on the same pre-registered seeds in the reference discrete-event haulage simulation (traffic mode, engine profile)",
+  "tool": "minehaulsim-pytorch",
+  "version": "0.12.1+mp0.0.0+gcabb880+torch2.14.1"
+ },
+ "schema_version": "1.0",
+ "serves": [
+  "SC-007-04"
+ ],
+ "status": "ok",
+ "table": {
+  "columns": [
+   {
+    "id": "fleet",
+    "label": {
+     "en": "Trucks",
+     "es": "Camiones"
+    },
+    "type": "number",
+    "unit": "1"
+   },
+   {
+    "id": "rule",
+    "label": {
+     "en": "Rule",
+     "es": "Regla"
+    },
+    "type": "text"
+   },
+   {
+    "id": "mode",
+    "label": {
+     "en": "DES mode",
+     "es": "Modo del DES"
+    },
+    "type": "text"
+   },
+   {
+    "id": "des",
+    "label": {
+     "en": "DES throughput",
+     "es": "Rendimiento del DES"
+    },
+    "type": "number",
+    "unit": "t/h"
+   },
+   {
+    "id": "env",
+    "label": {
+     "en": "Environment throughput",
+     "es": "Rendimiento del entorno"
+    },
+    "type": "number",
+    "unit": "t/h"
+   },
+   {
+    "id": "gap",
+    "label": {
+     "en": "Relative gap",
+     "es": "Brecha relativa"
+    },
+    "type": "number",
+    "unit": "%"
+   },
+   {
+    "id": "gate",
+    "label": {
+     "en": "Gate (3 %)",
+     "es": "Puerta (3 %)"
+    },
+    "type": "text"
+   }
+  ],
+  "rows": [
+   [
+    16,
+    "Fixed",
+    "fast",
+    7113.3,
+    7118.7,
+    0.0763,
+    "passed"
+   ],
+   [
+    16,
+    "Nearest",
+    "fast",
+    3369.1,
+    3400.6,
+    0.936,
+    "passed"
+   ],
+   [
+    16,
+    "SPTF",
+    "fast",
+    7423.9,
+    7409.3,
+    0.197,
+    "passed"
+   ],
+   [
+    16,
+    "Shortest queue",
+    "fast",
+    7522.8,
+    7497.6,
+    0.335,
+    "passed"
+   ],
+   [
+    16,
+    "Fixed",
+    "traffic",
+    6864.2,
+    7118.7,
+    3.71,
+    "reported, not gated"
+   ],
+   [
+    16,
+    "Nearest",
+    "traffic",
+    3362.3,
+    3400.6,
+    1.14,
+    "reported, not gated"
+   ],
+   [
+    16,
+    "SPTF",
+    "traffic",
+    7151.7,
+    7409.3,
+    3.6,
+    "reported, not gated"
+   ],
+   [
+    16,
+    "Shortest queue",
+    "traffic",
+    7132.8,
+    7497.6,
+    5.11,
+    "reported, not gated"
+   ],
+   [
+    24,
+    "Fixed",
+    "fast",
+    8821.1,
+    8864.3,
+    0.489,
+    "passed"
+   ],
+   [
+    24,
+    "Nearest",
+    "fast",
+    3541.3,
+    3566.3,
+    0.706,
+    "passed"
+   ],
+   [
+    24,
+    "SPTF",
+    "fast",
+    9126.8,
+    9125.5,
+    0.014,
+    "passed"
+   ],
+   [
+    24,
+    "Shortest queue",
+    "fast",
+    9065.4,
+    9060.2,
+    0.0574,
+    "passed"
+   ],
+   [
+    24,
+    "Fixed",
+    "traffic",
+    8625.5,
+    8864.3,
+    2.77,
+    "reported, not gated"
+   ],
+   [
+    24,
+    "Nearest",
+    "traffic",
+    3536.6,
+    3566.3,
+    0.841,
+    "reported, not gated"
+   ],
+   [
+    24,
+    "SPTF",
+    "traffic",
+    8977.0,
+    9125.5,
+    1.65,
+    "reported, not gated"
+   ],
+   [
+    24,
+    "Shortest queue",
+    "traffic",
+    8829.4,
+    9060.2,
+    2.61,
+    "reported, not gated"
+   ],
+   [
+    8,
+    "Fixed",
+    "fast",
+    4392.1,
+    4371.0,
+    0.481,
+    "passed"
+   ],
+   [
+    8,
+    "Nearest",
+    "fast",
+    3195.9,
+    3229.3,
+    1.04,
+    "passed"
+   ],
+   [
+    8,
+    "SPTF",
+    "fast",
+    4728.5,
+    4739.7,
+    0.237,
+    "passed"
+   ],
+   [
+    8,
+    "Shortest queue",
+    "fast",
+    4378.7,
+    4372.6,
+    0.14,
+    "passed"
+   ],
+   [
+    8,
+    "Fixed",
+    "traffic",
+    4157.5,
+    4371.0,
+    5.14,
+    "reported, not gated"
+   ],
+   [
+    8,
+    "Nearest",
+    "traffic",
+    3181.6,
+    3229.3,
+    1.5,
+    "reported, not gated"
+   ],
+   [
+    8,
+    "SPTF",
+    "traffic",
+    4517.6,
+    4739.7,
+    4.92,
+    "reported, not gated"
+   ],
+   [
+    8,
+    "Shortest queue",
+    "traffic",
+    4121.8,
+    4372.6,
+    6.08,
+    "reported, not gated"
+   ]
+  ]
+ },
+ "title": {
+  "en": "Training environment against the reference DES",
+  "es": "Entorno de entrenamiento contra el DES de referencia"
+ }
+}

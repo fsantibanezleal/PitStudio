@@ -1,0 +1,317 @@
+{
+ "job": "c2-cpu",
+ "kind": "cpu",
+ "case": "C2",
+ "recipe": "cases/c2-cpu.yaml",
+ "slug": "c2-cpu-40m",
+ "supersedes": "20261205T125506Z-c2-cpu-40m",
+ "seed": 0,
+ "label": "synthetic breach scenario of a hypothetical facility on real terrain, not validated against real data; computed on the CPU at 40 m cells (the GPU run supersedes it)",
+ "producer_paths": [
+  "studio/src/pitstudio_studio/physics/swe.py",
+  "studio/src/pitstudio_studio/physics/swe_benchmarks.py",
+  "studio/src/pitstudio_studio/physics/c2_breach.py",
+  "studio/recipes/cases/c2-cpu.yaml"
+ ],
+ "notes": [
+  "Second-order MUSCL scheme with SSP-RK2, the hydrostatic reconstruction of Audusse et al. 2004 and the quadratic rheology of O'Brien, Julien and Fullerton 1993 (turbulent-dispersive stress with n_td low, central and high); the recipe lists the limits.",
+  "Three breach scenarios of a hypothetical facility plus two n_td sensitivity rows over the 3DEP 2018 DEM block-averaged to 40 m; the benchmark report is that of the CPU device.",
+  "Republished with depth frames: s1-reference as a Float32 field tile (37 frames, 10 min apart, 120 x 200 cells of 40 m, site frame, threshold 0.05 m) and its replay manifest (schema 1.1); all five scenarios rerun, KPIs identical."
+ ],
+ "stages": [
+  {
+   "id": "st50_physics",
+   "variant": "swe-breach-cpu-coarse",
+   "tool": "warp",
+   "outputs": [
+    {
+     "name": "c2-run.json",
+     "from": "c2-run.json",
+     "kind": "table",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-run-summary",
+     "media_type": "application/json",
+     "required_fields": [
+      "scenarios",
+      "terrain",
+      "breach",
+      "solver"
+     ],
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "swe-benchmarks.json",
+     "from": "swe-benchmarks.json",
+     "kind": "table",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-solver-benchmarks",
+     "media_type": "application/json",
+     "required_fields": [
+      "rows",
+      "device",
+      "solver"
+     ],
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-depth-map-s1-reference.json",
+     "from": "charts/c2-depth-map-s1-reference.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-depth-map-s1-reference",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-arrival-map-s1-reference.json",
+     "from": "charts/c2-arrival-map-s1-reference.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-arrival-map-s1-reference",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-depth-map-s2-fluid.json",
+     "from": "charts/c2-depth-map-s2-fluid.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-depth-map-s2-fluid",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-arrival-map-s2-fluid.json",
+     "from": "charts/c2-arrival-map-s2-fluid.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-arrival-map-s2-fluid",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-depth-map-s3-large.json",
+     "from": "charts/c2-depth-map-s3-large.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-depth-map-s3-large",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-arrival-map-s3-large.json",
+     "from": "charts/c2-arrival-map-s3-large.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-arrival-map-s3-large",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-depth-map-s1-ntd-low.json",
+     "from": "charts/c2-depth-map-s1-ntd-low.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-depth-map-s1-ntd-low",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-arrival-map-s1-ntd-low.json",
+     "from": "charts/c2-arrival-map-s1-ntd-low.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-arrival-map-s1-ntd-low",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-depth-map-s1-ntd-high.json",
+     "from": "charts/c2-depth-map-s1-ntd-high.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-depth-map-s1-ntd-high",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-arrival-map-s1-ntd-high.json",
+     "from": "charts/c2-arrival-map-s1-ntd-high.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-arrival-map-s1-ntd-high",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-arrival-distance.json",
+     "from": "charts/c2-arrival-distance.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-arrival-distance",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-front-time.json",
+     "from": "charts/c2-front-time.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-front-time",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-area-time.json",
+     "from": "charts/c2-area-time.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-area-time",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-pit-volume.json",
+     "from": "charts/c2-pit-volume.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-pit-volume",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-area-bars.json",
+     "from": "charts/c2-area-bars.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-area-bars",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-depth-bars.json",
+     "from": "charts/c2-depth-bars.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-depth-bars",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-kpi-table.json",
+     "from": "charts/c2-kpi-table.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-kpi-table",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "c2-solver-verification.json",
+     "from": "charts/c2-solver-verification.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-solver-verification",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "shards/c2-s1-reference-000.json",
+     "from": "shards/c2-s1-reference-000.json",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-depth-shard-000-header",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "shards/c2-s1-reference-000.bin",
+     "from": "shards/c2-s1-reference-000.bin",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-depth-shard-000",
+     "media_type": "application/octet-stream",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    },
+    {
+     "name": "replay-manifest.json",
+     "from": "replay-manifest.json",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "c2cpu-replay-manifest",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+    }
+   ]
+  }
+ ]
+}

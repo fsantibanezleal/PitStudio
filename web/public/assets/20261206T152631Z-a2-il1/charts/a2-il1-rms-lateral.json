@@ -1,0 +1,75 @@
+{
+ "caption": {
+  "en": "Pooled over all control steps of the 100 episodes. ",
+  "es": "Agrupado sobre todos los pasos de control de los 100 episodios. "
+ },
+ "case": "A2",
+ "categories": [
+  {
+   "id": "policy",
+   "label": {
+    "en": "IL-1 policy",
+    "es": "Politica IL-1"
+   }
+  },
+  {
+   "id": "baseline",
+   "label": {
+    "en": "pure pursuit + PID",
+    "es": "persecucion pura + PID"
+   }
+  }
+ ],
+ "chart_type": "bar",
+ "id": "a2-il1-rms-lateral",
+ "kind": "chart-series",
+ "producer": {
+  "label": "Simulation only, against a classical controller on the same simulator; no field claim; calibrated synthetic, not validated against real data",
+  "method": "M21 robot learning: rsl_rl PPO against a classical controller on paired seeds, Isaac Lab on Newton (MuJoCo-Warp)",
+  "tool": "isaaclab",
+  "version": "17.0.2"
+ },
+ "schema_version": "1.0",
+ "series": [
+  {
+   "id": "rms",
+   "label": {
+    "en": "RMS lateral error",
+    "es": "Error lateral RMS"
+   },
+   "n": 100,
+   "y": [
+    0.43517155498188015,
+    0.09034358925205216
+   ]
+  }
+ ],
+ "serves": [
+  "FR-014-32",
+  "FR-014-33",
+  "FR-014-36",
+  "SC-014-01",
+  "SC-014-02",
+  "SC-014-03",
+  "SC-014-04"
+ ],
+ "status": "ok",
+ "title": {
+  "en": "IL-1 pooled RMS lateral error",
+  "es": "Error lateral RMS agrupado de IL-1"
+ },
+ "x_axis": {
+  "label": {
+   "en": "Controller",
+   "es": "Controlador"
+  },
+  "unit": "-"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Lateral error",
+   "es": "Error lateral"
+  },
+  "unit": "m"
+ }
+}

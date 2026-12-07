@@ -1,0 +1,128 @@
+{
+ "extra": {
+  "classes_without_instance": [
+   "boulder"
+  ],
+  "exclusions": {
+   "phash-near-duplicate": 116,
+   "seed-not-training": 56
+  },
+  "producer": {
+   "application": "NVIDIA Isaac Sim",
+   "synthetic_data": "Replicator (omni.replicator.core 1.13.36)",
+   "version": "6.1.0.0"
+  }
+ },
+ "headline": [
+  {
+   "name": "Rendered frames in the index",
+   "note": "19,828 frames of the dataset index, rendered with NVIDIA Isaac Sim 6.1.0.0 (Replicator (omni.replicator.core 1.13.36)); calibrated synthetic, not validated against real data; sim-to-real not measured",
+   "unit": "frames",
+   "value": 19828
+  },
+  {
+   "name": "Structured frames",
+   "note": "19,828 frames of the dataset index, rendered with NVIDIA Isaac Sim 6.1.0.0 (Replicator (omni.replicator.core 1.13.36)); calibrated synthetic, not validated against real data; sim-to-real not measured",
+   "unit": "frames",
+   "value": 9950
+  },
+  {
+   "name": "Unstructured frames",
+   "note": "19,828 frames of the dataset index, rendered with NVIDIA Isaac Sim 6.1.0.0 (Replicator (omni.replicator.core 1.13.36)); calibrated synthetic, not validated against real data; sim-to-real not measured",
+   "unit": "frames",
+   "value": 9878
+  },
+  {
+   "name": "Held-out test frames",
+   "note": "19,828 frames of the dataset index, rendered with NVIDIA Isaac Sim 6.1.0.0 (Replicator (omni.replicator.core 1.13.36)); calibrated synthetic, not validated against real data; sim-to-real not measured",
+   "unit": "frames",
+   "value": 1045
+  },
+  {
+   "name": "Gallery thumbnails",
+   "note": "at most 300; 19,828 frames of the dataset index, rendered with NVIDIA Isaac Sim 6.1.0.0 (Replicator (omni.replicator.core 1.13.36)); calibrated synthetic, not validated against real data; sim-to-real not measured",
+   "unit": "thumbnails",
+   "value": 296
+  }
+ ],
+ "honesty_label": "calibrated synthetic \u2014 not validated against real data",
+ "label": "calibrated synthetic \u2014 not validated against real data; sim-to-real not measured; the frames are renders of one procedural pit, no real image is in the set",
+ "methods": [
+  "M10"
+ ],
+ "rows": [
+  {
+   "arm": "structured",
+   "frames": 7876,
+   "split": "train"
+  },
+  {
+   "arm": "structured",
+   "frames": 1029,
+   "split": "validation"
+  },
+  {
+   "arm": "structured",
+   "frames": 1045,
+   "split": "test"
+  },
+  {
+   "arm": "unstructured",
+   "frames": 9878,
+   "split": "train"
+  },
+  {
+   "arm": "structured",
+   "class_name": "haul_truck",
+   "instances": 19346
+  },
+  {
+   "arm": "structured",
+   "class_name": "shovel",
+   "instances": 4621
+  },
+  {
+   "arm": "structured",
+   "class_name": "light_vehicle",
+   "instances": 9574
+  },
+  {
+   "arm": "structured",
+   "class_name": "person",
+   "instances": 11906
+  },
+  {
+   "arm": "structured",
+   "class_name": "boulder",
+   "instances": 0
+  },
+  {
+   "arm": "unstructured",
+   "class_name": "haul_truck",
+   "instances": 19140
+  },
+  {
+   "arm": "unstructured",
+   "class_name": "shovel",
+   "instances": 4647
+  },
+  {
+   "arm": "unstructured",
+   "class_name": "light_vehicle",
+   "instances": 9317
+  },
+  {
+   "arm": "unstructured",
+   "class_name": "person",
+   "instances": 11401
+  },
+  {
+   "arm": "unstructured",
+   "class_name": "boulder",
+   "instances": 0
+  }
+ ],
+ "sim_to_real": "not measured",
+ "title": "B2 synthetic perception dataset: rendered frames, annotated gallery and dataset card",
+ "verdict": "ok"
+}

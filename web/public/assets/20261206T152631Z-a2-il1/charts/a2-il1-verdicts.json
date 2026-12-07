@@ -1,0 +1,134 @@
+{
+ "caption": {
+  "en": "One verdict per metric, no composite verdict.",
+  "es": "Un veredicto por metrica, sin veredicto compuesto."
+ },
+ "case": "A2",
+ "chart_type": "table",
+ "id": "a2-il1-verdicts",
+ "kind": "chart-series",
+ "producer": {
+  "label": "Simulation only, against a classical controller on the same simulator; no field claim; calibrated synthetic, not validated against real data",
+  "method": "M21 robot learning: rsl_rl PPO against a classical controller on paired seeds, Isaac Lab on Newton (MuJoCo-Warp)",
+  "tool": "isaaclab",
+  "version": "17.0.2"
+ },
+ "schema_version": "1.0",
+ "serves": [
+  "FR-014-32",
+  "FR-014-33",
+  "FR-014-36",
+  "SC-014-01",
+  "SC-014-02",
+  "SC-014-03",
+  "SC-014-04"
+ ],
+ "status": "ok",
+ "table": {
+  "columns": [
+   {
+    "id": "metric",
+    "label": {
+     "en": "Metric",
+     "es": "Metrica"
+    },
+    "type": "text"
+   },
+   {
+    "id": "policy",
+    "label": {
+     "en": "Policy (mean or rate)",
+     "es": "Politica (media o tasa)"
+    },
+    "type": "number",
+    "unit": "-"
+   },
+   {
+    "id": "baseline",
+    "label": {
+     "en": "Baseline (mean or rate)",
+     "es": "Referencia (media o tasa)"
+    },
+    "type": "number",
+    "unit": "-"
+   },
+   {
+    "id": "diff",
+    "label": {
+     "en": "Paired difference (policy better is positive)",
+     "es": "Diferencia pareada (positivo: mejor la politica)"
+    },
+    "type": "number",
+    "unit": "-"
+   },
+   {
+    "id": "lo",
+    "label": {
+     "en": "95 % lower",
+     "es": "95 % inferior"
+    },
+    "type": "number",
+    "unit": "-"
+   },
+   {
+    "id": "hi",
+    "label": {
+     "en": "95 % upper",
+     "es": "95 % superior"
+    },
+    "type": "number",
+    "unit": "-"
+   },
+   {
+    "id": "verdict",
+    "label": {
+     "en": "Verdict by the decision rule",
+     "es": "Veredicto por la regla de decision"
+    },
+    "type": "text"
+   }
+  ],
+  "rows": [
+   [
+    "Route success",
+    0.0,
+    0.61,
+    0.0,
+    0.0,
+    0.05868122393229261,
+    "worse"
+   ],
+   [
+    "RMS lateral error (m)",
+    0.43517155498188015,
+    0.09034358925205216,
+    -0.6050974527014273,
+    -0.6918729917987144,
+    -0.5183219136041403,
+    "worse"
+   ],
+   [
+    "Minimum TTC (s)",
+    21.49547986328602,
+    10.15654529716121,
+    11.338934566124808,
+    9.166133281814195,
+    13.51173585043542,
+    "better"
+   ],
+   [
+    "Energy (kWh/(t km))",
+    0.4157179759573703,
+    0.3978434857981028,
+    -0.017874490159267484,
+    -0.13221091108738514,
+    0.09646193076885018,
+    "no significant difference"
+   ]
+  ]
+ },
+ "title": {
+  "en": "IL-1 against pure pursuit + PID: one verdict per metric",
+  "es": "IL-1 frente a persecucion pura + PID: un veredicto por metrica"
+ }
+}

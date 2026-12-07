@@ -1,0 +1,87 @@
+{
+ "caption": {
+  "en": "Mean over the episodes with the Student-t 95 % interval of the mean; traction power only, no regeneration. ",
+  "es": "Media sobre los episodios con el intervalo t de Student 95 % de la media; solo potencia de traccion, sin regeneracion. "
+ },
+ "case": "A2",
+ "categories": [
+  {
+   "id": "policy",
+   "label": {
+    "en": "IL-1 policy",
+    "es": "Politica IL-1"
+   }
+  },
+  {
+   "id": "baseline",
+   "label": {
+    "en": "pure pursuit + PID",
+    "es": "persecucion pura + PID"
+   }
+  }
+ ],
+ "chart_type": "bar",
+ "id": "a2-il1-energy",
+ "kind": "chart-series",
+ "producer": {
+  "label": "Simulation only, against a classical controller on the same simulator; no field claim; calibrated synthetic, not validated against real data",
+  "method": "M21 robot learning: rsl_rl PPO against a classical controller on paired seeds, Isaac Lab on Newton (MuJoCo-Warp)",
+  "tool": "isaaclab",
+  "version": "17.0.2"
+ },
+ "schema_version": "1.0",
+ "series": [
+  {
+   "band_label": {
+    "en": "95 % interval of the mean",
+    "es": "Intervalo 95 % de la media"
+   },
+   "hi": [
+    0.5338345900123174,
+    0.4136614493847443
+   ],
+   "id": "energy",
+   "label": {
+    "en": "Energy",
+    "es": "Energia"
+   },
+   "lo": [
+    0.29760136190242326,
+    0.3820255222114613
+   ],
+   "n": 100,
+   "y": [
+    0.4157179759573703,
+    0.3978434857981028
+   ]
+  }
+ ],
+ "serves": [
+  "FR-014-32",
+  "FR-014-33",
+  "FR-014-36",
+  "SC-014-01",
+  "SC-014-02",
+  "SC-014-03",
+  "SC-014-04"
+ ],
+ "status": "ok",
+ "title": {
+  "en": "IL-1 traction energy per gross tonne-kilometre",
+  "es": "Energia de traccion de IL-1 por tonelada bruta-kilometro"
+ },
+ "x_axis": {
+  "label": {
+   "en": "Controller",
+   "es": "Controlador"
+  },
+  "unit": "-"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Traction energy",
+   "es": "Energia de traccion"
+  },
+  "unit": "kWh/(t.km)"
+ }
+}

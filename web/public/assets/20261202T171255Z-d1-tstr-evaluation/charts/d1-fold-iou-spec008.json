@@ -1,0 +1,86 @@
+{
+ "caption": {
+  "en": "Mean over the 48 test originals of each fold. Mendeley Data 78ht3pjsr4, CC BY 4.0.",
+  "es": "Media sobre los 48 originales de prueba de cada particion. Mendeley Data 78ht3pjsr4, CC BY 4.0."
+ },
+ "case": "D1",
+ "categories": [
+  {
+   "id": "fold-0",
+   "label": {
+    "en": "Fold 0",
+    "es": "Particion 0"
+   }
+  },
+  {
+   "id": "fold-1",
+   "label": {
+    "en": "Fold 1",
+    "es": "Particion 1"
+   }
+  },
+  {
+   "id": "fold-2",
+   "label": {
+    "en": "Fold 2",
+    "es": "Particion 2"
+   }
+  },
+  {
+   "id": "fold-3",
+   "label": {
+    "en": "Fold 3",
+    "es": "Particion 3"
+   }
+  },
+  {
+   "id": "fold-4",
+   "label": {
+    "en": "Fold 4",
+    "es": "Particion 4"
+   }
+  }
+ ],
+ "chart_type": "bar",
+ "id": "d1-fold-iou-spec008",
+ "kind": "chart-series",
+ "producer": {
+  "label": "real images (Mendeley Data 78ht3pjsr4, CC BY 4.0), metrics only; synthetic piles of the pile generator of spec 012",
+  "method": "D1 evaluation of spec 012: U-Net arms, scikit-image watershed with a Swebrec fit, paired cluster bootstrap",
+  "tool": "pitstudio",
+  "version": "0.0.0"
+ },
+ "schema_version": "1.0",
+ "series": [
+  {
+   "id": "watershed",
+   "label": {
+    "en": "Watershed + Swebrec (tuned per fold)",
+    "es": "Watershed + Swebrec (ajustado por particion)"
+   },
+   "y": [
+    0.5700020368180345,
+    0.6903331864295353,
+    0.716399952847978,
+    0.6654468019615024,
+    0.6426769841453859
+   ]
+  }
+ ],
+ "serves": [
+  "FR-012-29",
+  "FR-012-28"
+ ],
+ "status": "ok",
+ "title": {
+  "en": "Foreground IoU per fold of the spec 008 split",
+  "es": "IoU de primer plano por particion de la division de la spec 008"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Foreground IoU",
+   "es": "IoU de primer plano"
+  },
+  "unit": "1"
+ }
+}

@@ -1,0 +1,38 @@
+# Case A2, IL-1 pose replay (spec 014 FR-014-32 FR-014-35, spec 007 FR-007-48): the truck on its ramp under the learned policy and under pure pursuit + PID.
+# One GPU queue job, a1-il-7-il1-trace: the evaluation rollout of a1-il-3-il1-eval played again (same checkpoint, same 100 paired seeds, deterministic actions) with the pose of every
+# environment kept at every control step (20 Hz), then on the CPU the first 8 evaluation seeds of each arm, in seed order and never picked by outcome, written as 16-bit pose shards by
+# pitstudio_isaaclab.il1_replay. Items: the 8 policy episodes, then the same 8 seeds of the baseline. The GPU is not bit-for-bit repeatable: this rerun ends 92 of the 100 policy episodes
+# and 97 of the 100 baseline episodes for the same reason as the published evaluation, so the replay shows a second evaluation run, not the published episodes.
+# Machine: class-representative magnitudes of a 227 t rigid truck (provenance class derived), not a measured machine. Simulation only, no field claim.
+id: a2-il1-replay
+case: A2
+seed: 1000000
+description: A2 IL-1 poses of the learned policy and of pure pursuit + PID on eight paired evaluation seeds of the Bingham ramp window, as replay shards.
+stages:
+- id: st60_il_train
+  variant: pit-haultruck-ramp-replay
+  env: isaaclab
+  tool: isaac-lab
+  entry: pitstudio_isaaclab.rollout
+  inputs: []
+  params:
+    task_file: studio/isaaclab/tasks/il1.json
+    machine_file: studio/isaaclab/machines/haul-truck-cat793f-class.json
+    queue_jobs:
+    - a1-il-7-il1-trace
+  resources:
+    gpu: gpu0.compute
+    disk_gib_est: 0.1
+    cpu: 4
+  determinism: statistical
+  timeout_s: 7200
+  outputs:
+  - path: replay-manifest.json
+    schema: replay-manifest
+    publish: true
+  - path: shards/shard-000.json
+    schema: replay-shard-header
+    publish: true
+  - path: shards/shard-000.bin
+    schema: replay-shard
+    publish: true

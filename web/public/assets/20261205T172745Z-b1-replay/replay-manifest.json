@@ -1,0 +1,39 @@
+{
+ "bbox_m": {
+  "max": [
+   953.0740008537601,
+   825.2300910411165,
+   0.0
+  ],
+  "min": [
+   -1380.5179589955433,
+   -891.2233838783119,
+   -540.0
+  ]
+ },
+ "code_type": "uint16",
+ "document": "replay-manifest",
+ "fps": 2.0,
+ "frames": 3601,
+ "items": 28,
+ "kind": "pose",
+ "schema_version": "1.0",
+ "seed": 0,
+ "shards": [
+  {
+   "bytes": 1008280,
+   "frames": {
+    "count": 3601,
+    "start": 0
+   },
+   "header": "shards/shard-000.json",
+   "payload": "shards/shard-000.bin",
+   "sha256": "6f11355bdebc8de0b8665b8f5aef41ee23315bad150584681fedfd7a395e83bf"
+  }
+ ],
+ "solver": {
+  "name": "minehaulsim",
+  "version": "0.12.1"
+ },
+ "units": "m"
+}

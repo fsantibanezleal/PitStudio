@@ -1,0 +1,72 @@
+{
+ "bbox_m": {
+  "max": [
+   113.62868395690347,
+   -333.1714749820427,
+   0.0
+  ],
+  "min": [
+   -1364.7979115734981,
+   -883.6774444716737,
+   -150.00330576404073
+  ]
+ },
+ "channels": [
+  {
+   "max": 113.62868395690347,
+   "min": -1364.7979115734981,
+   "name": "x",
+   "unit": "m"
+  },
+  {
+   "max": -333.1714749820427,
+   "min": -883.6774444716737,
+   "name": "y",
+   "unit": "m"
+  },
+  {
+   "max": 0.0,
+   "min": -150.00330576404073,
+   "name": "z",
+   "unit": "m"
+  },
+  {
+   "max": 1.0,
+   "min": 0.0,
+   "name": "loaded",
+   "unit": "1"
+  },
+  {
+   "max": 622.8898262843777,
+   "min": 0.0,
+   "name": "energy_diesel_kwh",
+   "unit": "1"
+  },
+  {
+   "max": 254.89689472102776,
+   "min": -35.791674489014895,
+   "name": "energy_bev_kwh",
+   "unit": "1"
+  }
+ ],
+ "code_range": {
+  "max": 65535,
+  "min": 0
+ },
+ "code_type": "uint16",
+ "document": "replay-shard-header",
+ "encoding": "raw16",
+ "fps": 2.0,
+ "frames": {
+  "count": 3601,
+  "start": 0
+ },
+ "items": 12,
+ "kind": "pose",
+ "payload": {
+  "bytes": 518544,
+  "path": "shard-000.bin",
+  "sha256": "5c2d1de5da81cc12ac261072d81f7aee604d306ca36114a1a9fc6c15ab520b53"
+ },
+ "schema_version": "1.0"
+}

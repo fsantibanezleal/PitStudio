@@ -1,0 +1,31 @@
+{
+ "kind": "c1-workbench-parity-report",
+ "schema_version": "1.0",
+ "engine": "geotech-section",
+ "engine_version": "1.0.0",
+ "reference": "pitstudio.slope (lem, pof, hoekbrown), Python, numpy",
+ "class": "analytical-iterative",
+ "tolerance": {
+  "atol_s_y": 1e-12,
+  "rtol": 1e-8,
+  "statement": "|y_ts - y_py| <= 1e-12 s_y + rtol |y_py|, rtol = max(1e-9, 10 x 1e-9) (FR-018-51)"
+ },
+ "pof_tolerance": "failing count equal on the reference sample matrix; own generator within 3 sqrt(p(1-p)/N) + 1/N (FR-018-52)",
+ "fixture_sha256": "beacc62a7b01b9df8ad0cf24938013ac08138b6ac901f1321afe148ea6e65f93",
+ "engine_sha256": "1515655500f154ec438f0c241ee85c52f07449c8fb72ea2867733d54ae7cd1c4",
+ "cases": [
+  "usgs-3dep-bingham-s1",
+  "usgs-3dep-bingham-s1-mc",
+  "usgs-3dep-bingham-s2",
+  "usgs-3dep-bingham-s2-mc",
+  "usgs-3dep-bingham-s3",
+  "usgs-3dep-bingham-s3-mc"
+ ],
+ "values_compared": 2249,
+ "max_observed_error": {
+  "absolute": 7.275957614183426e-12,
+  "relative": 1.7330239594707966e-14,
+  "ratio_to_tolerance": 0.0000017330188047661523
+ },
+ "verdict": "pass"
+}

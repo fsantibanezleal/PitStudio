@@ -1,0 +1,355 @@
+{
+ "kind": "run",
+ "schema_version": "1.0",
+ "run_id": "20261201T053532Z-b1-traffic-sweep",
+ "recipe": {
+  "id": "b1",
+  "path": "cases/b1.yaml",
+  "sha256": "a2346e5152d009f9132d8f6a21183e16dac4246b60f0f46bb4f2fb3c815f473a"
+ },
+ "git_sha": "ada2f81bb5409b7bf683c17684e028a618ffed71",
+ "git_dirty": false,
+ "runner_version": "0.1.0",
+ "created": "2026-12-01T05:35:32Z",
+ "profile": "imported",
+ "seed": 0,
+ "published": true,
+ "launcher": "uv",
+ "gpu": null,
+ "stages": [
+  {
+   "key": {
+    "id": "s05_synthesize"
+   },
+   "tool": "minehaulsim",
+   "env": {
+    "name": "external",
+    "python": null,
+    "lock_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "versions": {}
+   },
+   "cache_key": "9d3c544dbc497517d699a445f387af52930f242fbc7a39887f00521e62308adc",
+   "cache": "miss",
+   "status": "succeeded",
+   "exit_code": 0,
+   "error_class": null,
+   "attempts": [
+    {
+     "n": 1,
+     "error_class": null,
+     "duration_s": 0.0
+    }
+   ],
+   "params": {},
+   "seed": 0,
+   "determinism": {
+    "class": "none",
+    "rerun_check": "not-applicable"
+   },
+   "performance": "public",
+   "wall_s": 0.0,
+   "telemetry": null,
+   "thermal_flag": false,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "results-summary.json",
+     "sha256": "20e08ee2b7c45d6e86b0ed88db8129cf3a61432b21f0e0650044adcbd1adf182",
+     "bytes": 5514
+    },
+    {
+     "name": "charts/b1-near-miss-rate-vs-share.json",
+     "sha256": "86c95d9c972db839316afa5cb732200250b5ff479eb7e46b95963fc9958b9219",
+     "bytes": 3136
+    },
+    {
+     "name": "charts/b1-near-miss-rate-vs-density.json",
+     "sha256": "4ebbdd3ce272f774da8e71544af54562906230d21d44e6b3944ba5ad8d0894c9",
+     "bytes": 2707
+    },
+    {
+     "name": "charts/b1-min-ttc-percentiles-vs-share.json",
+     "sha256": "1c2af16a6f47d0398888bd12ca2f67a41e4d6afe153017028020c28d1549d912",
+     "bytes": 2979
+    },
+    {
+     "name": "charts/b1-min-ttc-distribution.json",
+     "sha256": "d5711c1b7e1fc7c2543b986f6f81e6bf126c00badf8d10b4fadacc6301f18fc1",
+     "bytes": 9164
+    },
+    {
+     "name": "charts/b1-conflicts-per-shift.json",
+     "sha256": "a6e51a7a36ad98011de0ea9ed930ef7fcc7cb9d362d389fbb3f593982c8e1c3d",
+     "bytes": 4485
+    },
+    {
+     "name": "charts/b1-throughput-vs-share.json",
+     "sha256": "ced2911982d7d45fee69dc1fd15418cef92950bfb531bc62a76529bc132103b2",
+     "bytes": 3296
+    },
+    {
+     "name": "charts/b1-scenario-table.json",
+     "sha256": "3d28c38b0e78501f997f25e1296360c82ab3fec6b89ab7467cd3036ac25c1ad9",
+     "bytes": 2725
+    },
+    {
+     "name": "charts/b1-inputs-table.json",
+     "sha256": "341dc088d2bad51e28f87ff16173d59f6b28a85e58f062a9a048a79136b816d8",
+     "bytes": 4276
+    }
+   ]
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "b1-traffic-sweep-results",
+   "run_id": "20261201T053532Z-b1-traffic-sweep",
+   "git_sha": "ada2f81bb5409b7bf683c17684e028a618ffed71",
+   "path": "assets/20261201T053532Z-b1-traffic-sweep/results-summary.json",
+   "bytes": 5514,
+   "sha256": "20e08ee2b7c45d6e86b0ed88db8129cf3a61432b21f0e0650044adcbd1adf182",
+   "kind": "table",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20; behaviour inputs: Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), AASHTO Green Book value as printed by TxDOT RDM 4.11.1; footprints: Cat 793F and Land Cruiser 79 sheets through the scene asset specification."
+  },
+  {
+   "id": "b1-near-miss-rate-vs-share",
+   "run_id": "20261201T053532Z-b1-traffic-sweep",
+   "git_sha": "ada2f81bb5409b7bf683c17684e028a618ffed71",
+   "path": "assets/20261201T053532Z-b1-traffic-sweep/charts/b1-near-miss-rate-vs-share.json",
+   "bytes": 3136,
+   "sha256": "86c95d9c972db839316afa5cb732200250b5ff479eb7e46b95963fc9958b9219",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20; behaviour inputs: Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), AASHTO Green Book value as printed by TxDOT RDM 4.11.1; footprints: Cat 793F and Land Cruiser 79 sheets through the scene asset specification."
+  },
+  {
+   "id": "b1-near-miss-rate-vs-density",
+   "run_id": "20261201T053532Z-b1-traffic-sweep",
+   "git_sha": "ada2f81bb5409b7bf683c17684e028a618ffed71",
+   "path": "assets/20261201T053532Z-b1-traffic-sweep/charts/b1-near-miss-rate-vs-density.json",
+   "bytes": 2707,
+   "sha256": "4ebbdd3ce272f774da8e71544af54562906230d21d44e6b3944ba5ad8d0894c9",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20; behaviour inputs: Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), AASHTO Green Book value as printed by TxDOT RDM 4.11.1; footprints: Cat 793F and Land Cruiser 79 sheets through the scene asset specification."
+  },
+  {
+   "id": "b1-min-ttc-percentiles-vs-share",
+   "run_id": "20261201T053532Z-b1-traffic-sweep",
+   "git_sha": "ada2f81bb5409b7bf683c17684e028a618ffed71",
+   "path": "assets/20261201T053532Z-b1-traffic-sweep/charts/b1-min-ttc-percentiles-vs-share.json",
+   "bytes": 2979,
+   "sha256": "1c2af16a6f47d0398888bd12ca2f67a41e4d6afe153017028020c28d1549d912",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20; behaviour inputs: Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), AASHTO Green Book value as printed by TxDOT RDM 4.11.1; footprints: Cat 793F and Land Cruiser 79 sheets through the scene asset specification."
+  },
+  {
+   "id": "b1-min-ttc-distribution",
+   "run_id": "20261201T053532Z-b1-traffic-sweep",
+   "git_sha": "ada2f81bb5409b7bf683c17684e028a618ffed71",
+   "path": "assets/20261201T053532Z-b1-traffic-sweep/charts/b1-min-ttc-distribution.json",
+   "bytes": 9164,
+   "sha256": "d5711c1b7e1fc7c2543b986f6f81e6bf126c00badf8d10b4fadacc6301f18fc1",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20; behaviour inputs: Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), AASHTO Green Book value as printed by TxDOT RDM 4.11.1; footprints: Cat 793F and Land Cruiser 79 sheets through the scene asset specification."
+  },
+  {
+   "id": "b1-conflicts-per-shift",
+   "run_id": "20261201T053532Z-b1-traffic-sweep",
+   "git_sha": "ada2f81bb5409b7bf683c17684e028a618ffed71",
+   "path": "assets/20261201T053532Z-b1-traffic-sweep/charts/b1-conflicts-per-shift.json",
+   "bytes": 4485,
+   "sha256": "a6e51a7a36ad98011de0ea9ed930ef7fcc7cb9d362d389fbb3f593982c8e1c3d",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20; behaviour inputs: Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), AASHTO Green Book value as printed by TxDOT RDM 4.11.1; footprints: Cat 793F and Land Cruiser 79 sheets through the scene asset specification."
+  },
+  {
+   "id": "b1-throughput-vs-share",
+   "run_id": "20261201T053532Z-b1-traffic-sweep",
+   "git_sha": "ada2f81bb5409b7bf683c17684e028a618ffed71",
+   "path": "assets/20261201T053532Z-b1-traffic-sweep/charts/b1-throughput-vs-share.json",
+   "bytes": 3296,
+   "sha256": "ced2911982d7d45fee69dc1fd15418cef92950bfb531bc62a76529bc132103b2",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20; behaviour inputs: Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), AASHTO Green Book value as printed by TxDOT RDM 4.11.1; footprints: Cat 793F and Land Cruiser 79 sheets through the scene asset specification."
+  },
+  {
+   "id": "b1-scenario-table",
+   "run_id": "20261201T053532Z-b1-traffic-sweep",
+   "git_sha": "ada2f81bb5409b7bf683c17684e028a618ffed71",
+   "path": "assets/20261201T053532Z-b1-traffic-sweep/charts/b1-scenario-table.json",
+   "bytes": 2725,
+   "sha256": "3d28c38b0e78501f997f25e1296360c82ab3fec6b89ab7467cd3036ac25c1ad9",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20; behaviour inputs: Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), AASHTO Green Book value as printed by TxDOT RDM 4.11.1; footprints: Cat 793F and Land Cruiser 79 sheets through the scene asset specification."
+  },
+  {
+   "id": "b1-inputs-table",
+   "run_id": "20261201T053532Z-b1-traffic-sweep",
+   "git_sha": "ada2f81bb5409b7bf683c17684e028a618ffed71",
+   "path": "assets/20261201T053532Z-b1-traffic-sweep/charts/b1-inputs-table.json",
+   "bytes": 4276,
+   "sha256": "341dc088d2bad51e28f87ff16173d59f6b28a85e58f062a9a048a79136b816d8",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); time to collision: closed form of docs M20; behaviour inputs: Tannant and Regensburg 2001 (Guidelines for Mine Haul Road Design, UBC), AASHTO Green Book value as printed by TxDOT RDM 4.11.1; footprints: Cat 793F and Land Cruiser 79 sheets through the scene asset specification."
+  }
+ ],
+ "notes": [
+  "produced on the CPU, on this machine, with minehaulsim, outside the runner",
+  "job b1-traffic-sweep",
+  "no GPU time and no timing are recorded",
+  "calibrated synthetic \u2014 not validated against real data; rule-based agents, behaviour inputs sourced or UNVERIFIED as listed: engine truck trajectories replayed with light vehicles as bodies that never overlap, time to collision per encounter, collision events counted apart",
+  "producer paths: pipeline/src/pitstudio_pipeline/haulage, src/pitstudio/haulage, pipeline/src/pitstudio_pipeline/chartkit.py, studio/recipes/cases/b1.yaml; git sha ada2f81bb5409b7bf683c17684e028a618ffed71; unmodified",
+  "git_sha is the checkout that imported the run, not the code that produced it; launcher uv is recorded for the contract, the stages were not launched by the runner",
+  "Produced on the CPU by pitstudio_pipeline.haulage.b1_run (not by the GPU queue); no GPU time is used.",
+  "The footprints (asset specification), the lane offset (Tannant and Regensburg 2001, Eq. 5), the manned reaction time and the haul-truck deceleration (Tannant and Regensburg 2001, p. 14) and the light-vehicle deceleration (AASHTO value as printed by TxDOT) are cited in the inputs table.",
+  "The autonomous reaction time, the accelerations, the yielding thresholds and the light-vehicle patrol are UNVERIFIED for any site.",
+  "No proximity or incident record exists to calibrate or validate them: the comparison is between model scenarios only.",
+  "Vehicles are bodies that never overlap: an overlap is a counted collision event with no TTC. Trucks queued at rest stand one truck length plus an UNVERIFIED standstill gap apart and trucks are evaluated against each other.",
+  "The RTX lidar and radar frames and the Cosmos reasoning of case B1 are not part of this run.",
+  "Throughput falls to about 19 % of the engine schedule: the engine lets trucks stand closer than a truck length, and the bodies rule delays them. Read it as a measure of that, not as site throughput.",
+  "12 paired seeds (a shift costs about 5 CPU-minutes); the intervals are wide and show no effect of the autonomous share."
+ ]
+}

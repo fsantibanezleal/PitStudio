@@ -1,0 +1,90 @@
+{
+ "schema_version": "1.0",
+ "kind": "chart-series",
+ "id": "e2-footprint-volume",
+ "case": "E2",
+ "chart_type": "table",
+ "status": "ok",
+ "title": {
+  "en": "Volume over the change footprint and over the A1 outline",
+  "es": "Volumen sobre la huella de cambio y sobre el contorno A1"
+ },
+ "producer": {
+  "tool": "pitstudio",
+  "method": "DEM differencing with exactly rounded sums (pitstudio.survey)",
+  "version": "pitstudio-survey-1.0",
+  "label": "measurement, not validation; survey 4 m, 2006 to 2018"
+ },
+ "serves": [
+  "FR-018-16",
+  "FR-017-34"
+ ],
+ "table": {
+  "columns": [
+   {
+    "id": "area",
+    "label": {
+     "en": "Area of interest",
+     "es": "Area de inter\u00e9s"
+    },
+    "type": "text"
+   },
+   {
+    "id": "cut",
+    "label": {
+     "en": "Cut",
+     "es": "Corte"
+    },
+    "type": "number",
+    "unit": "m3"
+   },
+   {
+    "id": "fill",
+    "label": {
+     "en": "Fill",
+     "es": "Relleno"
+    },
+    "type": "number",
+    "unit": "m3"
+   },
+   {
+    "id": "net",
+    "label": {
+     "en": "Net",
+     "es": "Neto"
+    },
+    "type": "number",
+    "unit": "m3"
+   },
+   {
+    "id": "cells",
+    "label": {
+     "en": "Cells",
+     "es": "Celdas"
+    },
+    "type": "number",
+    "unit": "1"
+   }
+  ],
+  "rows": [
+   [
+    "Change footprint (|dz| above 0.327 m, connected to the pit)",
+    692085623.3462802,
+    23808400.34395388,
+    -668277223.0023264,
+    670620
+   ],
+   [
+    "A1 pit outline (sensitivity row)",
+    310230134.77233946,
+    1380860.601102865,
+    -308849274.1712366,
+    244170
+   ]
+  ]
+ },
+ "caption": {
+  "en": "The change footprint is the area of the dz field; the A1 outline volume stays as a sensitivity row.",
+  "es": "La huella de cambio es el \u00e1rea del campo dz; el volumen del contorno A1 queda como fila de sensibilidad."
+ }
+}

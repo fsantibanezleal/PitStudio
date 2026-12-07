@@ -1,0 +1,244 @@
+{
+ "job": "e1-shells",
+ "kind": "cpu",
+ "case": "E1",
+ "recipe": "cases/e1.yaml",
+ "slug": "e1-shells",
+ "seed": 3,
+ "label": "calibrated synthetic, not validated against a real deposit: a seeded oreblocks porphyry deposit of 62,500 blocks; the schedule is a scenario with declared capacities and discount rate, not a forecast",
+ "producer_paths": [
+  "src/pitstudio/planning",
+  "pipeline/src/pitstudio_pipeline/planning",
+  "studio/recipes/cases/e1.yaml"
+ ],
+ "notes": [
+  "Exact minimum-cut shells at 40 revenue factors, the pushback rule, the oracle comparison with the oreblocks stamped optimum, and the HiGHS life-of-mine schedule over the pushbacks (units, schedule and NPV in e1-shells.json, one DC-017-03 document).",
+  "Supersedes the shells-only run of 2026-12-01 02:15Z: the shells, pushbacks and charts of that run are reproduced unchanged and the schedule charts (NPV, cash flow, tonnage, grade, pushback sequence, in-pit haul distance and lift per period, table) are added.",
+  "The haul distance is a design distance on the road of the A1 pit design (Bingham) with the benches of the synthetic pit placed at the same depth below the rim; it is not a simulation.",
+  "Republished with the ultimate pit as one point shard (43,257 blocks, period mined, block value) in the block-model frame, not the Bingham frame; same configuration and seed, identical optimum (NPV 1,761,739,276 USD)."
+ ],
+ "stages": [
+  {
+   "id": "s50_evaluate",
+   "variant": "shells",
+   "tool": "pitstudio",
+   "outputs": [
+    {
+     "name": "e1-shells.json",
+     "from": "e1-shells.json",
+     "kind": "table",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-shells-document",
+     "media_type": "application/json",
+     "required_fields": [
+      "shells",
+      "ultimate_pit",
+      "pushbacks",
+      "units",
+      "schedule"
+     ],
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-run.json",
+     "from": "e1-run.json",
+     "kind": "table",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-shells-run-summary",
+     "media_type": "application/json",
+     "required_fields": [
+      "oracle",
+      "timing",
+      "inputs",
+      "scheduler"
+     ],
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-value-vs-lambda.json",
+     "from": "charts/e1-value-vs-lambda.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-value-vs-lambda",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-strip-ratio-vs-lambda.json",
+     "from": "charts/e1-strip-ratio-vs-lambda.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-strip-ratio-vs-lambda",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-shell-table.json",
+     "from": "charts/e1-shell-table.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-shell-table",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-pushbacks.json",
+     "from": "charts/e1-pushbacks.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-pushbacks",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-sections.json",
+     "from": "charts/e1-sections.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-sections",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-schedule-npv.json",
+     "from": "charts/e1-schedule-npv.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-schedule-npv",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-schedule-cash-flow.json",
+     "from": "charts/e1-schedule-cash-flow.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-schedule-cash-flow",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-schedule-tonnage.json",
+     "from": "charts/e1-schedule-tonnage.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-schedule-tonnage",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-schedule-grade.json",
+     "from": "charts/e1-schedule-grade.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-schedule-grade",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-schedule-pushbacks.json",
+     "from": "charts/e1-schedule-pushbacks.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-schedule-pushbacks",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-schedule-haul-distance.json",
+     "from": "charts/e1-schedule-haul-distance.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-schedule-haul-distance",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-schedule-lift.json",
+     "from": "charts/e1-schedule-lift.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-schedule-lift",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "e1-schedule-table.json",
+     "from": "charts/e1-schedule-table.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-e1-schedule-table",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "replay-manifest.json",
+     "from": "replay-manifest.json",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-blocks-replay-manifest",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Block model: oreblocks 0.5.2 seeded porphyry deposit (twin-porphyry-50x50x25-s3, synthetic); shells: minimum cut over 40 revenue factors (minephys); schedule: HiGHS 1.15.1 time-indexed MILP over the bench-phase units of the pushbacks; positions are block centroids in the block-model frame, period 0 means the unit is not mined within the 20 periods."
+    },
+    {
+     "name": "shards/e1-blocks-000.json",
+     "from": "shards/e1-blocks-000.json",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-blocks-shard-000-header",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Block model: oreblocks 0.5.2 seeded porphyry deposit (twin-porphyry-50x50x25-s3, synthetic); shells: minimum cut over 40 revenue factors (minephys); schedule: HiGHS 1.15.1 time-indexed MILP over the bench-phase units of the pushbacks; positions are block centroids in the block-model frame, period 0 means the unit is not mined within the 20 periods."
+    },
+    {
+     "name": "shards/e1-blocks-000.bin",
+     "from": "shards/e1-blocks-000.bin",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e1-blocks-shard-000",
+     "media_type": "application/octet-stream",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Block model: oreblocks 0.5.2 seeded porphyry deposit (twin-porphyry-50x50x25-s3, synthetic); shells: minimum cut over 40 revenue factors (minephys); schedule: HiGHS 1.15.1 time-indexed MILP over the bench-phase units of the pushbacks; positions are block centroids in the block-model frame, period 0 means the unit is not mined within the 20 periods."
+    }
+   ]
+  }
+ ],
+ "supersedes": "20261201T143814Z-e1-shells"
+}

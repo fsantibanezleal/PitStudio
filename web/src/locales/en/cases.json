@@ -1,0 +1,397 @@
+{
+  "notYetRun": "Not yet run",
+  "rail": {
+    "title": "Cases",
+    "open": "Open the page of case {{id}}",
+    "page": "Page",
+    "results_one": "{{count}} result",
+    "results_other": "{{count}} results",
+    "latest": "latest run {{date}}",
+    "overview": "Overview of the cases",
+    "status": "Status",
+    "latestColumn": "Latest run",
+    "notRun": "Not yet run",
+    "inProduction": "In production",
+    "inProductionMissing": "In production: needs {{layers}}",
+    "layerNames": {
+      "dynamic3d": "dynamic 3D",
+      "physics": "a physics model",
+      "model": "a trained model"
+    },
+    "layerOr": "or"
+  },
+  "kpi": {
+    "name": "KPI",
+    "value": "Value",
+    "provenance": "Provenance",
+    "panelTitle": "Headline KPIs",
+    "openCase": "Open the case page"
+  },
+  "lane": {
+    "live": "LIVE",
+    "replay": "REPLAY",
+    "static": "STATIC"
+  },
+  "layers": {
+    "title": "Layers",
+    "terrain-2018": "Terrain 2018",
+    "terrain-2023": "Terrain 2023",
+    "roads": "Roads",
+    "pit-shells": "Pit shells",
+    "fleet": "Fleet",
+    "fields": "Fields",
+    "sensors": "Sensors"
+  },
+  "explore": {
+    "pick": "Select a case in the rail to see its layers and headline KPIs. Nothing plays until you start it."
+  },
+  "scene": {
+    "title": "Scene",
+    "terrain": "Bingham Canyon terrain tiles",
+    "noThreeD": "3D view needs WebGL 2 or WebGPU",
+    "summary": "Visible layers: {{layers}}",
+    "noLayers": "none"
+  },
+  "render": {
+    "title": "Rendered scene",
+    "pending": "No RTX render is published yet.",
+    "play": "Play the flyover",
+    "posterAlt": "Poster frame of the rendered flyover",
+    "stills": "Frames of the flyover",
+    "stillAt": "Flyover, {{t}}",
+    "stillAlt": "Frame of the rendered flyover at {{t}}",
+    "unavailable": "Video not available in this browser. The poster and the stills are the published frames.",
+    "failed": "The video could not be loaded. The poster and the stills are the published frames.",
+    "state": {
+      "idle": "loads when you play",
+      "loading": "loading",
+      "playing": "playing",
+      "unavailable": "unavailable",
+      "failed": "not loaded",
+      "integrity": "blocked"
+    },
+    "role": {
+      "openusd": "composed scene (spec 004)",
+      "ovrtx": "RTX path tracing",
+      "nvenc-ffmpeg": "AV1 and H.264 encoding"
+    }
+  },
+  "tier": {
+    "label": "Compute tier",
+    "detecting": "Detecting",
+    "t1": "T1 · WebGPU",
+    "t2": "T2 · WebAssembly",
+    "t0": "T0 · baked"
+  },
+  "catalogue": {
+    "title": "Case catalogue",
+    "case": "Case",
+    "name": "Title",
+    "category": "Category",
+    "kpis": "KPIs",
+    "real": "Real data",
+    "synthetic": "Synthetic data",
+    "none": "none"
+  },
+  "coverage": {
+    "title": "Method coverage matrix",
+    "legend": "● the case exercises the method. Every method M1 to M23 appears in at least one case.",
+    "method": "Method"
+  },
+  "tools": {
+    "title": "Studio tool matrix",
+    "legend": "● the tool is named in the case. ○ the tool has a supporting role.",
+    "tool": "Tool"
+  },
+  "matrix": {
+    "named": "named",
+    "supporting": "supporting"
+  },
+  "context": {
+    "question": "Question",
+    "sources": "Real data sources",
+    "noSources": "This case uses no real data source.",
+    "kind": {
+      "real": "real",
+      "synthetic": "synthetic"
+    },
+    "licence": "Licence",
+    "unregistered": "Not yet in the data source registry",
+    "card": "Dataset card",
+    "landing": "Publisher page",
+    "synthetic": "Synthetic data",
+    "unvalidated": "calibrated synthetic — not validated against real data",
+    "validated": "validated against a real reference",
+    "descriptive": "descriptive comparison only",
+    "validity": "Validity range",
+    "links": "Theory and methods",
+    "theory": "Theory"
+  },
+  "card": {
+    "sources": "Data sources",
+    "precomputed": "Precomputed on {{gpu}} on {{date}}"
+  },
+  "reproduce": {
+    "title": "Reproduce this",
+    "recipe": "Recipe",
+    "needsGpu": "This recipe needs an NVIDIA RTX GPU.",
+    "needsNvenc": "This recipe needs an NVIDIA GPU with a hardware video encoder.",
+    "noGpu": "This recipe needs no GPU.",
+    "copy": "Copy the commands",
+    "copied": "Copied",
+    "planned": "Not yet run — recipe planned",
+    "noRecipe": "No recipe produced the published runs below: a GPU queue job outside the runner did, and each run was recorded from that job with the import command shown.",
+    "published": "Published runs",
+    "cannotYet": "This run cannot be reproduced yet: its queue job is not named in the run record."
+  },
+  "engine": {
+    "state": {
+      "idle": "ready",
+      "loading": "loading",
+      "running": "running",
+      "done": "done",
+      "error": "error",
+      "replay": "precomputed"
+    },
+    "range": "Enter a number from {{min}} to {{max}} {{unit}}. The last valid value was kept.",
+    "capNote": "Clamped to the size cap of {{cap}} {{unit}}.",
+    "notice": {
+      "parity": "parity not confirmed — showing precomputed results",
+      "needsWebGpu": "needs WebGPU to compute live",
+      "noBackend": "this engine is not available in the browser yet — showing precomputed results",
+      "runtime": "{{runtime}} could not load — showing precomputed results",
+      "failed": "{{runtime}} failed — continuing on {{tier}}",
+      "tier": "{{runtime}} stopped working: this engine now runs on {{tier}}"
+    },
+    "control": {},
+    "progress": {
+      "label": "Downloading {{runtime}}",
+      "abort": "Abort"
+    },
+    "python": {
+      "run": "Run in Python",
+      "pass": "Python reference agrees with the browser result",
+      "fail": "Python reference differs from the browser result",
+      "unavailable": "Python reference could not load"
+    }
+  },
+  "clock": {
+    "label": "Simulation clock",
+    "play": "Play",
+    "pause": "Pause",
+    "stepBack": "Step back",
+    "stepForward": "Step forward",
+    "time": "Time",
+    "seconds": "{{t}} s",
+    "speed": "Playback speed",
+    "speedOption": "{{n}}x"
+  },
+  "video": {
+    "title": "Replay video",
+    "unavailable": "Video not available in this browser",
+    "integrity": "integrity check failed",
+    "state": {
+      "idle": "not loaded",
+      "loading": "loading",
+      "playing": "playing",
+      "unavailable": "unavailable",
+      "integrity-failed": "blocked"
+    }
+  },
+  "charts": {
+    "chartTitle": "Chart of {{name}}",
+    "interval": "interval of the difference",
+    "values": "baseline and challenger",
+    "discordant": "discordant pairs",
+    "estimate": "estimate with its interval",
+    "position": "position",
+    "noData": "no data",
+    "runCharts": "Charts of this run ({{count}})",
+    "runChartsTitle": "Charts of the published runs",
+    "notTheKpi": "This chart shows {{row}}, as published. The value of {{kpi}} itself is measured by a run that is not published yet.",
+    "runHeading": "{{method}} ({{tool}}, run of {{date}})",
+    "kpisNotRun": "KPIs not yet run"
+  },
+  "case": {
+    "back": "All cases",
+    "tabs": "Case views",
+    "tabLoading": "Loading this view",
+    "tab": {
+      "scene": "Scene",
+      "simulate": "Simulate (live)",
+      "replay": "Studio replay",
+      "charts": "Charts",
+      "context": "Context"
+    },
+    "simulatePending": "The in-browser engines of this case ({{engines}}) are not published yet, so nothing is computed here.",
+    "replayPending": "No precomputed run of this case has been published yet.",
+    "chartsPending": "No result of this case has been published yet, so there is nothing to chart."
+  },
+  "builtWith": {
+    "title": "Built with",
+    "nvidia": "NVIDIA",
+    "used": "used in the published result",
+    "planned": "planned, not yet run",
+    "usedSentence": "Used in the published result.",
+    "plannedSentence": "Planned, not yet run.",
+    "plannedListSentence": "Planned, not yet run: {{parts}}.",
+    "counts": "{{used}} used, {{planned}} planned",
+    "none": "None listed",
+    "group": {
+      "omniverse": "Omniverse and NVIDIA tools",
+      "frameworks": "Frameworks and models",
+      "methods": "Methods",
+      "data": "Data"
+    }
+  },
+  "attribution": {
+    "scene": "Rendered in the browser with",
+    "simulate": "Calculated live with",
+    "chart": "Charted from results of",
+    "kpi": "Measured with",
+    "result": "Computed with",
+    "detection": "Detected with"
+  },
+  "results": {
+    "title": "Published results",
+    "failed": "Failed evaluation: not a working model.",
+    "partial": "Partial provenance: the run notes name what is missing.",
+    "run": "Open the run record"
+  },
+  "c1wb": {
+    "title": "Slope section",
+    "intro": "Edit the wall section and read the factor of safety and the probability of failure as you change it. The strength inputs are illustrative and UNVERIFIED: no rock-mass data of the pit is sourced.",
+    "section": "Wall section",
+    "sectionOption": "Section {{k}}",
+    "model": "Strength model",
+    "modelMc": "Mohr-Coulomb (editable c′ and φ′)",
+    "modelHb": "Hoek-Brown (inputs of the published run)",
+    "label": {
+      "cohesion": "Cohesion c′ (kPa)",
+      "friction": "Friction angle φ′ (°)",
+      "unit-weight": "Unit weight γ (kN/m³)",
+      "ru": "Pore-pressure ratio r_u",
+      "slices": "Slices n_s",
+      "samples": "Samples N",
+      "gsi": "GSI",
+      "mi": "Intact rock constant m_i",
+      "sci": "Intact strength σci (MPa)",
+      "d": "Disturbance D"
+    },
+    "range": "Valid range {{range}} {{unit}}. The last valid section was kept.",
+    "disclaimer": "Educational, not design software",
+    "fosBishop": "Factor of safety (Bishop)",
+    "fosSpencer": "Factor of safety (Spencer)",
+    "noSurface": "no valid slip surface",
+    "circle": "Critical circle: centre ({{x}} m, {{z}} m), radius {{r}} m; {{rejected}} of {{total}} circles rejected.",
+    "theta": "Spencer interslice angle {{theta}}°.",
+    "pofLabel": "PoF over the 64 most critical surfaces of the mean case",
+    "pofLive": "Probability of failure (live)",
+    "pofBaked": "Probability of failure (baked, K = 1,024)",
+    "pofBakedNone": "not run for these inputs",
+    "pofBakedNote": "Baked: N = {{n}}, K = {{k}}, {{slices}} slices, Spencer not used; it exists only for the inputs of the published run.",
+    "pofDiff": "Live minus baked",
+    "pofDiffUnit": "percentage points",
+    "pofInterval": "Wilson 95 % interval",
+    "pofSettings": "N = {{n}} samples, K = 64 candidate surfaces, seed {{seed}}. The spread of the strength inputs is illustrative, UNVERIFIED.",
+    "run": "Run PoF",
+    "running": "running: {{done}} of {{total}} samples",
+    "stale": "The inputs changed after this PoF: press Run PoF.",
+    "pofHint": "Computed in the browser; the Hoek-Brown model is slower (minutes at N = 2,000), so it is run on request.",
+    "acceptance": "Acceptance levels",
+    "acceptanceNote": "Configurable inputs, empty until you enter them. The acceptance level of a pit is the owner's decision; none is stated here as a fact.",
+    "unverified": "UNVERIFIED",
+    "configurable": "configurable",
+    "acc": {
+      "bench": "bench",
+      "inter-ramp": "inter-ramp",
+      "overall": "overall"
+    },
+    "accName": {
+      "fos": "Acceptance FoS ({{scale}})",
+      "pof": "Acceptance PoF ({{scale}})"
+    },
+    "accRange": {
+      "fos": "Valid range (0, 10].",
+      "pof": "Valid range [0, 100] %."
+    },
+    "lane": "Live lane",
+    "laneLive": "LIVE",
+    "lanePre": "PRECOMPUTE",
+    "laneMeasured": "measured here: section solve median {{solve}} ms (gate 50 ms), PoF median {{pof}} s (gate 1 s)",
+    "laneWaiting": "measuring",
+    "parity": "Parity confirmed against the Python limit-equilibrium reference on the three published sections (engine {{version}}, largest error {{ratio}} of the tolerance).",
+    "unavailable": "The section charts of the published run are not available, so nothing is computed here.",
+    "figure": "Section {{k}}: ground, analysed face and critical slip surface",
+    "axisX": "Distance along the section (m)",
+    "axisZ": "Elevation (m)",
+    "error": "The solver refused this section: {{message}}",
+    "loading": "loading the published sections",
+    "resultAbove": {
+      "fos": "FoS is at or above this level",
+      "pof": "PoF is at or above this level"
+    },
+    "resultBelow": {
+      "fos": "FoS is below this level",
+      "pof": "PoF is below this level"
+    }
+  },
+  "overview": {
+    "title": "The twelve cases",
+    "lead": "Pick a case on the left, or from this table. Each shows what is ready from the published runs.",
+    "caption": "The twelve cases with their status",
+    "case": "Case",
+    "name": "Name",
+    "category": "Category",
+    "status": "Status",
+    "latest": "Latest run",
+    "open": "Open",
+    "catalogueSummary": "Catalogue, coverage matrix and tool matrix"
+  },
+  "gallery": {
+    "title": "Annotated gallery: {{count}} thumbnails",
+    "producer": "Rendered with {{producer}}.",
+    "honesty": "Calibrated synthetic, not validated against real data; sim-to-real not measured. The frames are renders of one procedural pit; no real image is in the set.",
+    "noInstance": "No instance in the dataset for: {{classes}}.",
+    "arm": "{{arm}} arm",
+    "alt": "{{count}} annotated thumbnails of the class {{class}}, {{arm}} arm: the rendered frame with its labelled boxes",
+    "caption": "{{class}}: {{count}} thumbnails"
+  },
+  "overlay": {
+    "frame": "Frame {{n}} of {{count}}",
+    "previous": "Previous frame",
+    "next": "Next frame",
+    "masks": "Masks",
+    "truth": "Ground truth",
+    "score": "Score at least {{value}}",
+    "scoreLabel": "Score threshold",
+    "run": "Run in your browser",
+    "running": "Running in your browser",
+    "counts": "{{predictions}} predictions shown, {{truth}} ground-truth objects on this frame.",
+    "drawn": "{{count}} predicted boxes drawn on frame {{n}}",
+    "engineFailed": "The model could not run here: {{detail}}",
+    "failed": "the model could not run",
+    "agreement": "Agreement of the live boxes with the recorded ones: {{percent}} %."
+  },
+  "showcase": {
+    "models": "Model results",
+    "controls": "Controls",
+    "layers": "Layers",
+    "layer": {
+      "fleet": "Vehicles",
+      "particles": "Particles",
+      "field": "Field",
+      "points": "Points"
+    },
+    "viewport": "3D view",
+    "render": "Render",
+    "charts": "Charts",
+    "live": "Live model",
+    "howComputed": "How this was computed"
+  },
+  "knowledgeCase": {
+    "title": "How this was computed",
+    "lead": "Everything the App leaves out for this case: the published runs and their numbers, the layers still missing, the engines with their lane and parity, the artefacts with their provenance, the sources and the commands that reproduce it.",
+    "openApp": "Open this case in the App"
+  }
+}

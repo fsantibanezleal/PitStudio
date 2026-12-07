@@ -1,0 +1,58 @@
+{
+ "artefacts": [
+  {
+   "bytes": 15462547,
+   "engine": "detector",
+   "id": "d-fine-n-fp32",
+   "kind": "onnx",
+   "licence": "Apache-2.0",
+   "path": "d-fine-n-fp32.onnx",
+   "sha256": "872490867b07e6c81eccd9337f4244a8cf8127a51d342856f56619037fdfdc1c",
+   "source": "D-FINE-N job 96 epoch 40 (B2 structured arm), FR-009-35 export; WASM parity on 200 held-out frames: 0.0002 px",
+   "variant": "d-fine-n-fp32"
+  },
+  {
+   "bytes": 14405884,
+   "engine": "unet",
+   "id": "unet-trtr-fold4-int8w",
+   "kind": "onnx",
+   "licence": "Apache-2.0 (trained on Mendeley Data 78ht3pjsr4, CC BY 4.0)",
+   "path": "unet-trtr-fold4-int8w.onnx",
+   "sha256": "305ead28d4e70d29841ee3c9cf2b6389a88d679d17746a3bbdbd54cd8e57c0df",
+   "source": "D1 U-Net TRTR scene-group fold 4, WASM parity on 200 golden inputs: 2.1e-5",
+   "variant": "int8 weights per output channel, fp32 activations"
+  },
+  {
+   "bytes": 50126,
+   "engine": "runtime",
+   "id": "ort-web-entry",
+   "kind": "runtime",
+   "licence": "MIT",
+   "path": "ort/ort.wasm.min.mjs",
+   "sha256": "219e6a1fc8a9938268d18efca3c91d310bd2f4a59bbd13744df5b2b7fc6cee3b",
+   "source": "onnxruntime-web 1.30.0 dist"
+  },
+  {
+   "bytes": 24381,
+   "engine": "runtime",
+   "id": "ort-web-glue",
+   "kind": "runtime",
+   "licence": "MIT",
+   "path": "ort/ort-wasm-simd-threaded.mjs",
+   "sha256": "e13f7f94fc51b4ca72b12faeb1ee95f4ace6dfbc8939bc718aabdc0a27c4299b",
+   "source": "onnxruntime-web 1.30.0 dist"
+  },
+  {
+   "bytes": 14239897,
+   "engine": "runtime",
+   "id": "ort-web-wasm",
+   "kind": "runtime",
+   "licence": "MIT",
+   "path": "ort/ort-wasm-simd-threaded.wasm",
+   "sha256": "3398c10d07d229bd91b364548e130e0e51a8e5704b88c7c083ebbeb78842dee2",
+   "source": "onnxruntime-web 1.30.0 dist"
+  }
+ ],
+ "kind": "model-assets",
+ "schema_version": "1.0"
+}

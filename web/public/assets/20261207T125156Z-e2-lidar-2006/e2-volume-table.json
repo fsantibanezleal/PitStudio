@@ -1,0 +1,119 @@
+{
+ "schema_version": "1.0",
+ "kind": "chart-series",
+ "id": "e2-volume-table",
+ "case": "E2",
+ "chart_type": "table",
+ "status": "ok",
+ "title": {
+  "en": "Cut, fill and net volume",
+  "es": "Volumen de corte, relleno y neto"
+ },
+ "producer": {
+  "tool": "pitstudio",
+  "method": "DEM differencing with exactly rounded sums (pitstudio.survey)",
+  "version": "pitstudio-survey-1.0",
+  "label": "measurement, not validation; survey 4 m, 2006 to 2018"
+ },
+ "serves": [
+  "FR-018-16",
+  "FR-017-34"
+ ],
+ "table": {
+  "columns": [
+   {
+    "id": "area",
+    "label": {
+     "en": "Area of interest",
+     "es": "\u00c1rea de inter\u00e9s"
+    },
+    "type": "text"
+   },
+   {
+    "id": "cut",
+    "label": {
+     "en": "Cut",
+     "es": "Corte"
+    },
+    "type": "number",
+    "unit": "m3"
+   },
+   {
+    "id": "fill",
+    "label": {
+     "en": "Fill",
+     "es": "Relleno"
+    },
+    "type": "number",
+    "unit": "m3"
+   },
+   {
+    "id": "net",
+    "label": {
+     "en": "Net",
+     "es": "Neto"
+    },
+    "type": "number",
+    "unit": "m3"
+   },
+   {
+    "id": "bound-uncorrelated",
+    "label": {
+     "en": "Bound, uncorrelated error",
+     "es": "Cota, error no correlacionado"
+    },
+    "type": "number",
+    "unit": "m3"
+   },
+   {
+    "id": "bound-correlated",
+    "label": {
+     "en": "Bound, fully correlated error",
+     "es": "Cota, error totalmente correlacionado"
+    },
+    "type": "number",
+    "unit": "m3"
+   },
+   {
+    "id": "cells",
+    "label": {
+     "en": "Valid cells",
+     "es": "Celdas v\u00e1lidas"
+    },
+    "type": "number",
+    "unit": "1"
+   },
+   {
+    "id": "nodata",
+    "label": {
+     "en": "No-data fraction",
+     "es": "Fracci\u00f3n sin dato"
+    },
+    "type": "number",
+    "unit": "1"
+   }
+  ],
+  "rows": [
+   [
+    "Bingham pit outline (scene A1)",
+    310230134.1295323,
+    1380860.663906084,
+    -308849273.4656262,
+    2584.7370749756687,
+    1277210.6284340378,
+    244170,
+    0.0014558779025543296
+   ],
+   [
+    "Every cell with data in both surveys (tile extent, not the pit)",
+    692999630.503519,
+    24365374.02343601,
+    -668634256.480083,
+    5220.3925375503295,
+    5209980.522094148,
+    996015,
+    0.6693519794762296
+   ]
+  ]
+ }
+}

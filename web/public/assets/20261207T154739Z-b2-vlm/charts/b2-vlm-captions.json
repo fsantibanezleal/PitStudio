@@ -1,0 +1,94 @@
+{
+ "caption": {
+  "en": "CHAIR_i and CHAIR_s: lower is better; recall: higher is better. The template baseline states the visible classes, so CHAIR_i = 0 and recall = 1 by construction.",
+  "es": "CHAIR_i y CHAIR_s: menor es mejor; recall: mayor es mejor. La linea base de plantilla enuncia las clases visibles, asi CHAIR_i = 0 y recall = 1 por construccion."
+ },
+ "case": "B2",
+ "categories": [
+  {
+   "id": "chair-i",
+   "label": {
+    "en": "CHAIR_i (hallucinated mentions)",
+    "es": "CHAIR_i (menciones alucinadas)"
+   }
+  },
+  {
+   "id": "chair-s",
+   "label": {
+    "en": "CHAIR_s (sentences with a hallucination)",
+    "es": "CHAIR_s (oraciones con alucinacion)"
+   }
+  },
+  {
+   "id": "recall",
+   "label": {
+    "en": "Object recall",
+    "es": "Recall de objetos"
+   }
+  },
+  {
+   "id": "no-object-rate",
+   "label": {
+    "en": "No object mentioned",
+    "es": "Sin objeto mencionado"
+   }
+  }
+ ],
+ "chart_type": "bar",
+ "id": "b2-vlm-captions",
+ "kind": "chart-series",
+ "producer": {
+  "label": "zero-shot 2B VLM on synthetic frames; Cosmos Reason 2 not run (licence); synthetic, sim-to-real not measured",
+  "method": "Qwen3-VL-2B-Instruct Q8_0 through llama.cpp b11381, greedy decoding, scored against the frame-state ground truth",
+  "tool": "pitstudio-reason",
+  "version": "qwen3-vl-2b-8964489-llamacpp-b11381"
+ },
+ "schema_version": "1.0",
+ "series": [
+  {
+   "id": "qwen-base",
+   "label": {
+    "en": "Qwen3-VL-2B (zero-shot)",
+    "es": "Qwen3-VL-2B (cero disparos)"
+   },
+   "y": [
+    0.3545531197301855,
+    0.21282762096774194,
+    0.709288858003243,
+    0.007
+   ]
+  },
+  {
+   "id": "template-caption",
+   "label": {
+    "en": "Template caption (baseline)",
+    "es": "Descripcion de plantilla (linea base)"
+   },
+   "y": [
+    0.0,
+    0.0,
+    1.0,
+    0.0025
+   ]
+  }
+ ],
+ "serves": [
+  "FR-015-28",
+  "FR-015-30",
+  "FR-015-38",
+  "FR-015-40",
+  "FR-015-53"
+ ],
+ "status": "ok",
+ "title": {
+  "en": "Captions scored against the scene graph",
+  "es": "Descripciones puntuadas contra el grafo de escena"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Share",
+   "es": "Proporcion"
+  },
+  "unit": "1"
+ }
+}

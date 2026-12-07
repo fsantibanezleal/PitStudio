@@ -1,0 +1,48 @@
+# Case B1 sensors (spec 013 M23): truck lidar, proximity radar and cameras in clear air and dust on the Bingham pit scene, CPU post stage.
+# The clean lidar returns, radar detections and camera images are rendered by NVIDIA Omniverse RTX (ovrtx) in the GPU queue jobs
+# `a1-b1-sensors-*` (probe, Doppler validation, a pilot, the S1 and S4a approaches to four targets, the crusher and survey cameras)
+# over the B1 encounter geometry: a truck on the straight window of a bench road of the A1 pit design, targets on the DEM with
+# exact box ground truth. This stage reads those shards: it applies the open Beer-Lambert dust post-model (Phillips, Guenther and
+# McAree 2017 thresholds, a uniform layer, plus the PM10 levels of the published C3 run through an ASSUMED extinction coefficient),
+# computes the S1 metrics (P_d, points on target, false dust returns, TTC margin) and the lidar-versus-radar decision rule, and writes
+# the chart series, sample frames and web cloud shards. A scenario that was not rendered is a "not-run" chart, never a value. The
+# radar is assumed immune to dust (UNVERIFIED). Rendering performance is measured locally and not published (licence).
+id: b1-sensors
+case: B1
+seed: 20261201
+description: B1 sensors on the pit scene in clear air and dust, RTX renders with open dust and haze post-models, lidar versus radar by the decision rule.
+stages:
+  - id: s05_synthesize
+    variant: sensor-results
+    env: pipeline
+    tool: pitstudio
+    entry: pitstudio.sensors.b1_publish
+    inputs: []  # the render folders are named by the job; their shard indexes carry the SHA-256 of every file
+    params:
+      seed: 20261201
+      inputs:
+        renders: processed/sensors/b1-sensors
+        c3_run: web/public/assets/20261125T001358Z-c3-dust
+      dust:
+        transmittance_grid: [1.0, 0.9, 0.74, 0.5, 0.3, 0.1, 0.06, 0.02]
+        layer_start_m: 5.0
+        k_ext_m2_per_g: 1.0   # ASSUMED, UNVERIFIED
+      metrics: {k_min: 3, range_bin_m: 5.0, speeds_km_h: [30, 40, 50]}
+    resources: {gpu: none, disk_gib_est: 0.5, cpu: 1}
+    determinism: bitwise
+    timeout_s: 7200
+    outputs:
+      - {path: results-summary.json, schema: json, publish: true}
+      - {path: charts/b1-sensors-pd-light-vehicle.json, schema: contract-chart-series, publish: true}
+      - {path: charts/b1-sensors-pd-person-vest.json, schema: contract-chart-series, publish: true}
+      - {path: charts/b1-sensors-pd-boulder.json, schema: contract-chart-series, publish: true}
+      - {path: charts/b1-sensors-pd-oncoming-truck.json, schema: contract-chart-series, publish: true}
+      - {path: charts/b1-sensors-points-on-target.json, schema: contract-chart-series, publish: true}
+      - {path: charts/b1-sensors-detection-range.json, schema: contract-chart-series, publish: true}
+      - {path: charts/b1-sensors-false-dust-returns.json, schema: contract-chart-series, publish: true}
+      - {path: charts/b1-sensors-ttc-margin.json, schema: contract-chart-series, publish: true}
+      - {path: charts/b1-sensors-lidar-vs-radar.json, schema: contract-chart-series, publish: true}
+      - {path: charts/b1-sensors-pd-c3.json, schema: contract-chart-series, publish: true}
+      - {path: charts/b1-sensors-camera-contrast.json, schema: contract-chart-series, publish: true}
+      - {path: charts/b1-sensors-rain.json, schema: contract-chart-series, publish: true}
+      - {path: charts/b1-sensors-validation.json, schema: contract-chart-series, publish: true}

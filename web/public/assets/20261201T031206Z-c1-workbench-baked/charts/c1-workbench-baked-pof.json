@@ -1,0 +1,172 @@
+{
+ "caption": {
+  "en": "Baked values (N 20,000, K 1,024, 200 slices) for the Mohr-Coulomb inputs the workbench opens with, to set beside its live PoF.",
+  "es": "Valores precalculados (N 20,000, K 1,024, 200 dovelas) para los insumos Mohr-Coulomb con que abre el taller, junto a su PoF en vivo."
+ },
+ "case": "C1",
+ "chart_type": "table",
+ "id": "c1-workbench-baked-pof",
+ "kind": "chart-series",
+ "producer": {
+  "label": "illustrative strength inputs, UNVERIFIED; 3DEP 2018 DEM section; educational, not design software",
+  "method": "Candidate-set Monte-Carlo PoF with Bishop's method, N 20,000, K 1,024, 200 slices, Wilson 95 % interval",
+  "tool": "pitstudio",
+  "version": "0.00.000"
+ },
+ "schema_version": "1.0",
+ "serves": [
+  "FR-010-03",
+  "FR-010-04"
+ ],
+ "status": "ok",
+ "table": {
+  "columns": [
+   {
+    "id": "section",
+    "label": {
+     "en": "Section",
+     "es": "Sección"
+    },
+    "type": "text"
+   },
+   {
+    "id": "model",
+    "label": {
+     "en": "Strength model",
+     "es": "Modelo de resistencia"
+    },
+    "type": "text"
+   },
+   {
+    "id": "cohesion-kpa",
+    "label": {
+     "en": "Cohesion c'",
+     "es": "Cohesión c'"
+    },
+    "type": "number",
+    "unit": "kPa"
+   },
+   {
+    "id": "friction-deg",
+    "label": {
+     "en": "Friction angle phi'",
+     "es": "Ángulo de fricción phi'"
+    },
+    "type": "number",
+    "unit": "deg"
+   },
+   {
+    "id": "unit-weight",
+    "label": {
+     "en": "Unit weight",
+     "es": "Peso unitario"
+    },
+    "type": "number",
+    "unit": "kN/m3"
+   },
+   {
+    "id": "ru",
+    "label": {
+     "en": "Pore-pressure ratio r_u",
+     "es": "Razón de presión de poros r_u"
+    },
+    "type": "number",
+    "unit": "1"
+   },
+   {
+    "id": "slices",
+    "label": {
+     "en": "Slices",
+     "es": "Dovelas"
+    },
+    "type": "number",
+    "unit": "1"
+   },
+   {
+    "id": "samples",
+    "label": {
+     "en": "Samples N",
+     "es": "Muestras N"
+    },
+    "type": "number",
+    "unit": "1"
+   },
+   {
+    "id": "candidates",
+    "label": {
+     "en": "Candidate surfaces K",
+     "es": "Superficies candidatas K"
+    },
+    "type": "number",
+    "unit": "1"
+   },
+   {
+    "id": "seed",
+    "label": {
+     "en": "Seed",
+     "es": "Semilla"
+    },
+    "type": "number",
+    "unit": "1"
+   },
+   {
+    "id": "failures",
+    "label": {
+     "en": "Failing samples",
+     "es": "Muestras que fallan"
+    },
+    "type": "number",
+    "unit": "1"
+   },
+   {
+    "id": "pof-percent",
+    "label": {
+     "en": "Probability of failure",
+     "es": "Probabilidad de falla"
+    },
+    "type": "number",
+    "unit": "%"
+   },
+   {
+    "id": "wilson-lower-percent",
+    "label": {
+     "en": "Wilson 95 % lower",
+     "es": "Wilson 95 % inferior"
+    },
+    "type": "number",
+    "unit": "%"
+   },
+   {
+    "id": "wilson-upper-percent",
+    "label": {
+     "en": "Wilson 95 % upper",
+     "es": "Wilson 95 % superior"
+    },
+    "type": "number",
+    "unit": "%"
+   }
+  ],
+  "rows": [
+   [
+    "usgs-3dep-bingham-s2",
+    "mohr-coulomb",
+    150.0,
+    38.0,
+    26.0,
+    0.2,
+    200,
+    20000,
+    1024,
+    20261007,
+    2210,
+    11.05,
+    10.622952005777622,
+    11.492008152675146
+   ]
+  ]
+ },
+ "title": {
+  "en": "Baked probability of failure of the workbench section",
+  "es": "Probabilidad de falla precalculada de la sección del taller"
+ }
+}

@@ -1,0 +1,29 @@
+# Case B2, the detector in the browser (spec 009 FR-009-35, FR-009-37, spec 018 FR-018-58; track M1), CPU lane after the GPU jobs 96 to 9b.
+# One stage: the held-out frames, ground truth and predictions of the best detector of the evaluation (job 9b) as COCO files in the pixels of the shipped
+# 640 x 640 frame, the boxes of the browser model (D-FINE-N fp16 exported from the job 96 checkpoint, ONNX Runtime CPU), the per-class AP table and the model file.
+# Built by `python -m pitstudio_pipeline.perception.b2_browser export` then `bundle`; every document says sim_to_real "not measured".
+id: b2-browser
+case: B2
+seed: 20261203
+description: B2 detector in the browser, 24 held-out frames with boxes, ground truth and the live model (synthetic held-out, sim-to-real not measured).
+stages:
+  - id: s60_export
+    variant: browser-run
+    env: pipeline
+    tool: pitstudio
+    entry: pitstudio_pipeline.perception.b2_browser
+    inputs: []  # the evaluation, the predictions and the export record are named in the commands of the run
+    params:
+      frames: 24
+      score_threshold: 0.3
+    resources: {gpu: none, disk_gib_est: 0.05, cpu: 1}
+    determinism: statistical
+    timeout_s: 7200
+    outputs:
+      - {path: results-summary.json, schema: json, publish: true}
+      - {path: frames-index.json, schema: json, publish: true}
+      - {path: ap-table.json, schema: json, publish: true}
+      - {path: ground-truth.coco.json, schema: json, publish: true}
+      - {path: predictions-recorded.coco-results.json, schema: json, publish: true}
+      - {path: predictions-d-fine-n-ort-cpu.coco-results.json, schema: json, publish: true}
+      - {path: parity-entry.json, schema: json, publish: true}

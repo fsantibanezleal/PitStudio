@@ -1,0 +1,50 @@
+{
+ "schema_version": "1.0",
+ "git_sha": "8951db88951a27bbc6727a34ee0e33d296fefa76",
+ "generated": "2026-12-05T23:30:00Z",
+ "engines": [
+  {
+   "engine": "detector",
+   "engine_version": "1.0.0",
+   "tolerance": {
+    "class": "detector-wasm",
+    "max_abs_px": 0.5,
+    "top1_agreement_min": 0.995
+   },
+   "fixtures": {
+    "files": 1,
+    "vectors": 200
+   },
+   "max_error": {
+    "abs_px": 0.000213623046875,
+    "top1_agreement": 1,
+    "mismatches": 0
+   },
+   "browsers": [
+    "chromium"
+   ],
+   "verdict": "pass"
+  },
+  {
+   "engine": "unet",
+   "engine_version": "1.0.0",
+   "tolerance": {
+    "class": "ml-wasm-fp32",
+    "max_abs": 0.0001,
+    "top1_agreement_min": 0.995
+   },
+   "fixtures": {
+    "files": 1,
+    "vectors": 200
+   },
+   "max_error": {
+    "abs": 2.1338462829589844e-05,
+    "top1_agreement": 0.9999999046325684
+   },
+   "browsers": [
+    "chromium"
+   ],
+   "verdict": "pass"
+  }
+ ]
+}

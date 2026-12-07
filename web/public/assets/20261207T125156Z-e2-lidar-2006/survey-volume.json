@@ -1,0 +1,365 @@
+{
+ "schema_version": "1.0",
+ "volumes": [
+  {
+   "id": "bingham-2006-2018-pit-outline",
+   "scope": "real",
+   "method": "dem-differencing",
+   "status": "ok",
+   "label": "measurement, not validation",
+   "licence": {
+    "spdx": "LicenseRef-USGov-PD",
+    "licence_class": "public-domain",
+    "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+   },
+   "surfaces": {
+    "before": {
+     "path": "data/processed/lidar-2006-ground-4m.tif",
+     "sha256": "e70cbea86bc37ebb4ad81e72e72703944e72539f9a370a34bcaf5c56d504fc46",
+     "epoch": "2006",
+     "project": "USGS 3DEP legacy lidar UT_SALTLAKE 2006 (2X0M and 1X4M)",
+     "crs": "EPSG:26912",
+     "vertical_datum": "unverified",
+     "rmse_z_m": 0.31125711562484754
+    },
+    "after": {
+     "path": "data/processed/dem-2018-4m.tif",
+     "sha256": "6a3cc5b833e25fa82bd4ecb7aba8646dfaa22785db5f171f34482727c9aeb97e",
+     "epoch": "2018",
+     "project": "UT Central QL2 2018",
+     "crs": "EPSG:26912",
+     "vertical_datum": "NAVD88",
+     "rmse_z_m": 0.1
+    }
+   },
+   "grid": {
+    "cell_m": 4.0,
+    "shape": [
+     563,
+     654
+    ],
+    "origin_m": [
+     401112.0,
+     4485460.0
+    ],
+    "crs": "EPSG:26912"
+   },
+   "resampling": {
+    "method": "none"
+   },
+   "vertical_transform": {
+    "kind": "constant",
+    "offset_m": -0.021152343749690772,
+    "source": "median of the newer minus older elevation on stable ground (cells at least 500 m from the area of interest, after 3-sigma clipping of real change), an empirical co-registration: the vertical datum of the older survey is not recorded"
+   },
+   "polygon": {
+    "vertices": [
+     [
+      401116.2120800086,
+      4486109.907096306
+     ],
+     [
+      401194.1443110398,
+      4485943.469455146
+     ],
+     [
+      401206.8944413557,
+      4485894.549343943
+     ],
+     [
+      401201.91552254197,
+      4485836.045445847
+     ],
+     [
+      401222.7652256848,
+      4485785.435245063
+     ],
+     [
+      401360.8937472182,
+      4485671.850557374
+     ],
+     [
+      401488.5783392682,
+      4485601.468724143
+     ],
+     [
+      401548.31321842107,
+      4485591.634945128
+     ],
+     [
+      401794.4871511752,
+      4485597.625231169
+     ],
+     [
+      402131.54602947104,
+      4485499.1370079415
+     ],
+     [
+      402214.66641113476,
+      4485514.684291169
+     ],
+     [
+      402514.1850854916,
+      4485465.518300398
+     ],
+     [
+      402714.90426787245,
+      4485484.376752993
+     ],
+     [
+      402956.63724232966,
+      4485554.573930931
+     ],
+     [
+      403235.0438754811,
+      4485756.647575008
+     ],
+     [
+      403320.03638908104,
+      4485862.667444693
+     ],
+     [
+      403387.99403117225,
+      4485870.749339905
+     ],
+     [
+      403436.18860227097,
+      4485902.708637767
+     ],
+     [
+      403553.5528532405,
+      4486073.369689178
+     ],
+     [
+      403671.1608542829,
+      4486289.652972877
+     ],
+     [
+      403721.5346214113,
+      4486568.569889016
+     ],
+     [
+      403709.91694589914,
+      4486677.69115966
+     ],
+     [
+      403683.64748157124,
+      4486751.41245746
+     ],
+     [
+      403568.2535872728,
+      4486925.704117959
+     ],
+     [
+      403515.69594036625,
+      4487070.105372946
+     ],
+     [
+      403489.840304976,
+      4487100.90765471
+     ],
+     [
+      403445.1944911822,
+      4487122.2150366735
+     ],
+     [
+      403373.5278784347,
+      4487291.343573088
+     ],
+     [
+      403305.7065917284,
+      4487360.759447185
+     ],
+     [
+      403223.34353188844,
+      4487414.648848567
+     ],
+     [
+      402944.23732666706,
+      4487533.922986614
+     ],
+     [
+      402820.7288790329,
+      4487610.320618674
+     ],
+     [
+      402761.6084955555,
+      4487668.093499764
+     ],
+     [
+      402649.4659699652,
+      4487706.009632792
+     ],
+     [
+      402591.23699178814,
+      4487701.823156015
+     ],
+     [
+      402435.5681480237,
+      4487664.384692453
+     ],
+     [
+      402361.3487521328,
+      4487633.261137358
+     ],
+     [
+      402299.8454279692,
+      4487626.659907746
+     ],
+     [
+      402135.3939085542,
+      4487527.509403001
+     ],
+     [
+      401849.5450826621,
+      4486966.478858174
+     ],
+     [
+      401823.4206187547,
+      4486881.558332945
+     ],
+     [
+      401759.1193079546,
+      4486753.799392724
+     ],
+     [
+      401708.7131915842,
+      4486721.384827468
+     ],
+     [
+      401644.2146392828,
+      4486629.043540545
+     ],
+     [
+      401559.438578432,
+      4486613.956679743
+     ],
+     [
+      401492.4409192927,
+      4486583.399687071
+     ],
+     [
+      401396.73541601596,
+      4486528.722076746
+     ],
+     [
+      401326.4264986533,
+      4486459.1226564245
+     ],
+     [
+      401255.6339561762,
+      4486430.0066562295
+     ],
+     [
+      401176.77557013195,
+      4486337.139735376
+     ],
+     [
+      401120.37178361404,
+      4486169.791861769
+     ]
+    ],
+    "source": "scene A1 pit outline (an st20 input derived from the 2018 DEM, not the Tang and Werner footprint) intersected with the 3DEP query box",
+    "overlap_ratio": 1.0
+   },
+   "v_cut_m3": 310230134.1295323,
+   "v_fill_m3": 1380860.663906084,
+   "v_net_m3": -308849273.4656262,
+   "cells": {
+    "valid": 244170,
+    "nodata": 356,
+    "nodata_fraction": 0.0014558779025543296
+   },
+   "uncertainty_m3": {
+    "uncorrelated": 2584.7370749756687,
+    "correlated": 1277210.6284340378
+   }
+  },
+  {
+   "id": "bingham-2006-2018-both-surveys",
+   "scope": "real",
+   "method": "dem-differencing",
+   "status": "ok",
+   "label": "measurement, not validation",
+   "licence": {
+    "spdx": "LicenseRef-USGov-PD",
+    "licence_class": "public-domain",
+    "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+   },
+   "surfaces": {
+    "before": {
+     "path": "data/processed/lidar-2006-ground-4m.tif",
+     "sha256": "e70cbea86bc37ebb4ad81e72e72703944e72539f9a370a34bcaf5c56d504fc46",
+     "epoch": "2006",
+     "project": "USGS 3DEP legacy lidar UT_SALTLAKE 2006 (2X0M and 1X4M)",
+     "crs": "EPSG:26912",
+     "vertical_datum": "unverified",
+     "rmse_z_m": 0.31125711562484754
+    },
+    "after": {
+     "path": "data/processed/dem-2018-4m.tif",
+     "sha256": "6a3cc5b833e25fa82bd4ecb7aba8646dfaa22785db5f171f34482727c9aeb97e",
+     "epoch": "2018",
+     "project": "UT Central QL2 2018",
+     "crs": "EPSG:26912",
+     "vertical_datum": "NAVD88",
+     "rmse_z_m": 0.1
+    }
+   },
+   "grid": {
+    "cell_m": 4.0,
+    "shape": [
+     2504,
+     1203
+    ],
+    "origin_m": [
+     399992.0,
+     4479992.0
+    ],
+    "crs": "EPSG:26912"
+   },
+   "resampling": {
+    "method": "none"
+   },
+   "vertical_transform": {
+    "kind": "constant",
+    "offset_m": -0.021152343749690772,
+    "source": "median of the newer minus older elevation on stable ground (cells at least 500 m from the area of interest, after 3-sigma clipping of real change), an empirical co-registration: the vertical datum of the older survey is not recorded"
+   },
+   "polygon": {
+    "vertices": [
+     [
+      399992.0,
+      4479992.0
+     ],
+     [
+      404804.0,
+      4479992.0
+     ],
+     [
+      404804.0,
+      4490008.0
+     ],
+     [
+      399992.0,
+      4490008.0
+     ]
+    ],
+    "source": "provisional: no mining-footprint polygon intersects the 3DEP query box, so the area of interest is the whole query box and the site label stays provisional",
+    "overlap_ratio": 0.0
+   },
+   "v_cut_m3": 692999630.503519,
+   "v_fill_m3": 24365374.02343601,
+   "v_net_m3": -668634256.480083,
+   "cells": {
+    "valid": 996015,
+    "nodata": 2016297,
+    "nodata_fraction": 0.6693519794762296
+   },
+   "uncertainty_m3": {
+    "uncorrelated": 5220.3925375503295,
+    "correlated": 5209980.522094148
+   }
+  }
+ ]
+}

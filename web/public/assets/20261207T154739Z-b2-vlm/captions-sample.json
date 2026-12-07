@@ -1,0 +1,229 @@
+{
+ "frames": "synthetic renders of the B2 pit",
+ "label": "zero-shot 2B VLM on synthetic frames; Cosmos Reason 2 not run (licence); synthetic, sim-to-real not measured",
+ "model": "Qwen/Qwen3-VL-2B-Instruct",
+ "quantisation": "q8_0",
+ "sheet": "captions-sample.webp",
+ "tiles": [
+  {
+   "arm": "qwen-base",
+   "caption": "This is a 3D rendering of an open-pit mine. The scene is dusty and appears to be daytime. The main vehicles are a yellow excavator and a yellow dump truck. There are two people visible, one near the excavator and another near the dump truck. The equipment includes a large, curved wall",
+   "condition": "dust",
+   "frame_id": "pit-s-00651",
+   "hallucinated_classes": [
+    "person"
+   ],
+   "mentioned_classes": [
+    "haul_truck",
+    "person",
+    "shovel"
+   ],
+   "visible_classes": [
+    "haul_truck",
+    "light_vehicle",
+    "shovel"
+   ]
+  },
+  {
+   "arm": "qwen-base",
+   "caption": "The scene is a mining site with two yellow dump trucks and a yellow crane. The ground is dusty, and the lighting is from a bright sun, suggesting it is daytime. There are no people visible in the image.",
+   "condition": "dust",
+   "frame_id": "pit-s-01466",
+   "hallucinated_classes": [
+    "person"
+   ],
+   "mentioned_classes": [
+    "haul_truck",
+    "person"
+   ],
+   "visible_classes": [
+    "haul_truck",
+    "light_vehicle",
+    "shovel"
+   ]
+  },
+  {
+   "arm": "qwen-base",
+   "caption": "This is a 3D rendering of an open-pit mine. The scene is dusty and appears to be daytime. There are several vehicles, including a white pickup truck in the foreground, a yellow excavator on the left, and a large yellow dump truck further back. A person in a yellow vest is standing near",
+   "condition": "day",
+   "frame_id": "pit-s-01642",
+   "hallucinated_classes": [
+    "person"
+   ],
+   "mentioned_classes": [
+    "haul_truck",
+    "light_vehicle",
+    "person",
+    "shovel"
+   ],
+   "visible_classes": [
+    "haul_truck",
+    "light_vehicle",
+    "shovel"
+   ]
+  },
+  {
+   "arm": "qwen-base",
+   "caption": "This is a 3D rendering of an open-pit mine. The scene is dusty and appears to be daytime. There are two vehicles: a white pickup truck and a yellow dump truck. A small figure, likely a worker, is visible near the yellow truck. The ground is rocky and cracked, and the surrounding",
+   "condition": "day",
+   "frame_id": "pit-s-01655",
+   "hallucinated_classes": [
+    "person"
+   ],
+   "mentioned_classes": [
+    "haul_truck",
+    "light_vehicle",
+    "person"
+   ],
+   "visible_classes": [
+    "haul_truck",
+    "light_vehicle"
+   ]
+  },
+  {
+   "arm": "qwen-base",
+   "caption": "The scene is a 3D rendering of an open-pit mine. A large yellow excavator is on the left, and a yellow dump truck is on the right. There are two small figures, likely workers, standing on the ground. The ground is dusty and the sky is black, indicating it is night.",
+   "condition": "dust",
+   "frame_id": "pit-s-02412",
+   "hallucinated_classes": [
+    "person"
+   ],
+   "mentioned_classes": [
+    "haul_truck",
+    "person",
+    "shovel"
+   ],
+   "visible_classes": [
+    "haul_truck",
+    "shovel"
+   ]
+  },
+  {
+   "arm": "qwen-base",
+   "caption": "The scene is a 3D rendering of an open-pit mine. The ground is dusty and the sky is clear. There are two yellow mining vehicles: a large excavator on the left and a smaller truck further down the slope. There are no people visible. The equipment includes the excavator and the truck.",
+   "condition": "day",
+   "frame_id": "pit-s-05695",
+   "hallucinated_classes": [
+    "person"
+   ],
+   "mentioned_classes": [
+    "haul_truck",
+    "person",
+    "shovel"
+   ],
+   "visible_classes": [
+    "haul_truck",
+    "shovel"
+   ]
+  },
+  {
+   "arm": "qwen-base",
+   "caption": "This is a 3D rendering of an open-pit mine. The scene is dusty, with a large, sandy, and rocky terrain. In the background, there is a large yellow dump truck and a smaller white pickup truck. Two people are visible near the trucks. The sky is dark, suggesting it is night",
+   "condition": "dust",
+   "frame_id": "pit-s-05917",
+   "hallucinated_classes": [
+    "person"
+   ],
+   "mentioned_classes": [
+    "haul_truck",
+    "light_vehicle",
+    "person"
+   ],
+   "visible_classes": [
+    "haul_truck",
+    "light_vehicle",
+    "shovel"
+   ]
+  },
+  {
+   "arm": "qwen-base",
+   "caption": "This is a 3D rendering of an open-pit mine. The scene is dusty and appears to be at night. There are several large yellow dump trucks and a smaller white pickup truck on a paved road. A person in a yellow vest is standing near the trucks. The mine has a large, steep, and",
+   "condition": "dust",
+   "frame_id": "pit-s-07922",
+   "hallucinated_classes": [
+    "person"
+   ],
+   "mentioned_classes": [
+    "haul_truck",
+    "light_vehicle",
+    "person"
+   ],
+   "visible_classes": [
+    "haul_truck",
+    "light_vehicle"
+   ]
+  },
+  {
+   "arm": "qwen-base",
+   "caption": "The scene is a dark, open-pit mine with a large, excavated area. The ground is dusty and the sky is black, suggesting it is night. A yellow mining truck is visible in the distance, and there are two people on the left side of the image. The right side of the image shows a",
+   "condition": "dust",
+   "frame_id": "pit-s-08830",
+   "hallucinated_classes": [
+    "person"
+   ],
+   "mentioned_classes": [
+    "haul_truck",
+    "person"
+   ],
+   "visible_classes": [
+    "haul_truck"
+   ]
+  },
+  {
+   "arm": "qwen-base",
+   "caption": "The image shows a large open-pit mine with a steep, tiered slope. The slope is covered with a layer of concrete or rock, and there are several yellow mining trucks on the slope. The scene is dusty, with a brown, rocky surface in the foreground. There are no people visible in the image.",
+   "condition": "day",
+   "frame_id": "pit-u-01505",
+   "hallucinated_classes": [
+    "boulder",
+    "person"
+   ],
+   "mentioned_classes": [
+    "boulder",
+    "haul_truck",
+    "person"
+   ],
+   "visible_classes": [
+    "haul_truck"
+   ]
+  },
+  {
+   "arm": "qwen-base",
+   "caption": "The scene is a 3D rendering of an open-pit mine. There are three yellow dump trucks and one white pickup truck on a dirt road. The terrain is rocky and layered, with a large rock face on the right. The sky is clear and blue, and the ground is dusty. There are no people",
+   "condition": "day",
+   "frame_id": "pit-u-06056",
+   "hallucinated_classes": [
+    "boulder"
+   ],
+   "mentioned_classes": [
+    "boulder",
+    "haul_truck",
+    "light_vehicle",
+    "person"
+   ],
+   "visible_classes": [
+    "haul_truck",
+    "light_vehicle",
+    "person"
+   ]
+  },
+  {
+   "arm": "qwen-base",
+   "caption": "The scene is a 3D rendering of an open-pit mine. The ground is rocky and dusty, with a large yellow excavator on the left and a yellow dump truck on the right. There are no people visible. The sky is clear and blue, indicating it is daytime.",
+   "condition": "day",
+   "frame_id": "pit-u-06195",
+   "hallucinated_classes": [
+    "person"
+   ],
+   "mentioned_classes": [
+    "haul_truck",
+    "person",
+    "shovel"
+   ],
+   "visible_classes": [
+    "haul_truck",
+    "shovel"
+   ]
+  }
+ ]
+}

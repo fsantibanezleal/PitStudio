@@ -1,0 +1,198 @@
+{
+ "kind": "run",
+ "schema_version": "1.0",
+ "run_id": "20261205T172745Z-b1-replay",
+ "recipe": {
+  "id": "b1",
+  "path": "cases/b1.yaml",
+  "sha256": "b7bcf16b4e176a465261711495095ba16cb53c33f2709f1e14b50be1ad6830cc"
+ },
+ "git_sha": "5f9778d38f98744f3b57750edd65990eb875f934",
+ "git_dirty": false,
+ "runner_version": "0.1.0",
+ "created": "2026-12-05T17:27:45Z",
+ "profile": "imported",
+ "seed": 0,
+ "published": true,
+ "launcher": "uv",
+ "gpu": null,
+ "stages": [
+  {
+   "key": {
+    "id": "s05_synthesize",
+    "variant": "mixed-traffic-replay"
+   },
+   "tool": "minehaulsim",
+   "env": {
+    "name": "external",
+    "python": null,
+    "lock_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "versions": {}
+   },
+   "cache_key": "5f9fcf0244faebbc5f4e001622606c63f75c47b7abf62af0918c90cd58c8fb10",
+   "cache": "miss",
+   "status": "succeeded",
+   "exit_code": 0,
+   "error_class": null,
+   "attempts": [
+    {
+     "n": 1,
+     "error_class": null,
+     "duration_s": 0.0
+    }
+   ],
+   "params": {},
+   "seed": 0,
+   "determinism": {
+    "class": "none",
+    "rerun_check": "not-applicable"
+   },
+   "performance": "public",
+   "wall_s": 0.0,
+   "telemetry": null,
+   "thermal_flag": false,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "b1-replay.json",
+     "sha256": "ca1f22f73c1bbfcc9ef925fc4ee5a45e882c12317d307edb3a7275bcbb3e3836",
+     "bytes": 431
+    },
+    {
+     "name": "replay-manifest.json",
+     "sha256": "9bc6578d91b0e79d758bed25e400caff48b014798763059a9556ef82defdb995",
+     "bytes": 650
+    },
+    {
+     "name": "shards/shard-000.json",
+     "sha256": "84334137430e5cfd4e698bd314daa5e1b27ec2d5e1172623bf8d2e96b3c92a11",
+     "bytes": 992
+    },
+    {
+     "name": "shards/shard-000.bin",
+     "sha256": "6f11355bdebc8de0b8665b8f5aef41ee23315bad150584681fedfd7a395e83bf",
+     "bytes": 1008280
+    }
+   ]
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "b1-replay-record",
+   "run_id": "20261205T172745Z-b1-replay",
+   "git_sha": "5f9778d38f98744f3b57750edd65990eb875f934",
+   "path": "assets/20261205T172745Z-b1-replay/b1-replay.json",
+   "bytes": 431,
+   "sha256": "ca1f22f73c1bbfcc9ef925fc4ee5a45e882c12317d307edb3a7275bcbb3e3836",
+   "kind": "table",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "mixed-traffic-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B1"
+   ],
+   "media_type": "application/json"
+  },
+  {
+   "id": "b1-replay-manifest",
+   "run_id": "20261205T172745Z-b1-replay",
+   "git_sha": "5f9778d38f98744f3b57750edd65990eb875f934",
+   "path": "assets/20261205T172745Z-b1-replay/replay-manifest.json",
+   "bytes": 650,
+   "sha256": "9bc6578d91b0e79d758bed25e400caff48b014798763059a9556ef82defdb995",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "mixed-traffic-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; Replay: seed 0, 50 % autonomous trucks, 8 light vehicles, positions of the traced time-stepped layer every 0.5 s, z from the nearest road vertex."
+  },
+  {
+   "id": "b1-replay-shard-000-header",
+   "run_id": "20261205T172745Z-b1-replay",
+   "git_sha": "5f9778d38f98744f3b57750edd65990eb875f934",
+   "path": "assets/20261205T172745Z-b1-replay/shards/shard-000.json",
+   "bytes": 992,
+   "sha256": "84334137430e5cfd4e698bd314daa5e1b27ec2d5e1172623bf8d2e96b3c92a11",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "mixed-traffic-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B1"
+   ],
+   "media_type": "application/json",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; Replay: seed 0, 50 % autonomous trucks, 8 light vehicles, positions of the traced time-stepped layer every 0.5 s, z from the nearest road vertex."
+  },
+  {
+   "id": "b1-replay-shard-000",
+   "run_id": "20261205T172745Z-b1-replay",
+   "git_sha": "5f9778d38f98744f3b57750edd65990eb875f934",
+   "path": "assets/20261205T172745Z-b1-replay/shards/shard-000.bin",
+   "bytes": 1008280,
+   "sha256": "6f11355bdebc8de0b8665b8f5aef41ee23315bad150584681fedfd7a395e83bf",
+   "kind": "shard",
+   "producer": {
+    "tool": "minehaulsim",
+    "stage": {
+     "id": "s05_synthesize",
+     "variant": "mixed-traffic-replay"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B1"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates, replayed with PitStudio's lane-based traffic layer; road network: the A1 pit design of PitStudio; Replay: seed 0, 50 % autonomous trucks, 8 light vehicles, positions of the traced time-stepped layer every 0.5 s, z from the nearest road vertex."
+  }
+ ],
+ "notes": [
+  "produced on the CPU, on this machine, with minehaulsim, outside the runner",
+  "job b1-replay",
+  "no GPU time and no timing are recorded",
+  "calibrated synthetic, not validated against real data; one seeded scenario of the B1 traffic sweep (seed 0, 50 % autonomous trucks, 8 light vehicles) replayed: positions of the traced time-stepped traffic layer, rule-based agents",
+  "producer paths: pipeline/src/pitstudio_pipeline/haulage, src/pitstudio/haulage, pipeline/src/pitstudio_pipeline/chartkit.py, studio/recipes/cases/b1.yaml; git sha 5f9778d38f98744f3b57750edd65990eb875f934; unmodified",
+  "git_sha is the checkout that imported the run, not the code that produced it; launcher uv is recorded for the contract, the stages were not launched by the runner",
+  "28 vehicles (20 trucks, 8 light vehicles) over 30 simulated minutes after the warm-up hour, 2 frames per second; class 0 manned truck, 1 autonomous truck, 2 light vehicle; near_miss 1 for both vehicles of an encounter under 3 s time to collision.",
+  "Tracing does not change the scenario: near misses 190, collisions 188 and encounters 1262 with and without the trace. Not a supersession of the sweep run: its chart files cannot be reproduced byte for byte from the stored sweep folders."
+ ]
+}

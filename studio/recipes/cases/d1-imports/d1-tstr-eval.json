@@ -1,0 +1,111 @@
+{
+ "job": "d1-tstr-eval",
+ "kind": "cpu",
+ "case": "D1",
+ "recipe": "cases/d1-tstr.yaml",
+ "slug": "d1-tstr-evaluation",
+ "seed": 20261004,
+ "label": "D1 evaluation: watershed + Swebrec baseline on real images (Mendeley Data 78ht3pjsr4, CC BY 4.0, metrics only) and the exact-PSD pile generator; the TSTR U-Net, the synthetic renders, the realism test and the int8 export are NOT RUN (their queue jobs a0-d1-1 to a0-d1-4 have not run)",
+ "producer_paths": [
+  "pipeline/src/pitstudio_pipeline/fragmentation",
+  "pipeline/src/pitstudio_pipeline/chartkit.py",
+  "studio/recipes/cases/d1-tstr.yaml"
+ ],
+ "notes": [
+  "Produced on the CPU by pitstudio_pipeline.fragmentation.d1_eval (folds, baseline-real) and d1_report (not by the GPU queue); no GPU time is used.",
+  "The TRTR models of the spec 008 folds, the TSTR model and the Isaac Sim renders belong to the queued jobs a0-d1-1 to a0-d1-4; their sections read not_run."
+ ],
+ "stages": [
+  {
+   "id": "s50_evaluate",
+   "tool": "pitstudio",
+   "outputs": [
+    {
+     "name": "fragmentation-eval.json",
+     "from": "fragmentation-eval.json",
+     "kind": "table",
+     "publish": false,
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ],
+     "budget_class": "studio-showcase",
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Metrics computed on Mendeley Data set 78ht3pjsr4, CC BY 4.0; no image is redistributed."
+    },
+    {
+     "name": "results-summary.json",
+     "from": "results-summary.json",
+     "kind": "table",
+     "publish": true,
+     "id": "d1-tstr-evaluation-results",
+     "media_type": "application/json",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ],
+     "budget_class": "studio-showcase",
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Metrics computed on Mendeley Data set 78ht3pjsr4, CC BY 4.0; no image is redistributed."
+    },
+    {
+     "name": "charts/d1-pile-passing.json",
+     "from": "charts/d1-pile-passing.json",
+     "kind": "chart-series",
+     "publish": true,
+     "id": "d1-pile-passing",
+     "media_type": "application/json",
+     "budget_class": "studio-showcase",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0"
+    },
+    {
+     "name": "charts/d1-fold-iou-spec008.json",
+     "from": "charts/d1-fold-iou-spec008.json",
+     "kind": "chart-series",
+     "publish": true,
+     "id": "d1-fold-iou-spec008",
+     "media_type": "application/json",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ],
+     "budget_class": "studio-showcase",
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Metrics computed on Mendeley Data set 78ht3pjsr4, CC BY 4.0; no image is redistributed."
+    },
+    {
+     "name": "charts/d1-watershed-x50-error.json",
+     "from": "charts/d1-watershed-x50-error.json",
+     "kind": "chart-series",
+     "publish": true,
+     "id": "d1-watershed-x50-error",
+     "media_type": "application/json",
+     "inputs": [
+      {
+       "id": "mendeley-78ht3pjsr4",
+       "sha256": "7f4336a4fe1f83e3c828eed4c73e036d7694f94076b6f040e6211315693f402d",
+       "kind": "source"
+      }
+     ],
+     "budget_class": "studio-showcase",
+     "licence_class": "attribution",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Metrics computed on Mendeley Data set 78ht3pjsr4, CC BY 4.0; no image is redistributed."
+    }
+   ]
+  }
+ ]
+}

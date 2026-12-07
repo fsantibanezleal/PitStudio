@@ -1,0 +1,131 @@
+{
+ "job": "a1-il-3-il1-eval",
+ "gpu_hours": {"file": "results-summary.json", "path": ["extra", "training"]},
+ "kind": "gpu",
+ "case": "A2",
+ "recipe": "cases/a2-il1.yaml",
+ "slug": "a2-il1",
+ "seed": 1000000,
+ "label": "Simulation only, against a classical controller on the same simulator; no field claim; calibrated synthetic, not validated against real data",
+ "producer_paths": [
+  "studio/isaaclab/src/pitstudio_isaaclab",
+  "studio/isaaclab/tasks",
+  "studio/isaaclab/machines",
+  "pipeline/src/pitstudio_pipeline/evaluate/il_run.py",
+  "src/pitstudio/robots"
+ ],
+ "notes": [
+  "Produced by the queue jobs a1-il-1-il1-train and a1-il-3-il1-eval; the run folder is Data/Data/pitstudio/interim/il/a2-il1.",
+  "The sim-to-sim gap against the twin is a chart with status not-run.",
+  "Imported from a copy of the run folder in which only extra.export.onnx of results-summary.json was rewritten from the absolute path of the exported file to Data/Models/pitstudio/robots/il1/policy/il1.onnx (the publish privacy rule); every other value, the charts included, is as the job wrote it.",
+  "The GPU-hours of the run are those of the training job (0.82 h); the evaluation rollout took 0.057 h more (extra.evaluation.rollout_gpu_hours in the summary)."
+ ],
+ "stages": [
+  {
+   "id": "st60_il_train",
+   "tool": "isaac-lab",
+   "outputs": [
+    {
+     "name": "results-summary.json",
+     "from": "results-summary.json",
+     "kind": "table",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a2-il1-results",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine.",
+     "required_fields": [
+      "headline",
+      "extra"
+     ]
+    },
+    {
+     "name": "charts/a2-il1-success.json",
+     "from": "charts/a2-il1-success.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a2-il1-success",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+    },
+    {
+     "name": "charts/a2-il1-rms-lateral.json",
+     "from": "charts/a2-il1-rms-lateral.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a2-il1-rms-lateral",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+    },
+    {
+     "name": "charts/a2-il1-min-ttc.json",
+     "from": "charts/a2-il1-min-ttc.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a2-il1-min-ttc",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+    },
+    {
+     "name": "charts/a2-il1-energy.json",
+     "from": "charts/a2-il1-energy.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a2-il1-energy",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+    },
+    {
+     "name": "charts/a2-il1-verdicts.json",
+     "from": "charts/a2-il1-verdicts.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a2-il1-verdicts",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+    },
+    {
+     "name": "charts/a2-il1-acceptance.json",
+     "from": "charts/a2-il1-acceptance.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a2-il1-acceptance",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+    },
+    {
+     "name": "charts/a2-il1-sim-to-sim.json",
+     "from": "charts/a2-il1-sim-to-sim.json",
+     "kind": "chart-series",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a2-il1-sim-to-sim",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: Isaac Lab (BSD-3-Clause) on Newton (Apache-2.0) with MuJoCo-Warp, rsl-rl PPO; road: the A1 pit design of PitStudio (USGS 3DEP UT Central QL2 2018, public domain); machine: class-representative magnitudes derived by PitStudio, not a measured machine."
+    }
+   ]
+  }
+ ]
+}

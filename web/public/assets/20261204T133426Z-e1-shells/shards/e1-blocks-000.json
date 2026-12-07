@@ -1,0 +1,66 @@
+{
+ "bbox_m": {
+  "max": [
+   495.0,
+   495.0,
+   245.0
+  ],
+  "min": [
+   5.0,
+   5.0,
+   25.0
+  ]
+ },
+ "channels": [
+  {
+   "max": 495.0,
+   "min": 5.0,
+   "name": "x",
+   "unit": "m"
+  },
+  {
+   "max": 495.0,
+   "min": 5.0,
+   "name": "y",
+   "unit": "m"
+  },
+  {
+   "max": 245.0,
+   "min": 25.0,
+   "name": "z",
+   "unit": "m"
+  },
+  {
+   "max": 20.0,
+   "min": 1.0,
+   "name": "period",
+   "unit": "1"
+  },
+  {
+   "max": 403553.79,
+   "min": -6750.0,
+   "name": "value_usd",
+   "unit": "1"
+  }
+ ],
+ "code_range": {
+  "max": 65535,
+  "min": 0
+ },
+ "code_type": "uint16",
+ "document": "replay-shard-header",
+ "encoding": "raw16",
+ "fps": 1.0,
+ "frames": {
+  "count": 1,
+  "start": 0
+ },
+ "items": 43257,
+ "kind": "point",
+ "payload": {
+  "bytes": 432570,
+  "path": "e1-blocks-000.bin",
+  "sha256": "8d6f2306c880ec9fa4e7cc934c6fcfd728d824935ae93898dfb9223c059122fc"
+ },
+ "schema_version": "1.0"
+}

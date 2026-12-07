@@ -1,0 +1,107 @@
+{
+ "schema_version": "1.0",
+ "kind": "chart-series",
+ "id": "e1-schedule-npv",
+ "case": "E1",
+ "chart_type": "line",
+ "status": "ok",
+ "title": {
+  "en": "Cumulative discounted cash flow",
+  "es": "Flujo de caja descontado acumulado"
+ },
+ "producer": {
+  "tool": "pitstudio",
+  "method": "HiGHS time-indexed MILP over the bench-phase units of the pushbacks",
+  "version": "minephys-cabb880-oreblocks-0.5.2",
+  "label": "calibrated synthetic: seeded oreblocks deposit, not validated against a real deposit"
+ },
+ "serves": [
+  "FR-018-16",
+  "FR-017-18"
+ ],
+ "x_axis": {
+  "label": {
+   "en": "Period",
+   "es": "Per\u00edodo"
+  },
+  "unit": "1"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Cumulative NPV",
+   "es": "VAN acumulado"
+  },
+  "unit": "MUSD"
+ },
+ "series": [
+  {
+   "id": "cumulative-npv",
+   "label": {
+    "en": "Cumulative NPV",
+    "es": "VAN acumulado"
+   },
+   "x": [
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+    5.0,
+    6.0,
+    7.0,
+    8.0,
+    9.0,
+    10.0,
+    11.0,
+    12.0,
+    13.0,
+    14.0,
+    15.0,
+    16.0,
+    17.0,
+    18.0,
+    19.0,
+    20.0
+   ],
+   "y": [
+    -1.4333104545454542,
+    19.789202727272727,
+    68.84562195341846,
+    146.72350819752748,
+    245.69328735444046,
+    367.38286084922834,
+    505.66824377628313,
+    649.6242264397679,
+    862.0059691948915,
+    1068.8226385489174,
+    1253.2667322528469,
+    1412.3642990489006,
+    1512.1284539751082,
+    1587.0339868033793,
+    1650.4896709546706,
+    1697.0634694917667,
+    1725.4947484482718,
+    1745.515681477235,
+    1755.2311959027015,
+    1761.7392764392744
+   ],
+   "n": 20
+  }
+ ],
+ "markers": [
+  {
+   "id": "npv",
+   "label": {
+    "en": "NPV of the schedule",
+    "es": "VAN del programa"
+   },
+   "value_text": "1,761.7 MUSD",
+   "orientation": "point",
+   "x": 20.0,
+   "y": 1761.7392764392741
+  }
+ ],
+ "caption": {
+  "en": "Discount rate 0.1 per period; highs 1.15.1, 3120 binary variables, optimal.",
+  "es": "Tasa de descuento 0.1 por per\u00edodo; highs 1.15.1, 3120 binarias, optimal."
+ }
+}

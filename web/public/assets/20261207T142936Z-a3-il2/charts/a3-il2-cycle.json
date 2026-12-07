@@ -1,0 +1,86 @@
+{
+ "caption": {
+  "en": "Time from the episode start to dig completion (30 s when not completed), mean with the Student-t 95 % interval. ",
+  "es": "Tiempo desde el inicio del episodio hasta terminar la excavacion (30 s si no termina), media con intervalo t de Student 95 %. "
+ },
+ "case": "A3",
+ "categories": [
+  {
+   "id": "policy",
+   "label": {
+    "en": "IL-2 policy",
+    "es": "Politica IL-2"
+   }
+  },
+  {
+   "id": "baseline",
+   "label": {
+    "en": "scripted dig",
+    "es": "excavacion con guion"
+   }
+  }
+ ],
+ "chart_type": "bar",
+ "id": "a3-il2-cycle",
+ "kind": "chart-series",
+ "producer": {
+  "label": "Simulation only, against a classical controller on the same simulator; no field claim; calibrated synthetic, not validated against real data",
+  "method": "M21 robot learning: rsl_rl PPO against a classical controller on paired seeds, Isaac Lab on Newton (MuJoCo-Warp)",
+  "tool": "isaaclab",
+  "version": "17.0.2"
+ },
+ "schema_version": "1.0",
+ "series": [
+  {
+   "band_label": {
+    "en": "95 % interval of the mean",
+    "es": "Intervalo 95 % de la media"
+   },
+   "hi": [
+    0.694629335689977,
+    4.347905498765501
+   ],
+   "id": "cycle",
+   "label": {
+    "en": "Cycle time",
+    "es": "Tiempo de ciclo"
+   },
+   "lo": [
+    0.6353706643100226,
+    1.820094501234501
+   ],
+   "n": 100,
+   "y": [
+    0.6649999999999998,
+    3.084000000000001
+   ]
+  }
+ ],
+ "serves": [
+  "FR-014-32",
+  "FR-014-35",
+  "FR-014-36",
+  "SC-014-06",
+  "SC-014-07",
+  "SC-014-09"
+ ],
+ "status": "ok",
+ "title": {
+  "en": "IL-2 dig cycle time against the scripted dig",
+  "es": "Tiempo de ciclo de excavacion de IL-2 frente a la excavacion con guion"
+ },
+ "x_axis": {
+  "label": {
+   "en": "Controller",
+   "es": "Controlador"
+  },
+  "unit": "-"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Cycle time",
+   "es": "Tiempo de ciclo"
+  },
+  "unit": "s"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "frames": 3601,
+ "dt_s": 0.5,
+ "vehicles": 28,
+ "truck_classes": [
+  1,
+  0,
+  0,
+  0,
+  1,
+  1,
+  1,
+  1,
+  0,
+  0,
+  0,
+  1,
+  1,
+  0,
+  1,
+  0,
+  1,
+  0,
+  0,
+  1
+ ],
+ "near_miss_frame_flags": 38291,
+ "counts_plain": {
+  "near_misses": 190,
+  "collisions": 188,
+  "encounters": 1262
+ },
+ "counts_traced": {
+  "near_misses": 190,
+  "collisions": 188,
+  "encounters": 1262
+ },
+ "share": 0.5,
+ "light_vehicles": 8,
+ "seed": 0
+}

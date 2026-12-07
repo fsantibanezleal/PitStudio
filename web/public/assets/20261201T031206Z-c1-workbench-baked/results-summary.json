@@ -1,0 +1,23 @@
+{
+ "headline": [
+  {
+   "name": "Baked probability of failure (N 20,000, K 1,024)",
+   "note": "section usgs-3dep-bingham-s2, Mohr-Coulomb inputs of the workbench, 2210 of 20000 samples",
+   "unit": "%",
+   "value": 11.05
+  }
+ ],
+ "label": "illustrative strength inputs, UNVERIFIED; 3DEP 2018 DEM section; educational, not design software",
+ "methods": [
+  "M13"
+ ],
+ "rows": [
+  {
+   "failures": 2210,
+   "pof_percent": 11.05,
+   "section": "usgs-3dep-bingham-s2"
+  }
+ ],
+ "title": "C1 workbench: baked probability of failure of the section it opens on",
+ "verdict": "ok"
+}

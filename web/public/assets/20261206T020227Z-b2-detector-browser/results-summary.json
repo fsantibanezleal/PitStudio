@@ -1,0 +1,31 @@
+{
+ "extra": {
+  "frames": 24,
+  "live_model": "d-fine-n-fp32.onnx",
+  "note": "Job 9b (evaluation) named D-FINE-N (arm S, structured) as the best detector: it is the only model it evaluated, because job 9a failed to load the D-FINE-S checkpoint (size mismatch) and the RF-DETR job 98r failed; the report is partial. The recorded boxes are the predictions of job 9a, the AP is the report of job 9b with its bootstrap intervals. The live browser model is the fp32 D-FINE-N file (golden parity 0.0002 px on 200 held-out frames). This run supersedes 20261205T172821Z-b2-detector-browser.",
+  "recorded_model": "d-fine-n"
+ },
+ "headline": [
+  {
+   "name": "Held-out frames shown",
+   "note": "stratified over the scenario layouts and the classes; synthetic held-out, sim-to-real not measured",
+   "unit": "frames",
+   "value": 24
+  },
+  {
+   "name": "Box mAP50 of d-fine-n on the held-out split",
+   "note": "pit family, synthetic held-out; sim-to-real not measured",
+   "unit": "mAP50",
+   "value": 0.9044221774050111
+  },
+  {
+   "name": "Browser model",
+   "note": "d-fine-n-fp32.onnx (fp32), run in the page with ONNX Runtime Web (WASM)",
+   "unit": "bytes",
+   "value": 15462547
+  }
+ ],
+ "honesty_label": "calibrated synthetic \u00e2\u20ac\u201d not validated against real data",
+ "sim_to_real": "not measured",
+ "test_data": "synthetic held-out"
+}

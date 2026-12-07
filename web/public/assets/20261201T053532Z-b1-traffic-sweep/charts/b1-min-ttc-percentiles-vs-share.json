@@ -1,0 +1,160 @@
+{
+ "caption": {
+  "en": "8 light vehicles; smallest TTC of each encounter (pair within 60 m); encounters that never close are left out.",
+  "es": "8 vehiculos livianos; menor TTC de cada encuentro (par a menos de 60 m); se omiten los que nunca se acercan."
+ },
+ "case": "B1",
+ "chart_type": "line",
+ "id": "b1-min-ttc-percentiles-vs-share",
+ "kind": "chart-series",
+ "kpi": "min_ttc",
+ "producer": {
+  "label": "calibrated synthetic \u2014 not validated against real data; rule-based agents, behaviour inputs sourced or UNVERIFIED as listed in the run summary",
+  "method": "seeded DES truck trajectories on the pit road network replayed with lane-based mixed traffic, constant-velocity TTC per encounter, paired seeds",
+  "tool": "minehaulsim",
+  "version": "0.12.1+mp0.0.0+gcabb880"
+ },
+ "schema_version": "1.0",
+ "series": [
+  {
+   "band_label": {
+    "en": "95 % bootstrap interval over the 12 seeds",
+    "es": "Intervalo bootstrap de 95 % sobre las 12 semillas"
+   },
+   "hi": [
+    0.0658799,
+    0.0816942,
+    0.0810484,
+    0.0930126,
+    0.0494544
+   ],
+   "id": "p5",
+   "label": {
+    "en": "5th percentile",
+    "es": "Percentil 5"
+   },
+   "lo": [
+    0.036383,
+    0.048979,
+    0.0358552,
+    0.0248888,
+    0.0311061
+   ],
+   "x": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0
+   ],
+   "y": [
+    0.0488766,
+    0.0639542,
+    0.0627556,
+    0.0587652,
+    0.0389826
+   ]
+  },
+  {
+   "band_label": {
+    "en": "95 % bootstrap interval over the 12 seeds",
+    "es": "Intervalo bootstrap de 95 % sobre las 12 semillas"
+   },
+   "hi": [
+    2.22141,
+    2.86351,
+    2.21722,
+    2.92658,
+    1.97752
+   ],
+   "id": "p25",
+   "label": {
+    "en": "25th percentile",
+    "es": "Percentil 25"
+   },
+   "lo": [
+    1.11825,
+    1.73396,
+    1.65166,
+    0.250212,
+    0.173077
+   ],
+   "x": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0
+   ],
+   "y": [
+    1.74187,
+    2.02717,
+    1.91513,
+    1.85551,
+    1.43694
+   ]
+  },
+  {
+   "band_label": {
+    "en": "95 % bootstrap interval over the 12 seeds",
+    "es": "Intervalo bootstrap de 95 % sobre las 12 semillas"
+   },
+   "hi": [
+    5.95534,
+    7.05263,
+    6.54582,
+    5.86528,
+    4.59988
+   ],
+   "id": "p50",
+   "label": {
+    "en": "Median",
+    "es": "Mediana"
+   },
+   "lo": [
+    4.23027,
+    4.29277,
+    4.10262,
+    3.6679,
+    2.29773
+   ],
+   "x": [
+    0.0,
+    25.0,
+    50.0,
+    75.0,
+    100.0
+   ],
+   "y": [
+    4.65622,
+    5.53823,
+    4.78648,
+    4.58511,
+    4.04713
+   ]
+  }
+ ],
+ "serves": [
+  "FR-018-55",
+  "FR-018-16"
+ ],
+ "status": "ok",
+ "title": {
+  "en": "Minimum time to collision of truck - light-vehicle encounters",
+  "es": "Tiempo minimo a la colision de encuentros camion - vehiculo liviano"
+ },
+ "x_axis": {
+  "label": {
+   "en": "Autonomous share of the haul trucks",
+   "es": "Proporcion de camiones autonomos"
+  },
+  "unit": "%"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Minimum TTC per encounter",
+   "es": "TTC minimo por encuentro"
+  },
+  "unit": "s"
+ }
+}

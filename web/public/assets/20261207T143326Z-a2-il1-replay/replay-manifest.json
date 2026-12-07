@@ -1,0 +1,39 @@
+{
+ "bbox_m": {
+  "max": [
+   -331.36538018007775,
+   -385.5358446269977,
+   -519.2433891296387
+  ],
+  "min": [
+   -607.5918030115927,
+   -446.8703852333043,
+   -542.8985648155212
+  ]
+ },
+ "code_type": "uint16",
+ "document": "replay-manifest",
+ "fps": 20.0,
+ "frames": 3429,
+ "items": 16,
+ "kind": "pose",
+ "schema_version": "1.0",
+ "seed": 1000000,
+ "shards": [
+  {
+   "bytes": 877824,
+   "frames": {
+    "count": 3429,
+    "start": 0
+   },
+   "header": "shards/shard-000.json",
+   "payload": "shards/shard-000.bin",
+   "sha256": "4c17890e035d00721562be698d66ece1683dd7f3c6b78485a63aa5cb62caf82f"
+  }
+ ],
+ "solver": {
+  "name": "isaaclab",
+  "version": "17.0.2"
+ },
+ "units": "m"
+}

@@ -1,0 +1,131 @@
+{
+ "caption": {
+  "en": "Median relative error |t_hat - t_f| / (t_f - t_c) on the line-of-sight series at psi 0, 45 and 70 degrees and on the noise-free full vector. No threshold applies.",
+  "es": "Error relativo mediano |t_hat - t_f| / (t_f - t_c) en la serie de línea de vista a psi 0, 45 y 70 grados y en el vector completo sin ruido. Sin umbral."
+ },
+ "case": "C1",
+ "categories": [
+  {
+   "id": "inverse-velocity",
+   "label": {
+    "en": "Inverse velocity",
+    "es": "Velocidad inversa"
+   }
+  },
+  {
+   "id": "bayesian-ttf",
+   "label": {
+    "en": "Bayesian time to failure",
+    "es": "Tiempo a la falla bayesiano"
+   }
+  },
+  {
+   "id": "tcn",
+   "label": {
+    "en": "TCN",
+    "es": "TCN"
+   }
+  },
+  {
+   "id": "patchtst",
+   "label": {
+    "en": "PatchTST",
+    "es": "PatchTST"
+   }
+  },
+  {
+   "id": "chronos-bolt-fine-tuned",
+   "label": {
+    "en": "Chronos-Bolt fine-tuned",
+    "es": "Chronos-Bolt ajustado"
+   }
+  }
+ ],
+ "chart_type": "bar",
+ "id": "c1-radar-s4b-cutoff-08",
+ "kind": "chart-series",
+ "producer": {
+  "label": "synthetic radar series from a seeded event over the 3DEP 2018 DEM wall sector, not validated against real data",
+  "method": "Slope-radar line of sight (Gaussian wall patch, phase wrapping at lambda, unwrap in time), forecasts of five methods",
+  "tool": "pitstudio",
+  "version": "0.00.000"
+ },
+ "schema_version": "1.0",
+ "series": [
+  {
+   "id": "psi-0",
+   "label": {
+    "en": "LOS, psi 0 degrees",
+    "es": "LOS, psi 0 grados"
+   },
+   "n": 500,
+   "y": [
+    7.015655577299412,
+    1.239435197754534,
+    3.0136724799557966,
+    4.011635852869371,
+    7.015655577299415
+   ]
+  },
+  {
+   "id": "psi-45",
+   "label": {
+    "en": "LOS, psi 45 degrees",
+    "es": "LOS, psi 45 grados"
+   },
+   "n": 500,
+   "y": [
+    7.015655577299412,
+    1.2811851208418175,
+    2.3783163520588664,
+    4.000759957196671,
+    7.015655577299415
+   ]
+  },
+  {
+   "id": "psi-70",
+   "label": {
+    "en": "LOS, psi 70 degrees",
+    "es": "LOS, psi 70 grados"
+   },
+   "n": 500,
+   "y": [
+    3.504050035177747,
+    1.1534019462752232,
+    1.529207978947705,
+    2.9094543524756182,
+    7.015655577299414
+   ]
+  },
+  {
+   "id": "full-vector",
+   "label": {
+    "en": "Full vector, noise-free",
+    "es": "Vector completo, sin ruido"
+   },
+   "n": 500,
+   "y": [
+    0.23203842445071854,
+    0.23203712819526826,
+    0.9686888454011742,
+    0.12388642584420995,
+    7.015655577299415
+   ]
+  }
+ ],
+ "serves": [
+  "FR-010-35"
+ ],
+ "status": "ok",
+ "title": {
+  "en": "Median TTF error on the radar series, cut-off 0.8",
+  "es": "Error mediano de TTF en la serie del radar, corte 0.8"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Median relative error",
+   "es": "Error relativo mediano"
+  },
+  "unit": "1"
+ }
+}

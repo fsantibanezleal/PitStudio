@@ -1,0 +1,353 @@
+{
+ "kind": "run",
+ "schema_version": "1.0",
+ "run_id": "20261207T154739Z-b2-vlm",
+ "recipe": {
+  "id": "b2-vlm",
+  "path": "cases/b2-vlm.yaml",
+  "sha256": "0ac08b454c1150a2940e090ca3b1277d186f3b721def950ee8cd156366e7e626"
+ },
+ "git_sha": "e61a70049823f6a083fc3d385b9d1b5c7858989b",
+ "git_dirty": false,
+ "runner_version": "0.1.0",
+ "created": "2026-12-07T15:47:39Z",
+ "profile": "imported",
+ "seed": 20261015,
+ "published": true,
+ "launcher": "uv",
+ "gpu": null,
+ "stages": [
+  {
+   "key": {
+    "id": "st59a_vqa"
+   },
+   "tool": "pitstudio",
+   "env": {
+    "name": "external",
+    "python": null,
+    "lock_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "versions": {}
+   },
+   "cache_key": "8ca028188d502fd041fef27323e91979688e24387b19e308f5c1d6ba36c4b291",
+   "cache": "miss",
+   "status": "succeeded",
+   "exit_code": 0,
+   "error_class": null,
+   "attempts": [
+    {
+     "n": 1,
+     "error_class": null,
+     "duration_s": 0.0
+    }
+   ],
+   "params": {},
+   "seed": 20261015,
+   "determinism": {
+    "class": "none",
+    "rerun_check": "not-applicable"
+   },
+   "performance": "public",
+   "wall_s": 0.0,
+   "telemetry": null,
+   "thermal_flag": false,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "results-summary.json",
+     "sha256": "c4b4c0d74a1f46826baf785f8d68a46252d4b2fec59b59c72977668d8c699f5e",
+     "bytes": 4192
+    },
+    {
+     "name": "vlm-metrics.json",
+     "sha256": "3d52f8370a843f90424dd41946efb28b2ea96cc94382894a3ab7d64b53c3d615",
+     "bytes": 17953
+    },
+    {
+     "name": "vlm-records.json",
+     "sha256": "b3b75fc703d60ea2c845678f5e6df6b0e98ab8f8f5db7c4625273f2d2dd31ba9",
+     "bytes": 325067
+    },
+    {
+     "name": "charts/b2-vlm-task-a.json",
+     "sha256": "0602cab2ccbae9ffc5934cb188be8d920e168ae71f08529cf0832786a0a8721b",
+     "bytes": 2801
+    },
+    {
+     "name": "charts/b2-vlm-task-a-conditions.json",
+     "sha256": "143edeb930d40c79441c04361624f29891095bebd2e1fca99cfb03ee99de713b",
+     "bytes": 1923
+    },
+    {
+     "name": "charts/b2-vlm-captions.json",
+     "sha256": "69986add4c28e28747ba90b350579e990181db2d6812ee35329291d0223d1cb0",
+     "bytes": 2129
+    },
+    {
+     "name": "charts/b2-vlm-status.json",
+     "sha256": "cc03bea69142ccfdffc46707056632213b240b06e745b22311991b12e7a4a6f4",
+     "bytes": 2400
+    },
+    {
+     "name": "captions-sample.webp",
+     "sha256": "8cd9aaeef8dc5775beb2dabc4a2dc4bda6a856293cac6dbbf189461b5c868a1c",
+     "bytes": 221884
+    },
+    {
+     "name": "captions-sample.json",
+     "sha256": "b6f281be17816da9f60effa7e5d9e1c38916713a8e668b8e8c0572f1d525bdea",
+     "bytes": 7100
+    }
+   ]
+  }
+ ],
+ "artefacts": [
+  {
+   "id": "b2-vlm-results",
+   "run_id": "20261207T154739Z-b2-vlm",
+   "git_sha": "e61a70049823f6a083fc3d385b9d1b5c7858989b",
+   "path": "assets/20261207T154739Z-b2-vlm/results-summary.json",
+   "bytes": 4192,
+   "sha256": "c4b4c0d74a1f46826baf785f8d68a46252d4b2fec59b59c72977668d8c699f5e",
+   "kind": "table",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st59a_vqa"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Frames: synthetic renders of a procedural pit (NVIDIA Isaac Sim 6.1.0.0, Replicator) on USGS 3DEP terrain (public domain). Answers: Qwen/Qwen3-VL-2B-Instruct (Apache-2.0), zero-shot, Q8_0 through llama.cpp b11381. Synthetic, sim-to-real not measured."
+  },
+  {
+   "id": "b2-vlm-metrics",
+   "run_id": "20261207T154739Z-b2-vlm",
+   "git_sha": "e61a70049823f6a083fc3d385b9d1b5c7858989b",
+   "path": "assets/20261207T154739Z-b2-vlm/vlm-metrics.json",
+   "bytes": 17953,
+   "sha256": "3d52f8370a843f90424dd41946efb28b2ea96cc94382894a3ab7d64b53c3d615",
+   "kind": "text",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st59a_vqa"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Frames: synthetic renders of a procedural pit (NVIDIA Isaac Sim 6.1.0.0, Replicator) on USGS 3DEP terrain (public domain). Answers: Qwen/Qwen3-VL-2B-Instruct (Apache-2.0), zero-shot, Q8_0 through llama.cpp b11381. Synthetic, sim-to-real not measured."
+  },
+  {
+   "id": "b2-vlm-records",
+   "run_id": "20261207T154739Z-b2-vlm",
+   "git_sha": "e61a70049823f6a083fc3d385b9d1b5c7858989b",
+   "path": "assets/20261207T154739Z-b2-vlm/vlm-records.json",
+   "bytes": 325067,
+   "sha256": "b3b75fc703d60ea2c845678f5e6df6b0e98ab8f8f5db7c4625273f2d2dd31ba9",
+   "kind": "text",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st59a_vqa"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Frames: synthetic renders of a procedural pit (NVIDIA Isaac Sim 6.1.0.0, Replicator) on USGS 3DEP terrain (public domain). Answers: Qwen/Qwen3-VL-2B-Instruct (Apache-2.0), zero-shot, Q8_0 through llama.cpp b11381. Synthetic, sim-to-real not measured."
+  },
+  {
+   "id": "b2-vlm-task-a",
+   "run_id": "20261207T154739Z-b2-vlm",
+   "git_sha": "e61a70049823f6a083fc3d385b9d1b5c7858989b",
+   "path": "assets/20261207T154739Z-b2-vlm/charts/b2-vlm-task-a.json",
+   "bytes": 2801,
+   "sha256": "0602cab2ccbae9ffc5934cb188be8d920e168ae71f08529cf0832786a0a8721b",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st59a_vqa"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Frames: synthetic renders of a procedural pit (NVIDIA Isaac Sim 6.1.0.0, Replicator) on USGS 3DEP terrain (public domain). Answers: Qwen/Qwen3-VL-2B-Instruct (Apache-2.0), zero-shot, Q8_0 through llama.cpp b11381. Synthetic, sim-to-real not measured."
+  },
+  {
+   "id": "b2-vlm-task-a-conditions",
+   "run_id": "20261207T154739Z-b2-vlm",
+   "git_sha": "e61a70049823f6a083fc3d385b9d1b5c7858989b",
+   "path": "assets/20261207T154739Z-b2-vlm/charts/b2-vlm-task-a-conditions.json",
+   "bytes": 1923,
+   "sha256": "143edeb930d40c79441c04361624f29891095bebd2e1fca99cfb03ee99de713b",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st59a_vqa"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Frames: synthetic renders of a procedural pit (NVIDIA Isaac Sim 6.1.0.0, Replicator) on USGS 3DEP terrain (public domain). Answers: Qwen/Qwen3-VL-2B-Instruct (Apache-2.0), zero-shot, Q8_0 through llama.cpp b11381. Synthetic, sim-to-real not measured."
+  },
+  {
+   "id": "b2-vlm-captions",
+   "run_id": "20261207T154739Z-b2-vlm",
+   "git_sha": "e61a70049823f6a083fc3d385b9d1b5c7858989b",
+   "path": "assets/20261207T154739Z-b2-vlm/charts/b2-vlm-captions.json",
+   "bytes": 2129,
+   "sha256": "69986add4c28e28747ba90b350579e990181db2d6812ee35329291d0223d1cb0",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st59a_vqa"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Frames: synthetic renders of a procedural pit (NVIDIA Isaac Sim 6.1.0.0, Replicator) on USGS 3DEP terrain (public domain). Answers: Qwen/Qwen3-VL-2B-Instruct (Apache-2.0), zero-shot, Q8_0 through llama.cpp b11381. Synthetic, sim-to-real not measured."
+  },
+  {
+   "id": "b2-vlm-status",
+   "run_id": "20261207T154739Z-b2-vlm",
+   "git_sha": "e61a70049823f6a083fc3d385b9d1b5c7858989b",
+   "path": "assets/20261207T154739Z-b2-vlm/charts/b2-vlm-status.json",
+   "bytes": 2400,
+   "sha256": "cc03bea69142ccfdffc46707056632213b240b06e745b22311991b12e7a4a6f4",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st59a_vqa"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Frames: synthetic renders of a procedural pit (NVIDIA Isaac Sim 6.1.0.0, Replicator) on USGS 3DEP terrain (public domain). Answers: Qwen/Qwen3-VL-2B-Instruct (Apache-2.0), zero-shot, Q8_0 through llama.cpp b11381. Synthetic, sim-to-real not measured."
+  },
+  {
+   "id": "b2-vlm-captions-sample",
+   "run_id": "20261207T154739Z-b2-vlm",
+   "git_sha": "e61a70049823f6a083fc3d385b9d1b5c7858989b",
+   "path": "assets/20261207T154739Z-b2-vlm/captions-sample.webp",
+   "bytes": 221884,
+   "sha256": "8cd9aaeef8dc5775beb2dabc4a2dc4bda6a856293cac6dbbf189461b5c868a1c",
+   "kind": "image",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st59a_vqa"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B2"
+   ],
+   "media_type": "image/webp",
+   "attribution": "Frames: synthetic renders of a procedural pit (NVIDIA Isaac Sim 6.1.0.0, Replicator) on USGS 3DEP terrain (public domain). Answers: Qwen/Qwen3-VL-2B-Instruct (Apache-2.0), zero-shot, Q8_0 through llama.cpp b11381. Synthetic, sim-to-real not measured."
+  },
+  {
+   "id": "b2-vlm-captions-sample-index",
+   "run_id": "20261207T154739Z-b2-vlm",
+   "git_sha": "e61a70049823f6a083fc3d385b9d1b5c7858989b",
+   "path": "assets/20261207T154739Z-b2-vlm/captions-sample.json",
+   "bytes": 7100,
+   "sha256": "b6f281be17816da9f60effa7e5d9e1c38916713a8e668b8e8c0572f1d525bdea",
+   "kind": "text",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st59a_vqa"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "own",
+   "spdx": "CC-BY-4.0",
+   "asset_host": "git",
+   "cases": [
+    "B2"
+   ],
+   "media_type": "application/json",
+   "attribution": "Frames: synthetic renders of a procedural pit (NVIDIA Isaac Sim 6.1.0.0, Replicator) on USGS 3DEP terrain (public domain). Answers: Qwen/Qwen3-VL-2B-Instruct (Apache-2.0), zero-shot, Q8_0 through llama.cpp b11381. Synthetic, sim-to-real not measured."
+  }
+ ],
+ "notes": [
+  "produced on the CPU, on this machine, with pitstudio, outside the runner",
+  "job b2-vlm",
+  "no GPU time and no timing are recorded",
+  "zero-shot 2B VLM (Qwen3-VL-2B-Instruct) on calibrated synthetic frames, scored against frame-state truth; Cosmos Reason 2 not run (licence); sim-to-real not measured",
+  "producer paths: pipeline/src/pitstudio_pipeline/reason, pipeline/src/pitstudio_pipeline/chartkit.py, studio/recipes/cases/b2-vlm.yaml, studio/reason; git sha e61a70049823f6a083fc3d385b9d1b5c7858989b; unmodified",
+  "git_sha is the checkout that imported the run, not the code that produced it; launcher uv is recorded for the contract, the stages were not launched by the runner",
+  "Built on the CPU by pitstudio_pipeline.reason.vlm_run from the outputs of the GPU queue jobs a2-vlm-1-vqa-qwen and a2-vlm-2-captions-qwen (answers and captions of the Qwen3-VL control, 2026-12-06); no GPU time is used here.",
+  "a2-vlm-1 answered all 2,972 queries (0 errors) and failed only in its summary step (a dict read as an object); the scores are recomputed on the CPU from its saved answers and records, the model was not run again (FR-015-62).",
+  "Frames: the 19,828 frame states of the verified B2 dataset without its 172 exclusions, enriched without re-rendering (uniform fog as dust field, carved pit surface as terrain, ray distance); types 2 and 5 are not asked, with their reasons.",
+  "Enrichment agreement with the rendered depth: 55 of 60 sampled frames reach 0.90 of background pixels within 1.0 m of the terrain grid (median 0.969, minimum 0.768).",
+  "Task C captions a seeded stratified draw of 2,000 frames; the sheet shows 12 of them on their frames, drawn by condition and frame id only, never by whether the caption hallucinated.",
+  "Cosmos Reason 2 is not run (licence), the detector rule has no detections and task B has no pair producer: each is a not-run row with its reason in the metrics and the status table."
+ ]
+}

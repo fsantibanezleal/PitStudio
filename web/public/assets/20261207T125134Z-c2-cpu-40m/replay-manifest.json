@@ -1,0 +1,38 @@
+{
+ "bbox_m": {
+  "max": [
+   2300.0,
+   1900.0,
+   994.8806472778319
+  ],
+  "min": [
+   -2500.0,
+   -6100.0,
+   -534.7730825042725
+  ]
+ },
+ "document": "replay-manifest",
+ "fps": 0.0016666666666666668,
+ "frames": 37,
+ "items": 24000,
+ "kind": "field",
+ "schema_version": "1.1",
+ "seed": 0,
+ "shards": [
+  {
+   "bytes": 3552000,
+   "frames": {
+    "count": 37,
+    "start": 0
+   },
+   "header": "shards/c2-s1-reference-000.json",
+   "payload": "shards/c2-s1-reference-000.bin",
+   "sha256": "a09b802e804e1efaaa6954bdd60dd2d310158247965d34fafc91d1fea80611fc"
+  }
+ ],
+ "solver": {
+  "name": "warp",
+  "version": "1.17.0"
+ },
+ "units": "m"
+}

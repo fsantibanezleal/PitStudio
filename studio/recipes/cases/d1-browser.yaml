@@ -1,0 +1,25 @@
+# Case D1, the U-Net in the browser (spec 012 FR-012-19, FR-012-20, spec 018 FR-018-57; track M1), CPU lane.
+# One stage: the TRTR scene-group fold model chosen by its validation score, exported (fp32, then int8 weights), run on the held-out photos of its own fold:
+# masks, foreground IoU, x50 and x80 against the manual reference, 12 photos with their masks, and the parity entry of the browser engine.
+# Built by `python -m pitstudio_pipeline.fragmentation.d1_browser export`, `photos` and the publish_subset step.
+id: d1-browser
+case: D1
+seed: 20261004
+description: D1 U-Net on its held-out real photos, masks and fragment sizes (Mendeley Data 78ht3pjsr4, CC BY 4.0).
+stages:
+  - id: s50_evaluate
+    variant: unet-browser
+    env: pipeline
+    tool: pitstudio
+    entry: pitstudio_pipeline.fragmentation.d1_browser
+    inputs: []
+    params:
+      run_dir: fragmentation-unet/trtr-v2-scene-groups
+      photos_shipped: 12
+    resources: {gpu: none, disk_gib_est: 0.1, cpu: 1}
+    determinism: statistical
+    timeout_s: 7200
+    outputs:
+      - {path: results-summary.json, schema: json, publish: true}
+      - {path: photos-index.json, schema: json, publish: true}
+      - {path: parity-entry.json, schema: json, publish: true}

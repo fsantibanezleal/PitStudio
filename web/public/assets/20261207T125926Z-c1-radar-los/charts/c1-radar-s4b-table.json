@@ -1,0 +1,633 @@
+{
+ "caption": {
+  "en": "Events excluded because an ambiguous scan lies in the forecast window: psi 0: 0, psi 45: 0, psi 70: 0. Whole-series reading would exclude psi 0: 223, psi 45: 186, psi 70: 120.",
+  "es": "Eventos excluidos por un escaneo ambiguo en la ventana del pronóstico: psi 0: 0, psi 45: 0, psi 70: 0. Con la lectura de toda la serie serían psi 0: 223, psi 45: 186, psi 70: 120."
+ },
+ "case": "C1",
+ "chart_type": "table",
+ "id": "c1-radar-s4b-table",
+ "kind": "chart-series",
+ "producer": {
+  "label": "synthetic radar series from a seeded event over the 3DEP 2018 DEM wall sector, not validated against real data",
+  "method": "Slope-radar line of sight (Gaussian wall patch, phase wrapping at lambda, unwrap in time), forecasts of five methods",
+  "tool": "pitstudio",
+  "version": "0.00.000"
+ },
+ "schema_version": "1.0",
+ "serves": [
+  "FR-010-35",
+  "FR-010-36"
+ ],
+ "status": "ok",
+ "table": {
+  "columns": [
+   {
+    "id": "psi",
+    "label": {
+     "en": "psi",
+     "es": "psi"
+    },
+    "type": "number",
+    "unit": "deg"
+   },
+   {
+    "id": "cutoff",
+    "label": {
+     "en": "Cut-off",
+     "es": "Corte"
+    },
+    "type": "number",
+    "unit": "1"
+   },
+   {
+    "id": "method",
+    "label": {
+     "en": "Method",
+     "es": "Método"
+    },
+    "type": "text"
+   },
+   {
+    "id": "series",
+    "label": {
+     "en": "Series",
+     "es": "Serie"
+    },
+    "type": "text"
+   },
+   {
+    "id": "n-events",
+    "label": {
+     "en": "Events",
+     "es": "Eventos"
+    },
+    "type": "number",
+    "unit": "1"
+   },
+   {
+    "id": "median-error",
+    "label": {
+     "en": "Median error",
+     "es": "Error mediano"
+    },
+    "type": "number",
+    "unit": "1"
+   },
+   {
+    "id": "excluded",
+    "label": {
+     "en": "Excluded events",
+     "es": "Eventos excluidos"
+    },
+    "type": "number",
+    "unit": "1"
+   }
+  ],
+  "rows": [
+   [
+    0,
+    0.5,
+    "Inverse velocity",
+    "los",
+    500,
+    1.003914,
+    0
+   ],
+   [
+    0,
+    0.5,
+    "Inverse velocity",
+    "full-vector-noise-free",
+    500,
+    0.176999,
+    0
+   ],
+   [
+    0,
+    0.5,
+    "Bayesian time to failure",
+    "los",
+    500,
+    1.003914,
+    0
+   ],
+   [
+    0,
+    0.5,
+    "Bayesian time to failure",
+    "full-vector-noise-free",
+    500,
+    0.176999,
+    0
+   ],
+   [
+    0,
+    0.5,
+    "TCN",
+    "los",
+    500,
+    0.32078,
+    0
+   ],
+   [
+    0,
+    0.5,
+    "TCN",
+    "full-vector-noise-free",
+    500,
+    0.992172,
+    0
+   ],
+   [
+    0,
+    0.5,
+    "PatchTST",
+    "los",
+    500,
+    0.254733,
+    0
+   ],
+   [
+    0,
+    0.5,
+    "PatchTST",
+    "full-vector-noise-free",
+    500,
+    0.746198,
+    0
+   ],
+   [
+    0,
+    0.5,
+    "Chronos-Bolt fine-tuned",
+    "los",
+    500,
+    1.003914,
+    0
+   ],
+   [
+    0,
+    0.5,
+    "Chronos-Bolt fine-tuned",
+    "full-vector-noise-free",
+    500,
+    1.003914,
+    0
+   ],
+   [
+    0,
+    0.8,
+    "Inverse velocity",
+    "los",
+    500,
+    7.015656,
+    0
+   ],
+   [
+    0,
+    0.8,
+    "Inverse velocity",
+    "full-vector-noise-free",
+    500,
+    0.232038,
+    0
+   ],
+   [
+    0,
+    0.8,
+    "Bayesian time to failure",
+    "los",
+    500,
+    1.239435,
+    0
+   ],
+   [
+    0,
+    0.8,
+    "Bayesian time to failure",
+    "full-vector-noise-free",
+    500,
+    0.232037,
+    0
+   ],
+   [
+    0,
+    0.8,
+    "TCN",
+    "los",
+    500,
+    3.013672,
+    0
+   ],
+   [
+    0,
+    0.8,
+    "TCN",
+    "full-vector-noise-free",
+    500,
+    0.968689,
+    0
+   ],
+   [
+    0,
+    0.8,
+    "PatchTST",
+    "los",
+    500,
+    4.011636,
+    0
+   ],
+   [
+    0,
+    0.8,
+    "PatchTST",
+    "full-vector-noise-free",
+    500,
+    0.123886,
+    0
+   ],
+   [
+    0,
+    0.8,
+    "Chronos-Bolt fine-tuned",
+    "los",
+    500,
+    7.015656,
+    0
+   ],
+   [
+    0,
+    0.8,
+    "Chronos-Bolt fine-tuned",
+    "full-vector-noise-free",
+    500,
+    7.015656,
+    0
+   ],
+   [
+    45,
+    0.5,
+    "Inverse velocity",
+    "los",
+    500,
+    1.003914,
+    0
+   ],
+   [
+    45,
+    0.5,
+    "Inverse velocity",
+    "full-vector-noise-free",
+    500,
+    0.176999,
+    0
+   ],
+   [
+    45,
+    0.5,
+    "Bayesian time to failure",
+    "los",
+    500,
+    1.003914,
+    0
+   ],
+   [
+    45,
+    0.5,
+    "Bayesian time to failure",
+    "full-vector-noise-free",
+    500,
+    0.176999,
+    0
+   ],
+   [
+    45,
+    0.5,
+    "TCN",
+    "los",
+    500,
+    0.2984,
+    0
+   ],
+   [
+    45,
+    0.5,
+    "TCN",
+    "full-vector-noise-free",
+    500,
+    0.992172,
+    0
+   ],
+   [
+    45,
+    0.5,
+    "PatchTST",
+    "los",
+    500,
+    0.254661,
+    0
+   ],
+   [
+    45,
+    0.5,
+    "PatchTST",
+    "full-vector-noise-free",
+    500,
+    0.746198,
+    0
+   ],
+   [
+    45,
+    0.5,
+    "Chronos-Bolt fine-tuned",
+    "los",
+    500,
+    1.003914,
+    0
+   ],
+   [
+    45,
+    0.5,
+    "Chronos-Bolt fine-tuned",
+    "full-vector-noise-free",
+    500,
+    1.003914,
+    0
+   ],
+   [
+    45,
+    0.8,
+    "Inverse velocity",
+    "los",
+    500,
+    7.015656,
+    0
+   ],
+   [
+    45,
+    0.8,
+    "Inverse velocity",
+    "full-vector-noise-free",
+    500,
+    0.232038,
+    0
+   ],
+   [
+    45,
+    0.8,
+    "Bayesian time to failure",
+    "los",
+    500,
+    1.281185,
+    0
+   ],
+   [
+    45,
+    0.8,
+    "Bayesian time to failure",
+    "full-vector-noise-free",
+    500,
+    0.232037,
+    0
+   ],
+   [
+    45,
+    0.8,
+    "TCN",
+    "los",
+    500,
+    2.378316,
+    0
+   ],
+   [
+    45,
+    0.8,
+    "TCN",
+    "full-vector-noise-free",
+    500,
+    0.968689,
+    0
+   ],
+   [
+    45,
+    0.8,
+    "PatchTST",
+    "los",
+    500,
+    4.00076,
+    0
+   ],
+   [
+    45,
+    0.8,
+    "PatchTST",
+    "full-vector-noise-free",
+    500,
+    0.123886,
+    0
+   ],
+   [
+    45,
+    0.8,
+    "Chronos-Bolt fine-tuned",
+    "los",
+    500,
+    7.015656,
+    0
+   ],
+   [
+    45,
+    0.8,
+    "Chronos-Bolt fine-tuned",
+    "full-vector-noise-free",
+    500,
+    7.015656,
+    0
+   ],
+   [
+    70,
+    0.5,
+    "Inverse velocity",
+    "los",
+    500,
+    1.003914,
+    0
+   ],
+   [
+    70,
+    0.5,
+    "Inverse velocity",
+    "full-vector-noise-free",
+    500,
+    0.176999,
+    0
+   ],
+   [
+    70,
+    0.5,
+    "Bayesian time to failure",
+    "los",
+    500,
+    1.003914,
+    0
+   ],
+   [
+    70,
+    0.5,
+    "Bayesian time to failure",
+    "full-vector-noise-free",
+    500,
+    0.176999,
+    0
+   ],
+   [
+    70,
+    0.5,
+    "TCN",
+    "los",
+    500,
+    0.320492,
+    0
+   ],
+   [
+    70,
+    0.5,
+    "TCN",
+    "full-vector-noise-free",
+    500,
+    0.992172,
+    0
+   ],
+   [
+    70,
+    0.5,
+    "PatchTST",
+    "los",
+    500,
+    0.254804,
+    0
+   ],
+   [
+    70,
+    0.5,
+    "PatchTST",
+    "full-vector-noise-free",
+    500,
+    0.746198,
+    0
+   ],
+   [
+    70,
+    0.5,
+    "Chronos-Bolt fine-tuned",
+    "los",
+    500,
+    1.003914,
+    0
+   ],
+   [
+    70,
+    0.5,
+    "Chronos-Bolt fine-tuned",
+    "full-vector-noise-free",
+    500,
+    1.003914,
+    0
+   ],
+   [
+    70,
+    0.8,
+    "Inverse velocity",
+    "los",
+    500,
+    3.50405,
+    0
+   ],
+   [
+    70,
+    0.8,
+    "Inverse velocity",
+    "full-vector-noise-free",
+    500,
+    0.232038,
+    0
+   ],
+   [
+    70,
+    0.8,
+    "Bayesian time to failure",
+    "los",
+    500,
+    1.153402,
+    0
+   ],
+   [
+    70,
+    0.8,
+    "Bayesian time to failure",
+    "full-vector-noise-free",
+    500,
+    0.232037,
+    0
+   ],
+   [
+    70,
+    0.8,
+    "TCN",
+    "los",
+    500,
+    1.529208,
+    0
+   ],
+   [
+    70,
+    0.8,
+    "TCN",
+    "full-vector-noise-free",
+    500,
+    0.968689,
+    0
+   ],
+   [
+    70,
+    0.8,
+    "PatchTST",
+    "los",
+    500,
+    2.909454,
+    0
+   ],
+   [
+    70,
+    0.8,
+    "PatchTST",
+    "full-vector-noise-free",
+    500,
+    0.123886,
+    0
+   ],
+   [
+    70,
+    0.8,
+    "Chronos-Bolt fine-tuned",
+    "los",
+    500,
+    7.015656,
+    0
+   ],
+   [
+    70,
+    0.8,
+    "Chronos-Bolt fine-tuned",
+    "full-vector-noise-free",
+    500,
+    7.015656,
+    0
+   ]
+  ]
+ },
+ "title": {
+  "en": "Slope-radar S4b: median TTF error and excluded events",
+  "es": "Radar de taludes S4b: error mediano de TTF y eventos excluidos"
+ }
+}

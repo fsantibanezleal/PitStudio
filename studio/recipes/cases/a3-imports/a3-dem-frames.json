@@ -1,0 +1,159 @@
+{
+ "job": "95s-a3-dem-frames",
+ "kind": "gpu",
+ "case": "A3",
+ "recipe": "cases/a3-dem-frames.yaml",
+ "slug": "a3-dem-frames",
+ "seed": 10,
+ "label": "synthetic: a DEM pour of 20,000 spheres of 0.01 m on a plate, reduced modulus, class-representative of a granular heap; not validated against a measured heap",
+ "producer_paths": [
+  "studio/src/pitstudio_studio/physics/dem/pour_frames.py",
+  "src/pitstudio/export/replay_shards.py",
+  "studio/recipes/cases/a3-dem-frames.yaml"
+ ],
+ "gpu_hours": {
+  "file": "record.json",
+  "path": [
+   "stepping_wall_s"
+  ],
+  "divide": 3600
+ },
+ "notes": [
+  "The pour of the published repose configuration (seed 10, 20,000 particles) with 203 frames: repose angle 27.2201 degrees and 1,015,501 steps, equal to the published run.",
+  "Four particle shards of at most 9.92 MB; channels x, y, z in m (plate at z = 0) and alive; a particle not fed yet holds its feed position with alive 0."
+ ],
+ "stages": [
+  {
+   "id": "st50_physics",
+   "variant": "dem-pour-frames",
+   "tool": "warp",
+   "outputs": [
+    {
+     "name": "record.json",
+     "from": "record.json",
+     "kind": "table",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a3-dem-frames-record",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "required_fields": [
+      "n",
+      "repose_deg",
+      "steps",
+      "frames"
+     ]
+    },
+    {
+     "name": "replay-manifest.json",
+     "from": "replay-manifest.json",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a3-dem-frames-replay-manifest",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+    },
+    {
+     "name": "shards/shard-000.json",
+     "from": "shards/shard-000.json",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a3-dem-frames-shard-000-header",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+    },
+    {
+     "name": "shards/shard-000.bin",
+     "from": "shards/shard-000.bin",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a3-dem-frames-shard-000",
+     "media_type": "application/octet-stream",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+    },
+    {
+     "name": "shards/shard-001.json",
+     "from": "shards/shard-001.json",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a3-dem-frames-shard-001-header",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+    },
+    {
+     "name": "shards/shard-001.bin",
+     "from": "shards/shard-001.bin",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a3-dem-frames-shard-001",
+     "media_type": "application/octet-stream",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+    },
+    {
+     "name": "shards/shard-002.json",
+     "from": "shards/shard-002.json",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a3-dem-frames-shard-002-header",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+    },
+    {
+     "name": "shards/shard-002.bin",
+     "from": "shards/shard-002.bin",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a3-dem-frames-shard-002",
+     "media_type": "application/octet-stream",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+    },
+    {
+     "name": "shards/shard-003.json",
+     "from": "shards/shard-003.json",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a3-dem-frames-shard-003-header",
+     "media_type": "application/json",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+    },
+    {
+     "name": "shards/shard-003.bin",
+     "from": "shards/shard-003.bin",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "a3-dem-frames-shard-003",
+     "media_type": "application/octet-stream",
+     "licence_class": "own",
+     "spdx": "CC-BY-4.0",
+     "attribution": "Simulation: NVIDIA Warp 1.17 DEM (Hertz-Mindlin contacts, Apache-2.0), PitStudio funnel pour of the repose protocol, 20,000 spheres of 0.01 m (+-20 %), seed 10, CUDA; positions are the solver state every 118 ms of simulated time, alive 0 before a particle is fed."
+    }
+   ]
+  }
+ ]
+}
