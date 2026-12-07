@@ -23,8 +23,37 @@ from pitstudio_pipeline.perception.train_loop import TrainLoopError, is_cuda_oom
 CLASS_NAMES = ["haul_truck", "shovel", "light_vehicle", "person", "boulder"]
 
 
+def _stage_frame(src: Path, dst: Path) -> None:
+    """Make `dst` a hard link of `src` (a copy where links are not possible), whatever an earlier run left at `dst`.
+
+    Idempotent (NFR-009-03): `dst` already the same file as `src` stays; a different file at `dst` is replaced by removing
+    that name only, so `src` is never modified or deleted. A missing `src` raises `FileNotFoundError`.
+    """
+    if not src.is_file():
+        raise FileNotFoundError(f"the source frame {src} does not exist")
+    if dst.exists() or dst.is_symlink():
+        if dst.exists() and os.path.samefile(src, dst):
+            return
+        dst.unlink()
+    try:
+        os.link(src, dst)
+    except OSError:
+        shutil.copyfile(src, dst)
+
+
+def _drop_stale(folder: Path, keep: set[str]) -> None:
+    """Remove the `.png` names of an earlier staging that the current one no longer names (staging names only)."""
+    for path in folder.glob("*.png"):
+        if path.name not in keep:
+            path.unlink()
+
+
 def build_dataset(records: Sequence[Mapping[str, Any]], root: Path, out: Path) -> Path:
-    """A COCO folder (`train/` with `_annotations.coco.json`, and a one-image `valid/`) from the training records."""
+    """A COCO folder (`train/` with `_annotations.coco.json`, and a one-image `valid/`) from the training records.
+
+    A rerun into an existing `out` (after a failed run, with hard links or copies in place) succeeds and yields the same
+    file set; frames of an earlier staging that the records no longer name are removed from `out` only.
+    """
     images: list[dict[str, Any]] = []
     annotations: list[dict[str, Any]] = []
     cache: dict[str, dict[int, list[dict[str, Any]]]] = {}
@@ -33,10 +62,7 @@ def build_dataset(records: Sequence[Mapping[str, Any]], root: Path, out: Path) -
     for k, rec in enumerate(records, start=1):
         src = Path(root) / rec["image"]["path"]
         name = f"{k:06d}.png"
-        try:
-            os.link(src, train / name)
-        except OSError:
-            shutil.copyfile(src, train / name)
+        _stage_frame(src, train / name)
         images.append(
             {"id": k, "file_name": name, "width": rec["image"]["width_px"], "height": rec["image"]["height_px"]}
         )
@@ -52,10 +78,14 @@ def build_dataset(records: Sequence[Mapping[str, Any]], root: Path, out: Path) -
     categories = [{"id": i + 1, "name": n} for i, n in enumerate(CLASS_NAMES)]
     doc = {"images": images, "annotations": annotations, "categories": categories}
     (train / "_annotations.coco.json").write_text(json.dumps(doc), encoding="utf-8")
+    _drop_stale(train, {i["file_name"] for i in images})
     valid = out / "valid"
     valid.mkdir(exist_ok=True)
     first = images[0]
-    shutil.copyfile(train / first["file_name"], valid / first["file_name"])
+    _drop_stale(valid, {first["file_name"]})
+    held = valid / first["file_name"]
+    held.unlink(missing_ok=True)  # a copy, never a link of train/: the old name goes first (it may be one)
+    shutil.copyfile(train / first["file_name"], held)
     keep = [a for a in annotations if a["image_id"] == first["id"]]
     (valid / "_annotations.coco.json").write_text(
         json.dumps({"images": [first], "annotations": keep, "categories": categories}), encoding="utf-8"

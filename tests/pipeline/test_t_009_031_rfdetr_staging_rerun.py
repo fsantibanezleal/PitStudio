@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """T-009-031 - NFR-009-03: the RF-DETR training dataset staging is idempotent, so a rerun after any failure works.
 
 Job 98r (2026-12-05) failed with `shutil.SameFileError`: the first run (job 98) had hard-linked the frames into the staging folder, and the
@@ -68,7 +69,8 @@ def test_second_staging_after_a_hard_linked_first_one_succeeds_with_the_same_fil
     before = _originals(root)
     rf.build_dataset(records, root, out)
     first = _tree(out)
-    assert (out / "train" / "000001.png").exists() and (out / "valid" / "000001.png").exists()
+    assert (out / "train" / "000001.png").exists()
+    assert (out / "valid" / "000001.png").exists()
     rf.build_dataset(records, root, out)
     assert _tree(out) == first
     assert _originals(root) == before

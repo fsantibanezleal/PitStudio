@@ -1,3 +1,4 @@
+# ruff: noqa: E501
 """T-009-030 - FR-009-18, FR-009-22: each D-FINE variant is built with its own configuration, whatever was built before it in the process.
 
 Job 9a (2026-12-05) built D-FINE-N, then D-FINE-S in one process and loaded the trained D-FINE-S checkpoint into a model whose decoder width
@@ -48,13 +49,14 @@ def test_every_variant_has_its_own_shapes_in_every_build_order(order: tuple[str,
 
 
 def test_a_state_dict_of_a_variant_loads_strictly_into_a_model_built_after_the_other_variant() -> None:
-    dfine.make_config("d-fine-n", num_classes=5).model  # the other variant first, as the job did
+    _ = dfine.make_config("d-fine-n", num_classes=5).model  # the other variant first, as the job did
     reference = dfine.make_config("d-fine-s", num_classes=5).model.state_dict()
     assert tuple(reference[KEYS[0]].shape) == SHAPES["d-fine-s"][0]  # the oracle shape, not just self-consistency
-    dfine.make_config("d-fine-n", num_classes=5).model  # a build of the other variant in between
+    _ = dfine.make_config("d-fine-n", num_classes=5).model  # a build of the other variant in between
     other = dfine.make_config("d-fine-s", num_classes=5).model
     result = other.load_state_dict(reference, strict=True)
-    assert not result.missing_keys and not result.unexpected_keys
+    assert not result.missing_keys
+    assert not result.unexpected_keys
     assert dfine.infer_variant(reference) == ("d-fine-s", 5)
 
 

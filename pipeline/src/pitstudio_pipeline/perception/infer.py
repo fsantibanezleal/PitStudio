@@ -69,6 +69,12 @@ def _load_rgb(root: Path, rec: Mapping[str, Any]) -> np.ndarray:
     return np.asarray(Image.open(Path(root) / rec["image"]["path"]).convert("RGB"))
 
 
+def _require_checkpoint(checkpoint: Path) -> None:
+    """A missing checkpoint stops the job with its path, before any model or CUDA work."""
+    if not Path(checkpoint).is_file():
+        raise FileNotFoundError(f"the checkpoint {checkpoint} does not exist")
+
+
 def predict_dfine(
     checkpoint: Path, records: Sequence[Mapping[str, Any]], root: Path, *, batch_size: int = 16, guard: Any = None
 ) -> list[dict[str, Any]]:
@@ -76,6 +82,8 @@ def predict_dfine(
     import torch
 
     from pitstudio_pipeline.perception.train_dfine import NUM_CLASSES, SIZE, letterbox
+
+    _require_checkpoint(checkpoint)
 
     blob = torch.load(str(checkpoint), map_location="cpu", weights_only=False)
     state = blob["model"]
@@ -125,6 +133,7 @@ def predict_rfdetr(
     checkpoint: Path, records: Sequence[Mapping[str, Any]], root: Path, *, guard: Any = None
 ) -> list[dict[str, Any]]:
     """fp32 box and mask detections of a fine-tuned RF-DETR-Seg-N checkpoint (masks as RLE, counts as text)."""
+    _require_checkpoint(checkpoint)
     from PIL import Image
     from pycocotools import mask as mask_utils
     from rfdetr import RFDETRSegNano

@@ -54,8 +54,25 @@ def import_upstream() -> Any:
     return core
 
 
+def _reset_loader_state(core: Any) -> None:
+    """Empty the dict that upstream `load_config(file_path, cfg=dict())` shares between calls through its mutable default.
+
+    Without this, the YAML files of a first build stay merged into every later one: D-FINE-S built after D-FINE-N kept
+    the N decoder width (`dim_feedforward` 512 instead of 1024) and could not load its own checkpoint (job 9a).
+    """
+    import sys
+
+    loader = sys.modules[core.__name__ + ".yaml_utils"].load_config
+    for default in loader.__defaults__ or ():
+        if isinstance(default, dict):
+            default.clear()
+
+
 def make_config(model: str, *, num_classes: int, **overrides: Any) -> Any:
-    """The upstream `YAMLConfig` of D-FINE-N or D-FINE-S with `num_classes` and no backbone download."""
+    """The upstream `YAMLConfig` of D-FINE-N or D-FINE-S with `num_classes` and no backbone download.
+
+    Every call starts from the variant's own YAML files, whatever was built before it in the process.
+    """
     if model not in CONFIGS:
         raise ValueError(f"model must be one of {sorted(CONFIGS)}, got {model!r}")
     core = import_upstream()
@@ -68,7 +85,11 @@ def make_config(model: str, *, num_classes: int, **overrides: Any) -> Any:
         "use_ema": False,
     }
     merged.update(overrides)
-    return core.YAMLConfig(str(cfg_path), **merged)
+    _reset_loader_state(core)
+    try:
+        return core.YAMLConfig(str(cfg_path), **merged)  # deep-copies the merged YAML into its own `yaml_cfg`
+    finally:
+        _reset_loader_state(core)
 
 
 def read_state(checkpoint: Path) -> dict[str, Any]:
