@@ -134,3 +134,4 @@ stages:
       - {path: charts/c2-solver-verification.json, schema: contract-chart-series, publish: true}
       - {path: shards/c2-s1-reference-000.json, schema: replay-shard-header, publish: true}
       - {path: shards/c2-s1-reference-000.bin, schema: replay-shard, publish: true}
+      - {path: replay-manifest.json, schema: replay-manifest, publish: true}

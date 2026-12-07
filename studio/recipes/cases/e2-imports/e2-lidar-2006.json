@@ -187,9 +187,21 @@
      "licence_class": "public-domain",
      "spdx": "LicenseRef-USGov-PD",
      "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
+    },
+    {
+     "name": "replay-manifest-dz.json",
+     "from": "replay-manifest-dz.json",
+     "kind": "shard",
+     "budget_class": "studio-showcase",
+     "publish": true,
+     "id": "e2l-dz-replay-manifest",
+     "media_type": "application/json",
+     "licence_class": "public-domain",
+     "spdx": "LicenseRef-USGov-PD",
+     "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
     }
    ]
   }
  ],
- "supersedes": "20261202T130104Z-e2-lidar-2006"
+ "supersedes": "20261205T172435Z-e2-lidar-2006"
 }

@@ -159,3 +159,4 @@ stages:
       - {path: shards/e2-dz-000.bin, schema: replay-shard, publish: true}
       - {path: shards/e2-ground-2006-000.json, schema: replay-shard-header, publish: true}
       - {path: shards/e2-ground-2006-000.bin, schema: replay-shard, publish: true}
+      - {path: replay-manifest-dz.json, schema: replay-manifest, publish: true}
