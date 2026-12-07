@@ -1,0 +1,89 @@
+{
+ "caption": {
+  "en": "Arms and question types without a result are listed with their reason; nothing is filled in.",
+  "es": "Los brazos y tipos de pregunta sin resultado se listan con su razon; nada se rellena."
+ },
+ "case": "B2",
+ "chart_type": "table",
+ "id": "b2-vlm-status",
+ "kind": "chart-series",
+ "producer": {
+  "label": "zero-shot 2B VLM on synthetic frames; Cosmos Reason 2 not run (licence); synthetic, sim-to-real not measured",
+  "method": "Qwen3-VL-2B-Instruct Q8_0 through llama.cpp b11381, greedy decoding, scored against the frame-state ground truth",
+  "tool": "pitstudio-reason",
+  "version": "qwen3-vl-2b-8964489-llamacpp-b11381"
+ },
+ "schema_version": "1.0",
+ "serves": [
+  "FR-015-28",
+  "FR-015-30",
+  "FR-015-38",
+  "FR-015-40",
+  "FR-015-53"
+ ],
+ "status": "ok",
+ "table": {
+  "columns": [
+   {
+    "id": "item",
+    "label": {
+     "en": "Item",
+     "es": "Elemento"
+    },
+    "type": "text"
+   },
+   {
+    "id": "status",
+    "label": {
+     "en": "Status",
+     "es": "Estado"
+    },
+    "type": "text"
+   },
+   {
+    "id": "reason",
+    "label": {
+     "en": "Reason",
+     "es": "Razon"
+    },
+    "type": "text"
+   }
+  ],
+  "rows": [
+   [
+    "Cosmos Reason 2 (all tasks)",
+    "not run",
+    "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)"
+   ],
+   [
+    "Task B, physical plausibility",
+    "not run",
+    "plausibility pairs not built: the granular runs and their renders (the pair producers) do not exist yet"
+   ],
+   [
+    "Detector rule",
+    "not run",
+    "no D-FINE detections of spec 009 exist for these frames yet"
+   ],
+   [
+    "Agreement gate and footprint bench",
+    "not run",
+    "agreement gate not evaluable: it compares Cosmos Q8_0 with the Cosmos BF16 reference, and no Cosmos weights are available"
+   ],
+   [
+    "Question type 2: berm along the bench edge",
+    "not asked",
+    "1080 queries short: the scene has one design with a windrow on every road edge: no frame has the berm off, so the answer 'no' cannot occur"
+   ],
+   [
+    "Question type 5: light vehicle in the blind zone",
+    "not asked",
+    "1080 queries short: the truck asset carries no cab position or visibility geometry, so no blind-zone polygon follows from the recorded parameters"
+   ]
+  ]
+ },
+ "title": {
+  "en": "What did not run, and why",
+  "es": "Que no se ejecuto, y por que"
+ }
+}

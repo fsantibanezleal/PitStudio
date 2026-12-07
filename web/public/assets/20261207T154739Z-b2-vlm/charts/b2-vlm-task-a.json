@@ -1,0 +1,126 @@
+{
+ "caption": {
+  "en": "One question per synthetic frame and type, answered from the image alone; truth computed from the frame state. Only types with truth inputs are asked. Cosmos not run.",
+  "es": "Una pregunta por cuadro sintetico y tipo, solo con la imagen; verdad calculada del estado del cuadro. Solo se preguntan los tipos con entradas de verdad. Cosmos no se ejecuto."
+ },
+ "case": "B2",
+ "categories": [
+  {
+   "id": "type-1",
+   "label": {
+    "en": "Type 1: person within 30 m of a haul truck",
+    "es": "Tipo 1: persona a menos de 30 m de un camion"
+   }
+  },
+  {
+   "id": "type-3",
+   "label": {
+    "en": "Type 3: number of haul trucks",
+    "es": "Tipo 3: numero de camiones"
+   }
+  },
+  {
+   "id": "type-4",
+   "label": {
+    "en": "Type 4: visibility reduced by dust",
+    "es": "Tipo 4: visibilidad reducida por polvo"
+   }
+  },
+  {
+   "id": "type-6",
+   "label": {
+    "en": "Type 6: truck on a ramp over 10 %",
+    "es": "Tipo 6: camion en rampa de mas de 10 %"
+   }
+  }
+ ],
+ "chart_type": "bar",
+ "id": "b2-vlm-task-a",
+ "kind": "chart-series",
+ "producer": {
+  "label": "zero-shot 2B VLM on synthetic frames; Cosmos Reason 2 not run (licence); synthetic, sim-to-real not measured",
+  "method": "Qwen3-VL-2B-Instruct Q8_0 through llama.cpp b11381, greedy decoding, scored against the frame-state ground truth",
+  "tool": "pitstudio-reason",
+  "version": "qwen3-vl-2b-8964489-llamacpp-b11381"
+ },
+ "schema_version": "1.0",
+ "series": [
+  {
+   "band_label": {
+    "en": "95 % bootstrap interval over the queries",
+    "es": "Intervalo bootstrap del 95 % sobre las consultas"
+   },
+   "hi": [
+    0.8990740740740741,
+    0.6678082191780823,
+    0.5,
+    0.6083333333333334
+   ],
+   "id": "qwen-base",
+   "label": {
+    "en": "Qwen3-VL-2B (zero-shot)",
+    "es": "Qwen3-VL-2B (cero disparos)"
+   },
+   "lo": [
+    0.8611111111111112,
+    0.5941780821917808,
+    0.5,
+    0.549074074074074
+   ],
+   "y": [
+    0.8805555555555555,
+    0.6318493150684932,
+    0.5,
+    0.5787037037037037
+   ]
+  },
+  {
+   "band_label": {
+    "en": "95 % bootstrap interval over the queries",
+    "es": "Intervalo bootstrap del 95 % sobre las consultas"
+   },
+   "hi": [
+    0.5,
+    0.25,
+    0.5,
+    0.5
+   ],
+   "id": "constant",
+   "label": {
+    "en": "Constant answer",
+    "es": "Respuesta constante"
+   },
+   "lo": [
+    0.5,
+    0.25,
+    0.5,
+    0.5
+   ],
+   "y": [
+    0.5,
+    0.25,
+    0.5,
+    0.5
+   ]
+  }
+ ],
+ "serves": [
+  "FR-015-28",
+  "FR-015-30",
+  "FR-015-38",
+  "FR-015-40",
+  "FR-015-53"
+ ],
+ "status": "ok",
+ "title": {
+  "en": "Hazard questions: balanced accuracy by question type",
+  "es": "Preguntas de peligro: exactitud balanceada por tipo de pregunta"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Balanced accuracy",
+   "es": "Exactitud balanceada"
+  },
+  "unit": "1"
+ }
+}

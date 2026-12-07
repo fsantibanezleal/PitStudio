@@ -1,0 +1,98 @@
+{
+ "caption": {
+  "en": "Balanced accuracy of the open model per scene condition present; a missing bar means too few labels of both answers. Synthetic.",
+  "es": "Exactitud balanceada del modelo abierto por condicion de escena presente; una barra ausente indica pocas etiquetas de ambas respuestas. Sintetico."
+ },
+ "case": "B2",
+ "categories": [
+  {
+   "id": "day",
+   "label": {
+    "en": "Day",
+    "es": "Day"
+   }
+  },
+  {
+   "id": "dust",
+   "label": {
+    "en": "Dust",
+    "es": "Dust"
+   }
+  }
+ ],
+ "chart_type": "bar",
+ "id": "b2-vlm-task-a-conditions",
+ "kind": "chart-series",
+ "producer": {
+  "label": "zero-shot 2B VLM on synthetic frames; Cosmos Reason 2 not run (licence); synthetic, sim-to-real not measured",
+  "method": "Qwen3-VL-2B-Instruct Q8_0 through llama.cpp b11381, greedy decoding, scored against the frame-state ground truth",
+  "tool": "pitstudio-reason",
+  "version": "qwen3-vl-2b-8964489-llamacpp-b11381"
+ },
+ "schema_version": "1.0",
+ "series": [
+  {
+   "id": "type-1",
+   "label": {
+    "en": "Type 1",
+    "es": "Tipo 1"
+   },
+   "y": [
+    0.8699927233036202,
+    0.920140612076096
+   ]
+  },
+  {
+   "id": "type-3",
+   "label": {
+    "en": "Type 3",
+    "es": "Tipo 3"
+   },
+   "y": [
+    0.6305710978197955,
+    0.6181506849315068
+   ]
+  },
+  {
+   "id": "type-4",
+   "label": {
+    "en": "Type 4",
+    "es": "Tipo 4"
+   },
+   "y": [
+    0.5,
+    0.5
+   ]
+  },
+  {
+   "id": "type-6",
+   "label": {
+    "en": "Type 6",
+    "es": "Tipo 6"
+   },
+   "y": [
+    0.5861678004535147,
+    0.5704099821746881
+   ]
+  }
+ ],
+ "serves": [
+  "FR-015-28",
+  "FR-015-30",
+  "FR-015-38",
+  "FR-015-40",
+  "FR-015-53"
+ ],
+ "status": "ok",
+ "title": {
+  "en": "Hazard questions of the open model by scene condition",
+  "es": "Preguntas de peligro del modelo abierto por condicion de escena"
+ },
+ "y_axis": {
+  "label": {
+   "en": "Balanced accuracy",
+   "es": "Exactitud balanceada"
+  },
+  "unit": "1"
+ }
+}

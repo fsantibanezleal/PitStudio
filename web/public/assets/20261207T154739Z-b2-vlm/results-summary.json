@@ -1,0 +1,126 @@
+{
+ "extra": {
+  "not_run": {
+   "cosmos": "Cosmos Reason 2 not run: weights not available: licence acceptance pending (the model hub answers 403 for this account)",
+   "detector_rule": "no D-FINE detections of spec 009 exist for these frames yet",
+   "task_b": "plausibility pairs not built: the granular runs and their renders (the pair producers) do not exist yet"
+  },
+  "notices": {
+   "cosmos": "Built on NVIDIA Cosmos",
+   "honesty": "Zero-shot 2B VLM; not a safety system."
+  }
+ },
+ "headline": [
+  {
+   "name": "Hazard questions answered",
+   "note": "Qwen3-VL-2B-Instruct (revision 8964489, Q8_0, llama.cpp b11381), zero-shot, greedy decoding, scored against the frame-state ground truth of synthetic B2 frames; sim-to-real not measured; Cosmos Reason 2 not run (licence)",
+   "unit": "queries",
+   "value": 2972
+  },
+  {
+   "name": "Balanced accuracy, type 1: person within 30 m of a haul truck",
+   "note": "Qwen3-VL-2B-Instruct (revision 8964489, Q8_0, llama.cpp b11381), zero-shot, greedy decoding, scored against the frame-state ground truth of synthetic B2 frames; sim-to-real not measured; Cosmos Reason 2 not run (licence)",
+   "unit": "1",
+   "value": 0.8805555555555555
+  },
+  {
+   "name": "Balanced accuracy, type 3: number of haul trucks",
+   "note": "Qwen3-VL-2B-Instruct (revision 8964489, Q8_0, llama.cpp b11381), zero-shot, greedy decoding, scored against the frame-state ground truth of synthetic B2 frames; sim-to-real not measured; Cosmos Reason 2 not run (licence)",
+   "unit": "1",
+   "value": 0.6318493150684932
+  },
+  {
+   "name": "Balanced accuracy, type 4: visibility reduced by dust",
+   "note": "Qwen3-VL-2B-Instruct (revision 8964489, Q8_0, llama.cpp b11381), zero-shot, greedy decoding, scored against the frame-state ground truth of synthetic B2 frames; sim-to-real not measured; Cosmos Reason 2 not run (licence)",
+   "unit": "1",
+   "value": 0.5
+  },
+  {
+   "name": "Balanced accuracy, type 6: truck on a ramp over 10 %",
+   "note": "Qwen3-VL-2B-Instruct (revision 8964489, Q8_0, llama.cpp b11381), zero-shot, greedy decoding, scored against the frame-state ground truth of synthetic B2 frames; sim-to-real not measured; Cosmos Reason 2 not run (licence)",
+   "unit": "1",
+   "value": 0.5787037037037037
+  },
+  {
+   "name": "Caption hallucination CHAIR_i",
+   "note": "Qwen3-VL-2B-Instruct (revision 8964489, Q8_0, llama.cpp b11381), zero-shot, greedy decoding, scored against the frame-state ground truth of synthetic B2 frames; sim-to-real not measured; Cosmos Reason 2 not run (licence)",
+   "unit": "1",
+   "value": 0.3545531197301855
+  },
+  {
+   "name": "Caption object recall",
+   "note": "Qwen3-VL-2B-Instruct (revision 8964489, Q8_0, llama.cpp b11381), zero-shot, greedy decoding, scored against the frame-state ground truth of synthetic B2 frames; sim-to-real not measured; Cosmos Reason 2 not run (licence)",
+   "unit": "1",
+   "value": 0.709288858003243
+  }
+ ],
+ "label": "zero-shot 2B VLM on synthetic frames; Cosmos Reason 2 not run (licence); synthetic, sim-to-real not measured",
+ "methods": [
+  "M22"
+ ],
+ "rows": [
+  {
+   "arm": "qwen-base",
+   "balanced_accuracy": 0.8805555555555555,
+   "n": 1080,
+   "type": 1
+  },
+  {
+   "arm": "qwen-base",
+   "balanced_accuracy": 0.6318493150684932,
+   "n": 584,
+   "type": 3
+  },
+  {
+   "arm": "qwen-base",
+   "balanced_accuracy": 0.5,
+   "n": 228,
+   "type": 4
+  },
+  {
+   "arm": "qwen-base",
+   "balanced_accuracy": 0.5787037037037037,
+   "n": 1080,
+   "type": 6
+  },
+  {
+   "arm": "constant",
+   "balanced_accuracy": 0.5,
+   "n": 1080,
+   "type": 1
+  },
+  {
+   "arm": "constant",
+   "balanced_accuracy": 0.25,
+   "n": 584,
+   "type": 3
+  },
+  {
+   "arm": "constant",
+   "balanced_accuracy": 0.5,
+   "n": 228,
+   "type": 4
+  },
+  {
+   "arm": "constant",
+   "balanced_accuracy": 0.5,
+   "n": 1080,
+   "type": 6
+  },
+  {
+   "arm": "qwen-base",
+   "captions": 2000,
+   "chair_i": 0.3545531197301855,
+   "recall": 0.709288858003243
+  },
+  {
+   "arm": "template-caption",
+   "captions": 2000,
+   "chair_i": 0.0,
+   "recall": 1.0
+  }
+ ],
+ "sim_to_real": "not measured",
+ "title": "B2 vision-language tasks: hazard questions and captions of an open 2B model on synthetic frames",
+ "verdict": "ok"
+}
