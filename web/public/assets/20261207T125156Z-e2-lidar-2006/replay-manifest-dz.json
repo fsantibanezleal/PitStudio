@@ -1,0 +1,38 @@
+{
+ "bbox_m": {
+  "max": [
+   1504.0,
+   1504.0,
+   946.52490234375
+  ],
+  "min": [
+   -2504.0,
+   -2504.0,
+   -536.1318359375
+  ]
+ },
+ "document": "replay-manifest",
+ "fps": 1.0,
+ "frames": 1,
+ "items": 1004004,
+ "kind": "field",
+ "schema_version": "1.1",
+ "seed": 0,
+ "shards": [
+  {
+   "bytes": 8032032,
+   "frames": {
+    "count": 1,
+    "start": 0
+   },
+   "header": "shards/e2-dz-000.json",
+   "payload": "shards/e2-dz-000.bin",
+   "sha256": "8e1dc4a0ca4e19d546e62cdeac8d3ea1a55e5f065f0c80d4354704ea5f1fa796"
+  }
+ ],
+ "solver": {
+  "name": "pitstudio-survey",
+  "version": "1.0"
+ },
+ "units": "m"
+}

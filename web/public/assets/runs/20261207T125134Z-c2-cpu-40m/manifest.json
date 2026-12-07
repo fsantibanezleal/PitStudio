@@ -1,16 +1,16 @@
 {
  "kind": "run",
  "schema_version": "1.0",
- "run_id": "20261205T125506Z-c2-cpu-40m",
+ "run_id": "20261207T125134Z-c2-cpu-40m",
  "recipe": {
   "id": "c2-breach-cpu",
   "path": "cases/c2-cpu.yaml",
-  "sha256": "a60868c728e5e030e77dcee42516e8232001151261a99c85f2b3c2a1554b1928"
+  "sha256": "89c273d294007f013d6942c1e00d789896b4d0450c86b57e0b496cccac407d39"
  },
- "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
+ "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
  "git_dirty": false,
  "runner_version": "0.1.0",
- "created": "2026-12-05T12:55:06Z",
+ "created": "2026-12-07T12:51:34Z",
  "profile": "imported",
  "seed": 0,
  "published": true,
@@ -29,7 +29,7 @@
     "lock_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
     "versions": {}
    },
-   "cache_key": "cc5a796fb8f0b2279bb76316f7ed7733806b38c5e589c137b609426400b54714",
+   "cache_key": "595792ebe4f24b7d1927002905cd00a413ce29746b6bc5892d40e7a87f08f87c",
    "cache": "miss",
    "status": "succeeded",
    "exit_code": 0,
@@ -154,14 +154,19 @@
      "bytes": 4770
     },
     {
-     "name": "c2-s1-reference-000.json",
+     "name": "shards/c2-s1-reference-000.json",
      "sha256": "9f23b60278ece9e4327b4decc038be77dfe52ba9135ddb5bb06ce0e76618497a",
      "bytes": 645
     },
     {
-     "name": "c2-s1-reference-000.bin",
+     "name": "shards/c2-s1-reference-000.bin",
      "sha256": "a09b802e804e1efaaa6954bdd60dd2d310158247965d34fafc91d1fea80611fc",
      "bytes": 3552000
+    },
+    {
+     "name": "replay-manifest.json",
+     "sha256": "7b194a3707fc521eb27282709e07a4818ab69edf6c2ba2f44ebf88042609e5bc",
+     "bytes": 638
     }
    ]
   }
@@ -169,9 +174,9 @@
  "artefacts": [
   {
    "id": "c2cpu-run-summary",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-run.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-run.json",
    "bytes": 9212,
    "sha256": "04414e513a6094afd1464d48abf4a9306c7be6f3d84dd266a68a364a6a2ebb5c",
    "kind": "table",
@@ -196,9 +201,9 @@
   },
   {
    "id": "c2cpu-solver-benchmarks",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/swe-benchmarks.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/swe-benchmarks.json",
    "bytes": 7557,
    "sha256": "d829f70ada7e3b0da485b60e67e7dad7da2d919466e221fc98b488e0a7eff64d",
    "kind": "table",
@@ -223,9 +228,9 @@
   },
   {
    "id": "c2cpu-depth-map-s1-reference",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-depth-map-s1-reference.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-depth-map-s1-reference.json",
    "bytes": 217585,
    "sha256": "7852c24e9fa97c3c1907fdc063ecff13dd684daab708f3e4ef8b0a53ae2c2ed3",
    "kind": "chart-series",
@@ -250,9 +255,9 @@
   },
   {
    "id": "c2cpu-arrival-map-s1-reference",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-arrival-map-s1-reference.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-arrival-map-s1-reference.json",
    "bytes": 217810,
    "sha256": "7078048b1d07d49874e49dd0deec13a98df8c2772da42923751fb875c1e0dd70",
    "kind": "chart-series",
@@ -277,9 +282,9 @@
   },
   {
    "id": "c2cpu-depth-map-s2-fluid",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-depth-map-s2-fluid.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-depth-map-s2-fluid.json",
    "bytes": 217570,
    "sha256": "bdc2555065c5dc7d04b0a6e6800421fd421d4c4dd8ea216c3af3e92d9cd5e004",
    "kind": "chart-series",
@@ -304,9 +309,9 @@
   },
   {
    "id": "c2cpu-arrival-map-s2-fluid",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-arrival-map-s2-fluid.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-arrival-map-s2-fluid.json",
    "bytes": 217859,
    "sha256": "9918bd1988881866d3f562201569a73868631224aaf9868b4c840377050a9e5f",
    "kind": "chart-series",
@@ -331,9 +336,9 @@
   },
   {
    "id": "c2cpu-depth-map-s3-large",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-depth-map-s3-large.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-depth-map-s3-large.json",
    "bytes": 217593,
    "sha256": "665ec1c422ee3227488b618768367b500306dc94a120e383c86f590cc06b1a69",
    "kind": "chart-series",
@@ -358,9 +363,9 @@
   },
   {
    "id": "c2cpu-arrival-map-s3-large",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-arrival-map-s3-large.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-arrival-map-s3-large.json",
    "bytes": 217922,
    "sha256": "c275a4e27a951ff6dfbf1c5e046bdfe411056dedc61ad0d5b739e21792ad245c",
    "kind": "chart-series",
@@ -385,9 +390,9 @@
   },
   {
    "id": "c2cpu-depth-map-s1-ntd-low",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-depth-map-s1-ntd-low.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-depth-map-s1-ntd-low.json",
    "bytes": 217535,
    "sha256": "a959fbe070b3c0124ee44ce8a5a14f856c7b6814fcdd833c2b827cd5bb00d06c",
    "kind": "chart-series",
@@ -412,9 +417,9 @@
   },
   {
    "id": "c2cpu-arrival-map-s1-ntd-low",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-arrival-map-s1-ntd-low.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-arrival-map-s1-ntd-low.json",
    "bytes": 217740,
    "sha256": "6519b6705dda79856d981b84ce703100f22e41586e9deb8360ef4849b05b0251",
    "kind": "chart-series",
@@ -439,9 +444,9 @@
   },
   {
    "id": "c2cpu-depth-map-s1-ntd-high",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-depth-map-s1-ntd-high.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-depth-map-s1-ntd-high.json",
    "bytes": 217548,
    "sha256": "a1f8cfb71406fd2a89cf212db2a5d269ee4df8bfbba071429540af4c91388eba",
    "kind": "chart-series",
@@ -466,9 +471,9 @@
   },
   {
    "id": "c2cpu-arrival-map-s1-ntd-high",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-arrival-map-s1-ntd-high.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-arrival-map-s1-ntd-high.json",
    "bytes": 217770,
    "sha256": "07fd5f331b2936f618c3d75ef8358a410ed5a291e81d00b22e1c48a3d7cc26ae",
    "kind": "chart-series",
@@ -493,9 +498,9 @@
   },
   {
    "id": "c2cpu-arrival-distance",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-arrival-distance.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-arrival-distance.json",
    "bytes": 3037,
    "sha256": "838910f1562db4fddbc29209c8103b84a9647c54da1d25bb58b7496edf36f7ad",
    "kind": "chart-series",
@@ -520,9 +525,9 @@
   },
   {
    "id": "c2cpu-front-time",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-front-time.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-front-time.json",
    "bytes": 5903,
    "sha256": "6c96dd4a31cda4474155d5ada24e44c97d9480eeb676c8f6b33d88e208f8709a",
    "kind": "chart-series",
@@ -547,9 +552,9 @@
   },
   {
    "id": "c2cpu-area-time",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-area-time.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-area-time.json",
    "bytes": 5873,
    "sha256": "f921afe9cfa34de51670c514a4b0cebc87f925bad4339a2205ce40e454104020",
    "kind": "chart-series",
@@ -574,9 +579,9 @@
   },
   {
    "id": "c2cpu-pit-volume",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-pit-volume.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-pit-volume.json",
    "bytes": 5521,
    "sha256": "1c1cf03acfbdfa1d70c5fc0e58cd5e4006da93b120a55b7fbd3e4e0869d27160",
    "kind": "chart-series",
@@ -601,9 +606,9 @@
   },
   {
    "id": "c2cpu-area-bars",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-area-bars.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-area-bars.json",
    "bytes": 1733,
    "sha256": "55ff647a05461fbd0d19d96304331f27fa56cef0350eb21f5b973f79669758a9",
    "kind": "chart-series",
@@ -628,9 +633,9 @@
   },
   {
    "id": "c2cpu-depth-bars",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-depth-bars.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-depth-bars.json",
    "bytes": 1845,
    "sha256": "ea168fc23ed5ccdec16032ad26c99d99ec447aafb25ed06f85257626890d7106",
    "kind": "chart-series",
@@ -655,9 +660,9 @@
   },
   {
    "id": "c2cpu-kpi-table",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-kpi-table.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-kpi-table.json",
    "bytes": 4065,
    "sha256": "7f77df861174e6ce4f848d1a805328493c08c38f71426621eb5508832cfb5e0b",
    "kind": "chart-series",
@@ -682,9 +687,9 @@
   },
   {
    "id": "c2cpu-solver-verification",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-solver-verification.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-solver-verification.json",
    "bytes": 4770,
    "sha256": "4204750ff9d925f484deca5ad3c6f0fd63743eed0f0b507780c74a6759cd4a1f",
    "kind": "chart-series",
@@ -709,9 +714,9 @@
   },
   {
    "id": "c2cpu-depth-shard-000-header",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-s1-reference-000.json",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/shards/c2-s1-reference-000.json",
    "bytes": 645,
    "sha256": "9f23b60278ece9e4327b4decc038be77dfe52ba9135ddb5bb06ce0e76618497a",
    "kind": "shard",
@@ -736,9 +741,9 @@
   },
   {
    "id": "c2cpu-depth-shard-000",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-s1-reference-000.bin",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/shards/c2-s1-reference-000.bin",
    "bytes": 3552000,
    "sha256": "a09b802e804e1efaaa6954bdd60dd2d310158247965d34fafc91d1fea80611fc",
    "kind": "shard",
@@ -760,6 +765,33 @@
    ],
    "media_type": "application/octet-stream",
    "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-replay-manifest",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/replay-manifest.json",
+   "bytes": 638,
+   "sha256": "7b194a3707fc521eb27282709e07a4818ab69edf6c2ba2f44ebf88042609e5bc",
+   "kind": "shard",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
   }
  ],
  "notes": [
@@ -767,11 +799,11 @@
   "job c2-cpu",
   "no GPU time and no timing are recorded",
   "synthetic breach scenario of a hypothetical facility on real terrain, not validated against real data; computed on the CPU at 40 m cells (the GPU run supersedes it)",
-  "supersedes run 20261201T192324Z-c2-cpu-40m: its published files are removed when this run is published",
-  "producer paths: studio/src/pitstudio_studio/physics/swe.py, studio/src/pitstudio_studio/physics/swe_benchmarks.py, studio/src/pitstudio_studio/physics/c2_breach.py, studio/recipes/cases/c2-cpu.yaml; git sha 44f952d8e00499ca26b14470b8d825709fe6e518; unmodified",
+  "supersedes run 20261205T125506Z-c2-cpu-40m: its published files are removed when this run is published",
+  "producer paths: studio/src/pitstudio_studio/physics/swe.py, studio/src/pitstudio_studio/physics/swe_benchmarks.py, studio/src/pitstudio_studio/physics/c2_breach.py, studio/recipes/cases/c2-cpu.yaml; git sha 503549cc64505931d0959e7a413f38284f06bff3; unmodified",
   "git_sha is the checkout that imported the run, not the code that produced it; launcher uv is recorded for the contract, the stages were not launched by the runner",
   "Second-order MUSCL scheme with SSP-RK2, the hydrostatic reconstruction of Audusse et al. 2004 and the quadratic rheology of O'Brien, Julien and Fullerton 1993 (turbulent-dispersive stress with n_td low, central and high); the recipe lists the limits.",
   "Three breach scenarios of a hypothetical facility plus two n_td sensitivity rows over the 3DEP 2018 DEM block-averaged to 40 m; the benchmark report is that of the CPU device.",
-  "Republished with depth frames: s1-reference as a Float32 field tile (37 frames, 10 min apart, 120 x 200 cells of 40 m, depth in m, site frame, threshold 0.05 m); all five scenarios rerun, KPIs, steps and balances identical to the superseded run."
+  "Republished with depth frames: s1-reference as a Float32 field tile (37 frames, 10 min apart, 120 x 200 cells of 40 m, site frame, threshold 0.05 m) and its replay manifest (schema 1.1); all five scenarios rerun, KPIs identical."
  ]
 }

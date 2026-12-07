@@ -125,11 +125,6 @@
    "sha256": "236149a0cfe027432acb04a859f3604ac0e24d74dc033563cd074cd2930f3d2f"
   },
   {
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "manifest": "20261205T125506Z-c2-cpu-40m/manifest.json",
-   "sha256": "7d4d750d7eadea00a45a039599e973f93ac33a86920cab3d7b363f793552f98f"
-  },
-  {
    "run_id": "20261205T125706Z-a3-dem-frames",
    "manifest": "20261205T125706Z-a3-dem-frames/manifest.json",
    "sha256": "b2cca1529993d765d550af9dec3a7e1bf1ad772f2e43b9b43e14f61b3e64f275"
@@ -143,11 +138,6 @@
    "run_id": "20261205T171013Z-d1-unet-browser",
    "manifest": "20261205T171013Z-d1-unet-browser/manifest.json",
    "sha256": "999e2945be6b6e1d74d6697267af2242e4879147c6a1522195f7bf0da4b492b3"
-  },
-  {
-   "run_id": "20261205T172435Z-e2-lidar-2006",
-   "manifest": "20261205T172435Z-e2-lidar-2006/manifest.json",
-   "sha256": "1ba37abc558f228ee6ce536db97d61170f07cbb4a97134f0c4c84c936a5d482e"
   },
   {
    "run_id": "20261205T172745Z-b1-replay",
@@ -178,6 +168,16 @@
    "run_id": "20261207T122251Z-a1-replay-attention",
    "manifest": "20261207T122251Z-a1-replay-attention/manifest.json",
    "sha256": "a2be18d45cdf5a36f5b83ac23ae2c5efdd4fd48e81883398b03c150125ee4a88"
+  },
+  {
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "manifest": "20261207T125134Z-c2-cpu-40m/manifest.json",
+   "sha256": "7c299c375bf4ae389402d17814976fb41438773d243139a1799e58ed6aaa2bb3"
+  },
+  {
+   "run_id": "20261207T125156Z-e2-lidar-2006",
+   "manifest": "20261207T125156Z-e2-lidar-2006/manifest.json",
+   "sha256": "206a3354963e1f8f4232cd0e38e381d965c42efb2bdc09b2bd2ded9eed211a45"
   }
  ],
  "artefacts": [
@@ -7388,600 +7388,6 @@
    "attribution": "Block model: oreblocks 0.5.2 seeded porphyry deposit (twin-porphyry-50x50x25-s3, synthetic); shells: minimum cut over 40 revenue factors (minephys); schedule: HiGHS 1.15.1 time-indexed MILP over the bench-phase units of the pushbacks; positions are block centroids in the block-model frame, period 0 means the unit is not mined within the 20 periods."
   },
   {
-   "id": "c2cpu-run-summary",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-run.json",
-   "bytes": 9212,
-   "sha256": "04414e513a6094afd1464d48abf4a9306c7be6f3d84dd266a68a364a6a2ebb5c",
-   "kind": "table",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-solver-benchmarks",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/swe-benchmarks.json",
-   "bytes": 7557,
-   "sha256": "d829f70ada7e3b0da485b60e67e7dad7da2d919466e221fc98b488e0a7eff64d",
-   "kind": "table",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-depth-map-s1-reference",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-depth-map-s1-reference.json",
-   "bytes": 217585,
-   "sha256": "7852c24e9fa97c3c1907fdc063ecff13dd684daab708f3e4ef8b0a53ae2c2ed3",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-arrival-map-s1-reference",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-arrival-map-s1-reference.json",
-   "bytes": 217810,
-   "sha256": "7078048b1d07d49874e49dd0deec13a98df8c2772da42923751fb875c1e0dd70",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-depth-map-s2-fluid",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-depth-map-s2-fluid.json",
-   "bytes": 217570,
-   "sha256": "bdc2555065c5dc7d04b0a6e6800421fd421d4c4dd8ea216c3af3e92d9cd5e004",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-arrival-map-s2-fluid",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-arrival-map-s2-fluid.json",
-   "bytes": 217859,
-   "sha256": "9918bd1988881866d3f562201569a73868631224aaf9868b4c840377050a9e5f",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-depth-map-s3-large",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-depth-map-s3-large.json",
-   "bytes": 217593,
-   "sha256": "665ec1c422ee3227488b618768367b500306dc94a120e383c86f590cc06b1a69",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-arrival-map-s3-large",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-arrival-map-s3-large.json",
-   "bytes": 217922,
-   "sha256": "c275a4e27a951ff6dfbf1c5e046bdfe411056dedc61ad0d5b739e21792ad245c",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-depth-map-s1-ntd-low",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-depth-map-s1-ntd-low.json",
-   "bytes": 217535,
-   "sha256": "a959fbe070b3c0124ee44ce8a5a14f856c7b6814fcdd833c2b827cd5bb00d06c",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-arrival-map-s1-ntd-low",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-arrival-map-s1-ntd-low.json",
-   "bytes": 217740,
-   "sha256": "6519b6705dda79856d981b84ce703100f22e41586e9deb8360ef4849b05b0251",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-depth-map-s1-ntd-high",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-depth-map-s1-ntd-high.json",
-   "bytes": 217548,
-   "sha256": "a1f8cfb71406fd2a89cf212db2a5d269ee4df8bfbba071429540af4c91388eba",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-arrival-map-s1-ntd-high",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-arrival-map-s1-ntd-high.json",
-   "bytes": 217770,
-   "sha256": "07fd5f331b2936f618c3d75ef8358a410ed5a291e81d00b22e1c48a3d7cc26ae",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-arrival-distance",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-arrival-distance.json",
-   "bytes": 3037,
-   "sha256": "838910f1562db4fddbc29209c8103b84a9647c54da1d25bb58b7496edf36f7ad",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-front-time",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-front-time.json",
-   "bytes": 5903,
-   "sha256": "6c96dd4a31cda4474155d5ada24e44c97d9480eeb676c8f6b33d88e208f8709a",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-area-time",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-area-time.json",
-   "bytes": 5873,
-   "sha256": "f921afe9cfa34de51670c514a4b0cebc87f925bad4339a2205ce40e454104020",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-pit-volume",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-pit-volume.json",
-   "bytes": 5521,
-   "sha256": "1c1cf03acfbdfa1d70c5fc0e58cd5e4006da93b120a55b7fbd3e4e0869d27160",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-area-bars",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-area-bars.json",
-   "bytes": 1733,
-   "sha256": "55ff647a05461fbd0d19d96304331f27fa56cef0350eb21f5b973f79669758a9",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-depth-bars",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-depth-bars.json",
-   "bytes": 1845,
-   "sha256": "ea168fc23ed5ccdec16032ad26c99d99ec447aafb25ed06f85257626890d7106",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-kpi-table",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-kpi-table.json",
-   "bytes": 4065,
-   "sha256": "7f77df861174e6ce4f848d1a805328493c08c38f71426621eb5508832cfb5e0b",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-solver-verification",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-solver-verification.json",
-   "bytes": 4770,
-   "sha256": "4204750ff9d925f484deca5ad3c6f0fd63743eed0f0b507780c74a6759cd4a1f",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-depth-shard-000-header",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-s1-reference-000.json",
-   "bytes": 645,
-   "sha256": "9f23b60278ece9e4327b4decc038be77dfe52ba9135ddb5bb06ce0e76618497a",
-   "kind": "shard",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
-   "id": "c2cpu-depth-shard-000",
-   "run_id": "20261205T125506Z-c2-cpu-40m",
-   "git_sha": "44f952d8e00499ca26b14470b8d825709fe6e518",
-   "path": "assets/20261205T125506Z-c2-cpu-40m/c2-s1-reference-000.bin",
-   "bytes": 3552000,
-   "sha256": "a09b802e804e1efaaa6954bdd60dd2d310158247965d34fafc91d1fea80611fc",
-   "kind": "shard",
-   "producer": {
-    "tool": "warp",
-    "stage": {
-     "id": "st50_physics",
-     "variant": "swe-breach-cpu-coarse"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "C2"
-   ],
-   "media_type": "application/octet-stream",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
-  },
-  {
    "id": "a3-dem-frames-record",
    "run_id": "20261205T125706Z-a3-dem-frames",
    "git_sha": "47ac99b4c0332210e20b4160587339e79303bb57",
@@ -9809,357 +9215,6 @@
    ],
    "media_type": "image/png",
    "attribution": "Si, Zhu, Di, Wang (2019). Rock fragment image segmentation combining CNN and watershed algorithm. Mendeley Data, V1. https://doi.org/10.17632/78ht3pjsr4.1. Licensed under CC BY 4.0. Photos re-encoded losslessly; masks by the PitStudio U-Net (TRTR, scene-group fold 4)."
-  },
-  {
-   "id": "e2l-survey-volume",
-   "run_id": "20261205T172435Z-e2-lidar-2006",
-   "git_sha": "b0038fbf3c9ce9717295d18a54ce307657e0a1ae",
-   "path": "assets/20261205T172435Z-e2-lidar-2006/survey-volume.json",
-   "bytes": 7958,
-   "sha256": "eed30683e87e428a23b6b1d5b820b82fe7b3684d5e6f82f4e391e98ed113fb31",
-   "kind": "table",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "st10_terrain",
-     "variant": "lidar-2006-2018"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "E2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
-  },
-  {
-   "id": "e2l-run-summary",
-   "run_id": "20261205T172435Z-e2-lidar-2006",
-   "git_sha": "b0038fbf3c9ce9717295d18a54ce307657e0a1ae",
-   "path": "assets/20261205T172435Z-e2-lidar-2006/e2-run.json",
-   "bytes": 17523,
-   "sha256": "e3e70f5ec26d91ee75eef89c393a2c71cff00feb855866f6143a3f05dcd5511a",
-   "kind": "table",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "st10_terrain",
-     "variant": "lidar-2006-2018"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "E2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
-  },
-  {
-   "id": "e2l-e2-volume-bars",
-   "run_id": "20261205T172435Z-e2-lidar-2006",
-   "git_sha": "b0038fbf3c9ce9717295d18a54ce307657e0a1ae",
-   "path": "assets/20261205T172435Z-e2-lidar-2006/e2-volume-bars.json",
-   "bytes": 2457,
-   "sha256": "9ad190fe477be3fdac184a6044678e456f5b8de8ba7c642b923fb6ddfebd717e",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "st10_terrain",
-     "variant": "lidar-2006-2018"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "E2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
-  },
-  {
-   "id": "e2l-e2-difference-map",
-   "run_id": "20261205T172435Z-e2-lidar-2006",
-   "git_sha": "b0038fbf3c9ce9717295d18a54ce307657e0a1ae",
-   "path": "assets/20261205T172435Z-e2-lidar-2006/e2-difference-map.json",
-   "bytes": 236964,
-   "sha256": "cdeb160aacc897659396f0f8dca8513040f32ed492a9a76b97ce1cb2e228f818",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "st10_terrain",
-     "variant": "lidar-2006-2018"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "E2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
-  },
-  {
-   "id": "e2l-e2-volume-table",
-   "run_id": "20261205T172435Z-e2-lidar-2006",
-   "git_sha": "b0038fbf3c9ce9717295d18a54ce307657e0a1ae",
-   "path": "assets/20261205T172435Z-e2-lidar-2006/e2-volume-table.json",
-   "bytes": 2199,
-   "sha256": "8a9b9bc11c1ef581152c102e386c3ca505e91b764a36ff1942b7f1e19fbe9e4e",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "st10_terrain",
-     "variant": "lidar-2006-2018"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "E2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
-  },
-  {
-   "id": "e2l-e2-ground-sensitivity",
-   "run_id": "20261205T172435Z-e2-lidar-2006",
-   "git_sha": "b0038fbf3c9ce9717295d18a54ce307657e0a1ae",
-   "path": "assets/20261205T172435Z-e2-lidar-2006/e2-ground-sensitivity.json",
-   "bytes": 3422,
-   "sha256": "7f08577d2041ffc545a931fe10146ecf328e7748c1f6de0841ab13d6e3054a86",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "st10_terrain",
-     "variant": "lidar-2006-2018"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "E2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
-  },
-  {
-   "id": "e2l-e2-plausibility",
-   "run_id": "20261205T172435Z-e2-lidar-2006",
-   "git_sha": "b0038fbf3c9ce9717295d18a54ce307657e0a1ae",
-   "path": "assets/20261205T172435Z-e2-lidar-2006/e2-plausibility.json",
-   "bytes": 7941,
-   "sha256": "1177f295f23976e6c3139da7a49596c5443f4c550232ba8f394dd506b1eabd7e",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "st10_terrain",
-     "variant": "lidar-2006-2018"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "E2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
-  },
-  {
-   "id": "e2l-e2-footprint-volume",
-   "run_id": "20261205T172435Z-e2-lidar-2006",
-   "git_sha": "b0038fbf3c9ce9717295d18a54ce307657e0a1ae",
-   "path": "assets/20261205T172435Z-e2-lidar-2006/e2-footprint-volume.json",
-   "bytes": 1797,
-   "sha256": "ac2d242cc90f8466f1d15a004117eaca69877ce532b3b79cc3a840778da9b5fa",
-   "kind": "chart-series",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "st10_terrain",
-     "variant": "lidar-2006-2018"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "E2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
-  },
-  {
-   "id": "e2l-replay-manifest",
-   "run_id": "20261205T172435Z-e2-lidar-2006",
-   "git_sha": "b0038fbf3c9ce9717295d18a54ce307657e0a1ae",
-   "path": "assets/20261205T172435Z-e2-lidar-2006/replay-manifest.json",
-   "bytes": 672,
-   "sha256": "0bb82b0252d402d39b9b35e189cedc22d6d8c88c684572c33e3c22fb6db14d5b",
-   "kind": "shard",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "st10_terrain",
-     "variant": "lidar-2006-2018"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "E2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
-  },
-  {
-   "id": "e2l-dz-shard-header",
-   "run_id": "20261205T172435Z-e2-lidar-2006",
-   "git_sha": "b0038fbf3c9ce9717295d18a54ce307657e0a1ae",
-   "path": "assets/20261205T172435Z-e2-lidar-2006/shards/e2-dz-000.json",
-   "bytes": 705,
-   "sha256": "436e0272d61a65c1a5a79f8012fdc4b9c866178b5739cd43dbb5e553ca088aaa",
-   "kind": "shard",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "st10_terrain",
-     "variant": "lidar-2006-2018"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "E2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
-  },
-  {
-   "id": "e2l-dz-shard",
-   "run_id": "20261205T172435Z-e2-lidar-2006",
-   "git_sha": "b0038fbf3c9ce9717295d18a54ce307657e0a1ae",
-   "path": "assets/20261205T172435Z-e2-lidar-2006/shards/e2-dz-000.bin",
-   "bytes": 8032032,
-   "sha256": "8e1dc4a0ca4e19d546e62cdeac8d3ea1a55e5f065f0c80d4354704ea5f1fa796",
-   "kind": "shard",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "st10_terrain",
-     "variant": "lidar-2006-2018"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "E2"
-   ],
-   "media_type": "application/octet-stream",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
-  },
-  {
-   "id": "e2l-ground-shard-header",
-   "run_id": "20261205T172435Z-e2-lidar-2006",
-   "git_sha": "b0038fbf3c9ce9717295d18a54ce307657e0a1ae",
-   "path": "assets/20261205T172435Z-e2-lidar-2006/shards/e2-ground-2006-000.json",
-   "bytes": 861,
-   "sha256": "2c84ac341aef970301a766c83602d7f1e3099da1aa95bff8b2a5dc56325e0b5c",
-   "kind": "shard",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "st10_terrain",
-     "variant": "lidar-2006-2018"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "E2"
-   ],
-   "media_type": "application/json",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
-  },
-  {
-   "id": "e2l-ground-shard",
-   "run_id": "20261205T172435Z-e2-lidar-2006",
-   "git_sha": "b0038fbf3c9ce9717295d18a54ce307657e0a1ae",
-   "path": "assets/20261205T172435Z-e2-lidar-2006/shards/e2-ground-2006-000.bin",
-   "bytes": 2400000,
-   "sha256": "50811fdd0c2d91beff15073761838c26143f44bf1d1a06dac4d8484f994e6aff",
-   "kind": "shard",
-   "producer": {
-    "tool": "pitstudio",
-    "stage": {
-     "id": "st10_terrain",
-     "variant": "lidar-2006-2018"
-    }
-   },
-   "inputs": [],
-   "lane": "static",
-   "budget_class": "studio-showcase",
-   "licence_class": "public-domain",
-   "spdx": "LicenseRef-USGov-PD",
-   "asset_host": "git",
-   "cases": [
-    "E2"
-   ],
-   "media_type": "application/octet-stream",
-   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
   },
   {
    "id": "b1-replay-record",
@@ -12327,6 +11382,1005 @@
    ],
    "media_type": "application/octet-stream",
    "attribution": "Simulation: minehaulsim 0.12.1 (Apache-2.0) through the PitStudio adapter with Philox4x64-10 variates; road network: the A1 pit design of PitStudio; equipment classes: minehaulsim catalog (public specification magnitudes, class-representative); queueing oracle: minephys. Replay: the positions are the recorded cycle log of the shift interpolated at uniform speed along the road segments."
+  },
+  {
+   "id": "c2cpu-run-summary",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-run.json",
+   "bytes": 9212,
+   "sha256": "04414e513a6094afd1464d48abf4a9306c7be6f3d84dd266a68a364a6a2ebb5c",
+   "kind": "table",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-solver-benchmarks",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/swe-benchmarks.json",
+   "bytes": 7557,
+   "sha256": "d829f70ada7e3b0da485b60e67e7dad7da2d919466e221fc98b488e0a7eff64d",
+   "kind": "table",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-depth-map-s1-reference",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-depth-map-s1-reference.json",
+   "bytes": 217585,
+   "sha256": "7852c24e9fa97c3c1907fdc063ecff13dd684daab708f3e4ef8b0a53ae2c2ed3",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-arrival-map-s1-reference",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-arrival-map-s1-reference.json",
+   "bytes": 217810,
+   "sha256": "7078048b1d07d49874e49dd0deec13a98df8c2772da42923751fb875c1e0dd70",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-depth-map-s2-fluid",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-depth-map-s2-fluid.json",
+   "bytes": 217570,
+   "sha256": "bdc2555065c5dc7d04b0a6e6800421fd421d4c4dd8ea216c3af3e92d9cd5e004",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-arrival-map-s2-fluid",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-arrival-map-s2-fluid.json",
+   "bytes": 217859,
+   "sha256": "9918bd1988881866d3f562201569a73868631224aaf9868b4c840377050a9e5f",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-depth-map-s3-large",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-depth-map-s3-large.json",
+   "bytes": 217593,
+   "sha256": "665ec1c422ee3227488b618768367b500306dc94a120e383c86f590cc06b1a69",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-arrival-map-s3-large",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-arrival-map-s3-large.json",
+   "bytes": 217922,
+   "sha256": "c275a4e27a951ff6dfbf1c5e046bdfe411056dedc61ad0d5b739e21792ad245c",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-depth-map-s1-ntd-low",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-depth-map-s1-ntd-low.json",
+   "bytes": 217535,
+   "sha256": "a959fbe070b3c0124ee44ce8a5a14f856c7b6814fcdd833c2b827cd5bb00d06c",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-arrival-map-s1-ntd-low",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-arrival-map-s1-ntd-low.json",
+   "bytes": 217740,
+   "sha256": "6519b6705dda79856d981b84ce703100f22e41586e9deb8360ef4849b05b0251",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-depth-map-s1-ntd-high",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-depth-map-s1-ntd-high.json",
+   "bytes": 217548,
+   "sha256": "a1f8cfb71406fd2a89cf212db2a5d269ee4df8bfbba071429540af4c91388eba",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-arrival-map-s1-ntd-high",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-arrival-map-s1-ntd-high.json",
+   "bytes": 217770,
+   "sha256": "07fd5f331b2936f618c3d75ef8358a410ed5a291e81d00b22e1c48a3d7cc26ae",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-arrival-distance",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-arrival-distance.json",
+   "bytes": 3037,
+   "sha256": "838910f1562db4fddbc29209c8103b84a9647c54da1d25bb58b7496edf36f7ad",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-front-time",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-front-time.json",
+   "bytes": 5903,
+   "sha256": "6c96dd4a31cda4474155d5ada24e44c97d9480eeb676c8f6b33d88e208f8709a",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-area-time",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-area-time.json",
+   "bytes": 5873,
+   "sha256": "f921afe9cfa34de51670c514a4b0cebc87f925bad4339a2205ce40e454104020",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-pit-volume",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-pit-volume.json",
+   "bytes": 5521,
+   "sha256": "1c1cf03acfbdfa1d70c5fc0e58cd5e4006da93b120a55b7fbd3e4e0869d27160",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-area-bars",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-area-bars.json",
+   "bytes": 1733,
+   "sha256": "55ff647a05461fbd0d19d96304331f27fa56cef0350eb21f5b973f79669758a9",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-depth-bars",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-depth-bars.json",
+   "bytes": 1845,
+   "sha256": "ea168fc23ed5ccdec16032ad26c99d99ec447aafb25ed06f85257626890d7106",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-kpi-table",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-kpi-table.json",
+   "bytes": 4065,
+   "sha256": "7f77df861174e6ce4f848d1a805328493c08c38f71426621eb5508832cfb5e0b",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-solver-verification",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/c2-solver-verification.json",
+   "bytes": 4770,
+   "sha256": "4204750ff9d925f484deca5ad3c6f0fd63743eed0f0b507780c74a6759cd4a1f",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-depth-shard-000-header",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/shards/c2-s1-reference-000.json",
+   "bytes": 645,
+   "sha256": "9f23b60278ece9e4327b4decc038be77dfe52ba9135ddb5bb06ce0e76618497a",
+   "kind": "shard",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-depth-shard-000",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/shards/c2-s1-reference-000.bin",
+   "bytes": 3552000,
+   "sha256": "a09b802e804e1efaaa6954bdd60dd2d310158247965d34fafc91d1fea80611fc",
+   "kind": "shard",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "c2cpu-replay-manifest",
+   "run_id": "20261207T125134Z-c2-cpu-40m",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125134Z-c2-cpu-40m/replay-manifest.json",
+   "bytes": 638,
+   "sha256": "7b194a3707fc521eb27282709e07a4818ab69edf6c2ba2f44ebf88042609e5bc",
+   "kind": "shard",
+   "producer": {
+    "tool": "warp",
+    "stage": {
+     "id": "st50_physics",
+     "variant": "swe-breach-cpu-coarse"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "C2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain)"
+  },
+  {
+   "id": "e2l-survey-volume",
+   "run_id": "20261207T125156Z-e2-lidar-2006",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125156Z-e2-lidar-2006/survey-volume.json",
+   "bytes": 7958,
+   "sha256": "eed30683e87e428a23b6b1d5b820b82fe7b3684d5e6f82f4e391e98ed113fb31",
+   "kind": "table",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+  },
+  {
+   "id": "e2l-run-summary",
+   "run_id": "20261207T125156Z-e2-lidar-2006",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125156Z-e2-lidar-2006/e2-run.json",
+   "bytes": 17523,
+   "sha256": "e3e70f5ec26d91ee75eef89c393a2c71cff00feb855866f6143a3f05dcd5511a",
+   "kind": "table",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+  },
+  {
+   "id": "e2l-e2-volume-bars",
+   "run_id": "20261207T125156Z-e2-lidar-2006",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125156Z-e2-lidar-2006/e2-volume-bars.json",
+   "bytes": 2457,
+   "sha256": "9ad190fe477be3fdac184a6044678e456f5b8de8ba7c642b923fb6ddfebd717e",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+  },
+  {
+   "id": "e2l-e2-difference-map",
+   "run_id": "20261207T125156Z-e2-lidar-2006",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125156Z-e2-lidar-2006/e2-difference-map.json",
+   "bytes": 236964,
+   "sha256": "cdeb160aacc897659396f0f8dca8513040f32ed492a9a76b97ce1cb2e228f818",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+  },
+  {
+   "id": "e2l-e2-volume-table",
+   "run_id": "20261207T125156Z-e2-lidar-2006",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125156Z-e2-lidar-2006/e2-volume-table.json",
+   "bytes": 2199,
+   "sha256": "8a9b9bc11c1ef581152c102e386c3ca505e91b764a36ff1942b7f1e19fbe9e4e",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+  },
+  {
+   "id": "e2l-e2-ground-sensitivity",
+   "run_id": "20261207T125156Z-e2-lidar-2006",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125156Z-e2-lidar-2006/e2-ground-sensitivity.json",
+   "bytes": 3422,
+   "sha256": "7f08577d2041ffc545a931fe10146ecf328e7748c1f6de0841ab13d6e3054a86",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+  },
+  {
+   "id": "e2l-e2-plausibility",
+   "run_id": "20261207T125156Z-e2-lidar-2006",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125156Z-e2-lidar-2006/e2-plausibility.json",
+   "bytes": 7941,
+   "sha256": "1177f295f23976e6c3139da7a49596c5443f4c550232ba8f394dd506b1eabd7e",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+  },
+  {
+   "id": "e2l-e2-footprint-volume",
+   "run_id": "20261207T125156Z-e2-lidar-2006",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125156Z-e2-lidar-2006/e2-footprint-volume.json",
+   "bytes": 1797,
+   "sha256": "ac2d242cc90f8466f1d15a004117eaca69877ce532b3b79cc3a840778da9b5fa",
+   "kind": "chart-series",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM"
+  },
+  {
+   "id": "e2l-replay-manifest",
+   "run_id": "20261207T125156Z-e2-lidar-2006",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125156Z-e2-lidar-2006/replay-manifest.json",
+   "bytes": 672,
+   "sha256": "0bb82b0252d402d39b9b35e189cedc22d6d8c88c684572c33e3c22fb6db14d5b",
+   "kind": "shard",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
+  },
+  {
+   "id": "e2l-dz-shard-header",
+   "run_id": "20261207T125156Z-e2-lidar-2006",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125156Z-e2-lidar-2006/shards/e2-dz-000.json",
+   "bytes": 705,
+   "sha256": "436e0272d61a65c1a5a79f8012fdc4b9c866178b5739cd43dbb5e553ca088aaa",
+   "kind": "shard",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
+  },
+  {
+   "id": "e2l-dz-shard",
+   "run_id": "20261207T125156Z-e2-lidar-2006",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125156Z-e2-lidar-2006/shards/e2-dz-000.bin",
+   "bytes": 8032032,
+   "sha256": "8e1dc4a0ca4e19d546e62cdeac8d3ea1a55e5f065f0c80d4354704ea5f1fa796",
+   "kind": "shard",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
+  },
+  {
+   "id": "e2l-ground-shard-header",
+   "run_id": "20261207T125156Z-e2-lidar-2006",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125156Z-e2-lidar-2006/shards/e2-ground-2006-000.json",
+   "bytes": 861,
+   "sha256": "2c84ac341aef970301a766c83602d7f1e3099da1aa95bff8b2a5dc56325e0b5c",
+   "kind": "shard",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
+  },
+  {
+   "id": "e2l-ground-shard",
+   "run_id": "20261207T125156Z-e2-lidar-2006",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125156Z-e2-lidar-2006/shards/e2-ground-2006-000.bin",
+   "bytes": 2400000,
+   "sha256": "50811fdd0c2d91beff15073761838c26143f44bf1d1a06dac4d8484f994e6aff",
+   "kind": "shard",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/octet-stream",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
+  },
+  {
+   "id": "e2l-dz-replay-manifest",
+   "run_id": "20261207T125156Z-e2-lidar-2006",
+   "git_sha": "503549cc64505931d0959e7a413f38284f06bff3",
+   "path": "assets/20261207T125156Z-e2-lidar-2006/replay-manifest-dz.json",
+   "bytes": 604,
+   "sha256": "7b141803663c6d3e270d1db0c38400f09465ac661cced42452af9d8fa60e53d5",
+   "kind": "shard",
+   "producer": {
+    "tool": "pitstudio",
+    "stage": {
+     "id": "st10_terrain",
+     "variant": "lidar-2006-2018"
+    }
+   },
+   "inputs": [],
+   "lane": "static",
+   "budget_class": "studio-showcase",
+   "licence_class": "public-domain",
+   "spdx": "LicenseRef-USGov-PD",
+   "asset_host": "git",
+   "cases": [
+    "E2"
+   ],
+   "media_type": "application/json",
+   "attribution": "U.S. Geological Survey, 3D Elevation Program (public domain): legacy lidar point clouds UT_SALTLAKE_2X0M_2006 and UT_SALTLAKE_1X4M_2006, and the UT Central QL2 2018 DEM. Shards: dz = 2018 DEM minus the 2006 PDAL SMRF ground surface (offset -0.021 m), 4 m cells, site frame; points: seeded sample (seed 20061202) without replacement of the 2006 ground points."
   }
  ]
 }
