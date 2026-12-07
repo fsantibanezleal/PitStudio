@@ -1,5 +1,5 @@
 // T-018-122 · FR-018-101 FR-018-98 FR-018-102 (E2E half): on the production build the App is a showcase. The rail lists the 12 cases, A1 (the reference
-// ready case) links to its page and the others are "In production" with no link; /app/B1/ goes to /app/; the A1 page leads with the question, then the
+// ready case) links to its page and the others are "In production" with no link; /app/B2/ goes to /app/; the A1 page leads with the question, then the
 // viewport with its controls beside it (under it on a narrow screen), then the charts; no placeholder, badge, parity or provenance text is on it, in
 // English and in Spanish; the moved parts are on /knowledge/cases/A1/.
 import { expect, type Page, test } from "@playwright/test";
@@ -61,9 +61,9 @@ test.describe("the rail and the redirect (FR-018-98)", () => {
     await expect(page.getByTestId("app-overview").locator("tbody tr")).toHaveCount(12);
   });
 
-  test("FR-018-98 · /app/B1/ renders no case page and goes to /app/", async ({ page }) => {
-    // B1 is in production on this build (no replay of it is published)
-    await open(page, "app/B1/");
+  test("FR-018-98 · /app/B2/ renders no case page and goes to /app/", async ({ page }) => {
+    // B2 is in production on this build (no replay of it is published)
+    await open(page, "app/B2/");
     await expect(page).toHaveURL(/\/app\/?$/);
     await expect(page.getByTestId("showcase-stage")).toHaveCount(0);
     await expect(page.getByTestId("app-overview")).toBeVisible();
@@ -146,7 +146,7 @@ test.describe("the Knowledge page of a case (FR-018-102)", () => {
     await expect(page.locator("main h1")).toContainText("How this was computed");
     await expect(page.getByTestId("tier-badge")).toBeVisible();
     await expect(page.getByTestId("layers")).toBeVisible();
-    await expect(page.getByTestId("kpi-panel")).toBeVisible();
+    await expect(page.getByTestId("kpi-panel").first()).toBeVisible();
     await expect(page.getByTestId("published-results")).toBeVisible({ timeout: 30000 });
     await expect(page.getByTestId("built-with")).toBeVisible();
     await expect(page.getByTestId("engine-panel").first()).toBeVisible({ timeout: 30000 });
@@ -154,10 +154,8 @@ test.describe("the Knowledge page of a case (FR-018-102)", () => {
     await expect(page.getByTestId("open-in-app")).toHaveAttribute("href", /app\/A1\/$/);
   });
 
-  test("FR-018-102 · the page of a case that is not ready exists too and links to the App", async ({
-    page,
-  }) => {
-    await open(page, "knowledge/cases/B1/");
+  test("FR-018-102 · the page of a case in production exists too", async ({ page }) => {
+    await open(page, "knowledge/cases/B2/");
     await expect(page.locator("main h1")).toContainText("How this was computed");
     await expect(page.getByTestId("open-in-app")).toHaveCount(0);
   });

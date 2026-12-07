@@ -105,10 +105,10 @@ test.describe("case selection (FR-018-03, FR-018-88)", () => {
   }) => {
     for (const id of CASE_IDS) {
       await open(page, "app/");
-      const state = await page
-        .getByTestId("case-rail")
-        .locator(`li[data-case-id="${id}"]`)
-        .getAttribute("data-state");
+      const li = page.getByTestId("case-rail").locator(`li[data-case-id="${id}"]`);
+      // the state is set once the web manifest has been read
+      await expect(li).toHaveAttribute("data-state", /^(ready|in-production)$/);
+      const state = await li.getAttribute("data-state");
       await open(page, `app/${id}/`);
       if (state === "ready") {
         await expect(page.getByTestId("showcase-stage")).toBeVisible({ timeout: 30000 });

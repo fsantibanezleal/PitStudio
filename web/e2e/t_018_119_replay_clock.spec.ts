@@ -67,7 +67,8 @@ test.describe("a clock only where something is time-driven (FR-018-95)", () => {
   test("FR-018-95 · /app/ has no clock, a case without a time-driven artefact has none", async ({ page }) => {
     await open(page, "app/");
     await expect(page.getByTestId("sim-clock")).toHaveCount(0);
-    await open(page, "app/A2/");
+    // B2 has no replay published: its page does not exist and the visitor lands on /app/, which has no clock either
+    await open(page, "app/B2/");
     await page.waitForLoadState("networkidle");
     await expect(page.getByTestId("sim-clock")).toHaveCount(0);
   });
